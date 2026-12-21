@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T17:46:49.026Z",
+  "generatedAt": "2026-12-21T19:45:17.865Z",
   "source": "http://localhost:3000",
   "pageCount": 70,
   "pages": {
     "/": {
       "title": "Medical Billing &amp; RCM Company | TruPaid Billing",
-      "description": "TruPaid Billing is a US medical billing and revenue cycle management partner. Coding specialists, denial management, credentialing, A/R recovery and a live revenue dashboard. Serving providers across the United States.",
+      "description": "TruPaid Billing supports US healthcare practices with medical billing and revenue cycle workflows, including coding support, denial management, credentialing, and A/R follow-up. Explore services and request a scoped conversation.",
       "canonical": "https://trupaidbilling.com",
       "h1": "Medical billing that protects every dollar you earn.",
       "status": 200
@@ -40,10 +40,10 @@
       "status": 200
     },
     "/pricing": {
-      "title": "Medical Billing Pricing &amp; Plans | TruPaid Billing",
-      "description": "Transparent medical billing and RCM pricing from TruPaid. Percentage-of-collections plans, no setup fees, no long-term contracts, plus standalone coding, credentialing and A/R recovery options.",
+      "title": "Medical Billing Pricing &amp; Scope | TruPaid Billing",
+      "description": "Understand the factors that shape medical billing and RCM scope. TruPaid does not publish an unverified rate card or universal package; discuss needs and written terms.",
       "canonical": "https://trupaidbilling.com/pricing",
-      "h1": "Transparent pricing. No surprise fees.",
+      "h1": "A clear scope before a price.",
       "status": 200
     },
     "/why-trupaid": {

@@ -8,7 +8,7 @@ import { pricingFactors, pricingFaqs } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Medical Billing Pricing & Scope | TruPaid Billing",
+  title: "Medical Billing Pricing & Scope",
   description: "Understand the factors that shape medical billing and RCM scope. TruPaid does not publish an unverified rate card or universal package; discuss needs and written terms.",
   path: "/pricing",
 });
