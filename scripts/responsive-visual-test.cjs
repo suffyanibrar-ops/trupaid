@@ -11,6 +11,9 @@ fs.mkdirSync(out, { recursive: true });
 (async () => {
   const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
   const page = await browser.newPage();
+  // Force full responses on repeated routes; cached 304s are valid, but obscure the
+  // rendered-page status and were incorrectly treated as failures by this smoke test.
+  await page.setCacheEnabled(false);
   page.on("pageerror", (error) => failures.push(`page error: ${error.message}`));
   for (const width of widths) {
     await page.setViewport({ width, height: 900, deviceScaleFactor: 1 });
