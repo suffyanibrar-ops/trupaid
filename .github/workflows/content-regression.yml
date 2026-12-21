@@ -86,7 +86,21 @@ jobs:
       - name: Apply migrations and verify PostgreSQL schema
         env:
           DATABASE_URL: postgresql://trupaid:ci-only-trupaid-password@localhost:5432/trupaid_test
-        run: npm run db:migrate && npm run db:check
+        run: |
+          set +e
+          npm run db:migrate > /tmp/db-migrate.log 2>&1
+          migration_status=$?
+          cat /tmp/db-migrate.log
+          if [ "$migration_status" -ne 0 ]; then
+            while IFS= read -r line; do
+              safe_line=$(printf '%s' "$line" | sed -E 's#(postgres(ql)?://)[^[:space:]]+#\1[redacted]#g' | cut -c1-400)
+              safe_line=${safe_line//'%'/'%25'}
+              safe_line=${safe_line//$'\r'/'%0D'}
+              printf '::error title=Database migration diagnostic::%s\n' "$safe_line"
+            done < /tmp/db-migrate.log
+            exit "$migration_status"
+          fi
+          npm run db:check
       - name: Install Chrome
         id: setup-chrome
         uses: browser-actions/setup-chrome@v1
