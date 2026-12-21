@@ -154,8 +154,13 @@ fs.mkdirSync(out, { recursive: true });
     }
   }
   await browser.close();
-  console.log(`\n${failures.length ? `${failures.length} responsive/visual failures` : `All viewports passed; screenshots saved in ${out}`}`);
-  if (failures.length) process.exitCode = 1;
+  if (failures.length) {
+    for (const failure of failures) console.error(`VISUAL_FAILURE: ${failure}`);
+    console.error(`${failures.length} responsive/visual failures`);
+    process.exitCode = 1;
+  } else {
+    console.log(`\nAll viewports passed; screenshots saved in ${out}`);
+  }
 })().catch((error) => {
   console.error(`Responsive visual test could not complete: ${error.message}`);
   process.exitCode = 1;

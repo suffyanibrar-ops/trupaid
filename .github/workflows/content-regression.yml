@@ -184,12 +184,14 @@ jobs:
           status=$?
           cat /tmp/responsive-test.log
           if [ "$status" -ne 0 ]; then
-            tail -n 25 /tmp/responsive-test.log | while IFS= read -r line; do
+            diagnostics=$(grep -E 'VISUAL_FAILURE:|Responsive visual test could not complete|responsive/visual failures' /tmp/responsive-test.log | tail -n 25 || true)
+            if [ -z "$diagnostics" ]; then diagnostics=$(tail -n 12 /tmp/responsive-test.log); fi
+            while IFS= read -r line; do
               safe_line=$(printf '%s' "$line" | cut -c1-400)
               safe_line=${safe_line//'%'/'%25'}
               safe_line=${safe_line//$'\r'/'%0D'}
               printf '::error title=Responsive browser diagnostic::%s\n' "$safe_line"
-            done
+            done <<< "$diagnostics"
           fi
           exit "$status"
       - name: Browser exit-intent tests
