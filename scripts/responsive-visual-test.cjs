@@ -117,7 +117,17 @@ fs.mkdirSync(out, { recursive: true });
     else {
       await page.screenshot({ path: path.join(out, "mobile-navigation-390.png"), fullPage: false });
       await page.keyboard.press("Escape");
-      await new Promise((resolve) => setTimeout(resolve, 450));
+      // Framer Motion retains the exiting dialog in the DOM until its spring
+      // completes; wait for the actual state transition instead of assuming
+      // an arbitrary 450ms animation duration.
+      try {
+        await page.waitForFunction(
+          () => !document.querySelector("[role='dialog'][aria-label='Site navigation']"),
+          { timeout: 5000 },
+        );
+      } catch {
+        failures.push("Mobile navigation dialog remained mounted after Escape");
+      }
       const closed = await page.$("[role='dialog'][aria-label='Site navigation']");
       const focusState = await page.evaluate(() => ({
         returned: document.activeElement === document.querySelector("button[aria-label='Open menu']"),
