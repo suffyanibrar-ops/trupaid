@@ -7,7 +7,7 @@ import * as React from "react";
 import { useReducedMotionPref } from "@/components/preferences";
 import { Icon } from "@/components/icon";
 import { LiveActivityFeed } from "@/components/live";
-import { Counter, Magnetic, Reveal, SplitHeading } from "@/components/motion";
+import { Counter, Magnetic, Reveal, SplitHeading, TypewriterLine } from "@/components/motion";
 import { MiniTrend } from "@/components/dashboard";
 import { Button } from "@/components/ui/button";
 import { company } from "@/lib/content";
@@ -103,6 +103,15 @@ export function HomeHero() {
               EHR. Cleaner claims, faster cash, and reporting you can actually read.
             </motion.p>
 
+            <motion.p
+              initial={reduced ? undefined : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.62, ease: EASE }}
+              className="mt-3 min-h-6 text-[0.83rem] font-semibold tracking-wide text-evergreen"
+            >
+              <TypewriterLine />
+            </motion.p>
+
             <motion.div
               initial={reduced ? undefined : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -146,8 +155,8 @@ export function HomeHero() {
           {/* media */}
           <motion.div
             style={{ y: mediaY, scale: mediaScale }}
-            initial={reduced ? undefined : { opacity: 0, y: 26 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={reduced ? undefined : { opacity: 0, y: 26, clipPath: "circle(0% at 52% 46%)" }}
+            animate={{ opacity: 1, y: 0, clipPath: "circle(150% at 52% 46%)" }}
             transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
             className="relative mx-auto w-full max-w-[490px]"
           >

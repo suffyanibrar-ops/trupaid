@@ -280,7 +280,7 @@ export function WorkflowComparison() {
             <p className="rounded-lg border border-line bg-paper p-3">Next step: unassigned</p>
           </div>
         </div>
-        <div className="absolute inset-0 z-[1] bg-sage p-4 sm:p-6" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
+        <div className="workflow-comparison-after absolute inset-0 z-[1] bg-sage p-4 sm:p-6" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
           <p className="text-[0.62rem] font-bold uppercase tracking-[0.12em] text-evergreen">Documented queue</p>
           <div className="mt-5 grid gap-3 text-[0.76rem] text-muted sm:grid-cols-3">
             <p className="rounded-lg border border-evergreen/20 bg-paper p-3">Claim status: tracked</p>

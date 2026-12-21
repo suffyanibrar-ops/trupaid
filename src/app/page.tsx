@@ -17,6 +17,8 @@ import { Badge } from "@/components/ui/fields";
 import { RevenueDashboard, VerifiedKpiStrip } from "@/components/dashboard";
 import { ServiceExplorer } from "@/components/service-explorer";
 import { RevenueWorkflow } from "@/components/workflow";
+import { RcmStory } from "@/components/rcm-story";
+import { WorkflowComparison } from "@/components/interactive";
 import { getPublishedArticles } from "@/lib/articles";
 import { resultsFramework } from "@/lib/company";
 import { differentiators, services as allServices } from "@/lib/content";
@@ -286,6 +288,14 @@ export default async function HomePage() {
               <RevenueWorkflow />
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      <RcmStory />
+
+      <section className="section-air">
+        <div className="shell">
+          <WorkflowComparison />
         </div>
       </section>
 

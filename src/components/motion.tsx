@@ -18,6 +18,53 @@ import { cn } from "@/lib/utils";
 import { MOTION } from "@/lib/motion-tokens";
 
 const EASE = MOTION.ease;
+const DEFAULT_TYPEWRITER_PHRASES = ["Claims. Denials. A/R. Clarity.", "A clearer revenue cycle."];
+
+/** Decorative typewriter; the complete phrase remains available to assistive tech. */
+export function TypewriterLine({ phrases = DEFAULT_TYPEWRITER_PHRASES, className }: { phrases?: string[]; className?: string }) {
+  const osReduced = useReducedMotion();
+  const prefReduced = useReducedMotionPref();
+  const reduced = osReduced || prefReduced;
+  const [phraseIndex, setPhraseIndex] = React.useState(0);
+  const [visible, setVisible] = React.useState(phrases[0] ?? "Revenue cycle, made clear.");
+
+  React.useEffect(() => {
+    if (reduced || phrases.length < 2) return;
+    let charIndex = phrases[0].length;
+    let deleting = true;
+    let phrase = 0;
+    let timer: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      const current = phrases[phrase];
+      if (deleting) {
+        charIndex = Math.max(0, charIndex - 1);
+        setVisible(current.slice(0, charIndex));
+        if (charIndex === 0) {
+          deleting = false;
+          phrase = (phrase + 1) % phrases.length;
+          setPhraseIndex(phrase);
+          timer = setTimeout(tick, 240);
+          return;
+        }
+      } else {
+        const next = phrases[phrase];
+        charIndex = Math.min(next.length, charIndex + 1);
+        setVisible(next.slice(0, charIndex));
+        if (charIndex === next.length) {
+          deleting = true;
+          timer = setTimeout(tick, 1800);
+          return;
+        }
+      }
+      timer = setTimeout(tick, deleting ? 32 : 48);
+    };
+    timer = setTimeout(tick, 1800);
+    return () => clearTimeout(timer);
+  }, [phrases, reduced]);
+
+  const complete = phrases.join(" ");
+  return <span className={className} aria-label={complete}><span aria-hidden="true">{reduced ? phrases[0] : visible}<span className={cn("ml-0.5 inline-block h-[0.9em] w-px translate-y-0.5 bg-current", !reduced && "animate-pulse")} /></span><span className="sr-only">{complete}</span><span className="sr-only" aria-live="polite">{phrases[phraseIndex]}</span></span>;
+}
 
 /* ------------------------------------------------------------------ */
 /* Page transitions                                                    */
@@ -37,6 +84,37 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
       {children}
     </motion.div>
   );
+}
+
+/** Pointer-only decorative scramble; source phrase stays exposed to screen readers. */
+export function TextScramble({ text, className }: { text: string; className?: string }) {
+  const reducedOs = useReducedMotion();
+  const reducedPref = useReducedMotionPref();
+  const reduced = reducedOs || reducedPref;
+  const [display, setDisplay] = React.useState(text);
+  const timer = React.useRef<ReturnType<typeof setInterval> | null>(null);
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+  React.useEffect(() => () => { if (timer.current) clearInterval(timer.current); }, []);
+
+  const scramble = (event: React.PointerEvent<HTMLSpanElement>) => {
+    if (reduced || event.pointerType !== "mouse") return;
+    if (timer.current) clearInterval(timer.current);
+    let frame = 0;
+    timer.current = setInterval(() => {
+      frame += 1;
+      setDisplay(frame >= 8 ? text : [...text].map((char, index) => {
+        if (char === " " || index < frame - 2) return char;
+        return chars[Math.floor(Math.random() * chars.length)];
+      }).join(""));
+      if (frame >= 8 && timer.current) {
+        clearInterval(timer.current);
+        timer.current = null;
+      }
+    }, 32);
+  };
+
+  return <span className={className} onPointerEnter={scramble}><span aria-hidden="true">{display}</span><span className="sr-only">{text}</span></span>;
 }
 
 /* ------------------------------------------------------------------ */
@@ -67,7 +145,7 @@ export function SplitHeading({
           <motion.span
             className={cn(
               "inline-block",
-              accentWords.includes(word.replace(/[.,]/g, "")) && "text-evergreen",
+              accentWords.includes(word.replace(/[.,]/g, "")) && "text-evergreen highlight-sweep",
             )}
             initial={reduced ? undefined : { y: "105%", opacity: 0 }}
             animate={reduced ? undefined : { y: "0%", opacity: 1 }}
