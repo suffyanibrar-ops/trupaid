@@ -1,0 +1,492 @@
+{
+  "/": {
+    "title": "Medical Billing &amp; RCM Company | TruPaid Billing",
+    "description": "TruPaid Billing is a US medical billing and revenue cycle management partner. Certified coders, denial management, credentialing, A/R recovery and a live revenue dashboard. Serving providers in all 50 states.",
+    "canonical": "https://trupaidbilling.com",
+    "h1": "Medical billing that protects every dollar you earn.",
+    "status": 200
+  },
+  "/about": {
+    "title": "About TruPaid Billing | Medical Billing &amp; RCM Experts | TruPaid Billing",
+    "description": "Learn about TruPaid Billing, a US-based medical billing and revenue cycle management company delivering accurate RCM, coding and credentialing for healthcare providers.",
+    "canonical": "https://trupaidbilling.com/about",
+    "h1": "Revenue integrity is a discipline, not a promise.",
+    "status": 200
+  },
+  "/services": {
+    "title": "Medical Billing &amp; RCM Services | TruPaid Billing",
+    "description": "Explore TruPaid Billing&#x27;s medical billing services: full-cycle RCM, credentialing and enrollment, medical coding, charge and payment posting, A/R follow-up, financial reporting and patient helpdesk.",
+    "canonical": "https://trupaidbilling.com/services",
+    "h1": "One partner for every dollar in your revenue cycle.",
+    "status": 200
+  },
+  "/specialties": {
+    "title": "Medical Billing by Specialty | TruPaid Billing",
+    "description": "Specialty-specific medical billing and coding for primary care, behavioral health, cardiology, orthopedics, pediatrics, dermatology, pain management and physical therapy.",
+    "canonical": "https://trupaidbilling.com/specialties",
+    "h1": "Billing built around the way your specialty actually gets paid.",
+    "status": 200
+  },
+  "/how-it-works": {
+    "title": "How It Works | Onboarding &amp; RCM Workflow | TruPaid Billing",
+    "description": "See how TruPaid Billing onboards new practices in 48–72 hours, runs the revenue cycle day to day, and reports performance. Includes our full claims workflow and integration list.",
+    "canonical": "https://trupaidbilling.com/how-it-works",
+    "h1": "A revenue cycle you can see, step by step.",
+    "status": 200
+  },
+  "/pricing": {
+    "title": "Medical Billing Pricing &amp; Plans | TruPaid Billing",
+    "description": "Transparent medical billing and RCM pricing from TruPaid. Percentage-of-collections plans, no setup fees, no long-term contracts, plus standalone coding, credentialing and A/R recovery options.",
+    "canonical": "https://trupaidbilling.com/pricing",
+    "h1": "Transparent pricing. No surprise fees.",
+    "status": 200
+  },
+  "/why-trupaid": {
+    "title": "Why TruPaid — Why Practices Choose Us | TruPaid Billing",
+    "description": "Why healthcare practices choose TruPaid Billing: named ownership, documented turnaround targets, transparent reporting, specialty knowledge, and no long-term contracts or setup fees.",
+    "canonical": "https://trupaidbilling.com/why-trupaid",
+    "h1": "A billing partner that behaves like part of your team.",
+    "status": 200
+  },
+  "/switching-to-trupaid": {
+    "title": "Switching to TruPaid — Transition Process | TruPaid Billing",
+    "description": "How to switch medical billing companies without losing revenue: a transition plan that protects aged A/R, keeps your EHR, and gets new claims moving within 48–72 hours.",
+    "canonical": "https://trupaidbilling.com/switching-to-trupaid",
+    "h1": "Change billing partners without losing a month of revenue.",
+    "status": 200
+  },
+  "/case-studies": {
+    "title": "Results &amp; Case Studies — How We Measure Improvement | TruPaid Billing",
+    "description": "How TruPaid Billing measures and reports revenue cycle performance: baseline from your own reports, monthly metrics, and verification method. Client case studies are published only with written permission.",
+    "canonical": "https://trupaidbilling.com/case-studies",
+    "h1": "We would rather show you the method than a number.",
+    "status": 200
+  },
+  "/integrations": {
+    "title": "EHR, PM &amp; Clearinghouse Integrations | TruPaid Billing",
+    "description": "TruPaid Billing works inside your existing EHR, practice management and clearinghouse — Athenahealth, Epic, eClinicalWorks, AdvancedMD, DrChrono, NextGen, Kareo, TherapyNotes and more.",
+    "canonical": "https://trupaidbilling.com/integrations",
+    "h1": "We work inside your systems.",
+    "status": 200
+  },
+  "/security": {
+    "title": "Security &amp; HIPAA Compliance | TruPaid Billing",
+    "description": "How TruPaid Billing protects patient and claims data: business associate agreements, role-based access, encryption, workforce training, exclusion screening and incident response.",
+    "canonical": "https://trupaidbilling.com/security",
+    "h1": "Patient data is treated like clinical data.",
+    "status": 200
+  },
+  "/locations": {
+    "title": "Locations &amp; Service Area | TruPaid Billing",
+    "description": "TruPaid Billing is headquartered at 2668 Albany Avenue, West Hartford, CT 06117 and serves healthcare providers in all 50 states. Call +1 (475) 347-7370.",
+    "canonical": "https://trupaidbilling.com/locations",
+    "h1": "Based in Connecticut. Working with providers everywhere.",
+    "status": 200
+  },
+  "/resources": {
+    "title": "Provider Resources — Guides, FAQs &amp; Tools | TruPaid Billing",
+    "description": "TruPaid Billing resource hub for healthcare providers: medical billing guides, RCM glossary, FAQs, revenue leak calculator, onboarding checklist and the insights blog.",
+    "canonical": "https://trupaidbilling.com/resources",
+    "h1": "Useful information, before you talk to anyone.",
+    "status": 200
+  },
+  "/guides": {
+    "title": "Medical Billing Guides for Healthcare Providers | TruPaid Billing",
+    "description": "Plain-language guides to medical billing and revenue cycle management: how the revenue cycle works, why claims are denied, what A/R metrics mean, credentialing basics and how to evaluate a billing partner.",
+    "canonical": "https://trupaidbilling.com/guides",
+    "h1": "Revenue cycle mechanics, explained plainly.",
+    "status": 200
+  },
+  "/provider-resources": {
+    "title": "Provider Resources — Onboarding Checklist &amp; RCM Glossary | TruPaid Billing",
+    "description": "Practical resources for healthcare providers: what to prepare before a billing transition, a billing and revenue cycle glossary, and what to ask before signing with any billing partner.",
+    "canonical": "https://trupaidbilling.com/provider-resources",
+    "h1": "What to prepare, what it means, what to ask.",
+    "status": 200
+  },
+  "/blog": {
+    "title": "Medical Billing Insights &amp; Blog | TruPaid Billing",
+    "description": "Practical revenue cycle insights for healthcare providers: denial prevention, A/R benchmarks, credentialing timelines, patient billing strategy and coding guidance from TruPaid Billing.",
+    "canonical": "https://trupaidbilling.com/blog",
+    "h1": "Revenue cycle knowledge, shared openly.",
+    "status": 200
+  },
+  "/faq": {
+    "title": "Medical Billing FAQ for Providers &amp; Patients | TruPaid Billing | TruPaid Billing",
+    "description": "Direct answers on medical billing and revenue cycle management: what billing companies do, why claims are denied, A/R and credentialing basics, onboarding, security and patient billing questions.",
+    "canonical": "https://trupaidbilling.com/faq",
+    "h1": "Clear answers, before you ask twice.",
+    "status": 200
+  },
+  "/contact": {
+    "title": "Contact TruPaid Billing | TruPaid Billing",
+    "description": "Talk to TruPaid Billing about medical billing, coding, credentialing or A/R support. Call +1 (475) 347-7370, email info@trupaidbilling.com, or send a message and hear back within one business day.",
+    "canonical": "https://trupaidbilling.com/contact",
+    "h1": "Let&#x27;s talk about simplifying your billing.",
+    "status": 200
+  },
+  "/request-billing-review": {
+    "title": "Request a Billing Review | TruPaid Billing",
+    "description": "Request a review of your practice&#x27;s medical billing: claims, denials, A/R ageing and credentialing exposure. No obligation, no EHR access required to start, and no patient information needed.",
+    "canonical": "https://trupaidbilling.com/request-billing-review",
+    "h1": "Let&#x27;s take a closer look at your revenue cycle.",
+    "status": 200
+  },
+  "/request-consultation": {
+    "title": "Request a Consultation | TruPaid Billing",
+    "description": "Talk to a TruPaid Billing revenue specialist about your practice&#x27;s billing, coding, credentialing or A/R. No obligation, no patient information required.",
+    "canonical": "https://trupaidbilling.com/request-consultation",
+    "h1": "Talk to a revenue specialist, not a call centre.",
+    "status": 200
+  },
+  "/roi-calculator": {
+    "title": "Revenue Leak Calculator | TruPaid Billing",
+    "description": "Model what preventable denials and slow A/R could be costing your practice. Enter your monthly collections, denial rate and days in A/R for an instant estimate.",
+    "canonical": "https://trupaidbilling.com/roi-calculator",
+    "h1": "Find the leak. Then fix it.",
+    "status": 200
+  },
+  "/patient-helpdesk": {
+    "title": "Patient Billing Helpdesk | TruPaid Billing",
+    "description": "Understand your medical bill with TruPaid&#x27;s patient helpdesk. Look up your statement securely, review insurance payments, and get help with payment options or a callback.",
+    "canonical": "https://trupaidbilling.com/patient-helpdesk",
+    "h1": "Your bill, explained clearly.",
+    "status": 200
+  },
+  "/sitemap": {
+    "title": "Sitemap — Every Page on This Website | TruPaid Billing",
+    "description": "A complete index of TruPaid Billing pages: services, specialties, case studies, pricing, patient helpdesk and resources.",
+    "canonical": "https://trupaidbilling.com/sitemap",
+    "h1": "Everything on this site, in one place.",
+    "status": 200
+  },
+  "/privacy-policy": {
+    "title": "Privacy Policy | TruPaid Billing",
+    "description": "How TruPaid Billing collects, uses and protects information, including HIPAA obligations and patient data handling.",
+    "canonical": "https://trupaidbilling.com/privacy-policy",
+    "h1": "Privacy, handled with the same care as your claims.",
+    "status": 200
+  },
+  "/terms-of-service": {
+    "title": "Terms of Service | TruPaid Billing",
+    "description": "Terms governing use of the TruPaid Billing website, service scope, billing arrangements, confidentiality and limitations.",
+    "canonical": "https://trupaidbilling.com/terms-of-service",
+    "h1": "Clear terms, for a clear working relationship.",
+    "status": 200
+  },
+  "/hipaa-privacy": {
+    "title": "HIPAA Privacy Information | TruPaid Billing",
+    "description": "How TruPaid Billing handles protected health information as a HIPAA business associate: BAAs, minimum necessary access, safeguards, breach notification and patient rights.",
+    "canonical": "https://trupaidbilling.com/hipaa-privacy",
+    "h1": "How we handle protected health information.",
+    "status": 200
+  },
+  "/accessibility-statement": {
+    "title": "Accessibility Statement | TruPaid Billing",
+    "description": "TruPaid Billing&#x27;s commitment to website accessibility, the standard we aim for, how to report a barrier and how to request information in another format.",
+    "canonical": "https://trupaidbilling.com/accessibility-statement",
+    "h1": "Accessible by design, and honest about the gaps.",
+    "status": 200
+  },
+  "/services/medical-billing-rcm": {
+    "title": "Medical Billing &amp; Revenue Cycle Management | TruPaid Billing | TruPaid Billing",
+    "description": "End-to-end billing and RCM support for US healthcare providers — eligibility through final payment.",
+    "canonical": "https://trupaidbilling.com/services/medical-billing-rcm",
+    "h1": "Medical Billing &amp; Revenue Cycle Management",
+    "status": 200
+  },
+  "/services/credentialing-enrollment": {
+    "title": "Credentialing &amp; Provider Enrollment | TruPaid Billing | TruPaid Billing",
+    "description": "Payer enrollment, CAQH maintenance and recredentialing that protects your ability to bill.",
+    "canonical": "https://trupaidbilling.com/services/credentialing-enrollment",
+    "h1": "Credentialing &amp; Provider Enrollment",
+    "status": 200
+  },
+  "/services/medical-coding": {
+    "title": "Medical Coding | TruPaid Billing | TruPaid Billing",
+    "description": "Accurate ICD-10, CPT and HCPCS coding, audits and documentation education for your specialty.",
+    "canonical": "https://trupaidbilling.com/services/medical-coding",
+    "h1": "Medical Coding",
+    "status": 200
+  },
+  "/services/charge-payment-posting": {
+    "title": "Charge &amp; Payment Posting | TruPaid Billing | TruPaid Billing",
+    "description": "Daily charge entry, ERA/EOB posting, adjustments and secondary billing with reconciliation controls.",
+    "canonical": "https://trupaidbilling.com/services/charge-payment-posting",
+    "h1": "Charge &amp; Payment Posting",
+    "status": 200
+  },
+  "/services/ar-follow-up": {
+    "title": "A/R Follow-Up &amp; Denial Management | TruPaid Billing | TruPaid Billing",
+    "description": "Proactive insurance follow-up, denial appeals and old A/R recovery with documented payer contact.",
+    "canonical": "https://trupaidbilling.com/services/ar-follow-up",
+    "h1": "A/R Follow-Up &amp; Denial Management",
+    "status": 200
+  },
+  "/services/financial-reporting": {
+    "title": "Financial Reporting &amp; Analytics | TruPaid Billing | TruPaid Billing",
+    "description": "Monthly financial summaries, A/R aging, denial trends and provider productivity in one view.",
+    "canonical": "https://trupaidbilling.com/services/financial-reporting",
+    "h1": "Financial Reporting &amp; Analytics",
+    "status": 200
+  },
+  "/services/patient-helpdesk": {
+    "title": "Patient Helpdesk &amp; Billing Support | TruPaid Billing | TruPaid Billing",
+    "description": "A HIPAA-trained team handling patient statement questions, payment plans and billing calls.",
+    "canonical": "https://trupaidbilling.com/services/patient-helpdesk",
+    "h1": "Patient Helpdesk &amp; Billing Support",
+    "status": 200
+  },
+  "/services/denial-management-appeals": {
+    "title": "Denial Management &amp; Appeals | TruPaid Billing | TruPaid Billing",
+    "description": "Denial triage, root-cause analysis and appeals — so preventable denials stop recurring and appealable ones get filed in time.",
+    "canonical": "https://trupaidbilling.com/services/denial-management-appeals",
+    "h1": "Denial Management &amp; Appeals",
+    "status": 200
+  },
+  "/services/ar-management": {
+    "title": "Accounts Receivable Management | TruPaid Billing | TruPaid Billing",
+    "description": "Structured A/R follow-up and aged-balance recovery with documented outreach, escalation and reporting.",
+    "canonical": "https://trupaidbilling.com/services/ar-management",
+    "h1": "Accounts Receivable Management",
+    "status": 200
+  },
+  "/services/eligibility-verification": {
+    "title": "Insurance Eligibility &amp; Benefits Verification | TruPaid Billing | TruPaid Billing",
+    "description": "Real-time eligibility and benefits checks that surface coverage, copays, deductibles and authorisation needs before the appointment.",
+    "canonical": "https://trupaidbilling.com/services/eligibility-verification",
+    "h1": "Insurance Eligibility &amp; Benefits Verification",
+    "status": 200
+  },
+  "/services/prior-authorization": {
+    "title": "Prior Authorization Support | TruPaid Billing | TruPaid Billing",
+    "description": "Prior authorisation initiation, tracking and expiry management for services, drugs and procedures that require payer approval.",
+    "canonical": "https://trupaidbilling.com/services/prior-authorization",
+    "h1": "Prior Authorization Support",
+    "status": 200
+  },
+  "/specialties/primary-care": {
+    "title": "Primary Care &amp; Family Medicine Medical Billing | TruPaid Billing | TruPaid Billing",
+    "description": "Primary Care &amp; Family Medicine medical billing and coding: High-volume, low-dollar claims need flawless throughput.",
+    "canonical": "https://trupaidbilling.com/specialties/primary-care",
+    "h1": "Primary Care &amp; Family Medicine revenue cycle support.",
+    "status": 200
+  },
+  "/specialties/behavioral-health": {
+    "title": "Behavioral Health Medical Billing | TruPaid Billing | TruPaid Billing",
+    "description": "Behavioral Health medical billing and coding: Authorization-driven revenue, handled with care.",
+    "canonical": "https://trupaidbilling.com/specialties/behavioral-health",
+    "h1": "Behavioral Health revenue cycle support.",
+    "status": 200
+  },
+  "/specialties/cardiology": {
+    "title": "Cardiology Medical Billing | TruPaid Billing | TruPaid Billing",
+    "description": "Cardiology medical billing and coding: Complex codes, high-value claims, zero room for rework.",
+    "canonical": "https://trupaidbilling.com/specialties/cardiology",
+    "h1": "Cardiology revenue cycle support.",
+    "status": 200
+  },
+  "/specialties/orthopedics": {
+    "title": "Orthopedics &amp; Sports Medicine Medical Billing | TruPaid Billing | TruPaid Billing",
+    "description": "Orthopedics &amp; Sports Medicine medical billing and coding: Surgical packages and injectables add up fast.",
+    "canonical": "https://trupaidbilling.com/specialties/orthopedics",
+    "h1": "Orthopedics &amp; Sports Medicine revenue cycle support.",
+    "status": 200
+  },
+  "/specialties/pediatrics": {
+    "title": "Pediatrics Medical Billing | TruPaid Billing | TruPaid Billing",
+    "description": "Pediatrics medical billing and coding: Vaccines, well-child visits and Medicaid rules.",
+    "canonical": "https://trupaidbilling.com/specialties/pediatrics",
+    "h1": "Pediatrics revenue cycle support.",
+    "status": 200
+  },
+  "/specialties/dermatology": {
+    "title": "Dermatology Medical Billing | TruPaid Billing | TruPaid Billing",
+    "description": "Dermatology medical billing and coding: Medical versus cosmetic — get the split right.",
+    "canonical": "https://trupaidbilling.com/specialties/dermatology",
+    "h1": "Dermatology revenue cycle support.",
+    "status": 200
+  },
+  "/specialties/pain-management": {
+    "title": "Pain Management Medical Billing | TruPaid Billing | TruPaid Billing",
+    "description": "Pain Management medical billing and coding: Frequency limits and bundling edits, under control.",
+    "canonical": "https://trupaidbilling.com/specialties/pain-management",
+    "h1": "Pain Management revenue cycle support.",
+    "status": 200
+  },
+  "/specialties/physical-therapy": {
+    "title": "Physical &amp; Occupational Therapy Medical Billing | TruPaid Billing | TruPaid Billing",
+    "description": "Physical &amp; Occupational Therapy medical billing and coding: Visit limits, plans of care and KX modifiers.",
+    "canonical": "https://trupaidbilling.com/specialties/physical-therapy",
+    "h1": "Physical &amp; Occupational Therapy revenue cycle support.",
+    "status": 200
+  },
+  "/specialties/urgent-care": {
+    "title": "Urgent Care Medical Billing | TruPaid Billing | TruPaid Billing",
+    "description": "Urgent Care medical billing and coding: Walk-in volume plus occupational health, billed cleanly.",
+    "canonical": "https://trupaidbilling.com/specialties/urgent-care",
+    "h1": "Urgent Care revenue cycle support.",
+    "status": 200
+  },
+  "/specialties/gastroenterology": {
+    "title": "Gastroenterology Medical Billing | TruPaid Billing | TruPaid Billing",
+    "description": "Gastroenterology medical billing and coding: Screening versus diagnostic — the difference is revenue.",
+    "canonical": "https://trupaidbilling.com/specialties/gastroenterology",
+    "h1": "Gastroenterology revenue cycle support.",
+    "status": 200
+  },
+  "/specialties/neurology": {
+    "title": "Neurology Medical Billing | TruPaid Billing | TruPaid Billing",
+    "description": "Neurology medical billing and coding: Testing, injections and long visits, coded precisely.",
+    "canonical": "https://trupaidbilling.com/specialties/neurology",
+    "h1": "Neurology revenue cycle support.",
+    "status": 200
+  },
+  "/specialties/obstetrics-gynecology": {
+    "title": "Obstetrics &amp; Gynecology Medical Billing | TruPaid Billing | TruPaid Billing",
+    "description": "Obstetrics &amp; Gynecology medical billing and coding: Global maternity packages and surgical volume, under control.",
+    "canonical": "https://trupaidbilling.com/specialties/obstetrics-gynecology",
+    "h1": "Obstetrics &amp; Gynecology revenue cycle support.",
+    "status": 200
+  },
+  "/specialties/ophthalmology": {
+    "title": "Ophthalmology &amp; Optometry Medical Billing | TruPaid Billing | TruPaid Billing",
+    "description": "Ophthalmology &amp; Optometry medical billing and coding: Refraction, tests and surgical packages handled correctly.",
+    "canonical": "https://trupaidbilling.com/specialties/ophthalmology",
+    "h1": "Ophthalmology &amp; Optometry revenue cycle support.",
+    "status": 200
+  },
+  "/specialties/otolaryngology-ent": {
+    "title": "Otolaryngology (ENT) Medical Billing | TruPaid Billing | TruPaid Billing",
+    "description": "Otolaryngology (ENT) medical billing and coding: Procedures, allergy and hearing testing in one claim stream.",
+    "canonical": "https://trupaidbilling.com/specialties/otolaryngology-ent",
+    "h1": "Otolaryngology (ENT) revenue cycle support.",
+    "status": 200
+  },
+  "/specialties/urology": {
+    "title": "Urology Medical Billing | TruPaid Billing | TruPaid Billing",
+    "description": "Urology medical billing and coding: Clinic volume, surgery and in-office ancillaries together.",
+    "canonical": "https://trupaidbilling.com/specialties/urology",
+    "h1": "Urology revenue cycle support.",
+    "status": 200
+  },
+  "/specialties/endocrinology": {
+    "title": "Endocrinology Medical Billing | TruPaid Billing | TruPaid Billing",
+    "description": "Endocrinology medical billing and coding: Chronic care, testing and education, documented and paid.",
+    "canonical": "https://trupaidbilling.com/specialties/endocrinology",
+    "h1": "Endocrinology revenue cycle support.",
+    "status": 200
+  },
+  "/specialties/oncology": {
+    "title": "Oncology &amp; Hematology Medical Billing | TruPaid Billing | TruPaid Billing",
+    "description": "Oncology &amp; Hematology medical billing and coding: Drug-heavy claims, authorization discipline, careful compliance.",
+    "canonical": "https://trupaidbilling.com/specialties/oncology",
+    "h1": "Oncology &amp; Hematology revenue cycle support.",
+    "status": 200
+  },
+  "/specialties/pulmonology": {
+    "title": "Pulmonology Medical Billing | TruPaid Billing | TruPaid Billing",
+    "description": "Pulmonology medical billing and coding: Testing, sleep and infusion — verified before submission.",
+    "canonical": "https://trupaidbilling.com/specialties/pulmonology",
+    "h1": "Pulmonology revenue cycle support.",
+    "status": 200
+  },
+  "/specialties/general-surgery": {
+    "title": "General &amp; Vascular Surgery Medical Billing | TruPaid Billing | TruPaid Billing",
+    "description": "General &amp; Vascular Surgery medical billing and coding: Operative notes, assistant surgeons and global periods.",
+    "canonical": "https://trupaidbilling.com/specialties/general-surgery",
+    "h1": "General &amp; Vascular Surgery revenue cycle support.",
+    "status": 200
+  },
+  "/specialties/telehealth": {
+    "title": "Telehealth &amp; Virtual Care Medical Billing | TruPaid Billing | TruPaid Billing",
+    "description": "Telehealth &amp; Virtual Care medical billing and coding: Place of service, modifiers and licensure — handled.",
+    "canonical": "https://trupaidbilling.com/specialties/telehealth",
+    "h1": "Telehealth &amp; Virtual Care revenue cycle support.",
+    "status": 200
+  },
+  "/specialties/podiatry": {
+    "title": "Podiatry Medical Billing | TruPaid Billing | TruPaid Billing",
+    "description": "Podiatry medical billing and coding: Routine foot care versus covered treatment — the split that decides payment.",
+    "canonical": "https://trupaidbilling.com/specialties/podiatry",
+    "h1": "Podiatry revenue cycle support.",
+    "status": 200
+  },
+  "/specialties/internal-medicine": {
+    "title": "Internal Medicine Medical Billing | TruPaid Billing | TruPaid Billing",
+    "description": "Internal Medicine medical billing and coding: High-volume E/M plus chronic care and ancillary services.",
+    "canonical": "https://trupaidbilling.com/specialties/internal-medicine",
+    "h1": "Internal Medicine revenue cycle support.",
+    "status": 200
+  },
+  "/specialties/occupational-therapy": {
+    "title": "Occupational Therapy Medical Billing | TruPaid Billing | TruPaid Billing",
+    "description": "Occupational Therapy medical billing and coding: Timed units, plans of care and visit limits — tracked carefully.",
+    "canonical": "https://trupaidbilling.com/specialties/occupational-therapy",
+    "h1": "Occupational Therapy revenue cycle support.",
+    "status": 200
+  },
+  "/specialties/mental-health": {
+    "title": "Mental Health Counselling Medical Billing | TruPaid Billing | TruPaid Billing",
+    "description": "Mental Health Counselling medical billing and coding: Session-based billing with authorisation and patient-pay discipline.",
+    "canonical": "https://trupaidbilling.com/specialties/mental-health",
+    "h1": "Mental Health Counselling revenue cycle support.",
+    "status": 200
+  },
+  "/blog/reduce-claim-denials-2026-playbook": {
+    "title": "The 2026 denial prevention playbook for independent practices | TruPaid Billing",
+    "description": "Denials are not random. They cluster around a handful of preventable causes. Here is the seven-step process we use to push first-pass clean claim rates above 98%.",
+    "canonical": "https://trupaidbilling.com/blog/reduce-claim-denials-2026-playbook",
+    "h1": "The 2026 denial prevention playbook for independent practices",
+    "status": 200
+  },
+  "/blog/days-in-ar-benchmarks": {
+    "title": "Days in A/R: what good looks like by specialty (and how to get there) | TruPaid Billing",
+    "description": "A/R benchmarks are not universal. Compare your performance to the right peer group, then use the aging distribution to find where recovery capacity is actually missing.",
+    "canonical": "https://trupaidbilling.com/blog/days-in-ar-benchmarks",
+    "h1": "Days in A/R: what good looks like by specialty (and how to get there)",
+    "status": 200
+  },
+  "/blog/credentialing-timeline-guide": {
+    "title": "Credentialing timelines: how to avoid the revenue gap on a new hire | TruPaid Billing",
+    "description": "A provider who cannot bill is an expensive provider. Build a 120-day credentialing runway with payer-specific milestones and tracked expirables.",
+    "canonical": "https://trupaidbilling.com/blog/credentialing-timeline-guide",
+    "h1": "Credentialing timelines: how to avoid the revenue gap on a new hire",
+    "status": 200
+  },
+  "/blog/patient-billing-experience": {
+    "title": "Patient billing is now a revenue strategy, not a back-office chore | TruPaid Billing",
+    "description": "Higher deductibles mean patients are a real payer class. Clear statements, easy payment options and trained helpdesk support lift collections without harming loyalty.",
+    "canonical": "https://trupaidbilling.com/blog/patient-billing-experience",
+    "h1": "Patient billing is now a revenue strategy, not a back-office chore",
+    "status": 200
+  },
+  "/blog/ehr-transition-billing-checklist": {
+    "title": "Switching EHRs without losing a month of revenue: a billing checklist | TruPaid Billing",
+    "description": "System transitions create charge lag, claim rejections and unposted cash. Use this checklist to keep collections moving during the cutover.",
+    "canonical": "https://trupaidbilling.com/blog/ehr-transition-billing-checklist",
+    "h1": "Switching EHRs without losing a month of revenue: a billing checklist",
+    "status": 200
+  },
+  "/blog/modifier-25-common-errors": {
+    "title": "Modifier 25, explained without the jargon | TruPaid Billing",
+    "description": "A significant, separately identifiable E/M service is often legitimate — and often under-documented. Here is how to code it defensibly.",
+    "canonical": "https://trupaidbilling.com/blog/modifier-25-common-errors",
+    "h1": "Modifier 25, explained without the jargon",
+    "status": 200
+  },
+  "/thank-you": {
+    "title": "Thank You — Request Received | TruPaid Billing",
+    "description": "Your request has been received by TruPaid Billing. Here is what happens next.",
+    "canonical": "https://trupaidbilling.com/thank-you",
+    "h1": "Thank you — your message is with our team.",
+    "status": 200
+  },
+  "/admin": {
+    "title": "Revenue Console | TruPaid Billing",
+    "description": "TruPaid Billing is a US medical billing and RCM partner for healthcare providers — clean claims, denial management, coding, credentialing, A/R recovery and transparent reporting. Request a Billing Review available.",
+    "canonical": "https://trupaidbilling.com",
+    "h1": "Owner console",
+    "status": 200
+  }
+}

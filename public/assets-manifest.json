@@ -1,0 +1,222 @@
+{
+  "project": "TruPaid Billing website",
+  "note": "Every asset ships locally in /public. The remote URL is a fallback used automatically if a local file is missing (for example after a text-only download).",
+  "assets": [
+    {
+      "path": "/images/hero-clinic.jpg",
+      "remote": "https://images.pexels.com/photos/6627866/pexels-photo-6627866.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "source": "https://www.pexels.com/photo/6627866/",
+      "description": "Care team reviewing revenue performance in a bright clinic office"
+    },
+    {
+      "path": "/images/clinic-interior.jpg",
+      "remote": "https://images.pexels.com/photos/6627900/pexels-photo-6627900.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "source": "https://www.pexels.com/photo/6627900/",
+      "description": "Clinician at the front desk of a modern medical practice"
+    },
+    {
+      "path": "/images/reception.jpg",
+      "remote": "https://images.pexels.com/photos/4269274/pexels-photo-4269274.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "source": "https://www.pexels.com/photo/4269274/",
+      "description": "Medical staff at a modern clinic reception"
+    },
+    {
+      "path": "/images/physician-portrait.jpg",
+      "remote": "https://images.pexels.com/photos/19957222/pexels-photo-19957222.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "source": "https://www.pexels.com/photo/19957222/",
+      "description": "Physician holding a tablet and taking notes"
+    },
+    {
+      "path": "/images/doctor-tablet.jpg",
+      "remote": "https://images.pexels.com/photos/5234511/pexels-photo-5234511.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "source": "https://www.pexels.com/photo/5234511/",
+      "description": "Doctor reviewing patient information on a tablet"
+    },
+    {
+      "path": "/images/provider-consult.jpg",
+      "remote": "https://images.pexels.com/photos/4269941/pexels-photo-4269941.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "source": "https://www.pexels.com/photo/4269941/",
+      "description": "Provider consulting with a patient in a clinical setting"
+    },
+    {
+      "path": "/images/doctor-patient.jpg",
+      "remote": "https://images.pexels.com/photos/39192386/pexels-photo-39192386.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "source": "https://www.pexels.com/photo/39192386/",
+      "description": "Doctor explaining results to a patient"
+    },
+    {
+      "path": "/images/care-team.jpg",
+      "remote": "https://images.pexels.com/photos/7477715/pexels-photo-7477715.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "source": "https://www.pexels.com/photo/7477715/",
+      "description": "Two colleagues reconciling claims at a desk"
+    },
+    {
+      "path": "/images/front-desk.jpg",
+      "remote": "https://images.pexels.com/photos/7731330/pexels-photo-7731330.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "source": "https://www.pexels.com/photo/7731330/",
+      "description": "Practice manager reviewing an agreement with a specialist"
+    },
+    {
+      "path": "/images/finance-team.jpg",
+      "remote": "https://images.pexels.com/photos/7433837/pexels-photo-7433837.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "source": "https://www.pexels.com/photo/7433837/",
+      "description": "Revenue cycle specialists reviewing a performance report"
+    },
+    {
+      "path": "/images/review-finance.jpg",
+      "remote": "https://images.pexels.com/photos/12944726/pexels-photo-12944726.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "source": "https://www.pexels.com/photo/12944726/",
+      "description": "Team comparing financial charts and a laptop"
+    },
+    {
+      "path": "/images/charts.jpg",
+      "remote": "https://images.pexels.com/photos/7693243/pexels-photo-7693243.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "source": "https://www.pexels.com/photo/7693243/",
+      "description": "Analyst reviewing claim and payment reports"
+    },
+    {
+      "path": "/images/meeting.jpg",
+      "remote": "https://images.pexels.com/photos/7698819/pexels-photo-7698819.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "source": "https://www.pexels.com/photo/7698819/",
+      "description": "Practice leaders reviewing figures at a meeting table"
+    },
+    {
+      "path": "/images/workspace.jpg",
+      "remote": "https://images.pexels.com/photos/8927688/pexels-photo-8927688.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "source": "https://www.pexels.com/photo/8927688/",
+      "description": "Clean desk with laptop and audit documents"
+    },
+    {
+      "path": "/images/consultation.jpg",
+      "remote": "https://images.pexels.com/photos/7433837/pexels-photo-7433837.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "source": "https://www.pexels.com/photo/7433837/",
+      "description": "Billing team consultation"
+    },
+    {
+      "path": "/images/specialist.jpg",
+      "remote": "https://images.pexels.com/photos/17829429/pexels-photo-17829429.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "source": "https://www.pexels.com/photo/17829429/",
+      "description": "Smiling physician in a white coat"
+    },
+    {
+      "path": "/brand/logo-dark.png",
+      "remote": "https://trupaidbilling.com/wp-content/uploads/2025/12/Website-white-1.png",
+      "source": "https://trupaidbilling.com/",
+      "description": "TruPaid Billing Services logo \u2014 full lockup, dark ink (for light backgrounds)"
+    },
+    {
+      "path": "/brand/logo-white.png",
+      "remote": "https://trupaidbilling.com/wp-content/uploads/2025/12/Website-white-1.png",
+      "source": "https://trupaidbilling.com/",
+      "description": "TruPaid Billing Services logo \u2014 full lockup, white (for dark backgrounds)"
+    },
+    {
+      "path": "/brand/mark-dark.png",
+      "remote": "https://trupaidbilling.com/wp-content/uploads/2025/12/Website-white-1.png",
+      "source": "https://trupaidbilling.com/",
+      "description": "TruPaid TP monogram \u2014 dark ink"
+    },
+    {
+      "path": "/brand/mark-white.png",
+      "remote": "https://trupaidbilling.com/wp-content/uploads/2025/12/Website-white-1.png",
+      "source": "https://trupaidbilling.com/",
+      "description": "TruPaid TP monogram \u2014 white"
+    },
+    {
+      "path": "/og-trupaid.jpg",
+      "remote": "",
+      "source": "",
+      "description": "Social share (Open Graph) image"
+    },
+    {
+      "path": "/images/trupaid-hero-team.jpg",
+      "remote": "",
+      "source": "Generated or supplied by the project owner",
+      "description": "Original AI-generated healthcare revenue operations team hero image"
+    },
+    {
+      "path": "/images/trupaid-clinic.jpg",
+      "remote": "",
+      "source": "Generated or supplied by the project owner",
+      "description": "Original AI-generated clinic and patient support image"
+    },
+    {
+      "path": "/images/trupaid-analytics.jpg",
+      "remote": "",
+      "source": "Generated or supplied by the project owner",
+      "description": "Original AI-generated healthcare analytics image"
+    },
+    {
+      "path": "/brand/trupaid-logo-dark.png",
+      "remote": "",
+      "source": "Generated or supplied by the project owner",
+      "description": "User-supplied TruPaid logo, dark treatment for light backgrounds"
+    },
+    {
+      "path": "/brand/trupaid-logo-white.png",
+      "remote": "",
+      "source": "Generated or supplied by the project owner",
+      "description": "User-supplied TruPaid logo, white treatment for dark backgrounds"
+    },
+    {
+      "path": "/images/trupaid-revenue-team.jpg",
+      "remote": "",
+      "source": "Generated for TruPaid Billing",
+      "description": "A medical revenue operations team reviewing de-identified workflow charts"
+    },
+    {
+      "path": "/images/trupaid-credentialing.jpg",
+      "remote": "",
+      "source": "Generated for TruPaid Billing",
+      "description": "Provider and credentialing specialist reviewing enrollment paperwork in a modern clinic"
+    },
+    {
+      "path": "/images/trupaid-helpdesk.jpg",
+      "remote": "",
+      "source": "Generated for TruPaid Billing",
+      "description": "Patient billing support specialist listening at a quiet office desk"
+    },
+    {
+      "path": "/images/trupaid-cardiology.jpg",
+      "remote": "",
+      "source": "Generated for TruPaid Billing",
+      "description": "Cardiologist speaking with an adult patient in a bright exam room"
+    },
+    {
+      "path": "/images/trupaid-orthopedics.jpg",
+      "remote": "",
+      "source": "Generated for TruPaid Billing",
+      "description": "Orthopedic physician consulting with an adult patient"
+    },
+    {
+      "path": "/images/trupaid-behavioral-health.jpg",
+      "remote": "",
+      "source": "Generated for TruPaid Billing",
+      "description": "Behavioral health clinician and client in a private counseling room"
+    },
+    {
+      "path": "/images/trupaid-technology.jpg",
+      "remote": "",
+      "source": "Generated for TruPaid Billing",
+      "description": "Modern laptop and abstract healthcare revenue dashboard in a clinic office"
+    },
+    {
+      "path": "/images/trupaid-pediatrics.jpg",
+      "remote": "",
+      "source": "Generated for TruPaid Billing",
+      "description": "Pediatric clinician speaking with a child and parent in a welcoming clinic"
+    },
+    {
+      "path": "/images/trupaid-dermatology.jpg",
+      "remote": "",
+      "source": "Generated for TruPaid Billing",
+      "description": "Dermatology clinician discussing care with an adult patient"
+    },
+    {
+      "path": "/images/trupaid-therapy.jpg",
+      "remote": "",
+      "source": "Generated for TruPaid Billing",
+      "description": "Physical therapist guiding a patient through a mobility exercise"
+    }
+  ]
+}
