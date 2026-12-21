@@ -94,7 +94,7 @@ fs.mkdirSync(out, { recursive: true });
   if (timelineTabs.length !== 8) failures.push(`How It Works timeline expected 8 selectable stages, found ${timelineTabs.length}`);
   else {
     await page.click("#stage-tab-coding");
-    await page.waitForFunction(() => document.querySelector("#stage-tab-coding")?.getAttribute("aria-selected") === "true", { timeout: 5000 });
+    await page.waitForFunction(() => document.querySelector("#stage-tab-coding")?.getAttribute("aria-selected") === "true" && document.querySelector('[role="tabpanel"] h3')?.textContent?.includes("Coding"), { timeout: 5000 });
     const selectedTitle = await page.$eval('[role="tabpanel"] h3', (node) => node.textContent);
     if (!selectedTitle?.includes("Coding")) failures.push(`Timeline click did not select Coding stage (${selectedTitle})`);
     await page.keyboard.press("ArrowRight");

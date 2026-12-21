@@ -52,6 +52,7 @@ export function SiteHeader() {
   const mobileTriggerRef = React.useRef<HTMLButtonElement>(null);
   const mobileCloseRef = React.useRef<HTMLButtonElement>(null);
   const mobilePanelRef = React.useRef<HTMLDivElement>(null);
+  const mobileWasOpenRef = React.useRef(false);
 
   React.useEffect(() => {
     const tick = () => {
@@ -94,7 +95,6 @@ export function SiteHeader() {
   const closeMobile = React.useCallback(() => {
     setMobileOpen(false);
     setMobileSection(null);
-    mobileTriggerRef.current?.focus();
   }, []);
 
   React.useEffect(() => cancelClose, [cancelClose]);
@@ -129,8 +129,15 @@ export function SiteHeader() {
 
   React.useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
-    if (!mobileOpen) return () => { document.body.style.overflow = ""; };
+    if (!mobileOpen) {
+      if (mobileWasOpenRef.current) {
+        mobileWasOpenRef.current = false;
+        mobileTriggerRef.current?.focus();
+      }
+      return () => { document.body.style.overflow = ""; };
+    }
 
+    mobileWasOpenRef.current = true;
     mobileCloseRef.current?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
