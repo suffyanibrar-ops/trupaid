@@ -120,6 +120,7 @@ async function dialogText(page) {
   check("B4b", "Second offer is different copy from the first", !text.includes("find where your billing workflow"), text.includes("find where your billing workflow") ? "same copy repeated" : "distinct offer");
 
   /* TEST 5 — dismissing stage 2 ends the sequence */
+  console.log("checkpoint: closing stage 2");
   await page.evaluate(() => {
     const btn = [...document.querySelectorAll('[role="dialog"] button')].find((b) => /^close$/i.test((b.textContent || "").trim()));
     btn?.click();
@@ -127,6 +128,7 @@ async function dialogText(page) {
   await sleep(500);
   const stateAfterSecond = await page.evaluate(() => sessionStorage.getItem("tp-exit-state"));
   check("B5", "State becomes COMPLETED after stage 2", stateAfterSecond === "COMPLETED", `session state = ${stateAfterSecond}`);
+  console.log("checkpoint: stage 2 dismissed");
 
   await sleep(800);
   await exitGesture(page);
@@ -160,6 +162,7 @@ async function dialogText(page) {
   const convertedText = await dialogText(page2);
   check("B8", "Converted visitor never sees an exit offer", convertedText === "", convertedText ? "dialog shown" : "suppressed");
   await page2.close();
+  console.log("checkpoint: conversion suppression checked");
 
   /* TEST 8 — excluded route */
   const page3 = await browser.newPage();
@@ -173,6 +176,7 @@ async function dialogText(page) {
   const excludedText = await dialogText(page3);
   check("B9", "Excluded route (/request-billing-review) is never interrupted", excludedText === "", excludedText ? "dialog shown" : "no dialog");
   await page3.close();
+  console.log("checkpoint: excluded route checked");
 
   /* TEST 9 — reduced motion path still opens, without motion dependency */
   const page4 = await browser.newPage();
