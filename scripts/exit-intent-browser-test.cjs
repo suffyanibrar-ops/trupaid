@@ -121,10 +121,11 @@ async function dialogText(page) {
 
   /* TEST 5 — dismissing stage 2 ends the sequence */
   console.log("checkpoint: closing stage 2");
-  await page.evaluate(() => {
-    const btn = [...document.querySelectorAll('[role="dialog"] button')].find((b) => /^close$/i.test((b.textContent || "").trim()));
-    btn?.click();
-  });
+  // Use Puppeteer's trusted input path rather than dispatching a synthetic DOM click.
+  // The stage-two footer Close button is the dialog button without data-close.
+  const stageTwoClose = await page.$('[role="dialog"] button:not([data-close])');
+  if (!stageTwoClose) throw new Error("Stage-two Close button was not found");
+  await stageTwoClose.click();
   await sleep(500);
   const stateAfterSecond = await page.evaluate(() => sessionStorage.getItem("tp-exit-state"));
   check("B5", "State becomes COMPLETED after stage 2", stateAfterSecond === "COMPLETED", `session state = ${stateAfterSecond}`);
