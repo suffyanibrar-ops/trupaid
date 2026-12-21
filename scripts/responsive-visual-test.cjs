@@ -119,8 +119,12 @@ fs.mkdirSync(out, { recursive: true });
       await page.keyboard.press("Escape");
       await new Promise((resolve) => setTimeout(resolve, 450));
       const closed = await page.$("[role='dialog'][aria-label='Site navigation']");
-      const returned = await page.evaluate(() => document.activeElement === document.querySelector("button[aria-label='Open menu']"));
-      if (closed || !returned) failures.push("Mobile Escape did not close the drawer and restore focus");
+      const focusState = await page.evaluate(() => ({
+        returned: document.activeElement === document.querySelector("button[aria-label='Open menu']"),
+        activeLabel: document.activeElement?.getAttribute("aria-label") || document.activeElement?.tagName,
+        expanded: document.querySelector("button[aria-label='Open menu']")?.getAttribute("aria-expanded"),
+      }));
+      if (closed || !focusState.returned) failures.push(`Mobile Escape did not close the drawer and restore focus: open=${Boolean(closed)} state=${JSON.stringify(focusState)}`);
     }
   }
 
