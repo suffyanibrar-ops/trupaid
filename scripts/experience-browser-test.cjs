@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 
 const BASE = process.argv[2] || "http://localhost:3000";
-const CHROME = "/home/user/.cache/puppeteer/chrome/linux-131.0.6778.204/chrome-linux64/chrome";
+const CHROME = process.env.PUPPETEER_EXECUTABLE_PATH || "/home/user/.cache/puppeteer/chrome/linux-131.0.6778.204/chrome-linux64/chrome";
 const OUT = path.join(process.cwd(), "reports", "experience");
 if (!fs.existsSync(OUT)) fs.mkdirSync(OUT, { recursive: true });
 
@@ -22,7 +22,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 (async () => {
   const browser = await puppeteer.launch({
     executablePath: CHROME,
-    headless: "new",
+    headless: true,
     args: ["--no-sandbox", "--disable-dev-shm-usage", "--hide-scrollbars"],
   });
 

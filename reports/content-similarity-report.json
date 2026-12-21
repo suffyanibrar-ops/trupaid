@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T16:21:34.180Z",
+  "generatedAt": "2026-12-21T17:52:42.530Z",
   "method": {
     "exact": "normalised text hash",
     "nearDuplicate": "Jaccard over 5-word shingles and TF-IDF cosine (mean of both)",
@@ -30,193 +30,193 @@
     {
       "url": "/specialties/primary-care",
       "name": "Primary Care & Family Medicine practices",
-      "uniqueTokenRatio": 0.2,
-      "nearestUrl": "/specialties/internal-medicine",
-      "nearestAfterNameStrip": 0.017,
+      "uniqueTokenRatio": 0.17,
+      "nearestUrl": "/specialties/pediatrics",
+      "nearestAfterNameStrip": 0.015,
       "verdict": "distinct"
     },
     {
       "url": "/specialties/behavioral-health",
       "name": "Behavioral Health practices",
-      "uniqueTokenRatio": 0.13,
+      "uniqueTokenRatio": 0.08,
       "nearestUrl": "/specialties/mental-health",
-      "nearestAfterNameStrip": 0.049,
+      "nearestAfterNameStrip": 0.035,
       "verdict": "distinct"
     },
     {
       "url": "/specialties/cardiology",
       "name": "Cardiology practices",
-      "uniqueTokenRatio": 0.19,
-      "nearestUrl": "/specialties/telehealth",
-      "nearestAfterNameStrip": 0.017,
+      "uniqueTokenRatio": 0.13,
+      "nearestUrl": "/specialties/oncology",
+      "nearestAfterNameStrip": 0.013,
       "verdict": "distinct"
     },
     {
       "url": "/specialties/orthopedics",
       "name": "Orthopedics & Sports Medicine practices",
-      "uniqueTokenRatio": 0.17,
+      "uniqueTokenRatio": 0.14,
       "nearestUrl": "/specialties/physical-therapy",
-      "nearestAfterNameStrip": 0.015,
+      "nearestAfterNameStrip": 0.01,
       "verdict": "distinct"
     },
     {
       "url": "/specialties/pediatrics",
       "name": "Pediatrics practices",
-      "uniqueTokenRatio": 0.19,
-      "nearestUrl": "/specialties/ophthalmology",
-      "nearestAfterNameStrip": 0.017,
+      "uniqueTokenRatio": 0.15,
+      "nearestUrl": "/specialties/primary-care",
+      "nearestAfterNameStrip": 0.015,
       "verdict": "distinct"
     },
     {
       "url": "/specialties/dermatology",
       "name": "Dermatology practices",
-      "uniqueTokenRatio": 0.13,
-      "nearestUrl": "/specialties/physical-therapy",
-      "nearestAfterNameStrip": 0.015,
+      "uniqueTokenRatio": 0.11,
+      "nearestUrl": "/specialties/internal-medicine",
+      "nearestAfterNameStrip": 0.012,
       "verdict": "distinct"
     },
     {
       "url": "/specialties/pain-management",
       "name": "Pain Management practices",
-      "uniqueTokenRatio": 0.11,
-      "nearestUrl": "/specialties/physical-therapy",
-      "nearestAfterNameStrip": 0.015,
+      "uniqueTokenRatio": 0.05,
+      "nearestUrl": "/specialties/oncology",
+      "nearestAfterNameStrip": 0.014,
       "verdict": "distinct"
     },
     {
       "url": "/specialties/physical-therapy",
       "name": "Physical & Occupational Therapy practices",
-      "uniqueTokenRatio": 0.03,
+      "uniqueTokenRatio": 0.02,
       "nearestUrl": "/specialties/occupational-therapy",
-      "nearestAfterNameStrip": 0.148,
+      "nearestAfterNameStrip": 0.097,
       "verdict": "distinct"
     },
     {
       "url": "/specialties/urgent-care",
       "name": "Urgent Care practices",
-      "uniqueTokenRatio": 0.2,
-      "nearestUrl": "/specialties/physical-therapy",
-      "nearestAfterNameStrip": 0.013,
+      "uniqueTokenRatio": 0.16,
+      "nearestUrl": "/specialties/pediatrics",
+      "nearestAfterNameStrip": 0.011,
       "verdict": "distinct"
     },
     {
       "url": "/specialties/gastroenterology",
       "name": "Gastroenterology practices",
-      "uniqueTokenRatio": 0.17,
-      "nearestUrl": "/specialties/physical-therapy",
+      "uniqueTokenRatio": 0.12,
+      "nearestUrl": "/specialties/mental-health",
       "nearestAfterNameStrip": 0.014,
       "verdict": "distinct"
     },
     {
       "url": "/specialties/neurology",
       "name": "Neurology practices",
-      "uniqueTokenRatio": 0.22,
+      "uniqueTokenRatio": 0.17,
       "nearestUrl": "/specialties/pulmonology",
-      "nearestAfterNameStrip": 0.017,
+      "nearestAfterNameStrip": 0.014,
       "verdict": "distinct"
     },
     {
       "url": "/specialties/obstetrics-gynecology",
       "name": "Obstetrics & Gynecology practices",
-      "uniqueTokenRatio": 0.28,
+      "uniqueTokenRatio": 0.22,
       "nearestUrl": "/specialties/physical-therapy",
-      "nearestAfterNameStrip": 0.013,
+      "nearestAfterNameStrip": 0.009,
       "verdict": "distinct"
     },
     {
       "url": "/specialties/ophthalmology",
       "name": "Ophthalmology & Optometry practices",
-      "uniqueTokenRatio": 0.19,
-      "nearestUrl": "/specialties/podiatry",
-      "nearestAfterNameStrip": 0.027,
-      "verdict": "distinct"
-    },
-    {
-      "url": "/specialties/otolaryngology-ent",
-      "name": "Otolaryngology (ENT) practices",
-      "uniqueTokenRatio": 0.22,
-      "nearestUrl": "/specialties/physical-therapy",
-      "nearestAfterNameStrip": 0.014,
-      "verdict": "distinct"
-    },
-    {
-      "url": "/specialties/urology",
-      "name": "Urology practices",
-      "uniqueTokenRatio": 0.1,
-      "nearestUrl": "/specialties/oncology",
-      "nearestAfterNameStrip": 0.016,
-      "verdict": "distinct"
-    },
-    {
-      "url": "/specialties/endocrinology",
-      "name": "Endocrinology practices",
-      "uniqueTokenRatio": 0.16,
-      "nearestUrl": "/specialties/internal-medicine",
-      "nearestAfterNameStrip": 0.088,
-      "verdict": "distinct"
-    },
-    {
-      "url": "/specialties/oncology",
-      "name": "Oncology & Hematology practices",
-      "uniqueTokenRatio": 0.26,
-      "nearestUrl": "/specialties/telehealth",
-      "nearestAfterNameStrip": 0.016,
-      "verdict": "distinct"
-    },
-    {
-      "url": "/specialties/pulmonology",
-      "name": "Pulmonology practices",
-      "uniqueTokenRatio": 0.22,
+      "uniqueTokenRatio": 0.14,
       "nearestUrl": "/specialties/podiatry",
       "nearestAfterNameStrip": 0.019,
       "verdict": "distinct"
     },
     {
+      "url": "/specialties/otolaryngology-ent",
+      "name": "Otolaryngology (ENT) practices",
+      "uniqueTokenRatio": 0.17,
+      "nearestUrl": "/specialties/behavioral-health",
+      "nearestAfterNameStrip": 0.011,
+      "verdict": "distinct"
+    },
+    {
+      "url": "/specialties/urology",
+      "name": "Urology practices",
+      "uniqueTokenRatio": 0.07,
+      "nearestUrl": "/specialties/oncology",
+      "nearestAfterNameStrip": 0.011,
+      "verdict": "distinct"
+    },
+    {
+      "url": "/specialties/endocrinology",
+      "name": "Endocrinology practices",
+      "uniqueTokenRatio": 0.13,
+      "nearestUrl": "/specialties/internal-medicine",
+      "nearestAfterNameStrip": 0.061,
+      "verdict": "distinct"
+    },
+    {
+      "url": "/specialties/oncology",
+      "name": "Oncology & Hematology practices",
+      "uniqueTokenRatio": 0.2,
+      "nearestUrl": "/specialties/pain-management",
+      "nearestAfterNameStrip": 0.014,
+      "verdict": "distinct"
+    },
+    {
+      "url": "/specialties/pulmonology",
+      "name": "Pulmonology practices",
+      "uniqueTokenRatio": 0.16,
+      "nearestUrl": "/specialties/neurology",
+      "nearestAfterNameStrip": 0.014,
+      "verdict": "distinct"
+    },
+    {
       "url": "/specialties/general-surgery",
       "name": "General & Vascular Surgery practices",
-      "uniqueTokenRatio": 0.18,
-      "nearestUrl": "/specialties/physical-therapy",
-      "nearestAfterNameStrip": 0.014,
+      "uniqueTokenRatio": 0.12,
+      "nearestUrl": "/specialties/primary-care",
+      "nearestAfterNameStrip": 0.013,
       "verdict": "distinct"
     },
     {
       "url": "/specialties/telehealth",
       "name": "Telehealth & Virtual Care practices",
-      "uniqueTokenRatio": 0.26,
+      "uniqueTokenRatio": 0.18,
       "nearestUrl": "/specialties/mental-health",
-      "nearestAfterNameStrip": 0.017,
+      "nearestAfterNameStrip": 0.012,
       "verdict": "distinct"
     },
     {
       "url": "/specialties/podiatry",
       "name": "Podiatry practices",
-      "uniqueTokenRatio": 0.15,
+      "uniqueTokenRatio": 0.13,
       "nearestUrl": "/specialties/ophthalmology",
-      "nearestAfterNameStrip": 0.027,
+      "nearestAfterNameStrip": 0.019,
       "verdict": "distinct"
     },
     {
       "url": "/specialties/internal-medicine",
       "name": "Internal Medicine practices",
-      "uniqueTokenRatio": 0.13,
+      "uniqueTokenRatio": 0.11,
       "nearestUrl": "/specialties/endocrinology",
-      "nearestAfterNameStrip": 0.088,
+      "nearestAfterNameStrip": 0.061,
       "verdict": "distinct"
     },
     {
       "url": "/specialties/occupational-therapy",
       "name": "Occupational Therapy practices",
-      "uniqueTokenRatio": 0.04,
+      "uniqueTokenRatio": 0.03,
       "nearestUrl": "/specialties/physical-therapy",
-      "nearestAfterNameStrip": 0.148,
+      "nearestAfterNameStrip": 0.097,
       "verdict": "distinct"
     },
     {
       "url": "/specialties/mental-health",
       "name": "Mental Health Counselling practices",
-      "uniqueTokenRatio": 0.13,
+      "uniqueTokenRatio": 0.1,
       "nearestUrl": "/specialties/behavioral-health",
-      "nearestAfterNameStrip": 0.049,
+      "nearestAfterNameStrip": 0.035,
       "verdict": "distinct"
     }
   ],
@@ -226,190 +226,7 @@
     "duplicateH1s": []
   },
   "keywordConflicts": [],
-  "thinPages": [
-    {
-      "url": "/specialties/behavioral-health",
-      "type": "specialty",
-      "words": 165,
-      "minimum": 170,
-      "thin": true
-    },
-    {
-      "url": "/specialties/cardiology",
-      "type": "specialty",
-      "words": 168,
-      "minimum": 170,
-      "thin": true
-    },
-    {
-      "url": "/specialties/orthopedics",
-      "type": "specialty",
-      "words": 156,
-      "minimum": 170,
-      "thin": true
-    },
-    {
-      "url": "/specialties/pediatrics",
-      "type": "specialty",
-      "words": 152,
-      "minimum": 170,
-      "thin": true
-    },
-    {
-      "url": "/specialties/dermatology",
-      "type": "specialty",
-      "words": 143,
-      "minimum": 170,
-      "thin": true
-    },
-    {
-      "url": "/specialties/pain-management",
-      "type": "specialty",
-      "words": 148,
-      "minimum": 170,
-      "thin": true
-    },
-    {
-      "url": "/specialties/physical-therapy",
-      "type": "specialty",
-      "words": 148,
-      "minimum": 170,
-      "thin": true
-    },
-    {
-      "url": "/specialties/gastroenterology",
-      "type": "specialty",
-      "words": 156,
-      "minimum": 170,
-      "thin": true
-    },
-    {
-      "url": "/specialties/neurology",
-      "type": "specialty",
-      "words": 165,
-      "minimum": 170,
-      "thin": true
-    },
-    {
-      "url": "/specialties/otolaryngology-ent",
-      "type": "specialty",
-      "words": 166,
-      "minimum": 170,
-      "thin": true
-    },
-    {
-      "url": "/specialties/urology",
-      "type": "specialty",
-      "words": 167,
-      "minimum": 170,
-      "thin": true
-    },
-    {
-      "url": "/specialties/endocrinology",
-      "type": "specialty",
-      "words": 160,
-      "minimum": 170,
-      "thin": true
-    },
-    {
-      "url": "/specialties/pulmonology",
-      "type": "specialty",
-      "words": 148,
-      "minimum": 170,
-      "thin": true
-    },
-    {
-      "url": "/specialties/general-surgery",
-      "type": "specialty",
-      "words": 160,
-      "minimum": 170,
-      "thin": true
-    },
-    {
-      "url": "/specialties/telehealth",
-      "type": "specialty",
-      "words": 164,
-      "minimum": 170,
-      "thin": true
-    },
-    {
-      "url": "/specialties/mental-health",
-      "type": "specialty",
-      "words": 168,
-      "minimum": 170,
-      "thin": true
-    },
-    {
-      "url": "/guides#how-the-revenue-cycle-works",
-      "type": "guide",
-      "words": 206,
-      "minimum": 220,
-      "thin": true
-    },
-    {
-      "url": "/guides#why-claims-are-denied",
-      "type": "guide",
-      "words": 186,
-      "minimum": 220,
-      "thin": true
-    },
-    {
-      "url": "/guides#days-in-a-r-explained",
-      "type": "guide",
-      "words": 158,
-      "minimum": 220,
-      "thin": true
-    },
-    {
-      "url": "/guides#credentialing-basics",
-      "type": "guide",
-      "words": 167,
-      "minimum": 220,
-      "thin": true
-    },
-    {
-      "url": "/guides#evaluating-a-billing-partner",
-      "type": "guide",
-      "words": 189,
-      "minimum": 220,
-      "thin": true
-    },
-    {
-      "url": "/guides#eligibility-and-prior-authorization",
-      "type": "guide",
-      "words": 146,
-      "minimum": 220,
-      "thin": true
-    },
-    {
-      "url": "/blog/credentialing-timeline-guide",
-      "type": "article",
-      "words": 314,
-      "minimum": 320,
-      "thin": true
-    },
-    {
-      "url": "/blog/patient-billing-experience",
-      "type": "article",
-      "words": 228,
-      "minimum": 320,
-      "thin": true
-    },
-    {
-      "url": "/blog/ehr-transition-billing-checklist",
-      "type": "article",
-      "words": 262,
-      "minimum": 320,
-      "thin": true
-    },
-    {
-      "url": "/blog/modifier-25-common-errors",
-      "type": "article",
-      "words": 215,
-      "minimum": 320,
-      "thin": true
-    }
-  ],
+  "thinPages": [],
   "brokenLinks": [],
   "canonicalIssues": [],
   "liveCrawl": []

@@ -189,6 +189,8 @@ export const blogPosts: BlogPost[] = [
         type: "quote",
         text: "The goal is not approval. The goal is clean, paying claims on day one — and no lapse 18 months later.",
       },
+      { type: "h2", text: 'A tracker that survives handoffs' },
+      { type: "p", text: 'Use one row per provider and payer rather than a single “credentialing in progress” note. Record the application version, submission channel, reference number, group and service-location associations, last verified status, missing items, named follow-up owner and next follow-up date. Keep copies of confirmations in the practice’s approved access-controlled repository. Before the first claim, verify the effective date and participation details directly with the payer and test a small claim batch; do not infer active status from an application receipt.' },
     ],
   },
   {
@@ -219,7 +221,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "A statement that answers those four questions reduces call volume and speeds payment. A statement that does not generates avoidance, complaints and, eventually, bad debt.",
+        text: "A statement that answers those four questions reduces call volume and speeds payment. A statement that does not generates avoidance, complaints and, eventually, bad debt. A practical quality check is to review a small sample of calls and statements together: note the question raised, whether the answer was easy to find, whether insurance processing was complete, and what follow-up was promised. Use the pattern to improve wording and staff routing rather than sharing account details in an unsecured channel.",
       },
       { type: "h2", text: "Offer a plan before patients ask" },
       {
@@ -231,6 +233,8 @@ export const blogPosts: BlogPost[] = [
         type: "p",
         text: "Patients do not separate medical care from billing friction. A trained, empathetic helpdesk is one of the cheapest retention tools available — and it frees front-desk staff to focus on the patients in front of them.",
       },
+      { type: "h2", text: 'A clearer statement review' },
+      { type: "p", text: 'Test a statement with someone who did not create it. Ask them to identify the date of service, total charge, insurance adjustment or payment, remaining balance, due date and a real contact route without coaching. If they cannot, revise the layout and plain-language explanations. Make sure staff can distinguish a pending payer balance from an amount that is actually patient responsibility, and document the explanation given. Review recurring questions and complaints in aggregate; never place sensitive clinical details in general-purpose statement text.' },
     ],
   },
   {
@@ -278,6 +282,8 @@ export const blogPosts: BlogPost[] = [
         type: "quote",
         text: "The practices that transition smoothly are the ones that treat the old A/R as a separate project with its own owner and reporting.",
       },
+      { type: "h2", text: 'A cutover reconciliation worksheet' },
+      { type: "p", text: 'For each cutover week, compare totals by service date across the old and new system: encounters completed, charges entered, claims submitted, clearinghouse acknowledgements, payer responses, payments posted and adjustments. Keep pre-cutover receivables in a separately assigned work queue so they are not lost when access changes. Record the source report, date pulled, owner and unresolved variance for each total. Pause expansion of the conversion if acknowledgements or cash posting cannot be reconciled; resolve the mapping issue before it compounds.' },
     ],
   },
   {
@@ -314,8 +320,10 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "What defensible looks like" },
       {
         type: "p",
-        text: "A clearly separated assessment, distinct diagnoses addressed, and a plan that goes beyond the procedure itself. When those elements exist, modifier 25 protects appropriate revenue. When they do not, the claim is a repayment risk.",
+        text: "A clearly separated assessment, distinct diagnoses addressed, and a plan that goes beyond the procedure itself. When those elements exist, modifier 25 protects appropriate revenue. When they do not, the claim is a repayment risk. A review checklist should identify the separate problem addressed, the note passage that supports the additional work, the procedure performed, diagnosis linkage, and the payer policy consulted. Escalate ambiguous records to a qualified coding professional before submission. Keep education focused on documentation and current authoritative guidance; do not copy a prior claim’s modifier decision onto a new encounter without reviewing its facts.",
       },
+      { type: "h2", text: 'A defensible review sequence' },
+      { type: "p", text: 'Before releasing a same-day E/M and procedure combination, compare the signed note with the payer’s current policy and applicable coding guidance. Identify the distinct problem evaluated, the separately documented work, and whether that work is beyond the usual service inherent in the procedure. Check diagnosis linkage and any required modifier placement, then retain the note and review rationale with the claim record. If documentation does not support separate work, do not infer it from the schedule or add text after the fact; route questions to a qualified coding reviewer.' },
     ],
   },
 ];

@@ -10,6 +10,7 @@ export type Specialty = {
   approach: string[];
   volume: string;
   image: string;
+  billingWorkflow?: string;
   /** Related service slugs, used for internal linking. */
   services: string[];
   faqs: SpecialtyFaq[];
@@ -35,6 +36,7 @@ export const specialtyGroups: Specialty[] = [
     ],
     volume: "1,200–6,000 claims/month",
     image: "/images/trupaid-clinic.jpg",
+    billingWorkflow: "Reconcile the appointment schedule with completed visits, eligibility responses, signed notes and charges so missed encounters surface before claim submission. Document whether preventive and problem-oriented work were both provided and supported, then check the payer’s current edits and diagnosis linkage rather than presuming separate payment. Track referrals, authorization requirements and patient-responsibility estimates by plan. Use denial reasons to identify registration, documentation or coding workflow gaps and assign a follow-up owner.",
     services: ["medical-billing-rcm", "medical-coding", "patient-helpdesk"],
     faqs: [
       {
@@ -66,6 +68,7 @@ export const specialtyGroups: Specialty[] = [
     ],
     volume: "300–3,000 claims/month",
     image: "/images/trupaid-behavioral-health.jpg",
+    billingWorkflow: "Track the rendering clinician, service date, session duration and signed note before claim release. Check the member’s behavioral-health benefit, authorization units, remaining visits and expiry under the individual plan; requirements differ between commercial, Medicaid and managed-care products. Reconcile time-based services to documented time and the payer’s current code and modifier policy. When a claim denies, compare authorization status, provider eligibility and documentation to the remit before correcting or appealing.",
     services: ["credentialing-enrollment", "medical-coding", "patient-helpdesk"],
     faqs: [
       {
@@ -97,6 +100,7 @@ export const specialtyGroups: Specialty[] = [
     ],
     volume: "600–4,000 claims/month",
     image: "/images/trupaid-cardiology.jpg",
+    billingWorkflow: "Separate diagnostic, professional and facility work according to the actual service arrangement and payer contract; do not assume a test component is separately payable. Keep the order, interpretation, relevant findings and medical-necessity documentation linked to the claim. Check referral and prior-authorization status for advanced imaging or procedures before service, then review bundling edits and denial reason codes against the payer’s current policy.",
     services: ["medical-coding", "ar-follow-up", "financial-reporting"],
     faqs: [
       {
@@ -128,6 +132,7 @@ export const specialtyGroups: Specialty[] = [
     ],
     volume: "500–3,500 claims/month",
     image: "/images/trupaid-orthopedics.jpg",
+    billingWorkflow: "Capture the injured or treated site, laterality, encounter context and supporting assessment consistently across the note and claim. For procedures, verify the operative record, assistant involvement when applicable, and payer-specific global-period and modifier edits before billing related follow-up services. Track authorization for imaging, injections and therapy referrals when required by the plan; investigate denials against the actual record and contract.",
     services: ["medical-coding", "ar-follow-up", "charge-payment-posting"],
     faqs: [
       {
@@ -159,6 +164,7 @@ export const specialtyGroups: Specialty[] = [
     ],
     volume: "800–5,000 claims/month",
     image: "/images/trupaid-pediatrics.jpg",
+    billingWorkflow: "Confirm the child’s active coverage and the responsible subscriber for the date of service, then document the rendering clinician, service and any referral or authorization requirements. Keep preventive and problem-oriented work clearly supported by the record when both are provided; follow the payer’s current edits and documentation rules rather than assuming separate payment. Review denials for eligibility, provider enrollment, diagnosis linkage and missing records.",
     services: ["medical-billing-rcm", "medical-coding", "patient-helpdesk"],
     faqs: [
       {
@@ -190,6 +196,7 @@ export const specialtyGroups: Specialty[] = [
     ],
     volume: "700–4,000 claims/month",
     image: "/images/trupaid-dermatology.jpg",
+    billingWorkflow: "Link each billed service to the documented assessment, treatment performed, anatomical site and medical rationale. Distinguish the services actually documented from cosmetic or elective work and confirm coverage under the patient’s specific plan before submission. For pathology or procedures, reconcile the order, specimen or procedure record, and result where relevant; review bundling, authorization and medical-necessity edits before appealing a denial.",
     services: ["medical-coding", "charge-payment-posting", "patient-helpdesk"],
     faqs: [
       {
@@ -221,6 +228,7 @@ export const specialtyGroups: Specialty[] = [
     ],
     volume: "500–3,000 claims/month",
     image: "/images/trupaid-clinic.jpg",
+    billingWorkflow: "Before a planned procedure, check the specific payer’s authorization, site-of-service and provider requirements and record any reference number and approved units. The signed note should support the indication, treated site, service performed and follow-up plan. Match the claim to the record and applicable payer edits; investigate denials for authorization mismatch, medical necessity, provider status or missing documentation before resubmission.",
     services: ["medical-coding", "ar-follow-up", "credentialing-enrollment"],
     faqs: [
       {
@@ -252,6 +260,7 @@ export const specialtyGroups: Specialty[] = [
     ],
     volume: "600–4,000 claims/month",
     image: "/images/trupaid-therapy.jpg",
+    billingWorkflow: "Maintain an authorization ledger by patient, plan, service date and visits or units used; verify remaining visits before scheduling when the plan requires it. Keep the referral or plan of care, evaluation, progress notes and signed treatment documentation together. Reconcile timed services and units to the actual record and payer policy, then track authorization limits, recertification dates and denial follow-up.",
     services: ["medical-billing-rcm", "medical-coding", "patient-helpdesk"],
     faqs: [
       {
@@ -283,6 +292,7 @@ export const specialtyGroups: Specialty[] = [
     ],
     volume: "1,500–8,000 claims/month",
     image: "/images/trupaid-helpdesk.jpg",
+    billingWorkflow: "Capture the actual encounter date, rendering clinician, location, presenting problem and services performed in a signed record that supports the submitted claim. Verify active coverage and the plan’s referral, authorization and place-of-service rules; do not assume an urgent-care visit has identical requirements across products. Review claim edits for provider enrollment, diagnosis linkage and duplicate services, then use the remit to route corrections or appeals to the right owner.",
     services: ["medical-billing-rcm", "charge-payment-posting", "patient-helpdesk"],
     faqs: [
       {
@@ -314,6 +324,7 @@ export const specialtyGroups: Specialty[] = [
     ],
     volume: "700–4,000 claims/month",
     image: "/images/trupaid-clinic.jpg",
+    billingWorkflow: "For diagnostic and procedural services, retain the referral or order, pre-service authorization when required, procedure note and relevant findings. Reconcile professional, facility and pathology work to the services actually performed and the payer contract; do not assume components are separately payable. Review edits for medical necessity, documentation, bundling and authorization, and use the remit details to guide any correction or appeal.",
     services: ["medical-coding", "ar-follow-up", "credentialing-enrollment"],
     faqs: [
       {
@@ -345,6 +356,7 @@ export const specialtyGroups: Specialty[] = [
     ],
     volume: "500–3,000 claims/month",
     image: "/images/trupaid-technology.jpg",
+    billingWorkflow: "For diagnostic testing, align the order, technical record, interpretation and rendering provider with the claim and the location where service occurred. Confirm plan-specific referral or authorization rules before scheduled studies and retain the supporting clinical documentation. Review denials for medical necessity, missing interpretation, provider enrollment or site-of-service mismatch, and correct only after comparing the remit with the source record.",
     services: ["medical-coding", "ar-follow-up", "financial-reporting"],
     faqs: [
       {
@@ -376,6 +388,7 @@ export const specialtyGroups: Specialty[] = [
     ],
     volume: "700–4,000 claims/month",
     image: "/images/trupaid-clinic.jpg",
+    billingWorkflow: "At scheduling and claim review, document the service date, clinician, location, encounter type and the specific work performed. For pregnancy-related care, confirm how the payer contract treats related visits and procedures before billing them separately; do not assume every plan follows the same package rules. Keep referrals, authorization responses and supporting notes linked to the claim, and reconcile denials for eligibility, global-period edits, provider enrollment or missing documentation.",
     services: ["medical-coding", "charge-payment-posting", "credentialing-enrollment"],
     faqs: [
       {
@@ -407,6 +420,7 @@ export const specialtyGroups: Specialty[] = [
     ],
     volume: "800–5,000 claims/month",
     image: "/images/trupaid-technology.jpg",
+    billingWorkflow: "Keep laterality, diagnosis, testing performed, interpretation and rendering-provider details consistent between the clinical record and claim. Verify whether the visit is supported as a routine or medical service under the patient’s actual benefit and contract; do not infer coverage from the appointment label alone. Check referral and authorization requirements for scheduled diagnostics, then review denials for medical necessity, site, modifier or documentation mismatches.",
     services: ["medical-coding", "patient-helpdesk", "ar-follow-up"],
     faqs: [
       {
@@ -438,6 +452,7 @@ export const specialtyGroups: Specialty[] = [
     ],
     volume: "600–4,000 claims/month",
     image: "/images/trupaid-clinic.jpg",
+    billingWorkflow: "Document the treated site, laterality, indication and service performed, and make sure any procedure record supports the claim. Verify referral or authorization requirements for scheduled diagnostics and procedures under the individual payer. Review claim edits for bundling, modifier use and place-of-service consistency; when a denial arrives, match the remit reason to the submitted documentation before correcting or appealing.",
     services: ["medical-coding", "medical-billing-rcm", "patient-helpdesk"],
     faqs: [
       {
@@ -469,6 +484,7 @@ export const specialtyGroups: Specialty[] = [
     ],
     volume: "700–4,000 claims/month",
     image: "/images/trupaid-clinic.jpg",
+    billingWorkflow: "Keep the order, assessment, procedure documentation, anatomical site and laterality aligned across the record and claim. Confirm the plan’s referral or authorization requirements before scheduled diagnostics or procedures and document the response. Check payer-specific bundling and global-period edits where relevant, then route denials for review of medical necessity, provider status, authorization and missing documentation.",
     services: ["medical-coding", "charge-payment-posting", "ar-follow-up"],
     faqs: [
       {
@@ -500,6 +516,7 @@ export const specialtyGroups: Specialty[] = [
     ],
     volume: "500–3,000 claims/month",
     image: "/images/trupaid-cardiology.jpg",
+    billingWorkflow: "Distinguish services performed by the practice from outside laboratory or ancillary services and submit only what the record and contract support. Document the clinical assessment, service date, rendering provider and any referral or authorization requirements. Check eligibility and payer-specific coverage before scheduled testing, reconcile denials to the remit and underlying record, and track follow-up for unresolved claims.",
     services: ["medical-billing-rcm", "medical-coding", "financial-reporting"],
     faqs: [
       {
@@ -531,6 +548,7 @@ export const specialtyGroups: Specialty[] = [
     ],
     volume: "400–2,500 claims/month",
     image: "/images/trupaid-clinic.jpg",
+    billingWorkflow: "Coordinate the documented service, ordering clinician, treatment record, administration details and any separately reported supplies or drugs according to the actual payer contract. Verify eligibility and prior-authorization status for planned treatment before service, retaining the authorization response and approved scope. Reconcile the claim to the medication and administration records, units, dates and locations; investigate denials for authorization, coding, provider or documentation discrepancies before resubmission.",
     services: ["medical-coding", "credentialing-enrollment", "financial-reporting"],
     faqs: [
       {
@@ -562,6 +580,7 @@ export const specialtyGroups: Specialty[] = [
     ],
     volume: "600–3,500 claims/month",
     image: "/images/trupaid-cardiology.jpg",
+    billingWorkflow: "For office diagnostics, preserve the order, test record, interpretation and rendering provider details that support the claim. Confirm payer-specific medical-necessity, site-of-service and authorization rules before scheduled testing; do not infer separate reimbursement from the test alone. If denied, compare the remit with the clinical record and submitted service details, then correct or appeal using the payer’s stated requirements.",
     services: ["medical-coding", "ar-follow-up", "credentialing-enrollment"],
     faqs: [
       {
@@ -593,6 +612,7 @@ export const specialtyGroups: Specialty[] = [
     ],
     volume: "400–2,500 claims/month",
     image: "/images/trupaid-orthopedics.jpg",
+    billingWorkflow: "Match the operative report, diagnosis, procedure date, rendering clinicians and facility details to each claim. Check the payer’s current edits for global-period services, assistant participation and related follow-up before billing separately. Verify authorization and referral requirements before scheduled procedures, then reconcile denials against the operative record and contract to identify missing documentation or a claim-data mismatch.",
     services: ["medical-coding", "ar-follow-up", "credentialing-enrollment"],
     faqs: [
       {
@@ -624,6 +644,7 @@ export const specialtyGroups: Specialty[] = [
     ],
     volume: "400–4,000 claims/month",
     image: "/images/trupaid-technology.jpg",
+    billingWorkflow: "Record the service modality, date, rendering clinician, patient location and documentation required by the specific payer. Confirm the plan’s current telehealth coverage, eligible service, place-of-service and modifier rules before claim submission; policies vary and can change. Keep any required consent and supporting note in the practice record, then investigate denials for modality, location, provider or coverage mismatches.",
     services: ["credentialing-enrollment", "medical-billing-rcm", "medical-coding"],
     faqs: [
       {
@@ -655,6 +676,7 @@ export const specialtyGroups: Specialty[] = [
     ],
     volume: "500–3,000 claims/month",
     image: "/images/trupaid-orthopedics.jpg",
+    billingWorkflow: "Document the treated foot or site, laterality, assessment, service performed and clinical rationale in the record supporting the claim. Check plan-specific coverage, referral and authorization requirements before scheduled procedures, and confirm that any frequency or medical-necessity criteria are met by the actual documentation. Review payer edits and remittance details for site, modifier, eligibility or missing-record issues; correct only when the record supports the change.",
     services: ["medical-coding", "eligibility-verification", "patient-helpdesk"],
     faqs: [
       {
@@ -686,6 +708,7 @@ export const specialtyGroups: Specialty[] = [
     ],
     volume: "1,000–6,000 claims/month",
     image: "/images/trupaid-clinic.jpg",
+    billingWorkflow: "Tie each service to the documented assessment, rendering clinician, date and any testing or care coordination actually performed. Separate preventive work from evaluation of a distinct problem only when the documentation and payer policy support it. Confirm eligibility, referral and authorization requirements for the patient’s plan, then reconcile claims against remittances and route recurring denials by root cause, owner and next action.",
     services: ["medical-billing-rcm", "medical-coding", "financial-reporting"],
     faqs: [
       {
@@ -717,6 +740,7 @@ export const specialtyGroups: Specialty[] = [
     ],
     volume: "500–4,000 claims/month",
     image: "/images/trupaid-therapy.jpg",
+    billingWorkflow: "Track the referral, evaluation, plan of care, goals, signed treatment notes, visits or units used and any authorization limits in one service-level record. Verify remaining visits and recertification or referral requirements before providing services when the plan requires them. Reconcile billed timed units to the documented treatment and current payer policy, then follow denials for authorization, provider status, medical necessity or missing progress notes.",
     services: ["medical-coding", "eligibility-verification", "patient-helpdesk"],
     faqs: [
       {
@@ -748,6 +772,7 @@ export const specialtyGroups: Specialty[] = [
     ],
     volume: "300–3,000 claims/month",
     image: "/images/trupaid-behavioral-health.jpg",
+    billingWorkflow: "Check the member’s behavioral-health benefit and any authorization or visit limits for the specific plan before services are rendered. Reconcile clinician credentials, service date, documented duration and signed note to the claim and the payer’s current coding policy. Track units and authorization expiry, and review denials for provider enrollment, authorization, time documentation or coverage before deciding whether to correct or appeal.",
     services: ["credentialing-enrollment", "medical-coding", "patient-helpdesk"],
     faqs: [
       {

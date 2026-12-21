@@ -4,7 +4,7 @@
  *   node scripts/ui-browser-test.cjs [baseUrl]
  */
 const puppeteer = require("puppeteer-core");
-const CHROME = "/home/user/.cache/puppeteer/chrome/linux-131.0.6778.204/chrome-linux64/chrome";
+const CHROME = process.env.PUPPETEER_EXECUTABLE_PATH || "/home/user/.cache/puppeteer/chrome/linux-131.0.6778.204/chrome-linux64/chrome";
 const BASE = process.argv[2] || "http://localhost:3000";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -17,7 +17,7 @@ const check = (id, name, ok, detail) => {
 (async () => {
   const browser = await puppeteer.launch({
     executablePath: CHROME,
-    headless: "new",
+    headless: true,
     args: ["--no-sandbox", "--disable-dev-shm-usage", "--hide-scrollbars"],
   });
 

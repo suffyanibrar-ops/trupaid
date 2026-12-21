@@ -12,8 +12,11 @@
     "content:baseline": "tsx scripts/content-audit.ts --update-baseline",
     "verify": "npm run typecheck && npm run lint && npm run contrast:audit && npm run exit:test && npm run content:test && npm run seo:audit && node scripts/check-assets.mjs",
     "seo:audit": "tsx scripts/seo-audit.ts",
-    "seo:test": "tsx scripts/seo-audit.ts --test",
-    "seo:baseline": "tsx scripts/seo-audit.ts --update-baseline",
+    "seo:test": "tsx scripts/seo-audit.ts --live=http://localhost:3000 --test",
+    "seo:regression:test": "tsx scripts/seo-regression-test.ts",
+    "security:smoke": "tsx scripts/security-smoke-test.ts",
+    "admin:session:test": "tsx scripts/admin-session-test.ts",
+    "seo:baseline": "tsx scripts/seo-audit.ts --update-baseline --live=http://localhost:3000",
     "seo:live": "tsx scripts/seo-audit.ts --test --live=http://localhost:3000",
     "indexnow": "node scripts/indexnow.mjs",
     "exit:test": "tsx scripts/exit-intent-test.ts",
@@ -46,8 +49,9 @@
     "eslint": "9.39.4",
     "eslint-config-next": "16.4.6",
     "postcss": "8.5.23",
-    "puppeteer-core": "^23.11.1",
+    "puppeteer-core": "^26.3.0",
     "tailwindcss": "4.1.17",
+    "tsx": "^4.23.16",
     "typescript": "5.9.3"
   }
 }

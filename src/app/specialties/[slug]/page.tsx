@@ -188,6 +188,16 @@ export default async function SpecialtyDetailPage({ params }: PageProps) {
         </div>
       </section>
 
+      {specialty.billingWorkflow ? <section className="border-y border-line bg-surface2 py-14 sm:py-16">
+        <div className="shell max-w-4xl">
+          <SectionHeading eyebrow="Billing workflow" title={`${specialty.name}: documentation and claim review`} />
+          <p className="mt-5 text-[0.96rem] leading-relaxed text-muted">{specialty.billingWorkflow}</p>
+          <p className="mt-4 rounded-xl border border-line bg-paper p-4 text-[0.82rem] leading-relaxed text-muted">
+            Coverage, coding edits and authorization rules vary by plan and change over time. Confirm current payer guidance and the practice’s contract for each service; this overview is operational context, not coding or reimbursement advice.
+          </p>
+        </div>
+      </section> : null}
+
       <section className="section-air border-y border-line mesh-soft">
         <div className="shell">
           <SectionHeading

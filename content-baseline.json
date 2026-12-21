@@ -1,8 +1,8 @@
 {
   "/services/medical-billing-rcm": {
     "url": "/services/medical-billing-rcm",
-    "hash": "369455f5b15d511e",
-    "words": 394,
+    "hash": "2c7a0302e123aeec",
+    "words": 391,
     "title": "Medical Billing & Revenue Cycle Management | TruPaid Billing",
     "description": "End-to-end billing and RCM support for US healthcare providers — eligibility through final payment.",
     "sections": [
@@ -33,8 +33,8 @@
   },
   "/services/medical-coding": {
     "url": "/services/medical-coding",
-    "hash": "3047868615f97f00",
-    "words": 338,
+    "hash": "706938b8cad6a044",
+    "words": 320,
     "title": "Medical Coding | TruPaid Billing",
     "description": "Accurate ICD-10, CPT and HCPCS coding, audits and documentation education for your specialty.",
     "sections": [
@@ -65,7 +65,7 @@
   },
   "/services/ar-follow-up": {
     "url": "/services/ar-follow-up",
-    "hash": "b0cfcde58348f644",
+    "hash": "a032fca0d6929596",
     "words": 352,
     "title": "A/R Follow-Up & Denial Management | TruPaid Billing",
     "description": "Proactive insurance follow-up, denial appeals and old A/R recovery with documented payer contact.",
@@ -97,10 +97,10 @@
   },
   "/services/patient-helpdesk": {
     "url": "/services/patient-helpdesk",
-    "hash": "bf31701035f0dd6c",
-    "words": 326,
+    "hash": "45f0c6a159bcb387",
+    "words": 329,
     "title": "Patient Helpdesk & Billing Support | TruPaid Billing",
-    "description": "A HIPAA-trained team handling patient statement questions, payment plans and billing calls.",
+    "description": "Callback requests can be routed to the right provider billing office. Online lookup and payment are not currently available.",
     "sections": [
       "overview",
       "capabilities",
@@ -113,8 +113,8 @@
   },
   "/services/denial-management-appeals": {
     "url": "/services/denial-management-appeals",
-    "hash": "d551a5b7446537dc",
-    "words": 454,
+    "hash": "31627225dd997aae",
+    "words": 448,
     "title": "Denial Management & Appeals | TruPaid Billing",
     "description": "Denial triage, root-cause analysis and appeals — so preventable denials stop recurring and appealable ones get filed in time.",
     "sections": [
@@ -129,8 +129,8 @@
   },
   "/services/ar-management": {
     "url": "/services/ar-management",
-    "hash": "ac98d29b497d3c39",
-    "words": 410,
+    "hash": "b0ef195ce04d7fe8",
+    "words": 407,
     "title": "Accounts Receivable Management | TruPaid Billing",
     "description": "Structured A/R follow-up and aged-balance recovery with documented outreach, escalation and reporting.",
     "sections": [
@@ -191,98 +191,105 @@
   },
   "/specialties/behavioral-health": {
     "url": "/specialties/behavioral-health",
-    "hash": "cb57a80aa3b46367",
-    "words": 165,
+    "hash": "b3cb33ab7cd6c168",
+    "words": 241,
     "title": "Behavioral Health Medical Billing | TruPaid Billing",
     "description": "Behavioral Health medical billing and coding: Authorization-driven revenue, handled with care.",
     "sections": [
       "introduction",
       "challenges",
       "approach",
+      "billing workflow",
       "faqs"
     ],
     "links": 5
   },
   "/specialties/cardiology": {
     "url": "/specialties/cardiology",
-    "hash": "54a58232d523b234",
-    "words": 168,
+    "hash": "b510ddf39537250f",
+    "words": 235,
     "title": "Cardiology Medical Billing | TruPaid Billing",
     "description": "Cardiology medical billing and coding: Complex codes, high-value claims, zero room for rework.",
     "sections": [
       "introduction",
       "challenges",
       "approach",
+      "billing workflow",
       "faqs"
     ],
     "links": 5
   },
   "/specialties/orthopedics": {
     "url": "/specialties/orthopedics",
-    "hash": "c28ade9238bc31b9",
-    "words": 156,
+    "hash": "427104f64c6cf17d",
+    "words": 221,
     "title": "Orthopedics & Sports Medicine Medical Billing | TruPaid Billing",
     "description": "Orthopedics & Sports Medicine medical billing and coding: Surgical packages and injectables add up fast.",
     "sections": [
       "introduction",
       "challenges",
       "approach",
+      "billing workflow",
       "faqs"
     ],
     "links": 5
   },
   "/specialties/pediatrics": {
     "url": "/specialties/pediatrics",
-    "hash": "70bb03d84f263e37",
-    "words": 152,
+    "hash": "30fe3aed7476c6cc",
+    "words": 221,
     "title": "Pediatrics Medical Billing | TruPaid Billing",
     "description": "Pediatrics medical billing and coding: Vaccines, well-child visits and Medicaid rules.",
     "sections": [
       "introduction",
       "challenges",
       "approach",
+      "billing workflow",
       "faqs"
     ],
     "links": 5
   },
   "/specialties/dermatology": {
     "url": "/specialties/dermatology",
-    "hash": "4dd660aad2537599",
-    "words": 143,
+    "hash": "39d7ca8c9cb4110c",
+    "words": 207,
     "title": "Dermatology Medical Billing | TruPaid Billing",
     "description": "Dermatology medical billing and coding: Medical versus cosmetic — get the split right.",
     "sections": [
       "introduction",
       "challenges",
       "approach",
+      "billing workflow",
       "faqs"
     ],
     "links": 5
   },
   "/specialties/pain-management": {
     "url": "/specialties/pain-management",
-    "hash": "88c18ae5c7fb44e7",
-    "words": 148,
+    "hash": "c853498a99460c10",
+    "words": 213,
     "title": "Pain Management Medical Billing | TruPaid Billing",
     "description": "Pain Management medical billing and coding: Frequency limits and bundling edits, under control.",
     "sections": [
       "introduction",
       "challenges",
       "approach",
+      "billing workflow",
       "faqs"
     ],
     "links": 5
   },
   "/specialties/physical-therapy": {
     "url": "/specialties/physical-therapy",
-    "hash": "2f32715067b0b360",
-    "words": 148,
+    "hash": "1a3f3674f8a2efee",
+    "words": 211,
     "title": "Physical & Occupational Therapy Medical Billing | TruPaid Billing",
     "description": "Physical & Occupational Therapy medical billing and coding: Visit limits, plans of care and KX modifiers.",
     "sections": [
       "introduction",
       "challenges",
       "approach",
+      "billing workflow",
       "faqs"
     ],
     "links": 5
@@ -303,28 +310,30 @@
   },
   "/specialties/gastroenterology": {
     "url": "/specialties/gastroenterology",
-    "hash": "7078562b836471a4",
-    "words": 156,
+    "hash": "2d3a3ac1533e25df",
+    "words": 220,
     "title": "Gastroenterology Medical Billing | TruPaid Billing",
     "description": "Gastroenterology medical billing and coding: Screening versus diagnostic — the difference is revenue.",
     "sections": [
       "introduction",
       "challenges",
       "approach",
+      "billing workflow",
       "faqs"
     ],
     "links": 5
   },
   "/specialties/neurology": {
     "url": "/specialties/neurology",
-    "hash": "39b5be862c53d7cd",
-    "words": 165,
+    "hash": "c3d43cfa434bc818",
+    "words": 229,
     "title": "Neurology Medical Billing | TruPaid Billing",
     "description": "Neurology medical billing and coding: Testing, injections and long visits, coded precisely.",
     "sections": [
       "introduction",
       "challenges",
       "approach",
+      "billing workflow",
       "faqs"
     ],
     "links": 5
@@ -359,42 +368,45 @@
   },
   "/specialties/otolaryngology-ent": {
     "url": "/specialties/otolaryngology-ent",
-    "hash": "738d4c277528d47f",
-    "words": 166,
+    "hash": "4339527d27a41eaf",
+    "words": 228,
     "title": "Otolaryngology (ENT) Medical Billing | TruPaid Billing",
     "description": "Otolaryngology (ENT) medical billing and coding: Procedures, allergy and hearing testing in one claim stream.",
     "sections": [
       "introduction",
       "challenges",
       "approach",
+      "billing workflow",
       "faqs"
     ],
     "links": 5
   },
   "/specialties/urology": {
     "url": "/specialties/urology",
-    "hash": "0efec59ee6ab5051",
-    "words": 167,
+    "hash": "b734ed393bb9761a",
+    "words": 226,
     "title": "Urology Medical Billing | TruPaid Billing",
     "description": "Urology medical billing and coding: Clinic volume, surgery and in-office ancillaries together.",
     "sections": [
       "introduction",
       "challenges",
       "approach",
+      "billing workflow",
       "faqs"
     ],
     "links": 5
   },
   "/specialties/endocrinology": {
     "url": "/specialties/endocrinology",
-    "hash": "0c6cd02abdf80524",
-    "words": 160,
+    "hash": "b13bf5233b430baf",
+    "words": 221,
     "title": "Endocrinology Medical Billing | TruPaid Billing",
     "description": "Endocrinology medical billing and coding: Chronic care, testing and education, documented and paid.",
     "sections": [
       "introduction",
       "challenges",
       "approach",
+      "billing workflow",
       "faqs"
     ],
     "links": 5
@@ -415,42 +427,45 @@
   },
   "/specialties/pulmonology": {
     "url": "/specialties/pulmonology",
-    "hash": "fa9e6c8b19cce424",
-    "words": 148,
+    "hash": "662259f66e7d77de",
+    "words": 213,
     "title": "Pulmonology Medical Billing | TruPaid Billing",
     "description": "Pulmonology medical billing and coding: Testing, sleep and infusion — verified before submission.",
     "sections": [
       "introduction",
       "challenges",
       "approach",
+      "billing workflow",
       "faqs"
     ],
     "links": 5
   },
   "/specialties/general-surgery": {
     "url": "/specialties/general-surgery",
-    "hash": "62050820ffe48657",
-    "words": 160,
+    "hash": "1d815502f682530b",
+    "words": 222,
     "title": "General & Vascular Surgery Medical Billing | TruPaid Billing",
     "description": "General & Vascular Surgery medical billing and coding: Operative notes, assistant surgeons and global periods.",
     "sections": [
       "introduction",
       "challenges",
       "approach",
+      "billing workflow",
       "faqs"
     ],
     "links": 5
   },
   "/specialties/telehealth": {
     "url": "/specialties/telehealth",
-    "hash": "8a5810949d49a2dd",
-    "words": 164,
+    "hash": "e22d6502c4f28e45",
+    "words": 226,
     "title": "Telehealth & Virtual Care Medical Billing | TruPaid Billing",
     "description": "Telehealth & Virtual Care medical billing and coding: Place of service, modifiers and licensure — handled.",
     "sections": [
       "introduction",
       "challenges",
       "approach",
+      "billing workflow",
       "faqs"
     ],
     "links": 5
@@ -499,22 +514,23 @@
   },
   "/specialties/mental-health": {
     "url": "/specialties/mental-health",
-    "hash": "b257f47eb4951085",
-    "words": 168,
+    "hash": "66a14ba5f67e5e11",
+    "words": 234,
     "title": "Mental Health Counselling Medical Billing | TruPaid Billing",
     "description": "Mental Health Counselling medical billing and coding: Session-based billing with authorisation and patient-pay discipline.",
     "sections": [
       "introduction",
       "challenges",
       "approach",
+      "billing workflow",
       "faqs"
     ],
     "links": 5
   },
   "/guides#how-the-revenue-cycle-works": {
     "url": "/guides#how-the-revenue-cycle-works",
-    "hash": "16ec55f5cc62e185",
-    "words": 206,
+    "hash": "790f712c23a9d6e0",
+    "words": 264,
     "title": "How the medical revenue cycle actually works | TruPaid Billing Guides",
     "description": "From patient registration to final payment — the seven stages of a claim, who usually owns each one, and where practices most commonly lose money.",
     "sections": [
@@ -526,8 +542,8 @@
   },
   "/guides#why-claims-are-denied": {
     "url": "/guides#why-claims-are-denied",
-    "hash": "3b665348f49464c1",
-    "words": 186,
+    "hash": "9fb95940a557935f",
+    "words": 241,
     "title": "Why medical claims are denied — and how to prevent it | TruPaid Billing Guides",
     "description": "Denials cluster in a handful of reason families. Here is how to read CARC and RARC codes, group denials usefully, and stop the same denial recurring.",
     "sections": [
@@ -539,8 +555,8 @@
   },
   "/guides#days-in-a-r-explained": {
     "url": "/guides#days-in-a-r-explained",
-    "hash": "cea57591ffb83749",
-    "words": 158,
+    "hash": "a3af3b81124f3a8b",
+    "words": 229,
     "title": "Days in A/R: what the number means and how to read it | TruPaid Billing Guides",
     "description": "How net days in A/R is calculated, why the average can hide a problem, and how to read the ageing distribution instead.",
     "sections": [
@@ -552,8 +568,8 @@
   },
   "/guides#credentialing-basics": {
     "url": "/guides#credentialing-basics",
-    "hash": "5029c2f32fc486f9",
-    "words": 167,
+    "hash": "3902a04292a5efa9",
+    "words": 226,
     "title": "Credentialing and payer enrollment: a practical primer | TruPaid Billing Guides",
     "description": "What credentialing involves, how long payer enrollment really takes, and how to build a runway so a new provider can bill from their first week.",
     "sections": [
@@ -565,8 +581,8 @@
   },
   "/guides#evaluating-a-billing-partner": {
     "url": "/guides#evaluating-a-billing-partner",
-    "hash": "ac5da7048f665392",
-    "words": 189,
+    "hash": "2d8e91eff9f3d36f",
+    "words": 252,
     "title": "How to evaluate a medical billing partner | TruPaid Billing Guides",
     "description": "Questions to ask any billing company — including us — before you sign: ownership, reporting, contracts, data, transition and security.",
     "sections": [
@@ -579,8 +595,8 @@
   },
   "/guides#eligibility-and-prior-authorization": {
     "url": "/guides#eligibility-and-prior-authorization",
-    "hash": "775272f6c3e5a522",
-    "words": 146,
+    "hash": "5684d790d062c3e2",
+    "words": 271,
     "title": "Eligibility verification and prior authorization, done properly | TruPaid Billing Guides",
     "description": "Why front-end checks are the cheapest denials you will ever prevent, and how to organise authorisations so a missed one never reaches the claim.",
     "sections": [
@@ -641,8 +657,8 @@
   },
   "/blog/credentialing-timeline-guide": {
     "url": "/blog/credentialing-timeline-guide",
-    "hash": "d1476eaeae4a986e",
-    "words": 314,
+    "hash": "2b447c648dcf6c59",
+    "words": 405,
     "title": "Credentialing timelines: how to avoid the revenue gap on a new hire | TruPaid Billing",
     "description": "A provider who cannot bill is an expensive provider. Build a 120-day credentialing runway with payer-specific milestones and tracked expirables.",
     "sections": [
@@ -653,14 +669,16 @@
       "block 4",
       "expirables are the second wave",
       "block 6",
-      "block 7"
+      "block 7",
+      "a tracker that survives handoffs",
+      "block 9"
     ],
     "links": 2
   },
   "/blog/patient-billing-experience": {
     "url": "/blog/patient-billing-experience",
-    "hash": "e2fa0eec66066c7a",
-    "words": 228,
+    "hash": "05dce5aec97f595a",
+    "words": 373,
     "title": "Patient billing is now a revenue strategy, not a back-office chore | TruPaid Billing",
     "description": "Higher deductibles mean patients are a real payer class. Clear statements, easy payment options and trained helpdesk support lift collections without harming loyalty.",
     "sections": [
@@ -671,14 +689,16 @@
       "offer a plan before patients ask",
       "block 5",
       "protect the clinical relationship",
-      "block 7"
+      "block 7",
+      "a clearer statement review",
+      "block 9"
     ],
     "links": 2
   },
   "/blog/ehr-transition-billing-checklist": {
     "url": "/blog/ehr-transition-billing-checklist",
-    "hash": "c5654e451f46dae9",
-    "words": 262,
+    "hash": "ad9acafb5408c36a",
+    "words": 348,
     "title": "Switching EHRs without losing a month of revenue: a billing checklist | TruPaid Billing",
     "description": "System transitions create charge lag, claim rejections and unposted cash. Use this checklist to keep collections moving during the cutover.",
     "sections": [
@@ -689,14 +709,16 @@
       "block 4",
       "after the switch",
       "block 6",
-      "block 7"
+      "block 7",
+      "a cutover reconciliation worksheet",
+      "block 9"
     ],
     "links": 2
   },
   "/blog/modifier-25-common-errors": {
     "url": "/blog/modifier-25-common-errors",
-    "hash": "cd5a371f2efd7622",
-    "words": 215,
+    "hash": "361bfb6fa326a8fe",
+    "words": 376,
     "title": "Modifier 25, explained without the jargon | TruPaid Billing",
     "description": "A significant, separately identifiable E/M service is often legitimate — and often under-documented. Here is how to code it defensibly.",
     "sections": [
@@ -706,7 +728,9 @@
       "common failure patterns",
       "block 4",
       "what defensible looks like",
-      "block 6"
+      "block 6",
+      "a defensible review sequence",
+      "block 8"
     ],
     "links": 2
   },

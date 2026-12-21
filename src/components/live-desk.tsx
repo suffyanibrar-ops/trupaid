@@ -4,13 +4,11 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, CalendarClock, MessageSquare, Phone, ShieldCheck, X } from "lucide-react";
 import Link from "next/link";
 import * as React from "react";
-import { useLiveEvents } from "@/components/live";
 import { company } from "@/lib/content";
 
 export function LiveDesk() {
   const [open, setOpen] = React.useState(false);
   const [dismissed, setDismissed] = React.useState(false);
-  const { events, stats, connected } = useLiveEvents(3);
   const [nudge, setNudge] = React.useState(false);
 
   React.useEffect(() => {
@@ -43,27 +41,19 @@ export function LiveDesk() {
                 <X className="size-3.5" />
               </button>
               <p className="flex items-center gap-2 text-[0.62rem] font-bold uppercase tracking-[0.14em] text-mint/80">
-                <span className="live-dot" /> Live revenue desk
+                Contact TruPaid
               </p>
               <p className="mt-1.5 pr-8 text-[0.9rem] font-semibold">
-                {stats.specialistsOnline} specialists online
+                How can we help your practice?
               </p>
               <p className="mt-0.5 text-[0.72rem] text-on-dark/65">
-                {connected ? "Streaming real-time client activity" : "Average reply within one business day"}
+                Choose a contact option or request a billing review.
               </p>
             </div>
 
-            <ul className="space-y-1.5 px-3 pt-3">
-              {events.slice(0, 2).map((event) => (
-                <li key={event.id} className="flex items-start gap-2 rounded-lg bg-cream/70 px-2.5 py-2">
-                  <span className="mt-1 size-1.5 shrink-0 rounded-full bg-emerald" />
-                  <div className="min-w-0">
-                    <p className="truncate text-[0.74rem] font-medium text-heading">{event.message}</p>
-                    <p className="text-[0.6rem] text-faint">{event.minutesAgo} min ago</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <p className="mx-3 mt-3 rounded-lg bg-cream/70 px-3 py-2 text-[0.72rem] leading-relaxed text-muted">
+              Operational activity is not connected here, so no live claim or payment figures are displayed.
+            </p>
 
             <div className="space-y-2 p-3">
               <a
@@ -113,12 +103,12 @@ export function LiveDesk() {
             >
               <span className="relative grid size-8 place-items-center rounded-full bg-evergreen text-paper">
                 <MessageSquare className="size-4" />
-                <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full border-2 border-paper bg-emerald" />
+
               </span>
               <span className="text-left">
-                <span className="block text-[0.74rem] font-semibold leading-none text-heading">Live revenue desk</span>
+                <span className="block text-[0.74rem] font-semibold leading-none text-heading">Contact TruPaid</span>
                 <span className="mt-1 block text-[0.62rem] leading-none text-faint">
-                  {stats.specialistsOnline} specialists online
+                  Call, request a callback, or billing review
                 </span>
               </span>
             </motion.button>
