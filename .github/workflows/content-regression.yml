@@ -145,7 +145,20 @@ jobs:
           ADMIN_PASSCODE: ci-only-not-a-production-credential-938421
         run: npm run cms:integration -- http://127.0.0.1:3000
       - name: Live SEO crawl and regression gate
-        run: npx tsx scripts/seo-audit.ts --live=http://127.0.0.1:3000 --test
+        run: |
+          set +e
+          npx tsx scripts/seo-audit.ts --live=http://127.0.0.1:3000 --test > /tmp/live-seo.log 2>&1
+          status=$?
+          cat /tmp/live-seo.log
+          if [ "$status" -ne 0 ]; then
+            while IFS= read -r line; do
+              safe_line=$(printf '%s' "$line" | cut -c1-400)
+              safe_line=${safe_line//'%'/'%25'}
+              safe_line=${safe_line//$'\r'/'%0D'}
+              printf '::error title=Live SEO diagnostic::%s\n' "$safe_line"
+            done < /tmp/live-seo.log
+          fi
+          exit "$status"
       - name: Measure Lighthouse performance and accessibility
         env:
           CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
