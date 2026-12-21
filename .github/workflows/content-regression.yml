@@ -178,7 +178,20 @@ jobs:
       - name: Responsive visual regression and screenshots
         env:
           PUPPETEER_EXECUTABLE_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
-        run: node scripts/responsive-visual-test.cjs http://127.0.0.1:3000
+        run: |
+          set +e
+          node scripts/responsive-visual-test.cjs http://127.0.0.1:3000 > /tmp/responsive-test.log 2>&1
+          status=$?
+          cat /tmp/responsive-test.log
+          if [ "$status" -ne 0 ]; then
+            tail -n 25 /tmp/responsive-test.log | while IFS= read -r line; do
+              safe_line=$(printf '%s' "$line" | cut -c1-400)
+              safe_line=${safe_line//'%'/'%25'}
+              safe_line=${safe_line//$'\r'/'%0D'}
+              printf '::error title=Responsive browser diagnostic::%s\n' "$safe_line"
+            done
+          fi
+          exit "$status"
       - name: Browser exit-intent tests
         env:
           PUPPETEER_EXECUTABLE_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
