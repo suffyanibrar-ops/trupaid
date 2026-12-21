@@ -55,7 +55,10 @@ npm run start
 | `ADMIN_PASSCODE` | Required in production | Unique passcode of at least 16 characters for `/admin` |
 | `ADMIN_SESSION_SECRET` | Required in production | Independent random secret of at least 32 characters used to sign expiring admin sessions |
 | `TRUSTED_PROXY_HOPS` | Required in production | Integer 1–5 only when the ingress sanitizes/overwrites `X-Forwarded-For`; see `docs/SECURITY-OPERATIONS.md` |
-| `ROBOTS_NOINDEX` | Recommended for staging | Set to `1` on staging/preview hosts to send `X-Robots-Tag: noindex`, disallow crawling, and add page-level noindex metadata |
+| `ROBOTS_NOINDEX` | Optional; leave unset or `0` in production | Set to `1` only on staging/preview hosts to send `X-Robots-Tag: noindex`, disallow crawling, and add page-level noindex metadata |
+| `INDEXNOW_KEY` | Optional; only for the manual IndexNow script | Key used by `npm run indexnow`; never needed to render or operate the website |
+| `BASE_URL` | Optional; only for the manual IndexNow script | Overrides the site's canonical host for that script; leave unset for the production default |
+| `URLS` | Optional; only for the manual IndexNow script | Comma-separated paths for a manual IndexNow submission |
 
 Notes:
 
@@ -85,10 +88,48 @@ Notes:
 
    Configure `DATABASE_URL` through the host's secret manager; never put credentials in source control or shell history. Take a provider snapshot/PITR checkpoint first. Do not use `drizzle-kit push` in production or seed demo leads. See [Database operations](docs/DATABASE-OPERATIONS.md) for backup, restore and rollback guidance.
 
+### Render (Node web service)
+
+A Render Blueprint template is included in [`render.yaml`](./render.yaml). Apply its
+build/start/health-check settings to the existing production service at
+`https://trupaid.onrender.com`; do not create a replacement database or overwrite its
+`DATABASE_URL` until you have confirmed which database contains the production data and
+verified a current backup.
+
+- **Build command:** `npm ci && npm run build`
+- **Start command:** `npm run start -- --hostname 0.0.0.0`. Next.js uses Render's
+  injected `PORT` when no explicit `--port` is supplied; do not hardcode port 3000.
+- **Health check:** `/api/ready` (returns 200 only when the configured PostgreSQL
+  database is reachable and all required tables are present).
+- **Required service environment:** `DATABASE_URL`, `ADMIN_PASSCODE`,
+  `ADMIN_SESSION_SECRET`, and `TRUSTED_PROXY_HOPS`. Keep all four in Render's
+  Environment settings, never in build arguments or source control. The admin passcode
+  must be unique and at least 16 characters; the independent session secret must be at
+  least 32 characters. Generate both in a trusted password manager or secure operator
+  environment. Do not paste them into a terminal command, log, issue, or chat.
+- `TRUSTED_PROXY_HOPS` must be the verified count for the proxy-sanitized
+  `X-Forwarded-For` chain. Do not guess it; confirm the Render ingress behavior using
+  Render's service configuration/documentation and sanitized request observations.
+- `ROBOTS_NOINDEX` must be unset or `0` on production; `1` is for non-production only.
+- The service is database-backed. Render's ephemeral filesystem is not a database or
+  durable storage layer. Use the existing managed PostgreSQL database and keep its
+  current `DATABASE_URL`; do not add a disk or run demo seeding to preserve site data.
+- No migration is run automatically at build or service startup. Before applying
+  `npm run db:migrate` once from a trusted Render Shell/deployment environment, take a
+  provider backup and review `drizzle/0000_production_baseline.sql` against the actual
+  production schema. That migration includes conditional schema changes and data
+  updates; do not run it blindly against an existing production database. Verify with
+  `npm run db:check` and `/api/ready` after the approved migration.
+
+`src/instrumentation.ts` validates required production settings at server startup,
+not during `next build`. It reports the names and requirements for invalid settings
+without printing secret values. The website can only complete Render startup after the
+required environment variables and database are configured.
+
 ### Other platforms
 
 - **Netlify** — Next.js runtime is auto-detected; same environment variables.
-- **Docker / Render / Railway / VPS** — `npm ci && npm run build && npm run start`
+- **Docker / Railway / VPS** — `npm ci && npm run build && npm run start`
   behind any reverse proxy.
 - **Static export** — not recommended (admin/CMS and APIs need a server).
 

@@ -33,6 +33,8 @@ jobs:
         run: npm run security:smoke
       - name: Admin session signing and expiry tests
         run: npm run admin:session:test
+      - name: Production deployment environment validation tests
+        run: npm run production:env:test
       - name: Demo seed safety tests
         run: npm run seed:safety:test
       - name: Specialty icon coverage and uniqueness

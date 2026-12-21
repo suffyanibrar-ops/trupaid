@@ -121,7 +121,7 @@ Map embed, breadcrumbs (via `PageHero`), legal page template, analytics tracker.
 | New dependencies this phase | none |
 | Database changes | `leads` + `providers`, `current_setup`, `intent`, `landing_page`, `utm_source`, `utm_medium`, `utm_campaign`; new `events` table (conversion tracking). Applied idempotently via `src/db/ensure.ts` (`ADD COLUMN IF NOT EXISTS`, `CREATE TABLE IF NOT EXISTS`) — safe on existing databases |
 | API routes | Existing: `/api/health`, `/api/leads`, `/api/newsletter`, `/api/patient/*`, `/api/live`, `/api/analytics/track`, `/api/admin/*`. **New:** `/api/analytics/event` |
-| Env vars | `DATABASE_URL` (optional at build; required for forms/CMS), `ADMIN_PASSCODE` (default `trupaid2026`). No new vars, no secrets in code |
+| Env vars | `DATABASE_URL`, `ADMIN_PASSCODE` (unique, 16+ chars), `ADMIN_SESSION_SECRET` (independent, 32+ chars), and verified `TRUSTED_PROXY_HOPS` are required at production startup; none have code defaults. Build-time rendering does not require production secrets. |
 | Build resilience | Builds with no env and no binary assets; DB unreachable → pages render from bundled content, APIs return clean JSON errors, `/api/health` still returns 200 with `database:false` |
 
 ---
