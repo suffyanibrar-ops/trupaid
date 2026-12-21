@@ -1,0 +1,337 @@
+"use client";
+
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Check, ChevronRight, Lightbulb } from "lucide-react";
+import Link from "next/link";
+import * as React from "react";
+import { useReducedMotionPref } from "@/components/preferences";
+import { cn } from "@/lib/utils";
+
+/* ------------------------------------------------------------------ */
+/* Interactive revenue-cycle explorer                                  */
+/* ------------------------------------------------------------------ */
+
+type Stage = {
+  id: string;
+  name: string;
+  summary: string;
+  owner: string;
+  target: string;
+  service: { label: string; href: string };
+};
+
+const stages: Stage[] = [
+  {
+    id: "eligibility",
+    name: "Eligibility verification",
+    summary:
+      "Coverage, copay, deductible remaining and authorisation requirements are confirmed before the visit, so the claim is not denied for a registration reason weeks later.",
+    owner: "Front-end specialist",
+    target: "Before the visit",
+    service: { label: "Eligibility & Benefits Verification", href: "/services/eligibility-verification" },
+  },
+  {
+    id: "coding",
+    name: "Coding & charge review",
+    summary:
+      "Coding specialists read the documentation, confirm E/M levels, modifiers and payer-specific rules, and query the clinician where support is missing.",
+    owner: "Coding specialist",
+    target: "24–48 hours",
+    service: { label: "Medical Coding", href: "/services/medical-coding" },
+  },
+  {
+    id: "submission",
+    name: "Claim submission",
+    summary:
+      "Claims are scrubbed against payer rulesets and submitted electronically. Rejections are triaged the same day rather than discovered at month end.",
+    owner: "Billing lead",
+    target: "Same day",
+    service: { label: "Medical Billing & RCM", href: "/services/medical-billing-rcm" },
+  },
+  {
+    id: "processing",
+    name: "Payer processing",
+    summary:
+      "Claims without a payer response are followed on a documented schedule. We do not wait for the next remittance to find out something is stuck.",
+    owner: "A/R specialist",
+    target: "First follow-up agreed at onboarding",
+    service: { label: "A/R Management", href: "/services/ar-management" },
+  },
+  {
+    id: "posting",
+    name: "Payment posting",
+    summary:
+      "Remittances are posted daily, contractual adjustments applied from the fee schedule, and allowed amounts compared with contracted rates to catch short-pays.",
+    owner: "Posting specialist",
+    target: "Daily",
+    service: { label: "Charge & Payment Posting", href: "/services/charge-payment-posting" },
+  },
+  {
+    id: "ar",
+    name: "A/R follow-up",
+    summary:
+      "Open balances are worked by age, dollar value and payer behaviour, with documented payer contact, reference numbers and next-action dates.",
+    owner: "A/R specialist",
+    target: "Daily work queues",
+    service: { label: "A/R Management", href: "/services/ar-management" },
+  },
+  {
+    id: "denials",
+    name: "Denial management",
+    summary:
+      "Every denial is triaged inside 48 hours, categorised by reason family and either corrected, appealed or recommended for write-off with your approval.",
+    owner: "Denials specialist",
+    target: "Triage 48h · appeal ≤7 days",
+    service: { label: "Denial Management & Appeals", href: "/services/denial-management-appeals" },
+  },
+  {
+    id: "reporting",
+    name: "Reporting & review",
+    summary:
+      "You receive clean-claim rate, days in A/R by bucket, denial trends and provider-level detail — the same numbers we use internally, reviewed with you monthly.",
+    owner: "Account manager",
+    target: "Monthly review call",
+    service: { label: "Financial Reporting & Analytics", href: "/services/financial-reporting" },
+  },
+];
+
+export function RevenueCycleInteractive() {
+  const [active, setActive] = React.useState(0);
+  const osReduced = useReducedMotion();
+  const prefReduced = useReducedMotionPref();
+  const reduced = osReduced || prefReduced;
+  const tabRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
+
+  const onKeyDown = (event: React.KeyboardEvent) => {
+    const last = stages.length - 1;
+    let next = active;
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") next = active === last ? 0 : active + 1;
+    else if (event.key === "ArrowUp" || event.key === "ArrowLeft") next = active === 0 ? last : active - 1;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = last;
+    else return;
+    event.preventDefault();
+    setActive(next);
+    tabRefs.current[next]?.focus();
+  };
+
+  const stage = stages[active];
+
+  return (
+    <div className="overflow-hidden rounded-3xl border border-line bg-paper shadow-soft">
+      <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
+        {/* stage list */}
+        <div className="border-b border-line bg-surface2/60 p-4 sm:p-5 lg:border-b-0 lg:border-r">
+          <p className="px-1 text-[0.62rem] font-bold uppercase tracking-[0.16em] text-faint">
+            Select a stage · {stages.length} steps
+          </p>
+          <div
+            role="tablist"
+            aria-label="Revenue cycle stages"
+            aria-orientation="vertical"
+            onKeyDown={onKeyDown}
+            className="mt-3 grid gap-1 sm:grid-cols-2 lg:grid-cols-1"
+          >
+            {stages.map((item, index) => {
+              const selected = index === active;
+              return (
+                <button
+                  key={item.id}
+                  ref={(element) => {
+                    tabRefs.current[index] = element;
+                  }}
+                  role="tab"
+                  id={`stage-tab-${item.id}`}
+                  aria-selected={selected}
+                  aria-controls={`stage-panel-${item.id}`}
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => setActive(index)}
+                  className={cn(
+                    "group flex w-full items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left text-[0.82rem] font-medium transition-colors",
+                    selected
+                      ? "border-evergreen/40 bg-paper text-evergreen shadow-soft"
+                      : "border-transparent text-muted hover:border-line hover:bg-paper/70 hover:text-heading",
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "grid size-6 shrink-0 place-items-center rounded-full text-[0.6rem] font-bold transition-colors",
+                      selected ? "bg-evergreen text-on-dark" : "bg-sage text-heading",
+                    )}
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="flex-1 leading-snug">{item.name}</span>
+                  <ChevronRight
+                    className={cn(
+                      "size-3.5 shrink-0 transition-transform",
+                      selected ? "translate-x-0 text-evergreen" : "-translate-x-1 text-faint opacity-0 group-hover:translate-x-0 group-hover:opacity-100",
+                    )}
+                  />
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* panel */}
+        <div
+          role="tabpanel"
+          id={`stage-panel-${stage.id}`}
+          aria-labelledby={`stage-tab-${stage.id}`}
+          className="relative p-6 sm:p-8"
+        >
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={stage.id}
+              initial={reduced ? { opacity: 1 } : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-evergreen">
+                Stage {String(active + 1).padStart(2, "0")} of {stages.length}
+              </p>
+              <h3 className="mt-2 font-display text-[1.45rem] font-semibold leading-tight tracking-[-0.03em] text-heading sm:text-[1.7rem]">
+                {stage.name}
+              </h3>
+              <p className="mt-3 max-w-xl text-[0.94rem] leading-relaxed text-muted">{stage.summary}</p>
+
+              <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-line pt-5">
+                <div>
+                  <dt className="text-[0.6rem] font-bold uppercase tracking-[0.12em] text-faint">Owner</dt>
+                  <dd className="mt-1 text-[0.86rem] font-semibold text-heading">{stage.owner}</dd>
+                </div>
+                <div>
+                  <dt className="text-[0.6rem] font-bold uppercase tracking-[0.12em] text-faint">
+                    Turnaround target
+                  </dt>
+                  <dd className="mt-1 text-[0.86rem] font-semibold text-heading">{stage.target}</dd>
+                </div>
+              </dl>
+
+              <Link
+                href={stage.service.href}
+                className="mt-6 inline-flex items-center gap-1.5 rounded-full border border-line px-3.5 py-2 text-[0.78rem] font-semibold text-heading transition-colors hover:border-evergreen/40 hover:text-evergreen"
+              >
+                {stage.service.label} <ArrowRight className="size-3.5" />
+              </Link>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Service finder                                                      */
+/* ------------------------------------------------------------------ */
+
+const challenges = [
+  { id: "denials", label: "Claims keep getting denied", service: { label: "Denial Management & Appeals", href: "/services/denial-management-appeals" }, why: "Denials need triage inside a few days, a reason category and a named owner — otherwise appeal windows close while the claim sits in A/R." },
+  { id: "unpaid", label: "Claims are unpaid or stuck", service: { label: "A/R Management", href: "/services/ar-management" }, why: "Open balances have to be worked by age, value and payer behaviour, with documented payer contact and next-action dates." },
+  { id: "enrollment", label: "A provider still cannot bill", service: { label: "Credentialing & Provider Enrollment", href: "/services/credentialing-enrollment" }, why: "Enrollment gaps — CAQH attestation, payer applications, group affiliation — stop claims being paid even when the provider is licensed." },
+  { id: "coverage", label: "Coverage surprises at the visit", service: { label: "Eligibility & Benefits Verification", href: "/services/eligibility-verification" }, why: "Eligibility and authorisation checks belong at scheduling, not after the denial arrives." },
+  { id: "auth", label: "Prior authorisations are missed", service: { label: "Prior Authorization", href: "/services/prior-authorization" }, why: "Authorisations expire or run out of units quietly. They need to be tracked by service, units remaining and expiry date." },
+  { id: "outsource", label: "We want the whole cycle handled", service: { label: "Medical Billing & RCM", href: "/services/medical-billing-rcm" }, why: "One team owns eligibility, coding, submission, posting, follow-up and reporting — with a named billing lead for your account." },
+];
+
+export function ServiceFinder() {
+  const [selected, setSelected] = React.useState<string | null>(null);
+  const osReduced = useReducedMotion();
+  const prefReduced = useReducedMotionPref();
+  const reduced = osReduced || prefReduced;
+  const match = challenges.find((item) => item.id === selected);
+
+  return (
+    <div className="rounded-3xl border border-line bg-paper p-6 shadow-soft sm:p-8">
+      <div className="flex items-start gap-3">
+        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-mint/60 text-pine">
+          <Lightbulb className="size-4.5" />
+        </span>
+        <div>
+          <h3 className="font-display text-[1.2rem] font-semibold leading-snug tracking-[-0.02em] text-heading">
+            What is your biggest billing problem right now?
+          </h3>
+          <p className="mt-1 text-[0.84rem] text-muted">
+            Choose one — we will point you at the service that addresses it. No form required.
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Billing challenges">
+        {challenges.map((item) => {
+          const active = item.id === selected;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => setSelected(active ? null : item.id)}
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-[0.8rem] font-medium transition-colors",
+                active
+                  ? "border-evergreen bg-evergreen text-on-dark"
+                  : "border-line text-muted hover:border-evergreen/40 hover:text-evergreen",
+              )}
+            >
+              {active ? <Check className="size-3.5" strokeWidth={3} /> : null}
+              {item.label}
+            </button>
+          );
+        })}
+      </div>
+
+      <div aria-live="polite" className="mt-5">
+        <AnimatePresence mode="wait" initial={false}>
+          {match ? (
+            <motion.div
+              key={match.id}
+              initial={reduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="rounded-2xl border border-evergreen/25 bg-sage/60 p-5"
+            >
+              <p className="text-[0.62rem] font-bold uppercase tracking-[0.14em] text-evergreen">
+                Recommended starting point
+              </p>
+              <p className="mt-1.5 text-[1rem] font-semibold text-heading">{match.service.label}</p>
+              <p className="mt-1.5 max-w-xl text-[0.86rem] leading-relaxed text-muted">{match.why}</p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Link
+                  href={match.service.href}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-evergreen px-4 py-2 text-[0.78rem] font-semibold text-on-dark transition-colors hover:bg-forest"
+                >
+                  Explore {match.service.label} <ArrowRight className="size-3.5" />
+                </Link>
+                <Link
+                  href="/request-billing-review"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-[0.78rem] font-semibold text-heading transition-colors hover:border-evergreen/40 hover:text-evergreen"
+                >
+                  Request a Billing Review
+                </Link>
+              </div>
+            </motion.div>
+          ) : (
+            <motion.p
+              key="empty"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="rounded-2xl border border-dashed border-line p-5 text-[0.84rem] text-muted"
+            >
+              Pick a problem above. If none of them fit, the whole revenue cycle may be the better starting point —
+              see{" "}
+              <Link href="/services" className="font-semibold text-evergreen underline-offset-2 hover:underline">
+                all services
+              </Link>
+              .
+            </motion.p>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}

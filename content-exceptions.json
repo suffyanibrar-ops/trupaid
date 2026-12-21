@@ -1,0 +1,15 @@
+{
+  "approvedSimilarPairs": [],
+  "approvedDuplicateKeywords": [],
+  "approvedDuplicateTitles": [],
+  "excludeFromEditorialChecks": [
+    {
+      "source": "provider-faq-pool",
+      "reason": "The provider FAQ pool is intentionally reused on /, /faq, /services and /pricing. It is a shared pool, not a page-level duplicate.",
+      "owner": "content"
+    },
+    { "source": "patient-faq-pool", "reason": "Patient FAQ pool shared by /faq and /patient-helpdesk.", "owner": "content" },
+    { "source": "pricing-faq-pool", "reason": "Pricing FAQ pool shared by /pricing and /faq.", "owner": "content" }
+  ],
+  "baselineApprovedLosses": []
+}

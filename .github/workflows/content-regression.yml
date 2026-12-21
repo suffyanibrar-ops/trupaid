@@ -1,0 +1,43 @@
+name: Content regression
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  content:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Type check
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Content audit (duplication, metadata, keywords, links)
+        run: npm run content:audit
+      - name: Contrast audit (WCAG 2.2 AA token pairs)
+        run: npm run contrast:audit
+      - name: Exit-intent state machine tests
+        run: npm run exit:test
+      - name: Content regression tests
+        run: npm run content:test
+      - name: Asset audit
+        run: node scripts/check-assets.mjs
+      - name: SEO audit (metadata, keywords, schema policy, links)
+        run: npm run seo:audit
+      - name: SEO gates
+        run: npx tsx scripts/seo-audit.ts --test
+      - name: Upload content reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: content-reports
+          path: |
+            reports/
+            reports/seo/
