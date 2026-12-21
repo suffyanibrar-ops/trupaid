@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { Icon } from "@/components/icon";
 import { Photo } from "@/components/photo";
 import { cn } from "@/lib/utils";
@@ -24,6 +25,7 @@ export function ImageBand({
   icon = "CheckCircle2",
   tone = "light",
   height = "md",
+  objectPosition,
   className,
 }: {
   src: string;
@@ -37,6 +39,7 @@ export function ImageBand({
   icon?: string;
   tone?: "light" | "dark";
   height?: "sm" | "md" | "lg";
+  objectPosition?: CSSProperties["objectPosition"];
   className?: string;
 }) {
   const heights = {
@@ -48,7 +51,7 @@ export function ImageBand({
   return (
     <figure className={cn("image-frame relative", className)}>
       <div className="relative">
-        <Photo src={src} alt={alt} className={cn("w-full object-cover", heights[height])} loading="lazy" />
+        <Photo src={src} alt={alt} className={cn("w-full object-cover", heights[height])} objectPosition={objectPosition} loading="lazy" />
         <div aria-hidden className={cn(
           "pointer-events-none absolute inset-0",
           tone === "dark"
@@ -108,6 +111,7 @@ export function MediaSplit({
   href,
   hrefLabel,
   reverse = false,
+  objectPosition,
   className,
 }: {
   src: string;
@@ -118,12 +122,13 @@ export function MediaSplit({
   href?: string;
   hrefLabel?: string;
   reverse?: boolean;
+  objectPosition?: CSSProperties["objectPosition"];
   className?: string;
 }) {
   return (
     <div className={cn("grid items-center gap-8 lg:grid-cols-2 lg:gap-12", className)}>
       <figure className={cn("image-frame relative", reverse && "lg:order-2")}>
-        <Photo src={src} alt={alt} className="h-[260px] w-full object-cover sm:h-[320px]" loading="lazy" />
+        <Photo src={src} alt={alt} className="h-[260px] w-full object-cover sm:h-[320px]" objectPosition={objectPosition} loading="lazy" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" />
       </figure>
 

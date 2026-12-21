@@ -206,9 +206,9 @@ export function ServiceGrid({ limit }: { limit?: number }) {
           >
             <div>
               <Badge tone="dark">Not sure where to start?</Badge>
-              <h3 className="mt-4 font-display font-semibold text-[1.5rem] leading-tight">Take the 3-minute revenue audit.</h3>
+              <h3 className="mt-4 font-display font-semibold text-[1.5rem] leading-tight">Start with a focused review conversation.</h3>
               <p className="mt-2 text-[0.86rem] leading-relaxed text-on-dark/65">
-                Model your recovery opportunity and get a written findings summary from our team.
+                Share your practice context, then confirm review scope and data requirements before any records are transferred.
               </p>
             </div>
             <span className="mt-6 inline-flex items-center gap-2 text-[0.78rem] font-bold uppercase tracking-[0.12em] text-mint">
@@ -419,8 +419,8 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
 /* ------------------------------------------------------------------ */
 
 export function CtaBand({
-  title = "Ready to stop leaving revenue on the table?",
-  description = "Get a free, no-obligation review of your last 90 days of claims. We will show you exactly where revenue is leaking — and what it is worth.",
+  title = "Want a clearer view of your revenue cycle?",
+  description = "Start with a conversation about your workflow and priorities. Agree on the review scope, information required and security steps before sharing any patient data.",
   primaryLabel = "Request a Billing Review",
   primaryHref = "/request-billing-review",
 }: {
@@ -465,13 +465,13 @@ export function CtaBand({
             <Reveal delay={0.2}>
               <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.76rem] text-on-dark/65">
                 <span className="flex items-center gap-1.5">
-                  <Check className="size-3.5 text-mint" strokeWidth={3} /> No setup fees
+                  <Check className="size-3.5 text-mint" strokeWidth={3} /> Scope and responsibilities in writing
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Check className="size-3.5 text-mint" strokeWidth={3} /> Month-to-month
+                  <Check className="size-3.5 text-mint" strokeWidth={3} /> BAA before PHI access
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Check className="size-3.5 text-mint" strokeWidth={3} /> Reply in 1 business day
+                  <Check className="size-3.5 text-mint" strokeWidth={3} /> No PHI in public forms
                 </span>
               </div>
             </Reveal>

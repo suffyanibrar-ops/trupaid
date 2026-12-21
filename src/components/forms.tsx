@@ -182,8 +182,8 @@ export function LeadForm({
           Request received — thank you.
         </h3>
         <p className={cn("max-w-sm text-sm leading-relaxed", isDark ? "text-on-dark/70" : "text-muted")}>
-          A TruPaid revenue specialist will reach out within one business day with next steps and a short
-          pre-assessment questionnaire. Need us sooner? Call{" "}
+          The TruPaid team can review your request and follow up using the contact information you provided.
+          Please do not email or submit patient information through this form. For urgent matters, call{" "}
           <a className="font-semibold underline underline-offset-2" href="tel:+14753477370">
             +1 (475) 347-7370
           </a>
@@ -504,8 +504,6 @@ export function NewsletterForm() {
 /* ROI / revenue leak calculator                                       */
 /* ------------------------------------------------------------------ */
 
-const recoveryAssumption = 0.45;
-
 export function RoiCalculator() {
   const started = React.useRef(false);
   const begin = () => {
@@ -514,17 +512,14 @@ export function RoiCalculator() {
     trackEvent("billing_calculator_started", "roi-calculator");
   };
   const [collections, setCollections] = React.useState(120000);
-  const [denialRate, setDenialRate] = React.useState(9);
+  const [monthlyDenied, setMonthlyDenied] = React.useState(12000);
   const [arDays, setArDays] = React.useState(42);
   const [status, setStatus] = React.useState<Status>("idle");
   const [email, setEmail] = React.useState("");
   const [error, setError] = React.useState("");
 
-  const annualDenied = collections * 12 * (denialRate / 100);
-  const recoverable = annualDenied * recoveryAssumption;
-  const daysImprovement = Math.max(0, Math.min(18, arDays - 21));
-  const cashUnlocked = (collections / 30) * daysImprovement;
-  const hoursSaved = Math.round((collections / 10000) * 6);
+  // Annualization only: no recovery percentage, benchmark or performance promise.
+  const annualDeniedCharges = monthlyDenied * 12;
 
   const sendEstimate = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -534,19 +529,18 @@ export function RoiCalculator() {
     }
     setError("");
     setStatus("loading");
-    trackEvent("billing_calculator_completed", "email-estimate");
+    trackEvent("billing_calculator_completed", "email-scenario");
     const { ok } = await postJson("/api/leads", {
-      fullName: "ROI calculator lead",
+      fullName: "Revenue cycle scenario request",
       email,
       phone: "",
       source: "roi-calculator",
       service: "Billing review",
       monthlyCollections: collections,
-      estimatedRecovery: Math.round(recoverable),
-      message: `Calculator inputs — monthly collections: $${collections.toLocaleString()}, denial rate: ${denialRate}%, days in A/R: ${arDays}. Estimated annual recovery: $${Math.round(recoverable).toLocaleString()}.`,
+      message: `User-requested scenario discussion — self-reported monthly collections: $${collections.toLocaleString()}, monthly denied charges: $${monthlyDenied.toLocaleString()}, days in A/R: ${arDays}. Annualized denied charges shown: $${annualDeniedCharges.toLocaleString()}. No recovery value is estimated.`,
     });
     setStatus(ok ? "success" : "error");
-    if (!ok) setError("Could not save your estimate. Please try again.");
+    if (!ok) setError("Could not send your request. Please try again.");
   };
 
   return (
@@ -558,61 +552,48 @@ export function RoiCalculator() {
               <Sparkles className="size-4" />
             </span>
             <p className="text-[0.7rem] font-bold uppercase tracking-[0.16em] text-evergreen">
-              Revenue leak calculator
+              Denied-charge scenario
             </p>
           </div>
           <h3 className="mt-4 font-display font-semibold text-[1.8rem] leading-[1.05] text-heading sm:text-[2.1rem]">
-            What could better billing <span className="text-serif-accent text-evergreen">return</span> to your practice?
+            Put your own numbers <span className="text-serif-accent text-evergreen">in context.</span>
           </h3>
           <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">
-            Move the sliders to model your practice. The estimate uses conservative assumptions from
-            TruPaid recovery work — no contact details required to see the numbers.
+            Enter summary-level figures to annualize denied-charge volume. The result is arithmetic from your inputs—not a recovery estimate, benchmark or forecast.
           </p>
 
           <div className="mt-7 space-y-6">
             <SliderField
-              label="Monthly collections"
+              label="Monthly collections (context only)"
               value={formatCurrency(collections)}
               min={20000}
               max={600000}
               step={5000}
               raw={collections}
-              onChange={(value) => {
-                begin();
-                setCollections(value);
-              }}
+              onChange={(value) => { begin(); setCollections(value); }}
             />
             <SliderField
-              label="Current denial rate"
-              value={`${denialRate}%`}
-              min={2}
-              max={20}
-              step={0.5}
-              raw={denialRate}
-              onChange={(value) => {
-                begin();
-                setDenialRate(value);
-              }}
+              label="Monthly denied charges"
+              value={formatCurrency(monthlyDenied)}
+              min={0}
+              max={200000}
+              step={1000}
+              raw={monthlyDenied}
+              onChange={(value) => { begin(); setMonthlyDenied(value); }}
             />
             <SliderField
-              label="Current days in A/R"
+              label="Current days in A/R (context only)"
               value={`${arDays} days`}
               min={15}
-              max={90}
+              max={120}
               step={1}
               raw={arDays}
-              onChange={(value) => {
-                begin();
-                setArDays(value);
-              }}
+              onChange={(value) => { begin(); setArDays(value); }}
             />
           </div>
 
           <p className="mt-6 rounded-xl border border-dashed border-line bg-cream/60 p-3 text-[0.72rem] leading-relaxed text-faint">
-            <strong className="font-semibold text-muted">Illustrative estimates only.</strong> Actual results
-            depend on payer contracts, claim details, documentation, patient responsibility and
-            practice-specific circumstances. Nothing here is a promise of recoverable revenue or a guaranteed
-            result, and no patient information is collected.
+            <strong className="font-semibold text-muted">Illustrative arithmetic only.</strong> Denial definitions and reporting periods vary. Use your own consistently defined monthly denied-charge amount; this tool does not estimate recoverability or collect patient information.
           </p>
         </div>
 
@@ -620,48 +601,43 @@ export function RoiCalculator() {
           <div className="absolute inset-0 dot-grid opacity-30" aria-hidden />
           <div className="relative">
             <p className="text-[0.66rem] font-bold uppercase tracking-[0.18em] text-on-dark/65">
-              Your estimated opportunity
+              Annualized from your input
             </p>
             <div className="mt-5 space-y-5">
               <div>
                 <p className="text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-mint/70">
-                  Annual recoverable revenue
+                  Denied charges at this monthly level
                 </p>
                 <p className="num mt-1 text-3xl font-semibold tracking-tight text-on-dark sm:text-4xl">
-                  {formatCurrency(recoverable)}
+                  {formatCurrency(annualDeniedCharges)}
                 </p>
                 <p className="mt-1 text-[0.7rem] text-on-dark/65">
-                  Based on {formatCurrency(annualDenied)} in annual denied charges and a {Math.round(recoveryAssumption * 100)}% recovery assumption.
+                  {formatCurrency(monthlyDenied)} per month × 12. This is not a prediction of recoverable revenue.
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-4 border-t border-white/10 pt-5">
                 <div>
-                  <p className="text-[0.66rem] font-semibold uppercase tracking-[0.1em] text-on-dark/65">Cash unlocked</p>
-                  <p className="num mt-1 text-xl font-semibold">{formatCurrency(cashUnlocked)}</p>
-                  <p className="text-[0.62rem] text-on-dark/65">{daysImprovement} fewer A/R days</p>
+                  <p className="text-[0.66rem] font-semibold uppercase tracking-[0.1em] text-on-dark/65">Monthly collections</p>
+                  <p className="num mt-1 text-xl font-semibold">{formatCurrency(collections)}</p>
+                  <p className="text-[0.62rem] text-on-dark/65">Context entered by you</p>
                 </div>
                 <div>
-                  <p className="text-[0.66rem] font-semibold uppercase tracking-[0.1em] text-on-dark/65">Staff hours saved</p>
-                  <p className="num mt-1 text-xl font-semibold">{hoursSaved} hrs/mo</p>
-                  <p className="text-[0.62rem] text-on-dark/65">Refocused on patient care</p>
+                  <p className="text-[0.66rem] font-semibold uppercase tracking-[0.1em] text-on-dark/65">Days in A/R</p>
+                  <p className="num mt-1 text-xl font-semibold">{arDays} days</p>
+                  <p className="text-[0.62rem] text-on-dark/65">Context entered by you</p>
                 </div>
               </div>
             </div>
 
             {status === "success" ? (
-              <div className="mt-6 rounded-xl border border-mint/25 bg-mint/10 p-4 text-sm text-mint">
-                <p className="flex items-center gap-2 font-semibold">
-                  <CheckCircle2 className="size-4" /> Estimate saved
-                </p>
-                <p className="mt-1 text-[0.78rem] leading-relaxed text-on-dark/70">
-                  A specialist will send a line-by-line review of your recovery opportunity within one
-                  business day.
-                </p>
+              <div role="status" className="mt-6 rounded-xl border border-mint/25 bg-mint/10 p-4 text-sm text-mint">
+                <p className="flex items-center gap-2 font-semibold"><CheckCircle2 className="size-4" /> Request received</p>
+                <p className="mt-1 text-[0.78rem] leading-relaxed text-on-dark/70">Your summary-level scenario and email were sent to the TruPaid team. No patient information was included.</p>
               </div>
             ) : (
               <form onSubmit={sendEstimate} className="mt-6">
                 <p className="text-[0.72rem] font-medium text-on-dark/65">
-                  Want the detailed version, including denial categories and payer breakdown?
+                  Want to discuss how to interpret your numbers? Share a work email—no patient information.
                 </p>
                 <div className="mt-2 flex flex-col gap-2 sm:flex-row">
                   <input
@@ -669,11 +645,12 @@ export function RoiCalculator() {
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
                     placeholder="Work email"
-                    aria-label="Work email for estimate"
+                    aria-label="Work email for scenario discussion"
+                    autoComplete="email"
                     className="h-11 w-full rounded-full border border-white/15 bg-white/[0.07] px-4 text-sm text-on-dark placeholder:text-on-dark/65 focus:border-mint/50 focus:outline-none"
                   />
                   <Button type="submit" variant="gold" disabled={status === "loading"} className="shrink-0">
-                    {status === "loading" ? <Loader2 className="size-4 animate-spin" /> : "Email my estimate"}
+                    {status === "loading" ? <Loader2 className="size-4 animate-spin" /> : "Send my details"}
                   </Button>
                 </div>
                 <FieldError>{error}</FieldError>

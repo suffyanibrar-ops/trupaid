@@ -28,7 +28,7 @@ const serviceBlurbs: Record<string, string> = {
   "ar-follow-up": "Aging claims worked by age, payer and value",
   "financial-reporting": "Clean claims, A/R and denial trends explained",
   "patient-helpdesk": "Statements, payments and patient questions",
-  "denial-management-appeals": "Triage in 48 hours, appeals inside a week",
+  "denial-management-appeals": "Triage, reason analysis and payer-specific follow-through",
   "ar-management": "A/R recovery and follow-up ownership",
   "eligibility-verification": "Coverage and benefits checked before the visit",
   "prior-authorization": "Auth tracking by unit and expiry date",
@@ -49,6 +49,10 @@ export function SiteHeader() {
   const closeTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const menuButtonRefs = React.useRef<Record<string, HTMLButtonElement | null>>({});
   const navRef = React.useRef<HTMLDivElement>(null);
+  const mobileTriggerRef = React.useRef<HTMLButtonElement>(null);
+  const mobileCloseRef = React.useRef<HTMLButtonElement>(null);
+  const mobilePanelRef = React.useRef<HTMLDivElement>(null);
+  const mobileWasOpenRef = React.useRef(false);
 
   React.useEffect(() => {
     const tick = () => {
@@ -88,6 +92,11 @@ export function SiteHeader() {
     closeTimer.current = setTimeout(() => setOpenMenu(null), 240);
   }, [cancelClose]);
 
+  const closeMobile = React.useCallback(() => {
+    setMobileOpen(false);
+    setMobileSection(null);
+  }, []);
+
   React.useEffect(() => cancelClose, [cancelClose]);
 
   /* Escape closes and returns focus to the trigger; clicking outside closes. */
@@ -120,10 +129,40 @@ export function SiteHeader() {
 
   React.useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
+    if (!mobileOpen) {
+      if (mobileWasOpenRef.current) {
+        mobileWasOpenRef.current = false;
+        mobileTriggerRef.current?.focus();
+      }
+      return () => { document.body.style.overflow = ""; };
+    }
+
+    mobileWasOpenRef.current = true;
+    mobileCloseRef.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeMobile();
+        return;
+      }
+      if (event.key !== "Tab" || !mobilePanelRef.current) return;
+      const focusable = [...mobilePanelRef.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled])")];
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKeyDown);
     };
-  }, [mobileOpen]);
+  }, [mobileOpen, closeMobile]);
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -251,11 +290,16 @@ export function SiteHeader() {
                                 </div>
                               ) : null}
 
-                              <ul className={cn("grid gap-0.5", columns)}>
+                              <motion.ul
+                                variants={{ hidden: {}, show: { transition: { staggerChildren: 0.035, delayChildren: 0.045 } } }}
+                                initial="hidden"
+                                animate={open ? "show" : "hidden"}
+                                className={cn("grid gap-0.5", columns)}
+                              >
                                 {item.children.map((child, index) => {
                                   const meta = childMeta(item.label, index, child.href);
                                   return (
-                                    <li key={child.href}>
+                                    <motion.li key={child.href} variants={{ hidden: { opacity: 0, y: 5 }, show: { opacity: 1, y: 0, transition: { duration: 0.16 } } }}>
                                       <Link
                                         href={child.href}
                                         onClick={() => setOpenMenu(null)}
@@ -277,10 +321,10 @@ export function SiteHeader() {
                                           ) : null}
                                         </span>
                                       </Link>
-                                    </li>
+                                    </motion.li>
                                   );
                                 })}
-                              </ul>
+                              </motion.ul>
 
                               <div className="mt-2 flex items-center justify-between gap-3 border-t border-line px-2 pt-2.5">
                                 <Link
@@ -345,6 +389,7 @@ export function SiteHeader() {
                 </Link>
               </Button>
               <button
+                ref={mobileTriggerRef}
                 type="button"
                 aria-label="Open menu"
                 aria-expanded={mobileOpen}
@@ -367,8 +412,12 @@ export function SiteHeader() {
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[80] lg:hidden"
           >
-            <div className="absolute inset-0 bg-ink/50 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
+            <div className="absolute inset-0 bg-ink/50 backdrop-blur-sm" onClick={closeMobile} />
             <motion.div
+              ref={mobilePanelRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Site navigation"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
@@ -380,19 +429,17 @@ export function SiteHeader() {
                   <Logo className="h-8 w-auto" />
                 </Link>
                 <button
+                  ref={mobileCloseRef}
                   type="button"
                   aria-label="Close menu"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    setMobileSection(null);
-                  }}
+                  onClick={closeMobile}
                   className="grid size-9 place-items-center rounded-full border border-line text-heading"
                 >
                   <X aria-hidden className="size-4.5" />
                 </button>
               </div>
 
-              <div className="flex-1 overflow-y-auto px-5 py-5" onClick={() => setMobileOpen(false)}>
+              <div className="flex-1 overflow-y-auto px-5 py-5" onClick={closeMobile}>
                 <nav aria-label="Mobile navigation" className="space-y-1">
                   {primaryNav.map((item) => {
                     if (item.children) {

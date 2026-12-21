@@ -66,7 +66,7 @@ export default function RequestConsultationPage() {
           <figure className="image-frame">
             <Photo
               src="/images/trupaid-clinic.jpg"
-              alt="Clinician reviewing billing details with a colleague"
+              alt="Illustrative photo of clinicians reviewing billing details together"
               className="h-[280px] w-full object-cover"
               loading="eager"
             />

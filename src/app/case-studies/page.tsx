@@ -11,9 +11,9 @@ import { buildMetadata } from "@/lib/seo";
 import { ImageBand } from "@/components/image-band";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Results & Case Studies — How We Measure Improvement",
+  title: "Reporting & Measurement — How We Evaluate Performance",
   description:
-    "How TruPaid Billing measures and reports revenue cycle performance: baseline from your own reports, monthly metrics, and verification method. Client case studies are published only with written permission.",
+    "Learn how to define revenue-cycle measures, select source data and compare periods responsibly. No client case studies are published without written permission.",
   path: "/case-studies",
 });
 
@@ -21,13 +21,13 @@ export default function ResultsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Results & case studies"
+        eyebrow="Reporting & measurement"
         title={
           <>
             We would rather show you <span className="text-evergreen">the method than a number.</span>
           </>
         }
-        description="Lots of billing companies publish impressive percentages. We publish how performance is measured, what we report every month, and how you can verify it against your own system — and we add client case studies only when the client has approved the exact wording."
+        description="Published performance figures are only useful when their source, definitions and period are clear. This page explains how to define measures and compare them responsibly. Client outcomes are not presented without verification and written approval."
         breadcrumbs={[{ label: "Results & case studies", href: "/case-studies" }]}
         actions={
           <>
@@ -118,15 +118,15 @@ export default function ResultsPage() {
                   <FileText className="size-4" />
                 </span>
                 <p className="text-[0.62rem] font-bold uppercase tracking-[0.14em] text-faint">
-                  What we can share today
+                  Ask what can be shared
                 </p>
               </div>
               <ul className="mt-4 space-y-2.5">
                 {[
-                  "A sample monthly report pack, so you can see exactly what is measured.",
-                  "Our reporting definitions, so you can compare them with your own system.",
-                  "A walkthrough of how the baseline is established from your data.",
-                  "Client references where the client has agreed to be contacted.",
+                  "Ask whether a sample report can be shared for the proposed scope.",
+                  "Confirm reporting definitions and source-system fields before comparison.",
+                  "Discuss whether baseline analysis is included in the engagement.",
+                  "Ask about client references only where a client has consented to be contacted.",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2 text-[0.86rem] leading-relaxed text-muted">
                     <Check className="mt-0.5 size-3.5 shrink-0 text-emerald" strokeWidth={3} /> {item}
@@ -134,13 +134,12 @@ export default function ResultsPage() {
                 ))}
               </ul>
               <p className="mt-4 border-t border-line pt-3 text-[0.76rem] leading-relaxed text-faint">
-                Reference availability depends on client consent. Ask during your billing review and we will
-                confirm what can be shared.
+                Sample-report and reference availability depends on permission and the agreed engagement scope. Ask before expecting either to be provided.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <Button asChild size="sm">
                   <Link href="/request-billing-review">
-                    Request a sample report <ArrowRight className="size-3.5" />
+                    Ask about sample reporting <ArrowRight className="size-3.5" />
                   </Link>
                 </Button>
                 <Button asChild size="sm" variant="secondary">
@@ -188,11 +187,11 @@ export default function ResultsPage() {
             <ImageBand
               src="/images/trupaid-analytics.jpg"
               alt="Revenue cycle specialists reviewing a performance report"
-              eyebrow="What we can share today"
+              eyebrow="Reporting approach"
               icon="ChartPie"
-              title="A sample report pack, on request"
-              caption="You will see exactly what is measured each month — clean claim rate, days in A/R by bucket, denial trends and provider detail."
-              chips={["Baseline from your reports", "Monthly review call", "Method stated upfront"]}
+              title="Agree the measures before the work"
+              caption="Discuss candidate measures such as clean-claim rate, days in A/R and denial trends; confirm definitions, source data, cadence and detail in writing."
+              chips={["Definitions agreed", "Cadence scoped", "Sources identified"]}
               href="/request-billing-review"
               hrefLabel="Request a Billing Review"
             />

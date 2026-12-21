@@ -11,7 +11,7 @@ import { ImageBand } from "@/components/image-band";
 export const metadata: Metadata = buildMetadata({
   title: "Switching to TruPaid — Transition Process",
   description:
-    "How to switch medical billing companies without losing revenue: a transition plan that protects aged A/R, keeps your EHR, and gets new claims moving within 48–72 hours.",
+    "A practical medical billing transition checklist: clarify aged A/R ownership, keep your existing EHR, validate payer access and agree on a controlled cutover plan.",
   path: "/switching-to-trupaid",
 });
 
@@ -27,7 +27,7 @@ const phases = [
     step: "02",
     title: "Secure access and sign the BAA",
     detail:
-      "We sign a business associate agreement, then request role-based access to your EHR and clearinghouse. Access is limited to the billing and reporting functions we need; credentials are individual, never shared.",
+      "TruPaid says it will sign a business associate agreement before receiving PHI. Agree in writing which users need EHR and clearinghouse access, the required permissions and how access is changed or revoked before a transition begins.",
     watchOut: "Watch for: requests for shared logins or full administrator access from any billing partner.",
   },
   {
@@ -48,7 +48,7 @@ const phases = [
     step: "05",
     title: "Move the daily queues",
     detail:
-      "Charge entry, submission, posting, denial management and patient statements move to our team. Most practices are live within 48–72 hours of us receiving documents and access.",
+      "Agree the cutover date, scope and queue owners before responsibilities move. Onboarding can typically begin within 48–72 hours after documents and EHR access are received; the time to go live depends on payer setup, testing and the agreed workflow.",
     watchOut: "Watch for: a transition that stops charge entry for more than a day.",
   },
   {
@@ -67,10 +67,10 @@ export default function SwitchingPage() {
         eyebrow="Switching to TruPaid"
         title={
           <>
-            Change billing partners <span className="text-evergreen">without losing a month of revenue.</span>
+            Change billing partners <span className="text-evergreen">with a controlled transition plan.</span>
           </>
         }
-        description="Transitions fail at the gaps: unworked A/R, unvalidated payer IDs and charge entry that stops while logins are arranged. This is the plan we use to close those gaps."
+        description="Transitions can expose gaps in aged A/R ownership, payer enrollment or charge entry. Use this checklist to decide what must be documented, tested and assigned before the cutover."
         breadcrumbs={[{ label: "Switching to TruPaid", href: "/switching-to-trupaid" }]}
         actions={
           <>
@@ -105,8 +105,8 @@ export default function SwitchingPage() {
             <ul className="mt-4 space-y-2 border-t border-line pt-4 text-[0.8rem] text-muted">
               {[
                 "You keep your EHR and clearinghouse",
-                "No setup fees",
-                "Month-to-month agreement",
+                "Transition responsibilities set out in writing",
+                "Contract term and fees clarified before starting",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2">
                   <Check className="mt-0.5 size-3.5 shrink-0 text-emerald" strokeWidth={3} /> {item}

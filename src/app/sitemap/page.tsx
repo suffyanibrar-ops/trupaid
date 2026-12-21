@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = buildMetadata({
   title: "Sitemap — Every Page on This Website",
   description:
-    "A complete index of TruPaid Billing pages: services, specialties, case studies, pricing, patient helpdesk and resources.",
+    "A complete index of TruPaid Billing pages: services, specialties, reporting and measurement, pricing, patient helpdesk and resources.",
   path: "/sitemap",
 });
 
@@ -31,7 +31,7 @@ export default async function HtmlSitemapPage() {
         { label: "Why TruPaid", href: "/why-trupaid" },
         { label: "Switching to TruPaid", href: "/switching-to-trupaid" },
         { label: "Pricing", href: "/pricing" },
-        { label: "Results & case studies", href: "/case-studies" },
+        { label: "Reporting & measurement", href: "/case-studies" },
         { label: "Technology & EHR compatibility", href: "/integrations" },
         { label: "Security & compliance", href: "/security" },
         { label: "Locations", href: "/locations" },
@@ -73,9 +73,9 @@ export default async function HtmlSitemapPage() {
       ],
     },
     {
-      title: "Case studies",
-      note: "Engagements with the numbers attached.",
-      links: [{ label: "Results & case studies", href: "/case-studies" }],
+      title: "Reporting & measurement",
+      note: "The measurement framework and reporting approach; client outcomes are published only with permission.",
+      links: [{ label: "How we measure performance", href: "/case-studies" }],
     },
     {
       title: "Insights & articles",

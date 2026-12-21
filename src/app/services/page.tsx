@@ -162,8 +162,7 @@ export default function ServicesPage() {
                   title="Compliance is part of the service, not an upsell."
                 />
                 <p className="mt-4 text-[0.9rem] leading-relaxed text-muted">
-                  Before any data changes hands we execute a BAA, limit access to the minimum necessary and
-                  document the workflow. All staff complete annual HIPAA and fraud-prevention training.
+                Before protected health information is shared, TruPaid says it will sign a BAA. Confirm the requested access, applicable safeguards, workforce practices and reporting responsibilities in writing for the proposed scope.
                 </p>
               </div>
               <ComplianceGrid />

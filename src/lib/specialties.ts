@@ -281,7 +281,7 @@ export const specialtyGroups: Specialty[] = [
       },
       {
         q: "How do you handle self-pay patients who are seen before coverage is confirmed?",
-        a: "We work the account the same day: confirm coverage, rebill insurance when a policy is found, and issue a clear patient statement for any remaining balance.",
+        a: "Confirm the agreed workflow for coverage checks, payer re-billing and patient statements. Timing depends on payer responses, account details and the service scope; verify any turnaround target in writing.",
       },
     ],
   },
@@ -517,7 +517,7 @@ export const specialtyGroups: Specialty[] = [
     faqs: [
       {
         q: "How do you keep authorization current when a regimen changes?",
-        a: "We track authorizations at the regimen level, with alerts for units remaining and expiry dates. When a regimen changes, the billing lead flags it the same day so the authorization can be updated before the next cycle.",
+        a: "Ask whether the proposed scope includes regimen-level authorization tracking, remaining-unit and expiry alerts, and how treatment changes are routed. Confirm owners and timing for updates before care is delivered.",
       },
       {
         q: "How is drug waste handled?",

@@ -11,9 +11,9 @@ import { buildMetadata } from "@/lib/seo";
 import { ImageBand } from "@/components/image-band";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Security & HIPAA Compliance",
+  title: "Security & BAA Diligence",
   description:
-    "How TruPaid Billing protects patient and claims data: business associate agreements, role-based access, encryption, workforce training, exclusion screening and incident response.",
+    "Review TruPaid Billing's business associate agreement posture and the security, access, staffing, incident-response and data-handling questions practices should confirm before sharing PHI.",
   path: "/security",
 });
 
@@ -21,13 +21,13 @@ export default function SecurityPage() {
   return (
     <>
       <PageHero
-        eyebrow="Security & compliance"
+        eyebrow="Security & diligence"
         title={
           <>
-            Patient data is treated like <span className="text-evergreen">clinical data.</span>
+            Confirm the safeguards <span className="text-evergreen">before PHI access.</span>
           </>
         }
-        description="Billing requires access to protected health information, so security is designed into how we staff, train and audit the work — not added at the end."
+        description="TruPaid will sign a business associate agreement before receiving protected health information. This page sets out questions to resolve about controls, access, staffing and data handling before sharing any records."
         breadcrumbs={[{ label: "Security", href: "/security" }]}
         actions={
           <>
@@ -51,13 +51,12 @@ export default function SecurityPage() {
                 Before any data moves
               </p>
             </div>
-            <p className="mt-3 text-[0.88rem] font-semibold text-heading">A signed BAA, every time.</p>
+            <p className="mt-3 text-[0.88rem] font-semibold text-heading">A BAA before PHI access.</p>
             <p className="mt-1.5 text-[0.82rem] leading-relaxed text-muted">
-              We execute a HIPAA business associate agreement before access is granted, with subcontractors
-              bound to the same terms.
+              TruPaid says it will sign a business associate agreement before receiving PHI. Confirm the final agreement and security details for your engagement.
             </p>
             <ul className="mt-4 space-y-2 border-t border-line pt-4 text-[0.8rem] text-muted">
-              {["Role-based, minimum-necessary access", "Encrypted data exchange", "Annual HIPAA training", "Documented incident response"].map(
+              {["Who can access your systems?", "How is data protected and stored?", "Are subcontractors involved?", "What incident process applies?"].map(
                 (item) => (
                   <li key={item} className="flex items-start gap-2">
                     <Lock className="mt-0.5 size-3 shrink-0 text-evergreen" /> {item}
@@ -72,9 +71,9 @@ export default function SecurityPage() {
       <section className="section-air">
         <div className="shell">
           <SectionHeading
-            eyebrow="Our controls"
-            title="Eight controls that carry the weight."
-            description="These are the practices we can evidence in a diligence review. Ask for our security overview and we will walk through each one."
+            eyebrow="Diligence checklist"
+            title="Eight areas to verify before access."
+            description="Use these questions to evaluate the actual policies, systems and evidence for the proposed engagement. Ask for written answers; do not infer a control from a general statement."
           />
           <div className="mt-10 space-y-8">
             {(["Agreements & access", "Data handling", "People", "Monitoring & response"] as const).map((group) => {
@@ -112,9 +111,9 @@ export default function SecurityPage() {
         <div className="shell grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           <div>
             <SectionHeading
-              eyebrow="Standards we align to"
-              title="Compliance, described plainly."
-              description="We describe our program the way we would explain it to your compliance officer — what we do, why it matters and what evidence exists."
+              eyebrow="Standards and evidence"
+              title="Ask for specifics, not a badge."
+              description="Review the actual controls, policies and evidence applicable to the proposed engagement rather than relying on a general compliance label."
             />
             <Reveal delay={0.05}>
               <div className="mt-6 rounded-2xl border border-line bg-paper p-5">
@@ -135,9 +134,7 @@ export default function SecurityPage() {
                   <ShieldCheck className="size-3.5" /> Not a certification claim
                 </p>
                 <p className="mt-2 text-[0.84rem] leading-relaxed text-muted">
-                  TruPaid is not a software vendor and does not claim SOC 2 or HITRUST certification. We operate
-                  as a HIPAA business associate and align payment handling with PCI DSS through validated
-                  processors. We will share our policies, training records and BAA template during diligence.
+                  TruPaid does not claim HIPAA, SOC 2 or HITRUST certification. It states that a BAA will be signed before PHI is received. Ask which specific policies, control evidence and processor details can be reviewed for your proposed scope.
                 </p>
               </div>
             </Reveal>
@@ -189,11 +186,11 @@ export default function SecurityPage() {
             <ImageBand
               src="/images/trupaid-technology.jpg"
               alt="Compliance documents and a laptop on a clean desk"
-              eyebrow="Handling patient data"
+              eyebrow="Before patient data is shared"
               icon="LockKeyhole"
-              title="A signed business associate agreement before access is granted"
-              caption="Role-based access, encrypted exchange and documented incident response — described in plain terms, with no certifications we do not hold."
-              chips={["BAA before PHI", "Role-based access", "Annual training"]}
+              title="Agree the access and safeguards in writing"
+              caption="Review the BAA, access permissions, data handling, staffing, incident notification and data-return terms for your engagement before granting PHI access."
+              chips={["BAA before PHI", "Controls verified in diligence", "Terms documented"]}
               href="/hipaa-privacy"
               hrefLabel="HIPAA privacy information"
             />
@@ -202,8 +199,8 @@ export default function SecurityPage() {
       </section>
 
       <CtaBand
-        title="Send us your security questionnaire."
-        description="We will return our security overview, BAA template and answers to your diligence questions — before you commit to anything."
+        title="Have security questions before a review?"
+        description="Contact the team with a non-identifying question. Confirm which policy documents and control evidence can be shared for your proposed scope before any PHI access."
         primaryLabel="Contact our team"
         primaryHref="/contact"
       />

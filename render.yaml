@@ -1,0 +1,19 @@
+# Render blueprint settings for the existing Node web service.
+# Add these to the already-created production service; do not create a second
+# database or change DATABASE_URL until its current data/backup is confirmed.
+services:
+  - type: web
+    name: trupaid
+    runtime: node
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start -- --hostname 0.0.0.0
+    healthCheckPath: /api/ready
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_PASSCODE
+        sync: false
+      - key: ADMIN_SESSION_SECRET
+        sync: false
+      - key: TRUSTED_PROXY_HOPS
+        sync: false

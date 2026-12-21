@@ -206,7 +206,7 @@ const MODELS: {
     ],
     considerations: [
       "Ask who owns inherited aged A/R before you sign",
-      "Demand month-to-month terms and your data staying yours",
+      "Review renewal, termination, data ownership and transition terms in the agreement",
       "Confirm turnaround targets and the escalation path in writing",
     ],
   },

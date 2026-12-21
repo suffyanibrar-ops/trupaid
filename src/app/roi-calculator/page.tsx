@@ -9,24 +9,24 @@ import { buildMetadata } from "@/lib/seo";
 import { ImageBand } from "@/components/image-band";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Revenue Leak Calculator",
+  title: "Denied-Charge Scenario Tool",
   description:
-    "Model what preventable denials and slow A/R could be costing your practice. Enter your monthly collections, denial rate and days in A/R for an instant estimate.",
+    "Annualize a monthly denied-charge amount using your own summary-level figures. This scenario tool does not estimate recoverability, promise results, or require patient information.",
   path: "/roi-calculator",
 });
 
 const assumptions = [
   {
-    title: "Recoverable share of denied dollars",
-    body: "We assume 45% of denied charges are recoverable — conservative relative to the 55–75% recovery our appeal work typically returns, because not every denial is appealable.",
+    title: "One calculation, no recovery multiplier",
+    body: "The displayed annual figure is the monthly denied-charge amount you enter multiplied by 12. It is not a recovery estimate, savings claim or forecast.",
   },
   {
-    title: "Days in A/R improvement",
-    body: "This is an illustrative scenario, not a TruPaid performance promise. Your actual opportunity depends on baseline A/R, payer mix and workflow; validate assumptions with your own data.",
+    title: "Use a consistent source definition",
+    body: "Payers, EHRs and organizations can define and report denials differently. Use a monthly amount from one consistent source and period when comparing over time.",
   },
   {
-    title: "Staff time",
-    body: "Hours saved are estimated from typical billing effort per $10,000 collected. It is a planning number, not a productivity promise.",
+    title: "Other figures are context only",
+    body: "Monthly collections and days in A/R are displayed as the values you enter; the tool does not convert them into cash, time savings or an expected improvement.",
   },
 ];
 
@@ -34,13 +34,13 @@ export default function RoiCalculatorPage() {
   return (
     <>
       <PageHero
-        eyebrow="Free tool"
+        eyebrow="Scenario tool"
         title={
           <>
-            Find the leak. <span className="text-evergreen">Then fix it.</span>
+            Put your denied-charge figure <span className="text-evergreen">in context.</span>
           </>
         }
-        description="Most practices underestimate what preventable denials and slow A/R cost them each year. Use three numbers you already have — no contact details needed to see the estimate."
+        description="Use your own monthly denied-charge amount to see a simple annualized scenario. No contact details are needed to use the tool, and it does not estimate what may be recovered."
         breadcrumbs={[{ label: "Revenue leak calculator", href: "/roi-calculator" }]}
         actions={
           <>
@@ -50,7 +50,7 @@ export default function RoiCalculatorPage() {
               </Link>
             </Button>
             <Button asChild size="lg" variant="secondary">
-              <Link href="/case-studies">See real results</Link>
+              <Link href="/case-studies">How reporting is measured</Link>
             </Button>
           </>
         }
@@ -92,9 +92,9 @@ export default function RoiCalculatorPage() {
       <section className="section-air border-y border-line mesh-soft">
         <div className="shell grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
           <SectionHeading
-            eyebrow="How the estimate works"
-            title="The assumptions, stated openly."
-            description="A calculator is only useful if you can challenge its inputs. Here is exactly what drives each number — and where we deliberately stay conservative."
+            eyebrow="How the calculation works"
+            title="Simple arithmetic, with no recovery assumptions."
+            description="The annualized total is monthly denied charges multiplied by twelve. The other values you enter are shown as context only; they do not affect the calculation."
           />
           <div className="space-y-3">
             {assumptions.map((item, index) => (
@@ -106,8 +106,7 @@ export default function RoiCalculatorPage() {
               </Reveal>
             ))}
             <p className="px-1 text-[0.74rem] leading-relaxed text-faint">
-              This tool produces a directional estimate for planning. It is not a quote or a guarantee. The
-              free revenue assessment replaces these assumptions with data from your own claims.
+              This tool annualizes one value entered by you; it does not model recoverability, savings or a result. Any separate review requires an agreed scope and secure data-transfer process.
             </p>
           </div>
         </div>
@@ -118,14 +117,14 @@ export default function RoiCalculatorPage() {
           <SectionHeading
             eyebrow="Read this before you trust the number"
             title="An estimate is a conversation starter, not a promise."
-            description="We do not publish client performance statistics, and the calculator cannot know your payer mix, documentation quality or historical A/R. It is designed to show you where to look, not what you will get."
+            description="The calculator cannot determine payer rules, claim recoverability, documentation, or historical A/R performance. Use the annualized figure as a prompt for a conversation—not a forecast of what you will get."
             align="center"
           />
           <div className="mx-auto mt-9 grid max-w-4xl gap-3 sm:grid-cols-3">
             {[
               {
-                title: "Establish a real baseline",
-                text: "A billing review uses 90 days of your own claims and remittances instead of assumptions.",
+                title: "Discuss a review scope",
+                text: "Ask what source data, date range and deliverable would be appropriate for your situation before sharing information.",
                 href: "/request-billing-review",
               },
               {
@@ -158,11 +157,11 @@ export default function RoiCalculatorPage() {
             <ImageBand
               src="/images/trupaid-analytics.jpg"
               alt="Desk with laptop and printed financial performance reports"
-              eyebrow="A better baseline"
+              eyebrow="Before sharing data"
               icon="Calculator"
-              title="Replace the assumptions with your own data"
-              caption="A billing review uses 90 days of your claims, remittances and A/R ageing — not industry averages."
-              chips={["Illustrative estimates only", "Your data, not averages", "No obligation"]}
+              title="Agree on purpose, scope and secure transfer first"
+              caption="Start with a non-identifying conversation. Confirm which records are needed, how they will be transferred and the applicable privacy steps before any patient information is shared."
+              chips={["No patient data in this tool", "Scope confirmed first", "Secure transfer agreed"]}
               href="/request-billing-review"
               hrefLabel="Request a Billing Review"
             />
@@ -171,8 +170,8 @@ export default function RoiCalculatorPage() {
       </section>
 
       <CtaBand
-        title="Want the estimate built from your actual claims?"
-        description="The free revenue assessment replaces assumptions with your own 90 days of data and returns a written findings summary with a recovery range."
+        title="Want to discuss your revenue-cycle figures?"
+        description="Request a conversation about your priorities. Any review scope, requested data, security steps and deliverables should be agreed before information is shared."
       />
     </>
   );

@@ -99,7 +99,9 @@ const nextConfig: NextConfig = {
     // Arena serves the development preview inside a cross-origin iframe. Keep the
     // production clickjacking policy strict, but do not block that dev-only frame.
     const isDevelopment = process.env.NODE_ENV !== "production";
+    const isNonProductionDeploy = process.env.ROBOTS_NOINDEX === "1" || process.env.VERCEL_ENV === "preview" || process.env.VERCEL_ENV === "development" || process.env.NODE_ENV === "development";
     const securityHeaders = [
+      ...(isNonProductionDeploy ? [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] : []),
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       ...(!isDevelopment ? [{ key: "X-Frame-Options", value: "SAMEORIGIN" }] : []),

@@ -4,6 +4,8 @@
  * Requires a running server and Chrome (puppeteer-core).
  */
 const puppeteer = require("puppeteer-core");
+const fs = require("node:fs");
+const path = require("node:path");
 
 const BASE = process.argv[2] || "http://localhost:3000";
 const CHROME = process.env.PUPPETEER_EXECUTABLE_PATH || "/home/user/.cache/puppeteer/chrome/linux-131.0.6778.204/chrome-linux64/chrome";
@@ -75,6 +77,10 @@ async function dialogText(page) {
   await sleep(600);
   text = await dialogText(page);
   check("B1b", "Stage 1 offer appears after engagement", text.includes("billing review") && text.includes("find where your billing workflow"), text ? "stage 1 shown" : "no dialog");
+  if (text) {
+    fs.mkdirSync(path.resolve("reports/browser"), { recursive: true });
+    await page.screenshot({ path: path.resolve("reports/browser/exit-intent-desktop.png"), fullPage: false });
+  }
 
   const focusInside = await page.evaluate(() => {
     const dialog = document.querySelector('[role="dialog"][aria-modal="true"]');
@@ -114,13 +120,19 @@ async function dialogText(page) {
   check("B4b", "Second offer is different copy from the first", !text.includes("find where your billing workflow"), text.includes("find where your billing workflow") ? "same copy repeated" : "distinct offer");
 
   /* TEST 5 — dismissing stage 2 ends the sequence */
-  await page.evaluate(() => {
-    const btn = [...document.querySelectorAll('[role="dialog"] button')].find((b) => /^close$/i.test((b.textContent || "").trim()));
-    btn?.click();
-  });
+  console.log("checkpoint: closing stage 2");
+  // Use the specifically labelled stage-two button and Puppeteer's trusted input path.
+  const stageTwoCloseSelector = '[data-testid="exit-intent-stage2-close"]';
+  await page.waitForSelector(stageTwoCloseSelector, { visible: true, timeout: 5000 });
+  const stageTwoClose = await page.$(stageTwoCloseSelector);
+  if (!stageTwoClose) throw new Error("Stage-two Close button was not found after it became visible");
+  await stageTwoClose.evaluate((button) => button.scrollIntoView({ block: "center", behavior: "instant" }));
+  await sleep(100);
+  await stageTwoClose.click();
   await sleep(500);
   const stateAfterSecond = await page.evaluate(() => sessionStorage.getItem("tp-exit-state"));
   check("B5", "State becomes COMPLETED after stage 2", stateAfterSecond === "COMPLETED", `session state = ${stateAfterSecond}`);
+  console.log("checkpoint: stage 2 dismissed");
 
   await sleep(800);
   await exitGesture(page);
@@ -154,6 +166,7 @@ async function dialogText(page) {
   const convertedText = await dialogText(page2);
   check("B8", "Converted visitor never sees an exit offer", convertedText === "", convertedText ? "dialog shown" : "suppressed");
   await page2.close();
+  console.log("checkpoint: conversion suppression checked");
 
   /* TEST 8 — excluded route */
   const page3 = await browser.newPage();
@@ -167,6 +180,7 @@ async function dialogText(page) {
   const excludedText = await dialogText(page3);
   check("B9", "Excluded route (/request-billing-review) is never interrupted", excludedText === "", excludedText ? "dialog shown" : "no dialog");
   await page3.close();
+  console.log("checkpoint: excluded route checked");
 
   /* TEST 9 — reduced motion path still opens, without motion dependency */
   const page4 = await browser.newPage();
@@ -200,7 +214,18 @@ async function dialogText(page) {
   check("B12", "Mobile reports coarse pointer (fallback path in use)", !mobilePointer, `pointer:fine = ${mobilePointer}`);
   await page5.close();
 
-  check("B13", "No uncaught page errors during the sequence", consoleErrors.length === 0, consoleErrors.slice(0, 2).join(" | ") || "none");
+  /* Visual capture: mobile dialog uses a hydrated FIRST_OPEN state to avoid waiting for an exit gesture. */
+  const page6 = await browser.newPage();
+  await page6.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+  await page6.evaluateOnNewDocument(() => sessionStorage.setItem("tp-exit-state", "FIRST_OPEN"));
+  await page6.goto(`${BASE}/`, { waitUntil: "domcontentloaded" });
+  await sleep(900);
+  const mobileDialog = await dialogText(page6);
+  if (mobileDialog) await page6.screenshot({ path: path.resolve("reports/browser/exit-intent-mobile.png"), fullPage: false });
+  check("B12b", "Mobile exit offer renders within the safe viewport", mobileDialog.includes("find where your billing workflow"), mobileDialog ? "mobile offer captured" : "no dialog");
+  await page6.close();
+
+  check("B13",  "No uncaught page errors during the sequence", consoleErrors.length === 0, consoleErrors.slice(0, 2).join(" | ") || "none");
 
   await browser.close();
 

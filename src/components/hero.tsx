@@ -7,7 +7,7 @@ import * as React from "react";
 import { useReducedMotionPref } from "@/components/preferences";
 import { Icon } from "@/components/icon";
 import { LiveActivityFeed } from "@/components/live";
-import { Counter, Magnetic, Reveal, SplitHeading } from "@/components/motion";
+import { Counter, Magnetic, Reveal, SplitHeading, TypewriterLine } from "@/components/motion";
 import { MiniTrend } from "@/components/dashboard";
 import { Button } from "@/components/ui/button";
 import { company } from "@/lib/content";
@@ -103,6 +103,15 @@ export function HomeHero() {
               EHR. Cleaner claims, faster cash, and reporting you can actually read.
             </motion.p>
 
+            <motion.p
+              initial={reduced ? undefined : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.62, ease: EASE }}
+              className="mt-3 min-h-6 text-[0.83rem] font-semibold tracking-wide text-evergreen"
+            >
+              <TypewriterLine />
+            </motion.p>
+
             <motion.div
               initial={reduced ? undefined : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -134,27 +143,27 @@ export function HomeHero() {
               </span>
               <span className="hidden h-3 w-px bg-forest/15 sm:block" />
               <span className="flex items-center gap-1.5">
-                <Check className="size-3.5 text-emerald" strokeWidth={3} /> Onboarding in 48–72 hours
+                <Check className="size-3.5 text-emerald" strokeWidth={3} /> Onboarding can begin 48–72 hours after required documents and EHR access
               </span>
               <span className="hidden h-3 w-px bg-forest/15 sm:block" />
-              <span className="flex items-center gap-1.5">
-                <Check className="size-3.5 text-emerald" strokeWidth={3} /> No long-term contracts
-              </span>
+              <Link href="/pricing" className="flex items-center gap-1.5 underline-offset-4 hover:underline">
+                <ArrowRight className="size-3.5 text-emerald" /> Review scope and terms before you decide
+              </Link>
             </motion.div>
           </div>
 
           {/* media */}
           <motion.div
             style={{ y: mediaY, scale: mediaScale }}
-            initial={reduced ? undefined : { opacity: 0, y: 26 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={reduced ? undefined : { opacity: 0, y: 26, clipPath: "circle(0% at 52% 46%)" }}
+            animate={{ opacity: 1, y: 0, clipPath: "circle(150% at 52% 46%)" }}
             transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
             className="relative mx-auto w-full max-w-[490px]"
           >
             <div className="relative overflow-hidden rounded-[1.8rem] border border-line bg-forest shadow-lift">
               <Photo
                 src="/images/trupaid-hero-team.jpg"
-                alt="A diverse healthcare team reviewing practice revenue data together"
+                alt="Illustrative healthcare team reviewing practice revenue data together"
                 className="h-[270px] w-full object-cover object-[center_30%] sm:h-[400px] lg:h-[440px]"
                 loading="eager"
               />

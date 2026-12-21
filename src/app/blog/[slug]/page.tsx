@@ -158,13 +158,12 @@ export default async function BlogPostPage({ params }: PageProps) {
                   Want this reviewed against your own numbers?
                 </h2>
                 <p className="mt-2 text-[0.88rem] leading-relaxed text-muted">
-                  Our free revenue assessment reviews 90 days of claims, denials and A/R, then returns a
-                  written action plan. No obligation, no EHR access required to start.
+                  Start with a conversation about your workflow and priorities. Agree any review scope, fees, information requirements and secure-transfer steps before sharing patient or claim records.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3">
                   <Button asChild>
                     <Link href="/request-billing-review">
-                      Get a free audit <ArrowRight className="size-4" />
+                      Request a Billing Review <ArrowRight className="size-4" />
                     </Link>
                   </Button>
                   <Button asChild variant="secondary">
@@ -178,14 +177,14 @@ export default async function BlogPostPage({ params }: PageProps) {
               <TableOfContents items={toc} className="hidden lg:block" />
               <Reveal>
                 <div className="rounded-2xl border border-transparent gradient-ink p-6 text-on-dark">
-                  <p className="text-[0.64rem] font-bold uppercase tracking-[0.16em] text-mint/75">Free resource</p>
-                  <h2 className="mt-2 text-[1.05rem] font-semibold">The 3-minute revenue audit</h2>
+                  <p className="text-[0.64rem] font-bold uppercase tracking-[0.16em] text-mint/75">Scenario tool</p>
+                  <h2 className="mt-2 text-[1.05rem] font-semibold">Annualize denied-charge volume</h2>
                   <p className="mt-1.5 text-[0.82rem] leading-relaxed text-on-dark/65">
-                    Model what preventable denials and slow A/R could be costing your practice this year.
+                    Apply simple arithmetic to your own monthly figure—without a recovery multiplier or forecast.
                   </p>
                   <Button asChild variant="gold" size="sm" className="mt-4 w-full">
-                    <Link href="/request-billing-review">
-                      Estimate my opportunity <ArrowRight className="size-3.5" />
+                    <Link href="/roi-calculator">
+                      Open scenario tool <ArrowRight className="size-3.5" />
                     </Link>
                   </Button>
                   <a

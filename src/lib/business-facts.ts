@@ -87,6 +87,11 @@ export const businessFacts = {
     "Team size, credentials held, or named staff",
     "Whether Patient Billing Support is offered as a standalone service",
     "Whether the “Free Billing Review” offer is unconditional",
+    "Standard contract term, renewal period, termination notice, setup or onboarding fees",
+    "Denial recovery percentages or any fixed recoverability assumption",
+    "A one-business-day response commitment for all marketing enquiries",
+    "Specific encryption, MFA, logging, workforce screening/training, incident-response or device-management controls",
+    "Specific subcontractor locations, vendors, data-retention periods or data-export fees",
   ],
 } as const;
 

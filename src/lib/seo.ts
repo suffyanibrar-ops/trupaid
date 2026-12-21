@@ -17,11 +17,9 @@ export const IDS = {
   logo: `${SITE_URL}/brand/logo-dark.png`,
 } as const;
 
-/** Content change dates used for `<lastmod>` — never "now" on every request. */
+/** Verified static-content revision date used for `<lastmod>`; CMS dates come from stored `updatedAt`. */
 export const CONTENT_DATES = {
-  /** Set when service / specialty / static copy is materially revised. */
-  coreContent: "2026-02-14",
-  articles: "2026-02-18",
+  coreContent: "2026-12-21",
 } as const;
 
 export function absoluteUrl(path: string): string {
@@ -78,6 +76,7 @@ export function buildMetadata({
    * Production is detected as VERCEL_ENV === "production" (or a non-Vercel build).
    */
   const isPreview =
+    process.env.ROBOTS_NOINDEX === "1" ||
     process.env.VERCEL_ENV === "preview" ||
     process.env.VERCEL_ENV === "development" ||
     (process.env.NODE_ENV === "development" && process.env.VERCEL !== "1");

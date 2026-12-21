@@ -21,7 +21,7 @@ const steps = [
   {
     title: "Access with the right permissions",
     detail:
-      "We request role-based access limited to the billing and reporting functions we need. Credentials are individual — never shared between staff.",
+      "Before access is granted, confirm the named users, required permissions, authentication requirements and process for changing or revoking access."
   },
   {
     title: "Payer, fee schedule and rule setup",
@@ -50,7 +50,7 @@ export default function IntegrationsPage() {
             We work inside <span className="text-evergreen">your systems.</span>
           </>
         }
-        description="No rip-and-replace, no new billing platform to learn. Our team is provisioned in your EHR, practice management and clearinghouse so your data stays yours and your workflow stays familiar."
+        description="TruPaid describes its model as working inside a practice's existing systems rather than replacing them. Confirm your EHR, practice-management and clearinghouse fit, access requirements and data terms before agreeing a scope."
         breadcrumbs={[{ label: "Integrations", href: "/integrations" }]}
         actions={
           <>
@@ -71,15 +71,15 @@ export default function IntegrationsPage() {
                 <Plug className="size-4" />
               </span>
               <p className="text-[0.62rem] font-bold uppercase tracking-[0.14em] text-faint">
-                System-agnostic by design
+                Before connecting systems
               </p>
             </div>
             <ul className="mt-3 space-y-2.5 text-[0.82rem] text-muted">
               {[
-                "Keep your EHR, clearinghouse and contracts",
-                "Role-based access — never shared logins",
-                "Claims tested end-to-end before go-live",
-                "Data remains yours if we part ways",
+                "Confirm compatibility with your existing systems",
+                "Agree users, permissions and access changes in writing",
+                "Define validation and cutover steps before go-live",
+                "Set data access, return and transition terms in the agreement",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2">
                   <Check className="mt-0.5 size-3.5 shrink-0 text-emerald" strokeWidth={3} /> {item}
@@ -87,8 +87,7 @@ export default function IntegrationsPage() {
               ))}
             </ul>
             <p className="mt-4 flex items-start gap-1.5 border-t border-line pt-3 text-[0.74rem] leading-relaxed text-faint">
-              <ShieldCheck className="mt-0.5 size-3 shrink-0" /> A BAA is signed before any system access is
-              requested.
+              <ShieldCheck className="mt-0.5 size-3 shrink-0" /> TruPaid says it will sign a BAA before any PHI is received.
             </p>
           </div>
         }
@@ -193,7 +192,7 @@ export default function IntegrationsPage() {
 
       <CtaBand
         title="Tell us what you run today."
-        description="We will confirm whether we work in your EHR, practice management and clearinghouse before you commit — usually within one business day."
+        description="We confirm whether your EHR, practice-management system and clearinghouse fit the proposed workflow before access or service scope is finalized."
         primaryLabel="Ask about your systems"
         primaryHref="/contact"
       />

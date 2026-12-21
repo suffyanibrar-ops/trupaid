@@ -205,7 +205,7 @@ export default function GuidesPage() {
 
       <CtaBand
         title="Want this reviewed against your own claims?"
-        description="A billing review looks at 90 days of claims, denials and A/R ageing, then returns written findings and the changes we would prioritise."
+        description="Request a conversation about your billing workflow. Agree on review scope, records, fees and deliverables before sharing protected or claim-level information."
       />
     </>
   );

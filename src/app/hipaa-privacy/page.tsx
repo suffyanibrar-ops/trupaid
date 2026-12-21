@@ -7,7 +7,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "HIPAA Privacy Information",
   description:
-    "How TruPaid Billing handles protected health information as a HIPAA business associate: BAAs, minimum necessary access, safeguards, breach notification and patient rights.",
+    "TruPaid Billing says it will sign a business associate agreement before receiving PHI. Review how to confirm permitted uses, access, safeguards, subcontractors, incident notice and data-return terms.",
   path: "/hipaa-privacy",
 });
 
@@ -22,8 +22,8 @@ const sections: LegalSection[] = [
   {
     heading: "Business associate agreements",
     body: [
-      "We execute a written business associate agreement (BAA) before any protected health information is received or accessed. Our BAA covers permitted uses and disclosures, safeguards, subcontractor obligations, breach notification, and the return or destruction of information at termination of the relationship.",
-      "Any subcontractor that handles protected health information on our behalf is bound by written terms at least as protective as our BAA with you.",
+      "TruPaid says it will sign a written business associate agreement (BAA) before receiving protected health information. Review the specific agreement for permitted uses and disclosures, safeguards, subcontractor obligations, incident notification, and return or destruction terms.",
+      "Ask whether subcontractors will handle PHI, which parties may access information and how those parties are covered in the BAA. Confirm the answer in writing before access is granted.",
     ],
   },
   {
@@ -41,49 +41,49 @@ const sections: LegalSection[] = [
   {
     heading: "Minimum necessary and access control",
     body: [
-      "Access is role-based and limited to the workforce members assigned to the engagement. We do not use shared credentials, and access is provisioned and revoked through a documented checklist.",
-      "We do not access clinical information beyond what is required to bill, code or answer a billing question.",
+      "Before access is granted, agree which people need access, their permission levels, authentication requirements and the process for changing or revoking access.",
+      "Confirm what clinical information is required for the agreed billing scope and how access will be limited to that purpose.",
     ],
   },
   {
-    heading: "Safeguards we apply",
+    heading: "Safeguards to confirm before access",
     body: [
-      "Administrative, technical and physical safeguards are applied to protect PHI. These include:",
+      "Do not rely on a general security statement. Request specific answers and available evidence for the systems and people included in your proposed scope:",
     ],
     list: [
-      "Encryption of data in transit and at rest on managed devices.",
-      "Multi-factor authentication where systems support it.",
-      "Full-disk encryption and managed device policies for remote work.",
-      "Documented workforce training on HIPAA and fraud prevention, completed annually.",
-      "Background and exclusion-list screening of workforce members at hire and on a recurring basis.",
-      "Review of vendors who handle PHI on our behalf.",
+      "Encryption in transit and at rest, storage location and backup handling.",
+      "Authentication, permission levels and access logging.",
+      "Workforce privacy and security training, including frequency and evidence.",
+      "Staffing locations and any subcontractors with potential PHI access.",
+      "Incident reporting contacts, responsibilities and applicable timelines.",
+      "Data return, retention and destruction at termination.",
     ],
   },
   {
     heading: "Breach notification",
     body: [
-      "If we discover a breach of unsecured protected health information, we notify the affected covered entity without unreasonable delay and within the timeframe required by our BAA and applicable law, with the information the provider needs to meet its own notification obligations.",
-      "We maintain a written incident response plan defining roles, escalation, containment and documentation.",
+      "The executed BAA and applicable law govern breach notification duties. Before PHI access, confirm notification contacts, required timing, information to be supplied and each party's responsibilities in the agreement.",
+      "Ask which incident-response procedures and evidence apply to the systems and staff in your proposed engagement.",
     ],
   },
   {
     heading: "Patient rights and requests",
     body: [
-      "Requests for access to medical records, amendments or an accounting of disclosures must be directed to the healthcare provider, who owns the record. If a provider asks us to assist with a billing-related request, we will do so promptly.",
-      "Our patient helpdesk verifies identity before discussing any balance and can explain charges, insurance payments and payment options.",
+      "Requests for access to medical records, amendments or an accounting of disclosures should be directed to the healthcare provider, which maintains the medical record and its Notice of Privacy Practices. A provider's BAA and workflow define any assistance from a billing partner.",
+      "For a billing question, contact the provider listed on the statement. Patient account lookup and online payment are not available through this website.",
     ],
   },
   {
     heading: "What you should not send us through this website",
     body: [
       "Do not send protected health information through the contact, consultation or billing review forms on this website. Those forms are for business contact details only and are not designed for patient information.",
-      "Once an engagement begins, data is exchanged through the secure channels agreed in the BAA.",
+      "If an engagement begins, use only the data-transfer method agreed in the BAA and operating procedures. Do not send PHI through this public website."
     ],
   },
   {
     heading: "Retention and disposal",
     body: [
-      "We retain information for as long as required to perform services and to meet legal, contractual and payer recordkeeping requirements. When retention is no longer required, information is securely destroyed.",
+      "Retention, return and destruction duties depend on applicable law, payer requirements and the executed agreement. Confirm the retention period, export format, transition assistance and any fees in writing before access is granted.",
     ],
   },
   {

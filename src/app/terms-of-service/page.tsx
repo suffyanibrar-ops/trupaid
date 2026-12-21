@@ -45,21 +45,21 @@ const sections: LegalSection[] = [
   {
     heading: "Patient helpdesk",
     body: [
-      "The patient helpdesk allows patients of partnered practices to verify a statement and view limited billing details. Verification requires a statement number, the last name on the account and date of birth. Access to statement information is limited to the individual authorized to handle the account.",
-      "The payment feature available on this website may operate in a demonstration mode in which no card data is collected and no real charge is made. Actual payments are processed through approved, PCI-compliant methods described by our team.",
+      "Patient account lookup and online payment are not available through this website. Patients with a billing question should contact the provider or billing office listed on their statement.",
+      "Do not submit patient identifiers, claim details or payment-card information through public website forms. Any future patient-facing functionality would require an appropriate integration and separate security review before use.",
     ],
   },
   {
     heading: "Fees and engagement terms",
     body: [
-      "Fees published on the pricing page are indicative and for planning purposes only. Final fees, scope, reporting cadence and service level commitments are set out in a written proposal and services agreement. Percentage-of-collections arrangements are calculated on collected revenue as defined in the agreement.",
-      "Unless otherwise stated in a signed agreement, standard billing engagements are month-to-month with a 30-day notice period, and onboarding fees are not charged. Third-party costs such as EHR, clearinghouse or postage fees remain the client's responsibility unless expressly included.",
+      "Pricing, scope, reporting cadence and service-level commitments are engagement-specific. Confirm all fees, collection definitions, exclusions and pass-through costs in a written proposal and services agreement before work begins.",
+      "Engagement duration, renewal and termination terms, onboarding fees, third-party costs and project pricing are governed by the signed agreement. Review these items in the written proposal and agreement before work begins.",
     ],
   },
   {
     heading: "Confidentiality and data",
     body: [
-      "Client data, including patient and claims information, remains the property of the client. We access data only as needed to perform services, maintain it confidentially and require workforce members and vendors to follow the same standard.",
+      "Data ownership, permitted access and processing, confidentiality, workforce or vendor obligations, and return or destruction at termination are defined by the applicable services agreement and BAA. Confirm those terms before sharing data.",
       "Where PHI is involved, the executed business associate agreement defines permitted uses, safeguards, subcontractor obligations, breach notification and data return or destruction on termination.",
     ],
   },

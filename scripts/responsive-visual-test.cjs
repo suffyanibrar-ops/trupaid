@@ -1,0 +1,198 @@
+const puppeteer = require("puppeteer-core");
+const fs = require("node:fs");
+const path = require("node:path");
+const BASE = process.argv[2] || "http://localhost:3000";
+const CHROME = process.env.PUPPETEER_EXECUTABLE_PATH || "/home/user/.cache/puppeteer/chrome/linux-131.0.6778.204/chrome-linux64/chrome";
+const widths = [360, 390, 768, 1024, 1440, 1920];
+const failures = [];
+const out = path.resolve("reports/browser");
+fs.mkdirSync(out, { recursive: true });
+
+(async () => {
+  const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+  const page = await browser.newPage();
+  // Force full responses on repeated routes; cached 304s are valid, but obscure the
+  // rendered-page status and were incorrectly treated as failures by this smoke test.
+  await page.setCacheEnabled(false);
+  page.on("pageerror", (error) => failures.push(`page error: ${error.message}`));
+  page.on("console", (message) => {
+    if (message.type() === "error") failures.push(`console error: ${message.text().slice(0, 240)}`);
+  });
+  for (const width of widths) {
+    await page.setViewport({ width, height: 900, deviceScaleFactor: 1 });
+    const response = await page.goto(`${BASE}/`, { waitUntil: "domcontentloaded", timeout: 60000 });
+    await page.evaluate(() => document.fonts.ready);
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    const metrics = await page.evaluate(() => ({
+      client: document.documentElement.clientWidth,
+      scroll: document.documentElement.scrollWidth,
+      brokenImages: [...document.images].filter((image) => image.complete && image.naturalWidth === 0).map((image) => image.currentSrc || image.src).slice(0, 5),
+    }));
+    const ok = response?.status() === 200 && metrics.scroll <= metrics.client + 1 && metrics.brokenImages.length === 0;
+    console.log(`${ok ? "✓" : "✗"} ${width}px viewport: HTTP ${response?.status()}, document ${metrics.client}/${metrics.scroll}px, broken images ${metrics.brokenImages.length}`);
+    if (!ok) failures.push(`${width}px: ${JSON.stringify(metrics)}`);
+    await page.screenshot({ path: path.join(out, `home-${width}.png`), fullPage: false });
+  }
+  await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
+  await page.goto(`${BASE}/`, { waitUntil: "domcontentloaded" });
+  const triggerPoint = await page.evaluate(() => {
+    const button = [...document.querySelectorAll("nav[aria-label='Main navigation'] button")].find((node) => node.textContent?.trim().startsWith("Specialties"));
+    if (!button) return null;
+    const rect = button.getBoundingClientRect();
+    return { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
+  });
+  if (triggerPoint) {
+    await page.mouse.move(triggerPoint.x, triggerPoint.y);
+    await new Promise((resolve) => setTimeout(resolve, 350));
+    const menu = await page.$("#menu-specialties");
+    const menuVisible = menu && await menu.evaluate((node) => getComputedStyle(node.parentElement).visibility === "visible");
+    if (menuVisible) {
+      await page.screenshot({ path: path.join(out, "mega-menu-specialties-1440.png"), fullPage: false });
+      await page.keyboard.press("Escape");
+      const escapeState = await page.evaluate(() => {
+        const button = [...document.querySelectorAll("nav[aria-label='Main navigation'] button[aria-haspopup='true']")].find((node) => node.textContent?.trim().startsWith("Specialties"));
+        return { expanded: button?.getAttribute("aria-expanded"), focused: document.activeElement === button };
+      });
+      if (escapeState.expanded !== "false" || !escapeState.focused) failures.push("Mega menu Escape did not close and restore focus to trigger");
+    } else failures.push("Specialties mega-menu did not open for screenshot");
+  } else failures.push("Specialties mega-menu trigger missing");
+
+  // RCM pinned horizontal story, active chapter progression, and comparison keyboard support.
+  await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
+  await page.goto(`${BASE}/`, { waitUntil: "domcontentloaded", timeout: 60000 });
+  const story = await page.$("#rcm-story-title");
+  if (!story) failures.push("Homepage horizontal RCM story heading missing");
+  else {
+    await story.evaluate((node) => node.scrollIntoView({ block: "start" }));
+    // The horizontal chapter animation is loaded dynamically; wait until its
+    // chapter indices are wired before scrolling through the pinned section.
+    await page.waitForFunction(
+      () => document.querySelectorAll("[data-rcm-chapter][data-chapter-index]").length === 8,
+      { timeout: 10000 },
+    ).catch(() => {});
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    const before = await page.$eval(".rcm-story [aria-live='polite']", (node) => node.textContent);
+    await page.mouse.wheel({ deltaY: 1800 });
+    try {
+      await page.waitForFunction(
+        (initial) => document.querySelector(".rcm-story [aria-live='polite']")?.textContent !== initial,
+        { timeout: 5000 },
+        before,
+      );
+    } catch {
+      // Keep the final observed value in the failure diagnostic below.
+    }
+    const after = await page.$eval(".rcm-story [aria-live='polite']", (node) => node.textContent);
+    const cards = await page.$$eval("[data-rcm-chapter]", (nodes) => nodes.length);
+    if (cards !== 8) failures.push(`RCM journey expected 8 chapters, found ${cards}`);
+    if (before === after) failures.push(`RCM journey active chapter did not advance (${before})`);
+    await page.screenshot({ path: path.join(out, "home-rcm-story-1440.png"), fullPage: false });
+  }
+  const slider = await page.$("#workflow-comparison-range");
+  if (!slider) failures.push("Homepage illustrative comparison slider missing");
+  else {
+    await slider.focus();
+    const before = await slider.evaluate((node) => Number(node.value));
+    await page.keyboard.press("ArrowRight");
+    const after = await slider.evaluate((node) => Number(node.value));
+    if (after <= before) failures.push(`Comparison slider did not respond to ArrowRight (${before} -> ${after})`);
+    const clip = await page.$eval(".workflow-comparison-after", (node) => node.getAttribute("style"));
+    if (!clip?.includes(`${100 - after}%`)) failures.push("Comparison visual divider did not follow the slider value");
+    await page.screenshot({ path: path.join(out, "home-comparison-1440.png"), fullPage: false });
+  }
+
+  // The deep RCM timeline is selectable by pointer and arrow keys.
+  await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
+  await page.goto(`${BASE}/how-it-works`, { waitUntil: "domcontentloaded", timeout: 60000 });
+  const timelineTabs = await page.$$('[role="tablist"][aria-label="Revenue cycle stages"] [role="tab"]');
+  if (timelineTabs.length !== 8) failures.push(`How It Works timeline expected 8 selectable stages, found ${timelineTabs.length}`);
+  else {
+    await page.click("#stage-tab-coding");
+    await page.waitForFunction(() => document.querySelector("#stage-tab-coding")?.getAttribute("aria-selected") === "true" && document.querySelector('[role="tabpanel"] h3')?.textContent?.includes("Coding"), { timeout: 5000 });
+    const selectedTitle = await page.$eval('[role="tabpanel"] h3', (node) => node.textContent);
+    if (!selectedTitle?.includes("Coding")) failures.push(`Timeline click did not select Coding stage (${selectedTitle})`);
+    await page.keyboard.press("ArrowRight");
+    await page.waitForFunction(() => [...document.querySelectorAll('[role="tab"]')].some((node) => node.textContent?.includes("Claim submission") && node.getAttribute("aria-selected") === "true"), { timeout: 5000 });
+    const nextSelected = await page.$eval('[role="tab"][aria-selected="true"]', (node) => node.textContent);
+    if (!nextSelected?.includes("Claim submission")) failures.push(`Timeline ArrowRight did not advance to Claim submission (${nextSelected})`);
+    await page.screenshot({ path: path.join(out, "how-it-works-timeline-1440.png"), fullPage: false });
+  }
+
+  // Mobile overlay navigation and mobile comparison route.
+  await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+  await page.goto(`${BASE}/`, { waitUntil: "domcontentloaded", timeout: 60000 });
+  const openMobile = await page.$("button[aria-label='Open menu']");
+  if (!openMobile) failures.push("Mobile navigation trigger missing");
+  else {
+    await openMobile.click();
+    await new Promise((resolve) => setTimeout(resolve, 350));
+    const drawer = await page.$("nav[aria-label='Mobile navigation']");
+    if (!drawer) failures.push("Mobile navigation drawer did not render");
+    else {
+      await page.screenshot({ path: path.join(out, "mobile-navigation-390.png"), fullPage: false });
+      await page.keyboard.press("Escape");
+      // Framer Motion retains the exiting dialog in the DOM until its spring
+      // completes; wait for the actual state transition instead of assuming
+      // an arbitrary 450ms animation duration.
+      try {
+        await page.waitForFunction(
+          () => !document.querySelector("[role='dialog'][aria-label='Site navigation']"),
+          { timeout: 5000 },
+        );
+      } catch {
+        failures.push("Mobile navigation dialog remained mounted after Escape");
+      }
+      const closed = await page.$("[role='dialog'][aria-label='Site navigation']");
+      const focusState = await page.evaluate(() => ({
+        returned: document.activeElement === document.querySelector("button[aria-label='Open menu']"),
+        activeLabel: document.activeElement?.getAttribute("aria-label") || document.activeElement?.tagName,
+        expanded: document.querySelector("button[aria-label='Open menu']")?.getAttribute("aria-expanded"),
+      }));
+      if (closed || !focusState.returned) failures.push(`Mobile Escape did not close the drawer and restore focus: open=${Boolean(closed)} state=${JSON.stringify(focusState)}`);
+    }
+  }
+
+  // Selected service and specialty pages across mobile/desktop; specialty loop below.
+  for (const width of [390, 1440]) {
+    await page.setViewport({ width, height: 900, deviceScaleFactor: 1 });
+    const response = await page.goto(`${BASE}/services/medical-coding`, { waitUntil: "domcontentloaded", timeout: 60000 });
+    const metrics = await page.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
+    if (response?.status() !== 200 || metrics.scroll > metrics.client + 1) failures.push(`service ${width}px: HTTP ${response?.status()}, ${JSON.stringify(metrics)}`);
+    await page.screenshot({ path: path.join(out, `service-medical-coding-${width}.png`), fullPage: false });
+  }
+
+  // Reduced-motion path remains static/readable and keeps the story in normal flow.
+  await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
+  await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
+  await page.goto(`${BASE}/`, { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.evaluate(() => document.fonts.ready);
+  const reducedStory = await page.$("#rcm-story-title");
+  if (!reducedStory) failures.push("Reduced-motion RCM story content missing");
+  else await page.screenshot({ path: path.join(out, "home-reduced-motion-1440.png"), fullPage: false });
+  await page.emulateMediaFeatures([]);
+
+  for (const [route, label] of [["/specialties", "specialties"], ["/specialties/cardiology", "cardiology"]]) {
+    for (const width of [390, 1440]) {
+      await page.setViewport({ width, height: 900, deviceScaleFactor: 1 });
+      const response = await page.goto(`${BASE}${route}`, { waitUntil: "domcontentloaded", timeout: 60000 });
+      await page.evaluate(() => document.fonts.ready);
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      const metrics = await page.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
+      const ok = response?.status() === 200 && metrics.scroll <= metrics.client + 1;
+      console.log(`${ok ? "✓" : "✗"} ${label} ${width}px: HTTP ${response?.status()}, document ${metrics.client}/${metrics.scroll}px`);
+      if (!ok) failures.push(`${label} ${width}px: ${JSON.stringify(metrics)}`);
+      await page.screenshot({ path: path.join(out, `${label}-${width}.png`), fullPage: false });
+    }
+  }
+  await browser.close();
+  if (failures.length) {
+    for (const failure of failures) console.error(`VISUAL_FAILURE: ${failure}`);
+    console.error(`${failures.length} responsive/visual failures`);
+    process.exitCode = 1;
+  } else {
+    console.log(`\nAll viewports passed; screenshots saved in ${out}`);
+  }
+})().catch((error) => {
+  console.error(`Responsive visual test could not complete: ${error.message}`);
+  process.exitCode = 1;
+});

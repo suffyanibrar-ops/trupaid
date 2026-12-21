@@ -87,7 +87,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "If you want a baseline for your own practice, our free revenue assessment reviews 90 days of claims and returns a written findings summary — including a dollar estimate of preventable denials.",
+        text: "If you want to discuss a baseline for your practice, request a conversation first. Confirm the review scope, required records, deliverables, fees and secure-transfer method before sharing patient or claim information.",
       },
     ],
   },

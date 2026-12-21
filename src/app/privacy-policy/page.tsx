@@ -45,7 +45,7 @@ const sections: LegalSection[] = [
     heading: "Protected health information (PHI)",
     body: [
       "When we provide billing services to a healthcare provider, we generally act as a business associate under HIPAA. Before receiving PHI, we execute a HIPAA business associate agreement (BAA) with the provider that governs permitted uses and disclosures, safeguards and breach notification obligations.",
-      "We do not ask for PHI through the website contact forms. Please do not submit patient information, Social Security numbers, full payment card numbers or clinical records through general website forms. Once engaged, data is exchanged through agreed secure channels and role-based access.",
+      "We do not ask for PHI through the website contact forms. Please do not submit patient information, Social Security numbers, full payment card numbers or clinical records through general website forms. Before any PHI is shared for an engagement, TruPaid says it will sign a BAA; confirm the transfer method, access permissions and safeguards in writing first.",
       "As a business associate, we use PHI only as permitted by the BAA and applicable law — principally to perform billing and related services, conduct quality and compliance reviews, and meet legal obligations.",
     ],
   },
@@ -59,14 +59,14 @@ const sections: LegalSection[] = [
   {
     heading: "Data security",
     body: [
-      "We use administrative, technical and physical safeguards designed to protect information, including encryption in transit, role-based access controls, access logging, vendor review, confidentiality agreements and annual workforce training on HIPAA and fraud prevention.",
-      "No method of transmission or storage is perfectly secure. If you believe information you shared with us has been compromised, contact us immediately.",
+      "We do not publish a certification claim. For an engagement involving PHI, review the executed BAA and request details of the specific safeguards, systems, access controls, vendors and workforce practices that apply before sharing information.",
+      "No method of transmission or storage is perfectly secure. Do not send PHI through this website. If you believe information you shared with us has been compromised, contact us using the details below.",
     ],
   },
   {
     heading: "Data retention",
     body: [
-      "We retain information for as long as needed to provide services, satisfy contractual and legal recordkeeping requirements, and resolve disputes. HIPAA and payer requirements commonly require retention of billing records for at least six years, and state or contractual requirements may be longer. When records are no longer required, we securely dispose of them.",
+      "Retention periods depend on the information type, applicable law, payer requirements and the written agreement. Before sharing PHI, confirm the applicable retention period, return or export format, destruction process and any associated fees in the BAA or service agreement.",
     ],
   },
   {
