@@ -131,7 +131,7 @@ export const faqInventory: FaqEntry[] = [
   },
   {
     q: "Can overdue claims left by a previous billing company be recovered?",
-    a: "Often, some of them can. The work is to segment the aged book by payer, dollar value and denial reason before touching anything, then prioritise claims that are still inside a filing or appeal window. Claims that never reached the payer, or were denied for an enrolment gap, are frequently recoverable; anything genuinely past its deadline is documented and recommended for write-off.",
+    a: "Some aged claims may still be actionable, while others may be past payer or filing deadlines. A review should segment balances by payer, age, value and denial reason, confirm applicable deadlines, and document recommended next steps. Recoverability cannot be assumed in advance.",
     owner: "/faq",
     stage: "problem",
     service: "/services/ar-management",
@@ -184,25 +184,25 @@ export const faqInventory: FaqEntry[] = [
   /* ------------------------------------------------ vendor */
   {
     q: "What should a practice look for in an RCM company?",
-    a: "A named contact and the turnaround targets they are held to; reporting you can read; a written answer on who works your inherited A/R; month-to-month terms with your data and payer enrolments staying in your name; a signed business associate agreement before any access is granted; and honesty about what they will not claim. Ask for a sample monthly report before you sign anything.",
+    a: "A named contact and written turnaround targets; reporting you can read; clarity on who works inherited A/R; confirmation that your data and payer enrolments remain under your control; a signed business associate agreement before any protected health information is shared; and clear written contract terms. Ask for a sample monthly report before signing anything.",
     owner: "/why-trupaid",
     stage: "vendor",
   },
   {
-    q: "Is there a long-term contract or a setup fee?",
-    a: "No setup fee, and our standard billing engagement is month-to-month with 30 days' notice. Project work such as an A/R cleanup or a coding audit is scoped separately.",
+    q: "What contract term or setup fees should we expect?",
+    a: "Contract terms, any onboarding or setup fees, third-party costs and project pricing are engagement-specific. Ask for each item to be listed in the written proposal and agreement before deciding.",
     owner: "/pricing",
     stage: "vendor",
   },
   {
     q: "Is TruPaid HIPAA compliant?",
-    a: "We work as a HIPAA business associate: we sign a business associate agreement before receiving any protected health information, limit access to the minimum necessary, use role-based individual logins, encrypt data in transit and at rest, and complete annual workforce training. We do not claim HIPAA certification — there is no such certification programme — and we describe our controls plainly rather than asserting compliance.",
+    a: "TruPaid says it will sign a business associate agreement before receiving protected health information. TruPaid does not claim HIPAA certification. Before sharing PHI, ask for written details of the applicable access controls, safeguards, workforce practices, subcontractors, incident process and data-return terms for your proposed scope.",
     owner: "/security",
     stage: "vendor",
   },
   {
     q: "How quickly can we start?",
-    a: "Once we have your documents and EHR access, onboarding typically begins within 48–72 hours. That covers the business associate agreement, secure role-based access, payer and fee-schedule mapping, and a test batch of claims followed through to remittance before full volume moves across.",
+    a: "Onboarding can typically begin within 48–72 hours after the required documents and EHR access are received. That is an onboarding start window, not a go-live deadline; timing depends on the scope, system access and payer setup required.",
     owner: "/faq",
     stage: "vendor",
   },
@@ -237,7 +237,7 @@ export const faqInventory: FaqEntry[] = [
   },
   {
     q: "How are denials handled month to month?",
-    a: "Every denial is triaged within 48 hours into a reason category and assigned a named owner. The right route is chosen — corrected claim, appeal, or a documented write-off recommendation for your approval — and appeals are targeted inside seven business days unless the payer window is shorter. The preventable categories are reviewed with you monthly.",
+    a: "The workflow can categorize denials by reason, assign an owner and determine whether correction, appeal or a write-off recommendation is appropriate. Specific turnaround targets and review cadence depend on the agreed scope; payer deadlines and documentation requirements still apply.",
     owner: "/faq",
     stage: "operations",
     service: "/services/denial-management-appeals",

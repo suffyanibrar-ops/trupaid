@@ -121,10 +121,13 @@ async function dialogText(page) {
 
   /* TEST 5 — dismissing stage 2 ends the sequence */
   console.log("checkpoint: closing stage 2");
-  // Use Puppeteer's trusted input path rather than dispatching a synthetic DOM click.
-  // The stage-two footer Close button is the dialog button without data-close.
-  const stageTwoClose = await page.$('[role="dialog"] button:not([data-close])');
-  if (!stageTwoClose) throw new Error("Stage-two Close button was not found");
+  // Use the specifically labelled stage-two button and Puppeteer's trusted input path.
+  const stageTwoCloseSelector = '[data-testid="exit-intent-stage2-close"]';
+  await page.waitForSelector(stageTwoCloseSelector, { visible: true, timeout: 5000 });
+  const stageTwoClose = await page.$(stageTwoCloseSelector);
+  if (!stageTwoClose) throw new Error("Stage-two Close button was not found after it became visible");
+  await stageTwoClose.evaluate((button) => button.scrollIntoView({ block: "center", behavior: "instant" }));
+  await sleep(100);
   await stageTwoClose.click();
   await sleep(500);
   const stateAfterSecond = await page.evaluate(() => sessionStorage.getItem("tp-exit-state"));

@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     siteName: company.name,
     title: "TruPaid Billing | Your partner in revenue integrity",
     description:
-      "Medical billing and revenue cycle management for US healthcare practices: claims, coding, credentialing, denial management, A/R follow-up and transparent reporting. Onboarding typically begins within 48–72 hours.",
+      "Medical billing and revenue cycle management for US healthcare practices: claims, coding, credentialing, denial management, A/R follow-up and reporting. Onboarding can typically begin within 48–72 hours after required documents and EHR access are received; this is not a go-live deadline.",
     images: [{ url: "/og-trupaid.jpg", alt: "TruPaid Billing — your partner in revenue integrity" }],
   },
   twitter: {

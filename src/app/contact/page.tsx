@@ -14,7 +14,7 @@ import { Photo } from "@/components/photo";
 export const metadata: Metadata = buildMetadata({
   title: "Contact TruPaid Billing",
   description:
-    "Talk to TruPaid Billing about medical billing, coding, credentialing or A/R support. Call +1 (475) 347-7370, email info@trupaidbilling.com, or send a message and hear back within one business day.",
+    "Contact TruPaid Billing about medical billing, coding, credentialing or A/R support. Call +1 (475) 347-7370, email info@trupaidbilling.com, or send a non-identifying message through the contact form.",
   path: "/contact",
 });
 
@@ -85,11 +85,11 @@ export default function ContactPage() {
             />
             <div className="p-5">
               <div className="flex items-center gap-2 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-evergreen">
-                <Clock className="size-3.5" /> Response time
+                <Clock className="size-3.5" /> Helpful first message
               </div>
-              <p className="mt-2 text-[0.88rem] font-semibold text-heading">Within one business day</p>
+              <p className="mt-2 text-[0.88rem] font-semibold text-heading">Share a non-identifying summary</p>
               <p className="mt-1 text-[0.78rem] leading-relaxed text-muted">
-                Urgent denial or cash-flow issue? Call and ask for the revenue desk.
+                Tell us your specialty, systems and the billing question. Do not include patient or claim details.
               </p>
             </div>
           </div>
@@ -138,16 +138,16 @@ export default function ContactPage() {
                   <ol className="mt-4 space-y-4">
                     {[
                       {
-                        title: "We reply within one business day",
-                        text: "A revenue specialist reviews your message and suggests a 20-minute call.",
+                        title: "We review your message",
+                        text: "The team can follow up using the contact information you provide and clarify next steps.",
                       },
                       {
                         title: "A short discovery call",
                         text: "We learn about your specialty, payers, EHR and where the revenue cycle hurts.",
                       },
                       {
-                        title: "Free assessment & findings",
-                        text: "If it is a fit, we review 90 days of claims and return a written summary with a recovery estimate.",
+                        title: "Agree on any review scope",
+                        text: "If a review makes sense, confirm the records, security steps, responsibilities and deliverables before sharing protected information.",
                       },
                     ].map((step, index) => (
                       <li key={step.title} className="flex gap-3">
@@ -245,8 +245,8 @@ export default function ContactPage() {
         <div className="shell">
           <SectionHeading
             eyebrow="Other ways to engage"
-            title="Prefer to start with the numbers?"
-            description="Skip the intro call and get a free revenue assessment, or explore our service and pricing details first."
+            title="Choose your next step"
+            description="Request a billing review, explore the service scope and pricing questions, or send a non-identifying question first."
           />
           <div className="mt-7 flex flex-wrap gap-3">
             <Button asChild>

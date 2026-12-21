@@ -143,12 +143,12 @@ export function HomeHero() {
               </span>
               <span className="hidden h-3 w-px bg-forest/15 sm:block" />
               <span className="flex items-center gap-1.5">
-                <Check className="size-3.5 text-emerald" strokeWidth={3} /> Onboarding in 48–72 hours
+                <Check className="size-3.5 text-emerald" strokeWidth={3} /> Onboarding can begin 48–72 hours after required documents and EHR access
               </span>
               <span className="hidden h-3 w-px bg-forest/15 sm:block" />
-              <span className="flex items-center gap-1.5">
-                <Check className="size-3.5 text-emerald" strokeWidth={3} /> No long-term contracts
-              </span>
+              <Link href="/pricing" className="flex items-center gap-1.5 underline-offset-4 hover:underline">
+                <ArrowRight className="size-3.5 text-emerald" /> Review scope and terms before you decide
+              </Link>
             </motion.div>
           </div>
 

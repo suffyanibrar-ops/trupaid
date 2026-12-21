@@ -86,7 +86,7 @@ export function SiteFooter() {
 
             {/* Trust indicators */}
             <div className="mt-5 flex flex-wrap gap-2">
-              {["BAA before access", "Role-based access", "No long-term contracts"].map((item) => (
+              {["BAA before PHI access", "Scoped system access", "Terms confirmed in writing"].map((item) => (
                 <span
                   key={item}
                   className="inline-flex items-center gap-1.5 rounded-full border border-white/12 px-2.5 py-1 text-[0.68rem] font-medium text-on-dark/70"

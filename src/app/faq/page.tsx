@@ -27,7 +27,7 @@ export default function FaqPage() {
             Clear answers, <span className="text-serif-accent text-evergreen">before you ask twice.</span>
           </>
         }
-        description="Separate sections for healthcare providers evaluating a billing partner and patients with questions about a statement. Still stuck? Our team answers within one business day."
+        description="Separate sections for healthcare providers evaluating a billing partner and patients with questions about a statement. Still stuck? Send a non-identifying question to our team."
         breadcrumbs={[{ label: "FAQ", href: "/faq" }]}
         actions={
           <>
@@ -237,8 +237,8 @@ export default function FaqPage() {
               eyebrow="Still have questions?"
               icon="MessageCircleQuestion"
               title="Ask a revenue specialist directly"
-              caption="If an answer is not here, send the question. A specialist — not a chatbot — reads it and responds within one business day."
-              chips={["Providers & patients", "One business day reply", "No obligation"]}
+              caption="If an answer is not here, send a non-identifying question. The team can review it and follow up using your contact details."
+              chips={["Providers & patients", "Non-identifying questions", "Scope clarified first"]}
               href="/contact"
               hrefLabel="Contact our team"
             />
@@ -248,7 +248,7 @@ export default function FaqPage() {
 
       <CtaBand
         title="Didn't find your answer?"
-        description="Send us the question directly. A revenue specialist — not a chatbot — will respond within one business day."
+        description="Send us a non-identifying question directly. The team can review it and follow up using the contact details you provide."
         primaryLabel="Contact our team"
         primaryHref="/contact"
       />

@@ -39,9 +39,9 @@ export const metadata: Metadata = buildMetadata({
 
 /** Process facts only — no performance statistics are published. */
 const performance = [
-  { value: "48–72h", label: "typical onboarding" },
-  { value: "U.S.", label: "states served" },
-  { value: "Your EHR", label: "we work inside it" },
+  { value: "48–72h", label: "typical onboarding start" },
+  { value: "U.S.", label: "service coverage" },
+  { value: "Your EHR", label: "compatibility confirmed first" },
 ];
 
 export default async function HomePage() {
@@ -358,7 +358,7 @@ export default async function HomePage() {
             action={
               <Button asChild variant="secondary">
                 <Link href="/case-studies">
-                  Results &amp; case studies <ArrowRight className="size-4" />
+                  How we measure <ArrowRight className="size-4" />
                 </Link>
               </Button>
             }
@@ -464,7 +464,7 @@ export default async function HomePage() {
             <SectionHeading
               eyebrow="FAQ"
               title="Straight answers before you commit."
-              description="The questions practice owners and managers ask us most. Need something specific? Ask us directly — we answer within one business day."
+              description="The questions practice owners and managers ask most. Need something specific? Send a non-identifying question to our team."
             />
             <Reveal delay={0.1}>
               <div className="mt-6 rounded-2xl border border-line bg-paper p-5">
@@ -523,7 +523,7 @@ export default async function HomePage() {
               icon="Handshake"
               title="Every engagement starts with a look at your own numbers"
               caption="Start with a non-identifying conversation about your practice, systems, and revenue-cycle priorities. Any review scope and deliverables are agreed before information is shared."
-              chips={["No setup fee", "48–72h onboarding", "Month-to-month"]}
+              chips={["BAA before PHI access", "Scope agreed first", "No PHI in public forms"]}
               href="/how-it-works"
               hrefLabel="See the process"
             />

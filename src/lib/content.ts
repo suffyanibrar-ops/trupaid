@@ -68,7 +68,7 @@ export function getPrimaryNav(): NavItem[] {
       { label: "Switching to TruPaid", href: "/switching-to-trupaid", description: "A transition plan that protects A/R" },
       { label: "Security & Compliance", href: "/security", description: "HIPAA posture, controls and BAAs" },
       { label: "Technology & EHR", href: "/integrations", description: "Systems we work inside" },
-      { label: "Results & Case Studies", href: "/case-studies", description: "How we measure improvement" },
+      { label: "Reporting & Measurement", href: "/case-studies", description: "How we measure improvement" },
       { label: "Pricing", href: "/pricing", description: "How engagements are priced" },
     ],
     promo: { text: "Prefer to talk it through?", label: "Request a Consultation", href: "/request-consultation" },
@@ -94,31 +94,31 @@ export function getPrimaryNav(): NavItem[] {
 export const stats = [
   {
     value: "48–72 hrs",
-    label: "Typical onboarding window",
-    detail: "From documents and EHR access to live billing, as stated in our service FAQ",
+    label: "Typical onboarding start",
+    detail: "Onboarding can begin after the required documents and EHR access are received; go-live timing varies by scope.",
   },
   {
     value: "Across the United States",
-    label: "Providers supported nationally",
-    detail: "Medicare, Medicaid, commercial payers and workers' compensation",
+    label: "Service coverage",
+    detail: "Payer, state and plan requirements vary; scope is confirmed for each practice.",
   },
   {
-    value: "Major EHRs",
-    label: "We work inside your systems",
-    detail: "Athenahealth, Epic, eClinicalWorks, AdvancedMD, DrChrono, NextGen and others",
+    value: "Your existing EHR",
+    label: "No platform replacement by default",
+    detail: "System compatibility and access requirements are confirmed before an engagement begins.",
   },
   {
-    value: "24/7 stated",
-    label: "Round-the-clock support posture",
-    detail: "Business-hours team with urgent escalation after hours",
+    value: "Written scope",
+    label: "Clear expectations before work",
+    detail: "Services, responsibilities, reporting and commercial terms should be confirmed in the proposal and agreement.",
   },
 ];
 
 export const trustChips = [
-  "HIPAA business associate agreement before PHI access",
-  "PCI DSS aligned",
-  "US-based leadership",
-  "No long-term contracts",
+  "BAA before PHI access",
+  "No PHI in public forms",
+  "Access scoped to the engagement",
+  "Terms documented before work begins",
 ];
 
 export const payers = [
@@ -190,7 +190,7 @@ export const differentiators = [
     icon: "GitBranch",
   },
   {
-    title: "Denials worked to zero, not to a report",
+    title: "Denials tracked with clear ownership",
     short: "Root-cause analysis with payer-specific appeals.",
     description:
       "Root-cause analysis on every denial family, with payer-specific appeal templates and prevention rules fed back to the team.",
@@ -222,38 +222,38 @@ export const differentiators = [
 export const processSteps = [
   {
     step: "01",
-    title: "Free revenue assessment",
-    duration: "Day 0",
+    title: "Discuss fit and scope",
+    duration: "Before any data is shared",
     description:
-      "We review your last 90 days of claims, A/R aging, denials, fee schedules and credentialing status. You receive a written findings summary — no obligation, no access required to start.",
-    bullets: ["Claims & denial review", "A/R aging analysis", "Payer contract check", "Recovery estimate"],
+      "Start with non-identifying practice context. Agree the services, information required, any fees, deliverables and secure-transfer steps before sharing patient or claim records.",
+    bullets: ["Specialty and systems", "High-level workflow priorities", "Possible review records", "Scope and terms in writing"],
     icon: "SearchCheck",
   },
   {
     step: "02",
-    title: "Onboarding & integration",
-    duration: "48–72 hours",
+    title: "Plan onboarding and access",
+    duration: "Typical start: 48–72 hours after required documents and EHR access",
     description:
-      "Sign the agreement, connect EHR/PM access with role-based permissions, and meet your named billing lead. We map your payers, fee schedules and workflows before the first claim.",
-    bullets: ["BAA + secure access", "Workflow mapping", "Payer & fee schedule setup", "Kickoff with your lead"],
+      "Confirm authorized users, access permissions and payer workflows in writing. TruPaid says it will sign a BAA before receiving PHI; the start window is not a go-live deadline.",
+    bullets: ["BAA before PHI", "Access users and permissions", "Workflow and payer mapping", "Cutover criteria agreed"],
     icon: "Plug",
   },
   {
     step: "03",
-    title: "Live revenue cycle management",
-    duration: "Week 1 onward",
+    title: "Operate the agreed workflow",
+    duration: "After system and workflow validation",
     description:
-      "Eligibility, charge capture, coding, scrubbing, submission, posting, denial management and patient statements run on daily queues with documented turnaround targets.",
-    bullets: ["Clean claim submission", "Daily payment posting", "Denial & A/R follow-up", "Patient helpdesk"],
+      "Depending on scope, services may include eligibility, coding, submission, posting, denial management, A/R follow-up and patient billing support. Confirm owners and turnaround targets in writing.",
+    bullets: ["Selected services", "Named workflow owners", "Targets agreed in scope", "Payer deadlines considered"],
     icon: "Activity",
   },
   {
     step: "04",
-    title: "Report, review, optimize",
-    duration: "Monthly + real time",
+    title: "Define reporting and review",
+    duration: "Cadence agreed for the engagement",
     description:
-      "Your dashboard stays current; monthly reviews translate the numbers into actions — documentation improvements, payer escalations, fee schedule changes and workflow fixes.",
-    bullets: ["Live KPI dashboard", "Monthly review call", "Coding education", "Recovery roadmap"],
+      "Confirm the measures, source data, definitions, reporting detail and review cadence in the engagement scope. Any comparison should state its period and limitations.",
+    bullets: ["Measures defined", "Sources identified", "Review cadence agreed", "Actions documented"],
     icon: "LineChart",
   },
 ];
@@ -321,14 +321,14 @@ export const services: Service[] = [
       { title: "Optimize", description: "Monthly review and continuous prevention." },
     ],
     metrics: [
-      { label: "Onboarding", value: "48–72 hrs" },
-      { label: "Charge entry target", value: "Same day" },
-      { label: "Denial triage", value: "Within 48 hrs" },
+      { label: "Typical onboarding start", value: "48–72 hrs after required documents and access" },
+      { label: "Charge entry target", value: "Agreed in writing" },
+      { label: "Denial triage", value: "Target agreed in writing" },
     ],
     faqs: [
-      { q: "Do we have to switch EHR or practice management software?", a: "No. We work inside your existing system with role-based access. If you are unhappy with your current platform we can advise, but changing software is never a requirement." },
+      { q: "Do we have to switch EHR or practice management software?", a: "TruPaid describes its model as working in a practice's existing systems rather than replacing them. Confirm your specific EHR, version, workflow and access requirements before agreeing the scope." },
       { q: "Is there a minimum practice size?", a: "We support solo providers, independent groups and multi-location practices. Pricing scales with collections, and onboarding is the same whether you bill 80 or 8,000 claims a month." },
-      { q: "How is pricing structured?", a: "Most practices choose a percentage of monthly collections with no setup fee and no long-term contract. Flat-fee and project-based options are available for coding or A/R cleanup work." },
+      { q: "How is pricing structured?", a: "Pricing models, setup costs, pass-through expenses and contract terms are specific to the engagement. Ask for the complete scope and commercial terms in writing before making a decision." }
     ],
     idealFor: ["Independent practices", "Multi-site groups", "New practices", "Practices leaving an in-house biller"],
     primaryKeyword: "medical billing and revenue cycle management",
@@ -416,7 +416,7 @@ export const services: Service[] = [
       "Fewer compliance surprises",
     ],
     deliverables: [
-      "Coding turnaround under 48 hours",
+      "Coding turnaround target agreed for the engagement",
       "Audit findings report with citable references",
       "Provider education summaries",
       "Payer policy change alerts",
@@ -429,7 +429,7 @@ export const services: Service[] = [
       { title: "Educate", description: "Share findings and documentation improvements." },
     ],
     metrics: [
-      { label: "Coding turnaround target", value: "Within 48 hrs" },
+      { label: "Coding turnaround", value: "Target agreed in writing" },
       { label: "Coding team credentials", value: "Confirm during consultation" },
       { label: "Audit sampling", value: "Scoped to volume" },
     ],
@@ -537,13 +537,13 @@ export const services: Service[] = [
       { title: "Prevent", description: "Fix root causes with billing and coding teams." },
     ],
     metrics: [
-      { label: "Denial triage", value: "Within 48 hrs" },
-      { label: "Appeal target", value: "≤7 business days" },
+      { label: "Denial triage", value: "Target agreed in writing" },
+      { label: "Appeal timing", value: "Agreed per scope and payer deadlines" },
       { label: "Aged A/R work", value: "By age, value, payer" },
     ],
     faqs: [
       { q: "Can you clean up A/R from a previous billing company?", a: "Yes. Old A/R recovery is one of our most requested projects. We quantify the recoverable pool, work it in priority order and report recovered dollars separately." },
-      { q: "How quickly do you appeal denials?", a: "Denials are triaged within 48 hours and appeals are typically filed within 7 business days, or sooner when payer appeal windows are tight." },
+      { q: "How quickly do you appeal denials?", a: "Timing depends on the payer deadline and the agreed workflow. Confirm service targets in writing; appeal decisions depend on documentation, payer rules and practice approval." },
       { q: "Do you write off claims?", a: "Not without your approval. Any write-off recommendation includes the follow-up history, payer response and rationale." },
     ],
     idealFor: ["Practices with high days in A/R", "High-denial specialties", "Post-EHR transitions", "Practices switching billers"],
@@ -667,11 +667,11 @@ export const services: Service[] = [
     summary:
       "Denial triage, root-cause analysis and appeals — so preventable denials stop recurring and appealable ones get filed in time.",
     overview: [
-      "A denial is not an A/R problem by the time it reaches your ageing report — it is a front-end problem that has already cost you 30 to 45 days. We triage every denial inside 48 hours, assign a reason category and a named owner, then correct, resubmit or appeal while the window is open.",
+      "A denial can reflect a front-end issue as well as a payer or documentation issue. Categorize the reason, assign an owner and decide whether to correct, resubmit or appeal before the applicable deadline.",
       "The more valuable output is prevention. Because every denial is categorised by CARC/RARC reason family, we can show you which registration, coding, authorisation or documentation change removes the largest share of denied dollars — and then help you make that change.",
     ],
     features: [
-      { title: "48-hour denial triage", description: "Every denial is worked into a category and assigned to an owner within two business days." },
+      { title: "Documented denial triage", description: "Denials can be categorized and assigned to an owner according to the agreed scope and turnaround targets." },
       { title: "Appeals with documentation", description: "Appeals filed with the clinical support and coding rationale the payer requires." },
       { title: "Corrected claims and resubmission", description: "Where the fix is a corrected claim rather than an appeal, it is resubmitted promptly." },
       { title: "Payer escalation", description: "Persistent payer behaviour is escalated with documented reference numbers and supervisor contacts." },
@@ -699,8 +699,8 @@ export const services: Service[] = [
       { title: "Prevent", description: "Feed root causes back into coding, registration and documentation." },
     ],
     metrics: [
-      { label: "Denial triage target", value: "Within 48 hrs" },
-      { label: "Appeal target", value: "≤7 business days" },
+      { label: "Denial triage", value: "Target agreed in writing" },
+      { label: "Appeal timing", value: "Agreed per scope and payer deadlines" },
       { label: "Write-offs", value: "Only with your approval" },
     ],
     faqs: [
@@ -754,7 +754,7 @@ export const services: Service[] = [
     ],
     metrics: [
       { label: "Work queue", value: "Daily" },
-      { label: "Denial triage target", value: "Within 48 hrs" },
+      { label: "Denial triage", value: "Target agreed in writing" },
       { label: "Write-offs", value: "Only with your approval" },
     ],
     faqs: [
@@ -914,10 +914,10 @@ export const testimonials: {
 }[] = [];
 
 export const compliance = [
-  { title: "HIPAA", description: "Business associate agreements, minimum-necessary access and annual staff training.", icon: "Lock" },
-  { title: "PCI DSS aligned", description: "Secure payment handling through PCI-validated processors; we never store card data.", icon: "CreditCard" },
-  { title: "Encrypted operations", description: "Encrypted data exchange, role-based permissions and documented access logs.", icon: "ShieldCheck" },
-  { title: "Compliance monitoring", description: "Fraud prevention, coding accuracy checks, exclusion screening and audit trails.", icon: "ScanSearch" },
+  { title: "Business associate agreement", description: "A BAA is signed before protected health information is shared.", icon: "Lock" },
+  { title: "Payment handling", description: "Any payment workflow and the applicable PCI-validated processor are confirmed before use; TruPaid does not claim a PCI certification.", icon: "CreditCard" },
+  { title: "Scoped access", description: "Access requirements and permitted workflows are agreed before system access is granted.", icon: "ShieldCheck" },
+  { title: "Practice-specific requirements", description: "Security, privacy and payer requirements are reviewed as part of defining the engagement.", icon: "ScanSearch" },
 ];
 
 export const ehrSystems = [
@@ -938,7 +938,7 @@ export const ehrSystems = [
 export const providerFaqs = [
   {
     q: "How quickly can we start?",
-    a: "Once we receive your documents and EHR access, onboarding can begin within 48–72 hours. Most practices are live on new claims within the first week.",
+    a: "Onboarding can typically begin within 48–72 hours after the required documents and EHR access are received. That is a start window, not a go-live deadline; payer setup, workflow validation and the engagement scope affect timing.",
   },
   {
     q: "Which specialties do you support?",
@@ -953,20 +953,20 @@ export const providerFaqs = [
     a: "We work with all major EHR/PM systems and adapt to your existing workflow — Athenahealth, Epic, eClinicalWorks, AdvancedMD, DrChrono, NextGen, Kareo, TherapyNotes and others.",
   },
   {
-    q: "Is TruPaid HIPAA business associate agreement before PHI access?",
-    a: "TruPaid says it will sign a business associate agreement before receiving protected health information. Confirm security controls and procedures directly with the company before sharing any PHI.",
+    q: "Will TruPaid sign a business associate agreement before PHI access?",
+    a: "Yes. TruPaid will sign a business associate agreement before receiving protected health information. Confirm the security controls and procedures directly with the company before sharing any PHI.",
   },
   {
-    q: "Do you have a minimum contract term?",
-    a: "No. Standard billing engagements are month-to-month with 30 days' notice. Project work like audits or A/R cleanup is scoped separately.",
+    q: "What contract term or setup fees should we expect?",
+    a: "Terms, onboarding or setup fees, third-party costs and project pricing depend on the engagement. Ask for each item to be listed in the written proposal and agreement before deciding.",
   },
   {
     q: "How does pricing work?",
-    a: "Most practices choose a percentage of monthly collections with no setup fee. Credentialing, audits and A/R recovery projects can be flat-fee or performance-based.",
+    a: "Common industry models include a percentage of collections, flat fee, per-claim fee or project fee. TruPaid's specific scope, pricing model, setup costs and any pass-through expenses should be confirmed in a written proposal.",
   },
   {
-    q: "Will we lose access to our data?",
-    a: "Never. We work inside your systems, and all data remains yours. If the engagement ends, we support an orderly transition at no additional charge.",
+    q: "What happens to our data if an engagement ends?",
+    a: "The services agreement and BAA should define data ownership, export format, access during transition, retention or destruction, timing, responsibilities and any fees. Confirm each item in writing before work begins.",
   },
   {
     q: "Can you work with our in-house biller?",

@@ -152,7 +152,7 @@ export default async function BlogPage({
 
       <CtaBand
         title="Reading is useful. A baseline is better."
-        description="Get a free review of your claims, denials and A/R — and a written summary of what we would improve first."
+        description="Explore practical revenue-cycle guidance, then request a conversation if you want to discuss how it relates to your practice."
       />
     </>
   );

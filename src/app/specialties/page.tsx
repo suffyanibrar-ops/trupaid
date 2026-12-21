@@ -162,7 +162,7 @@ export default function SpecialtiesPage() {
 
       <CtaBand
         title="Your specialty has billing patterns. Let's fix them."
-        description="Tell us your specialty and biggest frustration during a free assessment. We will show you the denial categories we would target first."
+        description="Tell us your specialty and the billing workflow you want to discuss. Any review scope and requested records are agreed before patient information is shared."
       />
     </>
   );

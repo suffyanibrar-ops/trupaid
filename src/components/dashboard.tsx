@@ -583,10 +583,10 @@ export function RevenueDashboard({ className }: { className?: string }) {
 export function VerifiedKpiStrip() {
   const reduced = useCalmMotion();
   const facts = [
-    { value: "48–72h", label: "Typical onboarding", detail: "From documents and EHR access to live billing" },
-    { value: "50", label: "States served", detail: "Medicare, Medicaid, commercial and workers' comp" },
-    { value: "11", label: "Revenue cycle services", detail: "One or all, delivered in your existing EHR" },
-    { value: "24", label: "Specialty programmes", detail: "Each with its own coding rules and payer behaviour" },
+    { value: "48–72h", label: "Typical onboarding start", detail: "After required documents and EHR access; not a go-live deadline" },
+    { value: "U.S.", label: "Service coverage", detail: "Payer, state and plan rules vary; confirm fit for your practice" },
+    { value: "11", label: "Listed service lines", detail: "Confirm scope and availability for the engagement" },
+    { value: "24", label: "Listed specialties", detail: "Confirm specialty fit and payer requirements before engagement" },
   ];
 
   return (

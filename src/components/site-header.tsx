@@ -28,7 +28,7 @@ const serviceBlurbs: Record<string, string> = {
   "ar-follow-up": "Aging claims worked by age, payer and value",
   "financial-reporting": "Clean claims, A/R and denial trends explained",
   "patient-helpdesk": "Statements, payments and patient questions",
-  "denial-management-appeals": "Triage in 48 hours, appeals inside a week",
+  "denial-management-appeals": "Triage, reason analysis and payer-specific follow-through",
   "ar-management": "A/R recovery and follow-up ownership",
   "eligibility-verification": "Coverage and benefits checked before the visit",
   "prior-authorization": "Auth tracking by unit and expiry date",

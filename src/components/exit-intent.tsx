@@ -24,9 +24,9 @@ import { trackEvent } from "@/lib/track";
 import { cn } from "@/lib/utils";
 
 const FIRST_BENEFITS = [
-  "Review claims, denial reasons and A/R ageing",
-  "Identify where work stalls and what to investigate first",
-  "Receive written findings — with no obligation to proceed",
+  "Discuss your current billing workflow and priorities",
+  "Clarify what a review could cover and which records may be useful",
+  "Agree on scope, fees and secure data handling before work begins",
 ];
 
 export function ExitIntent() {
@@ -450,7 +450,7 @@ function FirstOffer({ onDismiss, onConvert }: { onDismiss: () => void; onConvert
           Find where your billing workflow may be getting stuck.
         </h2>
         <p id="exit-intent-desc" className="!mt-2 max-w-md text-sm leading-relaxed !text-white/85">
-          Get a focused look at claims, denials and A/R using your existing practice reports.
+          Start with a non-identifying conversation. Agree on review scope and secure transfer before sharing any patient or claim records.
         </p>
       </div>
 
@@ -577,7 +577,7 @@ const SECOND_LINKS = [
   },
   {
     title: "Talk to our team",
-    text: "Prefer a conversation? Twenty minutes, no slides, and we will tell you what we would change first.",
+    text: "Prefer a conversation? Share your practice context, then discuss possible next steps and what a review would require.",
     href: "/request-consultation",
     icon: ArrowRight,
     cta: "Request a consultation",
@@ -644,6 +644,8 @@ function SecondOffer({ onDismiss }: { onDismiss: () => void }) {
           </p>
           <button
             type="button"
+            data-testid="exit-intent-stage2-close"
+            aria-label="Close billing resources offer"
             onClick={onDismiss}
             className="shrink-0 rounded-full border border-line px-4 py-2 text-[0.78rem] font-semibold text-heading transition-colors hover:border-evergreen/40"
           >

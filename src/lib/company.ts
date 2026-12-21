@@ -31,21 +31,21 @@ export const caseStudySlugs = caseStudies.map((item) => item.slug);
  */
 export const resultsFramework = [
   {
-    title: "A baseline from your own reports",
+    title: "Agree the baseline and source",
     detail:
-      "Before anything changes, we review 90 days of claims, denials and A/R ageing and record the starting point — take-home dollars, clean-claim rate, days in A/R and denial categories. Every later comparison is made against that baseline.",
+      "If performance review is in scope, agree the date range, source reports and definitions first. Common starting points include claims, denials and A/R ageing; any patient-level data requires an approved secure-transfer process.",
     icon: "SearchCheck",
   },
   {
-    title: "What we report every month",
+    title: "Define what will be reported",
     detail:
-      "Clean claim rate, days in A/R by bucket, denial trends by reason code, payments posted, underpayment variances and provider-level detail. The same numbers we use internally, not a marketing summary.",
+      "Possible measures include clean-claim rate, days in A/R by bucket, denial trends, payments posted and underpayment variances. Confirm the measures, cadence and level of detail in the engagement scope.",
     icon: "LineChart",
   },
   {
-    title: "How improvement is verified",
+    title: "Make comparisons interpretable",
     detail:
-      "Improvement is measured net of seasonal payer behaviour and prior-period adjustments, and reviewed with you monthly. We would rather show a smaller, defensible number than a large one that cannot be reconciled.",
+      "Document the measurement period, definitions, adjustments and limits alongside each comparison. Payer rules, specialty, seasonality and source-system data can affect interpretation.",
     icon: "ClipboardCheck",
   },
 ];
@@ -57,7 +57,7 @@ export const resultsFramework = [
 export const illustrativeEngagement = {
   title: "Illustrative engagement: aged A/R cleanup",
   disclaimer:
-    "Illustrative example based on how a typical aged-A/R project is run. It is not a client testimonial and contains no client data or outcome figure.",
+    "Process illustration only. It is not a client testimonial, a description of a specific engagement, or a promise that every step is available; scope, timing and outcomes depend on the written agreement and payer rules.",
   steps: [
     "Segment the ageing book by payer, dollar value and denial reason before working any claim.",
     "Prioritise claims that are still inside a filing or appeal window; document the rest with a recommended write-off decision.",
@@ -147,78 +147,78 @@ export const integrationGroups = [
 
 export const securityPillars = [
   {
-    title: "Business associate agreements first",
+    title: "Business associate agreement",
     group: "Agreements & access",
     icon: "FileCheck2",
     description:
-      "We execute a HIPAA BAA before any patient data changes hands. Subcontractors are bound by equivalent written terms.",
+      "TruPaid says it will sign a BAA before receiving protected health information. Review the proposed agreement's permitted uses, safeguards, subcontractors, incident notice and return/destruction terms.",
   },
   {
-    title: "Minimum necessary access",
+    title: "Access model and review",
     icon: "Lock",
     group: "Agreements & access",
     description:
-      "Access is role-based and limited to the assigned team for your account. Joiners and leavers are provisioned and revoked through a documented checklist.",
+      "Before granting access, confirm which people need it, the permission levels, how access is approved and changed, and what happens when staff or the engagement changes.",
   },
   {
-    title: "Encryption in transit and at rest",
+    title: "Encryption and storage",
     group: "Data handling",
     icon: "ShieldCheck",
     description:
-      "Data moves over encrypted channels, credentials are never shared between staff, and devices are managed with full-disk encryption.",
+      "Ask how data is protected in transit and at rest, where it is stored, and how authentication, backups and key management are handled. Confirm the exact systems used for your scope.",
   },
   {
     title: "Workforce training",
     group: "People",
     icon: "Users",
     description:
-      "Every team member completes annual HIPAA, fraud-prevention and security awareness training, with attendance documented.",
+      "Ask which workforce privacy and security training is required, how often it is refreshed, who completes it and what evidence is available during diligence.",
   },
   {
-    title: "Exclusion and sanction screening",
+    title: "Staffing and subcontractors",
     icon: "ScanSearch",
     group: "People",
     description:
-      "Team members are screened against federal exclusion lists at hire and on a recurring schedule, with records retained.",
+      "Confirm where work will be performed, whether subcontractors are involved, which parties can access data and how those arrangements are covered by the BAA.",
   },
   {
     title: "Audit logging and monitoring",
     group: "Monitoring & response",
     icon: "Activity",
     description:
-      "Access to billing systems is logged and reviewed. Anomalous activity triggers a documented review.",
+      "Ask what system access is logged, who reviews it, how unusual access is investigated and what evidence can be provided for the proposed workflow.",
   },
   {
     title: "Incident response",
     icon: "Zap",
     group: "Monitoring & response",
     description:
-      "A written response plan defines roles, timelines and notification duties so a suspected incident is contained and reported as required.",
+      "Agree how suspected incidents are reported, who is contacted, applicable timelines and cooperation responsibilities in the BAA and operating procedures.",
   },
   {
-    title: "Secure payments",
+    title: "Payment handling",
     icon: "CreditCard",
     group: "Data handling",
     description:
-      "Card payments run through PCI-validated processors. We never store full card numbers, and patients are never asked for details by email.",
+      "If payment processing is in scope, identify the processor and each party's responsibilities. TruPaid does not claim PCI DSS certification; confirm applicable processor validation directly.",
   },
 ];
 
 export const securityFaqs = [
   {
-    q: "Are you a business associate under HIPAA?",
-    a: "Yes. For billing, coding, credentialing and patient helpdesk work we act as a business associate. We sign a BAA that defines permitted uses, safeguards, subcontractor obligations, breach notification and data return or destruction on termination.",
+    q: "Will TruPaid sign a business associate agreement before PHI access?",
+    a: "Yes. TruPaid says it will sign a BAA before receiving protected health information. Review the proposed agreement carefully, including permitted uses, safeguards, subcontractor provisions, incident notification and data return or destruction terms.",
   },
   {
-    q: "Do you use offshore staff, and does that change anything?",
-    a: "Your account is staffed by a named US-based lead. Where supporting work is performed by additional team members, they are covered by the same BAA, training and access controls, and we disclose the arrangement during onboarding.",
+    q: "Where is work performed, and are subcontractors involved?",
+    a: "Confirm staffing locations, whether subcontractors are involved, and which individuals or entities may access information as part of diligence. Do not assume an arrangement; ask for applicable parties and safeguards in writing.",
   },
   {
-    q: "What happens to our data if we leave?",
-    a: "Data remains yours. We support an orderly transition, export claim and remittance records at no additional charge, and destroy remaining copies according to the retention terms in the BAA.",
+    q: "What happens to our data if an engagement ends?",
+    a: "The agreement should specify data ownership, access during transition, export format, retention and destruction, timing, responsibilities and any fees. Confirm these terms in writing before work begins.",
   },
   {
-    q: "How do you prevent fraud in the billing process?",
-    a: "We use accuracy checks, exclusion screening, documented coding rationale, separation of duties between coding and posting, and internal quality reviews on sampled claims.",
+    q: "Which security controls should we verify?",
+    a: "Ask for details and evidence on access permissions, authentication, encryption, logging, workforce training, incident response, subprocessors and payment handling if applicable. TruPaid does not claim SOC 2, HITRUST or HIPAA certification.",
   },
 ];

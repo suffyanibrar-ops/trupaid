@@ -11,7 +11,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Why TruPaid — Why Practices Choose Us",
   description:
-    "Why healthcare practices choose TruPaid Billing: named ownership, documented turnaround targets, transparent reporting, specialty knowledge, and no long-term contracts or setup fees.",
+    "Why healthcare practices consider TruPaid Billing: understand its operating model, reporting approach, system fit, security posture and the questions to confirm before an engagement.",
   path: "/why-trupaid",
 });
 
@@ -30,9 +30,9 @@ const commitments = [
     detail: "Your EHR, your clearinghouse, your payer contracts and your data stay yours. No software migration required.",
   },
   {
-    title: "You can leave",
+    title: "Terms are clear before you decide",
     detail:
-      "Engagements are month-to-month with 30 days' notice. We would rather earn the next month than lock you into a year.",
+      "Ask for contract length, renewal, termination notice, fees and any transition obligations in writing before an engagement begins.",
   },
 ];
 
@@ -43,6 +43,8 @@ const honest = [
   { label: "We publish statistics only when verified", ok: true },
   { label: "We claim to be HIPAA “certified”", ok: false },
   { label: "We guarantee a revenue increase", ok: false },
+  { label: "We publish contract terms before they are confirmed in writing", ok: false },
+  { label: "We present illustrative assumptions as proven client results", ok: false },
   { label: "We replace your EHR or clearinghouse", ok: false },
   { label: "We promise universal payer or EHR compatibility", ok: false },
 ];
@@ -190,7 +192,7 @@ export default function WhyTrupaidPage() {
               href="/case-studies"
               className="font-semibold text-evergreen underline-offset-2 hover:underline"
             >
-              results &amp; case studies
+              reporting &amp; measurement
             </Link>
             .
           </p>

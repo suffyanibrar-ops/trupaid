@@ -165,7 +165,7 @@ export default function LocationsPage() {
 
       <CtaBand
         title="Prefer to meet by video?"
-        description="Most onboarding happens remotely in 48–72 hours. We will schedule around your clinic hours and include your office manager and clinical lead."
+        description="Onboarding can typically begin within 48–72 hours after required documents and EHR access are received. The work plan, participants and timing are agreed with each practice; start timing is not a go-live guarantee."
         primaryLabel="Book a working session"
         primaryHref="/contact"
       />

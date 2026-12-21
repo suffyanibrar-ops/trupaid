@@ -15,7 +15,7 @@ import { ImageBand } from "@/components/image-band";
 export const metadata: Metadata = buildMetadata({
   title: "Request a Billing Review",
   description:
-    "Request a review of your practice's medical billing: claims, denials, A/R ageing and credentialing exposure. No obligation, no EHR access required to start, and no patient information needed.",
+    "Start a conversation about your practice's medical billing, denials and A/R priorities. Agree on review scope and secure data-transfer steps before sharing patient or claim information.",
   path: "/request-billing-review",
 });
 
@@ -26,26 +26,26 @@ const steps = [
     icon: "ClipboardList",
   },
   {
-    title: "We review what you already have",
-    detail: "Your last 90 days of claims, denial reasons, A/R ageing and credentialing dates. If you would rather not share reports yet, we can start with a conversation.",
+    title: "Agree what a review would cover",
+    detail: "Discuss which summary reports and date range could address your questions. Confirm scope, access and secure transfer before sending any patient or claim information.",
     icon: "SearchCheck",
   },
   {
-    title: "You receive written findings",
-    detail: "The denial categories we would target first, the A/R we would work first, and the documentation or enrollment gaps that are costing reimbursement.",
+    title: "Confirm possible deliverables",
+    detail: "Before a review begins, agree what findings, analysis and follow-up—if any—are included in writing.",
     icon: "FileText",
   },
   {
-    title: "You decide what happens next",
-    detail: "No commitment to proceed. Many practices use the findings with their in-house biller; others ask us to take on part or all of the revenue cycle.",
+    title: "Review the proposal before deciding",
+    detail: "If you choose to continue, review the proposed services, responsibilities, fees, term and transition plan before agreeing to any work.",
     icon: "Handshake",
   },
 ];
 
 const prepare = [
-  "Payer list and any fee schedules you can share",
-  "A/R ageing report (current or last available)",
-  "Sample denial or remittance reports",
+  "Payer mix at a high level (no member identifiers)",
+  "A/R ageing totals or buckets (aggregate only)",
+  "Denial categories summarized without patient or claim identifiers",
   "EHR / practice management system name",
   "Credentialing or enrollment dates for new providers",
   "A note on your biggest billing frustration",
@@ -234,7 +234,7 @@ export default async function RequestBillingReviewPage({ searchParams }: { searc
               icon="FileText"
               title="Helpful, but not mandatory"
               caption="An A/R ageing report, claim and denial samples, your payer list and the EHR you use make the review faster."
-              chips={["No EHR access needed to start", "No PHI required", "Reply in one business day"]}
+              chips={["Start with non-identifying context", "No PHI in this form", "Review scope before sharing records"]}
               href="/how-it-works"
               hrefLabel="What happens next"
             />

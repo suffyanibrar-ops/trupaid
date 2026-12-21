@@ -22,7 +22,7 @@ import { ImageBand } from "@/components/image-band";
 export const metadata: Metadata = buildMetadata({
   title: "How It Works | Onboarding & RCM Workflow",
   description:
-    "See how TruPaid Billing onboards new practices in 48–72 hours, runs the revenue cycle day to day, and reports performance. Includes our full claims workflow and integration list.",
+    "See the proposed onboarding sequence for medical billing, including scope definition, secure access, workflow mapping, system checks, daily work and reporting. Onboarding can typically begin within 48–72 hours after documents and EHR access are received.",
   path: "/how-it-works",
 });
 
@@ -30,29 +30,29 @@ const onboarding = [
   {
     title: "Documents & access",
     detail:
-      "We collect your BAA, NPI/TIN details, payer list and EHR access with role-based permissions. Nothing is shared outside the assigned team.",
-    time: "Day 1",
+      "The onboarding plan identifies the required documents, system access, permitted users and responsibilities. TruPaid says it will sign a BAA before PHI is received; confirm the exact safeguards and access process before granting access.",
+    time: "Before access",
     icon: "FileText",
   },
   {
     title: "Workflow mapping",
     detail:
       "Your billing lead documents charge entry, coding rules, payer idiosyncrasies, statement policy and escalation preferences.",
-    time: "Day 1–2",
+    time: "After access is arranged",
     icon: "GitBranch",
   },
   {
     title: "System validation",
     detail:
       "We test claim submission, clearinghouse edits, ERA posting and fee schedules with a small batch before going live.",
-    time: "Day 2–3",
+    time: "Before cutover",
     icon: "Plug",
   },
   {
     title: "Go live & review",
     detail:
-      "Daily queues begin. Within 30 days we review the first performance readout together and adjust documentation or payer strategy.",
-    time: "Week 1+",
+      "Work begins according to the agreed cutover plan. Review cadence, reporting measures and follow-up actions are defined in the engagement scope.",
+    time: "After validation",
     icon: "LineChart",
   },
 ];
@@ -85,7 +85,7 @@ export default function HowItWorksPage() {
           <div className="rounded-2xl border border-line bg-paper p-5 shadow-soft">
             <div className="flex items-center justify-between">
               <p className="text-[0.64rem] font-bold uppercase tracking-[0.16em] text-faint">Onboarding timeline</p>
-              <Badge tone="mint">48–72 hours</Badge>
+              <Badge tone="mint">Typical start window: 48–72 hours*</Badge>
             </div>
             <ol className="mt-4 space-y-3">
               {[
@@ -105,8 +105,7 @@ export default function HowItWorksPage() {
               ))}
             </ol>
             <p className="mt-4 flex items-start gap-1.5 text-[0.7rem] leading-relaxed text-faint">
-              <Lock className="mt-0.5 size-3 shrink-0" /> BAA signed before any data exchange. Access is
-              limited to your assigned team.
+              <Lock className="mt-0.5 size-3 shrink-0" /> *Onboarding can typically begin after required documents and EHR access are received; this is not a go-live deadline. BAA before PHI access; scope and timing are confirmed with the practice.
             </p>
           </div>
         }
@@ -148,17 +147,17 @@ export default function HowItWorksPage() {
             <div className="hidden grid-cols-[1.1fr_1fr_0.75fr] gap-4 border-b border-line bg-sage/50 px-6 py-3 text-[0.62rem] font-bold uppercase tracking-[0.12em] text-faint md:grid">
               <span>Stage</span>
               <span>Owner on our team</span>
-              <span>Turnaround target</span>
+              <span>Timing (agreed per scope)</span>
             </div>
             <ul className="divide-y divide-line">
               {[
-                { stage: "Eligibility & benefits", owner: "Front-end specialist", target: "Before the visit" },
-                { stage: "Coding & charge capture", owner: "Coding specialist", target: "24–48 hours" },
-                { stage: "Claim scrubbing & submission", owner: "Billing lead", target: "Same day" },
-                { stage: "Payment & adjustment posting", owner: "Posting specialist", target: "Daily" },
-                { stage: "Denials & appeals", owner: "A/R specialist", target: "Triage 48h, appeal ≤7 days" },
-                { stage: "Patient balances & support", owner: "Patient helpdesk", target: "Statements in 7 days" },
-                { stage: "Reporting & strategy", owner: "Account manager", target: "Monthly review call" },
+                { stage: "Eligibility & benefits", owner: "Front-end workflow owner", target: "Before service, when in scope" },
+                { stage: "Coding & charge capture", owner: "Coding workflow owner", target: "Agreed target" },
+                { stage: "Claim scrubbing & submission", owner: "Billing workflow owner", target: "Agreed target" },
+                { stage: "Payment & adjustment posting", owner: "Posting workflow owner", target: "Agreed cadence" },
+                { stage: "Denials & appeals", owner: "Assigned denial owner", target: "Agreed targets; payer deadlines apply" },
+                { stage: "Patient balances & support", owner: "Defined in engagement scope", target: "Agreed cadence" },
+                { stage: "Reporting & strategy", owner: "Defined in engagement scope", target: "Agreed review cadence" },
               ].map((row) => (
                 <li
                   key={row.stage}
@@ -181,14 +180,14 @@ export default function HowItWorksPage() {
                 label: "Systems we support",
               },
               {
-                title: "What you get every month",
-                text: "Clean claim rate, days in A/R, denial trends, collections and provider detail — plus a review call.",
+                title: "Define the reporting cadence",
+                text: "Possible measures include clean-claim rate, days in A/R, denial trends and collections. Confirm definitions, detail and review cadence in the engagement scope.",
                 href: "/services/financial-reporting",
                 label: "Reporting detail",
               },
               {
-                title: "What protects your data",
-                text: "A signed BAA, role-based access, encryption and documented incident response.",
+                title: "What to verify before data access",
+                text: "Review the BAA and confirm access, safeguards, staffing, incident notification and data-return terms for the proposed scope.",
                 href: "/security",
                 label: "Security & compliance",
               },
@@ -318,7 +317,7 @@ export default function HowItWorksPage() {
           <SectionHeading
             eyebrow="FAQ"
             title="Onboarding questions, answered."
-            description="If something here is not covered, our team will answer directly — usually the same day."
+            description="If something here is not covered, send a non-identifying question and the team can clarify the process."
           />
           <div className="rounded-2xl border border-line bg-paper px-6 py-2 shadow-soft">
             <FaqList items={providerFaqs.slice(0, 6)} />
@@ -334,9 +333,9 @@ export default function HowItWorksPage() {
               alt="Practice leaders comparing revenue performance charts on laptops"
               eyebrow="Onboarding in practice"
               icon="Workflow"
-              title="Most practices are live on new claims within a week"
-              caption="BAA and secure access, payer and fee-schedule mapping, then a test batch tracked through to payment before full volume moves across."
-              chips={["48–72 hour onboarding", "Test batch before go-live", "Month-one reconciliation"]}
+              title="Plan a controlled cutover around your workflow"
+              caption="Agree the required documents, access, payer and fee-schedule checks, test steps, owners and go-live criteria before moving claim volume."
+              chips={["Scope before access", "Validation before cutover", "Owners and targets documented"]}
               href="/switching-to-trupaid"
               hrefLabel="Switching checklist"
             />
@@ -345,8 +344,8 @@ export default function HowItWorksPage() {
       </section>
 
       <CtaBand
-        title="Ready to see your own numbers?"
-        description="The free revenue assessment is the fastest way to understand where your billing stands — and what we would change first."
+        title="Ready to discuss your revenue cycle?"
+        description="Request a conversation to discuss your workflow, reporting needs and priorities. Any review scope and data requirements are agreed before information is shared."
       />
     </>
   );

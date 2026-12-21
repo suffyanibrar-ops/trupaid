@@ -102,9 +102,9 @@ export default function AboutPage() {
             </div>
             <div className="mt-5 grid grid-cols-2 gap-3">
               {[
-                { value: "U.S.", label: "States served" },
+                { value: "U.S.", label: "Service coverage" },
                 { value: String(specialtyGroups.length), label: "Specialty programs" },
-                { value: "48–72h", label: "Typical onboarding" },
+                { value: "48–72h", label: "Typical onboarding start" },
                 { value: "Your EHR", label: "Systems we work in" },
               ].map((stat) => (
                 <div key={stat.label} className="rounded-xl border border-line bg-cream/60 p-3">
@@ -251,7 +251,7 @@ export default function AboutPage() {
           <SectionHeading
             eyebrow="Compliance & security"
             title="Protection that matches the sensitivity of patient data."
-            description="HIPAA business associate agreements, encrypted exchange, role-based access and continuous compliance monitoring are standard on every engagement."
+            description="TruPaid says it will sign a business associate agreement before PHI access. Confirm specific safeguards, access permissions, monitoring and other controls for the proposed engagement before sharing records."
           />
           <div className="mt-8">
             <ComplianceGrid />
@@ -278,7 +278,7 @@ export default function AboutPage() {
 
       <CtaBand
         title="Let's build a stronger financial foundation for your practice."
-        description="Start with a free revenue assessment. You will receive a written summary of findings and a recovery estimate — whether or not you work with us."
+        description="Start with a conversation about your practice and priorities. Any review scope, requested information and deliverables are confirmed before patient data is shared."
       />
     </>
   );

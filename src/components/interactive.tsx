@@ -41,7 +41,7 @@ const stages: Stage[] = [
     summary:
       "Coding specialists read the documentation, confirm E/M levels, modifiers and payer-specific rules, and query the clinician where support is missing.",
     owner: "Coding specialist",
-    target: "24–48 hours",
+    target: "Timing agreed in writing",
     friction: "Incomplete documentation, mismatched modifiers or payer-specific edits can hold a charge for review.",
     response: "Compare the charge with the record and applicable payer guidance; route documentation questions for clarification.",
     service: { label: "Medical Coding", href: "/services/medical-coding" },
@@ -50,9 +50,9 @@ const stages: Stage[] = [
     id: "submission",
     name: "Claim submission",
     summary:
-      "Claims are scrubbed against payer rulesets and submitted electronically. Rejections are triaged the same day rather than discovered at month end.",
+      "Claims are reviewed against the agreed payer and submission workflow. Rejections are assigned for correction and tracked through the practice's work queue.",
     owner: "Billing lead",
-    target: "Same day",
+    target: "Timing agreed in writing",
     friction: "Demographic, coding or formatting edits may cause a rejection before adjudication.",
     response: "Review front-end edits, submit through the agreed workflow and route rejections to an owner for correction.",
     service: { label: "Medical Billing & RCM", href: "/services/medical-billing-rcm" },
@@ -63,7 +63,7 @@ const stages: Stage[] = [
     summary:
       "Claims without a payer response are followed on a documented schedule. We do not wait for the next remittance to find out something is stuck.",
     owner: "A/R specialist",
-    target: "First follow-up agreed at onboarding",
+    target: "Schedule agreed at onboarding",
     friction: "A claim with no payer response can age without a clear next action or reference trail.",
     response: "Track status, document payer contacts and set the next follow-up based on the agreed work queue.",
     service: { label: "A/R Management", href: "/services/ar-management" },
@@ -74,7 +74,7 @@ const stages: Stage[] = [
     summary:
       "Remittances are posted daily, contractual adjustments applied from the fee schedule, and allowed amounts compared with contracted rates to catch short-pays.",
     owner: "Posting specialist",
-    target: "Daily",
+    target: "Cadence agreed in writing",
     friction: "Remittance details may not match expected contractual adjustments or the submitted claim.",
     response: "Post remittance details, compare allowed amounts with the applicable fee schedule and flag variances for review.",
     service: { label: "Charge & Payment Posting", href: "/services/charge-payment-posting" },
@@ -85,7 +85,7 @@ const stages: Stage[] = [
     summary:
       "Open balances are worked by age, dollar value and payer behaviour, with documented payer contact, reference numbers and next-action dates.",
     owner: "A/R specialist",
-    target: "Daily work queues",
+    target: "Work cadence agreed in writing",
     friction: "Open balances can be overlooked when age, payer behavior and prior actions are not visible together.",
     response: "Prioritize balances by agreed criteria and preserve payer reference numbers, next steps and follow-up dates.",
     service: { label: "A/R Management", href: "/services/ar-management" },
@@ -94,9 +94,9 @@ const stages: Stage[] = [
     id: "denials",
     name: "Denial management",
     summary:
-      "Every denial is triaged inside 48 hours, categorised by reason family and either corrected, appealed or recommended for write-off with your approval.",
+      "Denials can be categorized by reason and assigned for correction, appeal review or a documented write-off recommendation, subject to the agreed scope and practice approval.",
     owner: "Denials specialist",
-    target: "Triage 48h · appeal ≤7 days",
+    target: "Targets agreed in writing",
     friction: "Appeal windows, missing records and recurring denial reasons can be missed without timely triage.",
     response: "Categorize the denial, check the applicable payer rule and documentation, then correct, appeal or request practice direction.",
     service: { label: "Denial Management & Appeals", href: "/services/denial-management-appeals" },
@@ -107,7 +107,7 @@ const stages: Stage[] = [
     summary:
       "You receive clean-claim rate, days in A/R by bucket, denial trends and provider-level detail — the same numbers we use internally, reviewed with you monthly.",
     owner: "Account manager",
-    target: "Monthly review call",
+    target: "Review cadence agreed at onboarding",
     friction: "Summary totals alone may hide aging balances, recurring denial reasons or payer-specific patterns.",
     response: "Review available reporting by agreed measures and document follow-up actions with the practice.",
     service: { label: "Financial Reporting & Analytics", href: "/services/financial-reporting" },

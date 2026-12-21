@@ -221,7 +221,7 @@ const VISUALS: Record<string, React.ReactNode> = {
       <div className="p-4">
         <KpiRow
           items={[
-            { label: "Charges entered", value: "1,842", delta: "same day" },
+            { label: "Charges entered", value: "1,842", delta: "sample" },
             { label: "ERA posted", value: "98%", delta: "matched" },
             { label: "Variances", value: "6", delta: "under review" },
           ]}
@@ -304,7 +304,7 @@ const VISUALS: Record<string, React.ReactNode> = {
   ),
   "denial-management-appeals": (
     <>
-      <PanelHeader icon="ShieldAlert" title="Denial resolution" note="Triage in 48 hours" />
+      <PanelHeader icon="ShieldAlert" title="Denial resolution" note="Illustrative workflow — targets agreed in writing" />
       <div className="p-4">
         <Timeline
           steps={[
