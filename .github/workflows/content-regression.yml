@@ -35,6 +35,8 @@ jobs:
         run: npm run admin:session:test
       - name: Demo seed safety tests
         run: npm run seed:safety:test
+      - name: Specialty icon coverage and uniqueness
+        run: npm run specialty:icons:test
       - name: Audit production dependencies
         run: npm audit --omit=dev
       - name: Content regression tests

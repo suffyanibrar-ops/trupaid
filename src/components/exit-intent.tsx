@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, BookOpen, Check, CheckCircle2, Clock, Loader2, ShieldCheck, X } from "lucide-react";
+import { ArrowRight, BookOpen, Check, CheckCircle2, Loader2, ShieldCheck, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as React from "react";
@@ -24,9 +24,9 @@ import { trackEvent } from "@/lib/track";
 import { cn } from "@/lib/utils";
 
 const FIRST_BENEFITS = [
-  "A structured look at how claims move through your practice",
-  "Where they stall, why they are denied, and what sits in A/R",
-  "Practical, prioritised changes — whether you work with us or not",
+  "Review claims, denial reasons and A/R ageing",
+  "Identify where work stalls and what to investigate first",
+  "Receive written findings — with no obligation to proceed",
 ];
 
 export function ExitIntent() {
@@ -37,6 +37,7 @@ export function ExitIntent() {
 
   const [state, setState] = React.useState<ExitState>("NOT_ELIGIBLE");
   const [mounted, setMounted] = React.useState(false);
+  const [conversionReceipt, setConversionReceipt] = React.useState(false);
   const stateRef = React.useRef<ExitState>("NOT_ELIGIBLE");
   const dialogRef = React.useRef<HTMLDivElement>(null);
   const lastFocus = React.useRef<Element | null>(null);
@@ -65,7 +66,14 @@ export function ExitIntent() {
 
   const dismiss = React.useCallback(() => {
     const current = openOffer(stateRef.current);
-    if (current === null) return;
+    if (current === null) {
+      if (conversionReceipt) {
+        setConversionReceipt(false);
+        const target = lastFocus.current as HTMLElement | null;
+        window.setTimeout(() => target?.focus?.(), 80);
+      }
+      return;
+    }
     dismissedAtRef.current = Date.now();
     trackEvent(current === 1 ? "exit_intent_first_dismissed" : "exit_intent_second_dismissed", window.location.pathname);
     dispatch("DISMISS");
@@ -78,7 +86,7 @@ export function ExitIntent() {
     }
     const target = lastFocus.current as HTMLElement | null;
     window.setTimeout(() => target?.focus?.(), 80);
-  }, [dispatch]);
+  }, [conversionReceipt, dispatch]);
 
   /* ------------------------------------------------------------ */
   /* Hydrate from session storage; suppress if already converted   */
@@ -248,7 +256,7 @@ export function ExitIntent() {
   /* ------------------------------------------------------------ */
   /* Dialog behaviour: scroll lock, Escape, focus trap, restore    */
   /* ------------------------------------------------------------ */
-  const offer = openOffer(state);
+  const offer = conversionReceipt ? 1 : openOffer(state);
   const isOpen = offer !== null;
 
   React.useEffect(() => {
@@ -301,7 +309,7 @@ export function ExitIntent() {
     <AnimatePresence>
       {isOpen ? (
         <motion.div
-          className="fixed inset-0 z-[90] flex items-end justify-center p-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:items-center sm:p-4"
+          className="fixed inset-0 z-[90] flex items-end justify-center px-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:items-center sm:px-4 sm:py-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -329,19 +337,9 @@ export function ExitIntent() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.985 }}
             transition={transition}
-            className="relative max-h-[calc(100dvh-1.5rem)] w-full max-w-[520px] touch-pan-y overscroll-contain overflow-y-auto rounded-3xl border border-line bg-paper shadow-lift sm:max-h-[92vh]"
+            className="relative max-h-[calc(100dvh-2rem)] w-full max-w-[520px] touch-pan-y overscroll-contain overflow-x-hidden overflow-y-auto rounded-3xl border border-line bg-paper shadow-lift"
           >
-            <button
-              type="button"
-              data-close
-              onClick={dismiss}
-              aria-label={offer === 1 ? "Close offer and continue browsing" : "Close and continue browsing"}
-              className="sticky top-2 z-20 float-right mr-3 -mb-11 mt-2 grid size-11 place-items-center rounded-full border border-line bg-paper text-heading shadow-soft transition-colors hover:border-evergreen/40 hover:text-evergreen focus-visible:outline-offset-2"
-            >
-              <X className="size-4" />
-            </button>
-
-            {offer === 1 ? <FirstOffer onDismiss={dismiss} onConvert={() => dispatch("CONVERT")} /> : <SecondOffer onDismiss={dismiss} />}
+            {offer === 1 ? <FirstOffer onDismiss={dismiss} onConvert={() => { dispatch("CONVERT"); setConversionReceipt(true); }} /> : <SecondOffer onDismiss={dismiss} />}
           </motion.div>
         </motion.div>
       ) : null}
@@ -352,6 +350,23 @@ export function ExitIntent() {
 /* ------------------------------------------------------------------ */
 /* Stage 1 — request a billing review                                  */
 /* ------------------------------------------------------------------ */
+
+function DialogCloseButton({ onDismiss, onDark = true }: { onDismiss: () => void; onDark?: boolean }) {
+  return (
+    <button
+      type="button"
+      data-close
+      onClick={onDismiss}
+      aria-label="Close offer and continue browsing"
+      className={cn(
+        "absolute right-3 top-3 z-30 grid size-11 place-items-center rounded-full shadow-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2",
+        onDark ? "border border-white/30 bg-white/10 text-white hover:bg-white/20 focus-visible:outline-white" : "border border-line bg-paper text-heading hover:border-evergreen/40 hover:text-evergreen focus-visible:outline-evergreen",
+      )}
+    >
+      <X aria-hidden className="size-4" />
+    </button>
+  );
+}
 
 function FirstOffer({ onDismiss, onConvert }: { onDismiss: () => void; onConvert: () => void }) {
   const [form, setForm] = React.useState({ fullName: "", email: "", practiceName: "", website: "" });
@@ -402,7 +417,8 @@ function FirstOffer({ onDismiss, onConvert }: { onDismiss: () => void; onConvert
 
   if (status === "success") {
     return (
-      <div className="p-7 sm:p-8">
+      <div className="relative p-7 pt-16 sm:p-8 sm:pt-16">
+        <DialogCloseButton onDismiss={onDismiss} onDark={false} />
         <span className="grid size-12 place-items-center rounded-full bg-mint text-evergreen">
           <CheckCircle2 className="size-6" />
         </span>
@@ -427,20 +443,15 @@ function FirstOffer({ onDismiss, onConvert }: { onDismiss: () => void; onConvert
 
   return (
     <div>
-      <div className="relative overflow-hidden rounded-t-3xl gradient-ink px-6 pb-6 pt-7 text-on-dark sm:px-8">
-        <div aria-hidden className="absolute inset-0 dot-grid opacity-20" />
-        <div className="relative">
-          <p className="flex items-center gap-2 text-[0.62rem] font-bold uppercase tracking-[0.18em] text-mint/80">
-            <Clock className="size-3" /> Before you go
-          </p>
-          <h2 id="exit-intent-title" className="mt-3 font-display text-[1.6rem] font-semibold leading-[1.1] tracking-[-0.03em] sm:text-[1.85rem]">
-            Could your billing process be leaving revenue unnoticed?
-          </h2>
-          <p id="exit-intent-desc" className="mt-2.5 max-w-md text-[0.88rem] leading-relaxed text-on-dark/70">
-            Take a closer look at how claims move through your practice — and at the areas that may deserve
-            attention.
-          </p>
-        </div>
+      <div data-modal-header className="sticky top-0 z-20 rounded-t-3xl bg-[#08281f] px-6 pb-5 pt-6 pr-16 text-white sm:px-8 sm:pr-20">
+        <DialogCloseButton onDismiss={onDismiss} />
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#d9f0e4]">Billing review</p>
+        <h2 id="exit-intent-title" className="!mt-2 font-display text-[1.5rem] font-semibold leading-tight tracking-[-0.03em] !text-white sm:text-[1.75rem]">
+          Find where your billing workflow may be getting stuck.
+        </h2>
+        <p id="exit-intent-desc" className="!mt-2 max-w-md text-sm leading-relaxed !text-white/85">
+          Get a focused look at claims, denials and A/R using your existing practice reports.
+        </p>
       </div>
 
       <div className="px-6 pb-7 pt-5 sm:px-8">
@@ -453,14 +464,18 @@ function FirstOffer({ onDismiss, onConvert }: { onDismiss: () => void; onConvert
           ))}
         </ul>
 
-        <form onSubmit={submit} className="mt-5 grid gap-3" noValidate>
+        <form onSubmit={submit} className="mt-5 grid gap-3" noValidate aria-busy={status === "loading"}>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block">
               <span className="mb-1 block text-[0.66rem] font-bold uppercase tracking-[0.1em] text-faint">Full name *</span>
               <input
+                id="exit-intent-name"
                 value={form.fullName}
                 onChange={(event) => setForm({ ...form, fullName: event.target.value })}
                 autoComplete="name"
+                required
+                aria-invalid={Boolean(error && !form.fullName.trim())}
+                aria-describedby={error ? "exit-intent-error" : undefined}
                 placeholder="Dr. Alex Morgan"
                 className="h-11 w-full rounded-xl border border-line bg-cream/60 px-3 text-[0.88rem] text-heading placeholder:text-faint focus:border-evergreen focus:outline-none"
               />
@@ -468,10 +483,14 @@ function FirstOffer({ onDismiss, onConvert }: { onDismiss: () => void; onConvert
             <label className="block">
               <span className="mb-1 block text-[0.66rem] font-bold uppercase tracking-[0.1em] text-faint">Work email *</span>
               <input
+                id="exit-intent-email"
                 type="email"
                 value={form.email}
                 onChange={(event) => setForm({ ...form, email: event.target.value })}
                 autoComplete="email"
+                required
+                aria-invalid={Boolean(error && form.fullName.trim())}
+                aria-describedby={error ? "exit-intent-error" : undefined}
                 placeholder="you@practice.com"
                 className="h-11 w-full rounded-xl border border-line bg-cream/60 px-3 text-[0.88rem] text-heading placeholder:text-faint focus:border-evergreen focus:outline-none"
               />
@@ -503,7 +522,7 @@ function FirstOffer({ onDismiss, onConvert }: { onDismiss: () => void; onConvert
           </div>
 
           {error ? (
-            <p role="alert" className="text-[0.78rem] font-medium text-clay">
+            <p id="exit-intent-error" role="alert" className="text-[0.78rem] font-medium text-clay">
               {error}
             </p>
           ) : null}
@@ -512,7 +531,7 @@ function FirstOffer({ onDismiss, onConvert }: { onDismiss: () => void; onConvert
             <button
               type="submit"
               disabled={status === "loading"}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-evergreen px-5 text-[0.86rem] font-semibold text-on-dark transition-colors hover:bg-forest disabled:opacity-60"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-evergreen px-5 text-[0.86rem] font-semibold text-on-dark transition-colors hover:bg-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-evergreen disabled:opacity-60"
             >
               {status === "loading" ? <Loader2 className="size-4 animate-spin" /> : null}
               Request a Billing Review <ArrowRight className="size-4" />
@@ -528,8 +547,8 @@ function FirstOffer({ onDismiss, onConvert }: { onDismiss: () => void; onConvert
 
           <p className="flex items-start gap-1.5 text-[0.68rem] leading-relaxed text-faint">
             <ShieldCheck className="mt-0.5 size-3 shrink-0" />
-            Please do not include patient information. No business associate agreement is created by submitting
-            this form — we sign one before any patient data is exchanged.
+            Please do not include patient information. No patient data is needed to start; a business associate
+            agreement is completed before any patient-level data is exchanged.
           </p>
         </form>
       </div>
@@ -581,20 +600,15 @@ function SecondOffer({ onDismiss }: { onDismiss: () => void }) {
 
   return (
     <div>
-      <div className="relative overflow-hidden rounded-t-3xl mesh-dark px-6 pb-6 pt-7 text-on-dark sm:px-8">
-        <div aria-hidden className="absolute inset-0 dot-grid opacity-20" />
-        <div className="relative">
-          <p className="flex items-center gap-2 text-[0.62rem] font-bold uppercase tracking-[0.18em] text-mint/80">
-            <BookOpen className="size-3" /> One more thing
-          </p>
-          <h2 id="exit-intent-title" className="mt-3 font-display text-[1.6rem] font-semibold leading-[1.1] tracking-[-0.03em] sm:text-[1.85rem]">
-            Not ready to discuss your billing yet?
-          </h2>
-          <p id="exit-intent-desc" className="mt-2.5 max-w-md text-[0.88rem] leading-relaxed text-on-dark/70">
-            Start by understanding the billing and revenue-cycle issues worth reviewing in your practice. No
-            call required.
-          </p>
-        </div>
+      <div data-modal-header className="sticky top-0 z-20 rounded-t-3xl bg-[#08281f] px-6 pb-5 pt-6 pr-16 text-white sm:px-8 sm:pr-20">
+        <DialogCloseButton onDismiss={onDismiss} />
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#d9f0e4]">Billing resources</p>
+        <h2 id="exit-intent-title" className="!mt-2 font-display text-[1.5rem] font-semibold leading-tight tracking-[-0.03em] !text-white sm:text-[1.75rem]">
+          Not ready for a billing conversation yet?
+        </h2>
+        <p id="exit-intent-desc" className="!mt-2 max-w-md text-sm leading-relaxed !text-white/85">
+          Explore practical guides, an onboarding checklist or a no-pressure consultation.
+        </p>
       </div>
 
       <div className="px-6 pb-7 pt-5 sm:px-8">

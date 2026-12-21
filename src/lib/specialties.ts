@@ -3,12 +3,10 @@ export type SpecialtyFaq = { q: string; a: string };
 export type Specialty = {
   slug: string;
   name: string;
-  icon: string;
   tagline: string;
   description: string;
   challenges: string[];
   approach: string[];
-  volume: string;
   image: string;
   billingWorkflow?: string;
   /** Related service slugs, used for internal linking. */
@@ -20,7 +18,6 @@ export const specialtyGroups: Specialty[] = [
   {
     slug: "primary-care",
     name: "Primary Care & Family Medicine",
-    icon: "Stethoscope",
     tagline: "High-volume, low-dollar claims need flawless throughput.",
     description:
       "Preventive visits, chronic care management and same-day encounters produce an enormous volume of low-value claims. Clean capture and fast submission matter more than anything else.",
@@ -34,7 +31,6 @@ export const specialtyGroups: Specialty[] = [
       "Wellness and preventive modifier plus diagnosis pairing checks",
       "Patient statements, payment plans and helpdesk support",
     ],
-    volume: "1,200–6,000 claims/month",
     image: "/images/trupaid-clinic.jpg",
     billingWorkflow: "Reconcile the appointment schedule with completed visits, eligibility responses, signed notes and charges so missed encounters surface before claim submission. Document whether preventive and problem-oriented work were both provided and supported, then check the payer’s current edits and diagnosis linkage rather than presuming separate payment. Track referrals, authorization requirements and patient-responsibility estimates by plan. Use denial reasons to identify registration, documentation or coding workflow gaps and assign a follow-up owner.",
     services: ["medical-billing-rcm", "medical-coding", "patient-helpdesk"],
@@ -52,7 +48,6 @@ export const specialtyGroups: Specialty[] = [
   {
     slug: "behavioral-health",
     name: "Behavioral Health",
-    icon: "Brain",
     tagline: "Authorization-driven revenue, handled with care.",
     description:
       "Therapy and psychiatry revenue depends on authorizations, session limits and correct time-based coding. One missed auth can erase weeks of work.",
@@ -66,7 +61,6 @@ export const specialtyGroups: Specialty[] = [
       "Credentialing for LCSW, LPC, LMFT and psychiatric providers",
       "Sensitive, patient-friendly billing communication",
     ],
-    volume: "300–3,000 claims/month",
     image: "/images/trupaid-behavioral-health.jpg",
     billingWorkflow: "Track the rendering clinician, service date, session duration and signed note before claim release. Check the member’s behavioral-health benefit, authorization units, remaining visits and expiry under the individual plan; requirements differ between commercial, Medicaid and managed-care products. Reconcile time-based services to documented time and the payer’s current code and modifier policy. When a claim denies, compare authorization status, provider eligibility and documentation to the remit before correcting or appealing.",
     services: ["credentialing-enrollment", "medical-coding", "patient-helpdesk"],
@@ -84,7 +78,6 @@ export const specialtyGroups: Specialty[] = [
   {
     slug: "cardiology",
     name: "Cardiology",
-    icon: "HeartPulse",
     tagline: "Complex codes, high-value claims, zero room for rework.",
     description:
       "Diagnostic testing, interventional procedures and device monitoring require precise coding and strong medical-necessity documentation.",
@@ -98,7 +91,6 @@ export const specialtyGroups: Specialty[] = [
       "Pre-submission medical-necessity checks",
       "Priority handling for high-dollar claims",
     ],
-    volume: "600–4,000 claims/month",
     image: "/images/trupaid-cardiology.jpg",
     billingWorkflow: "Separate diagnostic, professional and facility work according to the actual service arrangement and payer contract; do not assume a test component is separately payable. Keep the order, interpretation, relevant findings and medical-necessity documentation linked to the claim. Check referral and prior-authorization status for advanced imaging or procedures before service, then review bundling edits and denial reason codes against the payer’s current policy.",
     services: ["medical-coding", "ar-follow-up", "financial-reporting"],
@@ -116,7 +108,6 @@ export const specialtyGroups: Specialty[] = [
   {
     slug: "orthopedics",
     name: "Orthopedics & Sports Medicine",
-    icon: "Bone",
     tagline: "Surgical packages and injectables add up fast.",
     description:
       "Global surgical periods, implants, DME and injections create modifier complexity that directly affects reimbursement.",
@@ -130,7 +121,6 @@ export const specialtyGroups: Specialty[] = [
       "Workers' compensation and liability payer workflows",
       "A/R follow-up on high-dollar aging claims",
     ],
-    volume: "500–3,500 claims/month",
     image: "/images/trupaid-orthopedics.jpg",
     billingWorkflow: "Capture the injured or treated site, laterality, encounter context and supporting assessment consistently across the note and claim. For procedures, verify the operative record, assistant involvement when applicable, and payer-specific global-period and modifier edits before billing related follow-up services. Track authorization for imaging, injections and therapy referrals when required by the plan; investigate denials against the actual record and contract.",
     services: ["medical-coding", "ar-follow-up", "charge-payment-posting"],
@@ -148,7 +138,6 @@ export const specialtyGroups: Specialty[] = [
   {
     slug: "pediatrics",
     name: "Pediatrics",
-    icon: "Baby",
     tagline: "Vaccines, well-child visits and Medicaid rules.",
     description:
       "Pediatric revenue is driven by immunization administration, well-child visits and a high Medicaid mix with state-specific rules.",
@@ -162,7 +151,6 @@ export const specialtyGroups: Specialty[] = [
       "Medicaid-specific submission and follow-up",
       "Guardian-friendly patient statements",
     ],
-    volume: "800–5,000 claims/month",
     image: "/images/trupaid-pediatrics.jpg",
     billingWorkflow: "Confirm the child’s active coverage and the responsible subscriber for the date of service, then document the rendering clinician, service and any referral or authorization requirements. Keep preventive and problem-oriented work clearly supported by the record when both are provided; follow the payer’s current edits and documentation rules rather than assuming separate payment. Review denials for eligibility, provider enrollment, diagnosis linkage and missing records.",
     services: ["medical-billing-rcm", "medical-coding", "patient-helpdesk"],
@@ -180,7 +168,6 @@ export const specialtyGroups: Specialty[] = [
   {
     slug: "dermatology",
     name: "Dermatology",
-    icon: "Sparkles",
     tagline: "Medical versus cosmetic — get the split right.",
     description:
       "Pathology, minor procedures and mixed medical/cosmetic visits require clean separation of covered and non-covered services.",
@@ -194,7 +181,6 @@ export const specialtyGroups: Specialty[] = [
       "Advance beneficiary notice workflows",
       "Patient estimates for non-covered services",
     ],
-    volume: "700–4,000 claims/month",
     image: "/images/trupaid-dermatology.jpg",
     billingWorkflow: "Link each billed service to the documented assessment, treatment performed, anatomical site and medical rationale. Distinguish the services actually documented from cosmetic or elective work and confirm coverage under the patient’s specific plan before submission. For pathology or procedures, reconcile the order, specimen or procedure record, and result where relevant; review bundling, authorization and medical-necessity edits before appealing a denial.",
     services: ["medical-coding", "charge-payment-posting", "patient-helpdesk"],
@@ -212,7 +198,6 @@ export const specialtyGroups: Specialty[] = [
   {
     slug: "pain-management",
     name: "Pain Management",
-    icon: "Syringe",
     tagline: "Frequency limits and bundling edits, under control.",
     description:
       "Interventional procedures and medication management come with strict payer frequency policies and bundling rules.",
@@ -226,7 +211,6 @@ export const specialtyGroups: Specialty[] = [
       "Modifier and bundling specialist review",
       "Aggressive denial appeal management",
     ],
-    volume: "500–3,000 claims/month",
     image: "/images/trupaid-clinic.jpg",
     billingWorkflow: "Before a planned procedure, check the specific payer’s authorization, site-of-service and provider requirements and record any reference number and approved units. The signed note should support the indication, treated site, service performed and follow-up plan. Match the claim to the record and applicable payer edits; investigate denials for authorization mismatch, medical necessity, provider status or missing documentation before resubmission.",
     services: ["medical-coding", "ar-follow-up", "credentialing-enrollment"],
@@ -244,7 +228,6 @@ export const specialtyGroups: Specialty[] = [
   {
     slug: "physical-therapy",
     name: "Physical & Occupational Therapy",
-    icon: "Dumbbell",
     tagline: "Visit limits, plans of care and KX modifiers.",
     description:
       "Therapy billing depends on visit limits, recertification timing and accurate timed-unit coding, with growing patient responsibility.",
@@ -258,7 +241,6 @@ export const specialtyGroups: Specialty[] = [
       "Timed code and unit validation",
       "Patient balance support and payment plans",
     ],
-    volume: "600–4,000 claims/month",
     image: "/images/trupaid-therapy.jpg",
     billingWorkflow: "Maintain an authorization ledger by patient, plan, service date and visits or units used; verify remaining visits before scheduling when the plan requires it. Keep the referral or plan of care, evaluation, progress notes and signed treatment documentation together. Reconcile timed services and units to the actual record and payer policy, then track authorization limits, recertification dates and denial follow-up.",
     services: ["medical-billing-rcm", "medical-coding", "patient-helpdesk"],
@@ -276,7 +258,6 @@ export const specialtyGroups: Specialty[] = [
   {
     slug: "urgent-care",
     name: "Urgent Care",
-    icon: "Zap",
     tagline: "Walk-in volume plus occupational health, billed cleanly.",
     description:
       "High daily volume, self-pay patients and occupational health accounts create a mix that punishes slow charge capture and weak eligibility checks.",
@@ -290,7 +271,6 @@ export const specialtyGroups: Specialty[] = [
       "Employer and workers' compensation account setup with separate reporting",
       "Daily charge entry so walk-in visits never age in a batch",
     ],
-    volume: "1,500–8,000 claims/month",
     image: "/images/trupaid-helpdesk.jpg",
     billingWorkflow: "Capture the actual encounter date, rendering clinician, location, presenting problem and services performed in a signed record that supports the submitted claim. Verify active coverage and the plan’s referral, authorization and place-of-service rules; do not assume an urgent-care visit has identical requirements across products. Review claim edits for provider enrollment, diagnosis linkage and duplicate services, then use the remit to route corrections or appeals to the right owner.",
     services: ["medical-billing-rcm", "charge-payment-posting", "patient-helpdesk"],
@@ -308,7 +288,6 @@ export const specialtyGroups: Specialty[] = [
   {
     slug: "gastroenterology",
     name: "Gastroenterology",
-    icon: "Microscope",
     tagline: "Screening versus diagnostic — the difference is revenue.",
     description:
       "Colonoscopy screening, diagnostic procedures, pathology and infusion services hinge on screening-history capture and anesthesia coordination.",
@@ -322,7 +301,6 @@ export const specialtyGroups: Specialty[] = [
       "Anesthesia and facility claim reconciliation",
       "Infusion prior authorization tracking with J-code validation",
     ],
-    volume: "700–4,000 claims/month",
     image: "/images/trupaid-clinic.jpg",
     billingWorkflow: "For diagnostic and procedural services, retain the referral or order, pre-service authorization when required, procedure note and relevant findings. Reconcile professional, facility and pathology work to the services actually performed and the payer contract; do not assume components are separately payable. Review edits for medical necessity, documentation, bundling and authorization, and use the remit details to guide any correction or appeal.",
     services: ["medical-coding", "ar-follow-up", "credentialing-enrollment"],
@@ -340,7 +318,6 @@ export const specialtyGroups: Specialty[] = [
   {
     slug: "neurology",
     name: "Neurology",
-    icon: "Activity",
     tagline: "Testing, injections and long visits, coded precisely.",
     description:
       "EEG, EMG, nerve conduction studies and Botox for chronic conditions involve high-cost services, bundled codes and strict prior authorization rules.",
@@ -354,7 +331,6 @@ export const specialtyGroups: Specialty[] = [
       "Authorization and unit tracking for toxin therapy",
       "Chart review support for complex and prolonged visits",
     ],
-    volume: "500–3,000 claims/month",
     image: "/images/trupaid-technology.jpg",
     billingWorkflow: "For diagnostic testing, align the order, technical record, interpretation and rendering provider with the claim and the location where service occurred. Confirm plan-specific referral or authorization rules before scheduled studies and retain the supporting clinical documentation. Review denials for medical necessity, missing interpretation, provider enrollment or site-of-service mismatch, and correct only after comparing the remit with the source record.",
     services: ["medical-coding", "ar-follow-up", "financial-reporting"],
@@ -372,7 +348,6 @@ export const specialtyGroups: Specialty[] = [
   {
     slug: "obstetrics-gynecology",
     name: "Obstetrics & Gynecology",
-    icon: "PersonStanding",
     tagline: "Global maternity packages and surgical volume, under control.",
     description:
       "OB billing runs on a global maternity package with different rules for antepartum, delivery and postpartum care, plus a busy gynecologic surgical schedule.",
@@ -386,7 +361,6 @@ export const specialtyGroups: Specialty[] = [
       "Correct handling of visits outside the global period",
       "Ultrasound, lab and procedure review before submission",
     ],
-    volume: "700–4,000 claims/month",
     image: "/images/trupaid-clinic.jpg",
     billingWorkflow: "At scheduling and claim review, document the service date, clinician, location, encounter type and the specific work performed. For pregnancy-related care, confirm how the payer contract treats related visits and procedures before billing them separately; do not assume every plan follows the same package rules. Keep referrals, authorization responses and supporting notes linked to the claim, and reconcile denials for eligibility, global-period edits, provider enrollment or missing documentation.",
     services: ["medical-coding", "charge-payment-posting", "credentialing-enrollment"],
@@ -404,7 +378,6 @@ export const specialtyGroups: Specialty[] = [
   {
     slug: "ophthalmology",
     name: "Ophthalmology & Optometry",
-    icon: "Eye",
     tagline: "Refraction, tests and surgical packages handled correctly.",
     description:
       "Ophthalmic exams combine covered diagnostic tests with non-covered refractions, while cataract and retina procedures carry their own bundling and global rules.",
@@ -418,7 +391,6 @@ export const specialtyGroups: Specialty[] = [
       "Bilateral and multiple-procedure modifier review",
       "Authorization tracking for intravitreal injections",
     ],
-    volume: "800–5,000 claims/month",
     image: "/images/trupaid-technology.jpg",
     billingWorkflow: "Keep laterality, diagnosis, testing performed, interpretation and rendering-provider details consistent between the clinical record and claim. Verify whether the visit is supported as a routine or medical service under the patient’s actual benefit and contract; do not infer coverage from the appointment label alone. Check referral and authorization requirements for scheduled diagnostics, then review denials for medical necessity, site, modifier or documentation mismatches.",
     services: ["medical-coding", "patient-helpdesk", "ar-follow-up"],
@@ -436,7 +408,6 @@ export const specialtyGroups: Specialty[] = [
   {
     slug: "otolaryngology-ent",
     name: "Otolaryngology (ENT)",
-    icon: "Ear",
     tagline: "Procedures, allergy and hearing testing in one claim stream.",
     description:
       "ENT mixes office procedures, allergy testing and immunotherapy, hearing evaluations and surgical cases, each with its own frequency and bundling rules.",
@@ -450,7 +421,6 @@ export const specialtyGroups: Specialty[] = [
       "Audiologic testing codes and limits validated before submission",
       "Surgical coding with bundling and global review",
     ],
-    volume: "600–4,000 claims/month",
     image: "/images/trupaid-clinic.jpg",
     billingWorkflow: "Document the treated site, laterality, indication and service performed, and make sure any procedure record supports the claim. Verify referral or authorization requirements for scheduled diagnostics and procedures under the individual payer. Review claim edits for bundling, modifier use and place-of-service consistency; when a denial arrives, match the remit reason to the submitted documentation before correcting or appealing.",
     services: ["medical-coding", "medical-billing-rcm", "patient-helpdesk"],
@@ -468,7 +438,6 @@ export const specialtyGroups: Specialty[] = [
   {
     slug: "urology",
     name: "Urology",
-    icon: "Droplets",
     tagline: "Clinic volume, surgery and in-office ancillaries together.",
     description:
       "Urology combines high-volume office visits with surgical procedures, in-office procedures and drug administration, all under strict global and bundling rules.",
@@ -482,7 +451,6 @@ export const specialtyGroups: Specialty[] = [
       "Drug and device coding with authorization checks",
       "Surgical claim review with global period tracking",
     ],
-    volume: "700–4,000 claims/month",
     image: "/images/trupaid-clinic.jpg",
     billingWorkflow: "Keep the order, assessment, procedure documentation, anatomical site and laterality aligned across the record and claim. Confirm the plan’s referral or authorization requirements before scheduled diagnostics or procedures and document the response. Check payer-specific bundling and global-period edits where relevant, then route denials for review of medical necessity, provider status, authorization and missing documentation.",
     services: ["medical-coding", "charge-payment-posting", "ar-follow-up"],
@@ -500,7 +468,6 @@ export const specialtyGroups: Specialty[] = [
   {
     slug: "endocrinology",
     name: "Endocrinology",
-    icon: "Dna",
     tagline: "Chronic care, testing and education, documented and paid.",
     description:
       "Diabetes and thyroid management rely on frequent visits, laboratory testing, continuous glucose monitoring and structured education — all with documentation and frequency rules.",
@@ -514,7 +481,6 @@ export const specialtyGroups: Specialty[] = [
       "Device and supply billing with documentation review",
       "Education program billing within payer-allowed limits",
     ],
-    volume: "500–3,000 claims/month",
     image: "/images/trupaid-cardiology.jpg",
     billingWorkflow: "Distinguish services performed by the practice from outside laboratory or ancillary services and submit only what the record and contract support. Document the clinical assessment, service date, rendering provider and any referral or authorization requirements. Check eligibility and payer-specific coverage before scheduled testing, reconcile denials to the remit and underlying record, and track follow-up for unresolved claims.",
     services: ["medical-billing-rcm", "medical-coding", "financial-reporting"],
@@ -532,7 +498,6 @@ export const specialtyGroups: Specialty[] = [
   {
     slug: "oncology",
     name: "Oncology & Hematology",
-    icon: "Ribbon",
     tagline: "Drug-heavy claims, authorization discipline, careful compliance.",
     description:
       "Oncology claims carry the highest dollar values and the most complex authorization, drug waste and clinical trial rules in the revenue cycle.",
@@ -546,7 +511,6 @@ export const specialtyGroups: Specialty[] = [
       "Drug unit, waste and modifier review on every infusion claim",
       "Qualified review of research-related charges and documentation",
     ],
-    volume: "400–2,500 claims/month",
     image: "/images/trupaid-clinic.jpg",
     billingWorkflow: "Coordinate the documented service, ordering clinician, treatment record, administration details and any separately reported supplies or drugs according to the actual payer contract. Verify eligibility and prior-authorization status for planned treatment before service, retaining the authorization response and approved scope. Reconcile the claim to the medication and administration records, units, dates and locations; investigate denials for authorization, coding, provider or documentation discrepancies before resubmission.",
     services: ["medical-coding", "credentialing-enrollment", "financial-reporting"],
@@ -564,7 +528,6 @@ export const specialtyGroups: Specialty[] = [
   {
     slug: "pulmonology",
     name: "Pulmonology",
-    icon: "Wind",
     tagline: "Testing, sleep and infusion — verified before submission.",
     description:
       "Pulmonary function testing, sleep studies, bronchoscopy and infusion therapy depend on medical necessity documentation and durable medical equipment coordination.",
@@ -578,7 +541,6 @@ export const specialtyGroups: Specialty[] = [
       "Procedure and bundling checks with documentation queries",
       "DME paperwork and recertification tracking",
     ],
-    volume: "600–3,500 claims/month",
     image: "/images/trupaid-cardiology.jpg",
     billingWorkflow: "For office diagnostics, preserve the order, test record, interpretation and rendering provider details that support the claim. Confirm payer-specific medical-necessity, site-of-service and authorization rules before scheduled testing; do not infer separate reimbursement from the test alone. If denied, compare the remit with the clinical record and submitted service details, then correct or appeal using the payer’s stated requirements.",
     services: ["medical-coding", "ar-follow-up", "credentialing-enrollment"],
@@ -596,7 +558,6 @@ export const specialtyGroups: Specialty[] = [
   {
     slug: "general-surgery",
     name: "General & Vascular Surgery",
-    icon: "Scissors",
     tagline: "Operative notes, assistant surgeons and global periods.",
     description:
       "Surgical practices live and die by accurate operative coding, correct assistant and co-surgeon billing, and disciplined global-period management.",
@@ -610,7 +571,6 @@ export const specialtyGroups: Specialty[] = [
       "Assistant and co-surgeon modifier review by payer policy",
       "Global period tracking for post-op visits and modifiers",
     ],
-    volume: "400–2,500 claims/month",
     image: "/images/trupaid-orthopedics.jpg",
     billingWorkflow: "Match the operative report, diagnosis, procedure date, rendering clinicians and facility details to each claim. Check the payer’s current edits for global-period services, assistant participation and related follow-up before billing separately. Verify authorization and referral requirements before scheduled procedures, then reconcile denials against the operative record and contract to identify missing documentation or a claim-data mismatch.",
     services: ["medical-coding", "ar-follow-up", "credentialing-enrollment"],
@@ -628,7 +588,6 @@ export const specialtyGroups: Specialty[] = [
   {
     slug: "telehealth",
     name: "Telehealth & Virtual Care",
-    icon: "Video",
     tagline: "Place of service, modifiers and licensure — handled.",
     description:
       "Virtual care adds place-of-service rules, audio-video modifiers, originating-site requirements and interstate licensure questions on top of ordinary billing.",
@@ -642,7 +601,6 @@ export const specialtyGroups: Specialty[] = [
       "Correct place-of-service and modifier selection per encounter",
       "Multi-state enrollment and credentialing coordination",
     ],
-    volume: "400–4,000 claims/month",
     image: "/images/trupaid-technology.jpg",
     billingWorkflow: "Record the service modality, date, rendering clinician, patient location and documentation required by the specific payer. Confirm the plan’s current telehealth coverage, eligible service, place-of-service and modifier rules before claim submission; policies vary and can change. Keep any required consent and supporting note in the practice record, then investigate denials for modality, location, provider or coverage mismatches.",
     services: ["credentialing-enrollment", "medical-billing-rcm", "medical-coding"],
@@ -660,7 +618,6 @@ export const specialtyGroups: Specialty[] = [
   {
     slug: "podiatry",
     name: "Podiatry",
-    icon: "Footprints",
     tagline: "Routine foot care versus covered treatment — the split that decides payment.",
     description:
       "Podiatry mixes routine foot care (frequently non-covered), surgical procedures, debridement, DME and diabetic wound care, each with its own coverage criteria and modifier rules.",
@@ -674,7 +631,6 @@ export const specialtyGroups: Specialty[] = [
       "Advance beneficiary notice and patient consent workflow for non-covered services",
       "Procedure, modifier and documentation checks on debridement and surgical claims",
     ],
-    volume: "500–3,000 claims/month",
     image: "/images/trupaid-orthopedics.jpg",
     billingWorkflow: "Document the treated foot or site, laterality, assessment, service performed and clinical rationale in the record supporting the claim. Check plan-specific coverage, referral and authorization requirements before scheduled procedures, and confirm that any frequency or medical-necessity criteria are met by the actual documentation. Review payer edits and remittance details for site, modifier, eligibility or missing-record issues; correct only when the record supports the change.",
     services: ["medical-coding", "eligibility-verification", "patient-helpdesk"],
@@ -692,7 +648,6 @@ export const specialtyGroups: Specialty[] = [
   {
     slug: "internal-medicine",
     name: "Internal Medicine",
-    icon: "Stethoscope",
     tagline: "High-volume E/M plus chronic care and ancillary services.",
     description:
       "Internal medicine revenue comes from high-volume evaluation and management visits layered with chronic care management, preventive services, labs and in-office procedures.",
@@ -706,7 +661,6 @@ export const specialtyGroups: Specialty[] = [
       "Enrolment and monthly billing cadence for chronic care and monitoring services",
       "Preventive and problem-oriented claim separation with correct modifiers",
     ],
-    volume: "1,000–6,000 claims/month",
     image: "/images/trupaid-clinic.jpg",
     billingWorkflow: "Tie each service to the documented assessment, rendering clinician, date and any testing or care coordination actually performed. Separate preventive work from evaluation of a distinct problem only when the documentation and payer policy support it. Confirm eligibility, referral and authorization requirements for the patient’s plan, then reconcile claims against remittances and route recurring denials by root cause, owner and next action.",
     services: ["medical-billing-rcm", "medical-coding", "financial-reporting"],
@@ -724,7 +678,6 @@ export const specialtyGroups: Specialty[] = [
   {
     slug: "occupational-therapy",
     name: "Occupational Therapy",
-    icon: "PersonStanding",
     tagline: "Timed units, plans of care and visit limits — tracked carefully.",
     description:
       "Occupational therapy billing depends on certified plans of care, accurate timed-unit coding, visit limits and progress documentation that supports continued medical necessity.",
@@ -738,7 +691,6 @@ export const specialtyGroups: Specialty[] = [
       "Timed code and unit validation against documented treatment minutes",
       "Authorisation and visit-limit tracking before claims are submitted",
     ],
-    volume: "500–4,000 claims/month",
     image: "/images/trupaid-therapy.jpg",
     billingWorkflow: "Track the referral, evaluation, plan of care, goals, signed treatment notes, visits or units used and any authorization limits in one service-level record. Verify remaining visits and recertification or referral requirements before providing services when the plan requires them. Reconcile billed timed units to the documented treatment and current payer policy, then follow denials for authorization, provider status, medical necessity or missing progress notes.",
     services: ["medical-coding", "eligibility-verification", "patient-helpdesk"],
@@ -756,7 +708,6 @@ export const specialtyGroups: Specialty[] = [
   {
     slug: "mental-health",
     name: "Mental Health Counselling",
-    icon: "HeartHandshake",
     tagline: "Session-based billing with authorisation and patient-pay discipline.",
     description:
       "Therapy and counselling practices bill in sessions, which makes authorisation accuracy, session documentation and patient responsibility management the three drivers of collected revenue.",
@@ -770,7 +721,6 @@ export const specialtyGroups: Specialty[] = [
       "Session documentation review for time-based and add-on codes",
       "Patient balance statements and payment plans managed with sensitivity",
     ],
-    volume: "300–3,000 claims/month",
     image: "/images/trupaid-behavioral-health.jpg",
     billingWorkflow: "Check the member’s behavioral-health benefit and any authorization or visit limits for the specific plan before services are rendered. Reconcile clinician credentials, service date, documented duration and signed note to the claim and the payer’s current coding policy. Track units and authorization expiry, and review denials for provider enrollment, authorization, time documentation or coverage before deciding whether to correct or appeal.",
     services: ["credentialing-enrollment", "medical-coding", "patient-helpdesk"],

@@ -74,7 +74,7 @@ async function dialogText(page) {
   await exitGesture(page);
   await sleep(600);
   text = await dialogText(page);
-  check("B1b", "Stage 1 offer appears after engagement", text.includes("before you go") && text.includes("request a billing review"), text ? "stage 1 shown" : "no dialog");
+  check("B1b", "Stage 1 offer appears after engagement", text.includes("billing review") && text.includes("find where your billing workflow"), text ? "stage 1 shown" : "no dialog");
 
   const focusInside = await page.evaluate(() => {
     const dialog = document.querySelector('[role="dialog"][aria-modal="true"]');
@@ -110,8 +110,8 @@ async function dialogText(page) {
   await exitGesture(page);
   await sleep(600);
   text = await dialogText(page);
-  check("B4", "Second offer appears after cooldown", text.includes("one more thing") && text.includes("not ready to discuss"), text ? "stage 2 shown" : "no dialog");
-  check("B4b", "Second offer is different copy from the first", !text.includes("before you go"), text.includes("before you go") ? "same copy repeated" : "distinct offer");
+  check("B4", "Second offer appears after cooldown", text.includes("billing resources") && text.includes("not ready for a billing conversation"), text ? "stage 2 shown" : "no dialog");
+  check("B4b", "Second offer is different copy from the first", !text.includes("find where your billing workflow"), text.includes("find where your billing workflow") ? "same copy repeated" : "distinct offer");
 
   /* TEST 5 — dismissing stage 2 ends the sequence */
   await page.evaluate(() => {
@@ -182,7 +182,7 @@ async function dialogText(page) {
   });
   await sleep(700);
   const reducedText = await dialogText(page4);
-  check("B10", "Reduced motion: offer still usable (content not hidden)", reducedText.includes("before you go"), reducedText ? "visible" : "not shown");
+  check("B10", "Reduced motion: offer still usable (content not hidden)", reducedText.includes("find where your billing workflow"), reducedText ? "visible" : "not shown");
   await page4.close();
 
   /* TEST 10 — mobile: pointer:coarse path never uses mouseout */

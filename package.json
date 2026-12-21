@@ -17,6 +17,7 @@
     "security:smoke": "tsx scripts/security-smoke-test.ts",
     "admin:session:test": "tsx scripts/admin-session-test.ts",
     "seed:safety:test": "node scripts/seed-safety-test.mjs",
+    "specialty:icons:test": "tsx scripts/specialty-icons-test.ts",
     "seo:baseline": "tsx scripts/seo-audit.ts --update-baseline --live=http://localhost:3000",
     "seo:live": "tsx scripts/seo-audit.ts --test --live=http://localhost:3000",
     "indexnow": "node scripts/indexnow.mjs",

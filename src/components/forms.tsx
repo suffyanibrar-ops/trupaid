@@ -54,6 +54,7 @@ export function LeadForm({
   submitLabel = "Request a Billing Review",
   className,
   defaultService,
+  defaultSpecialty,
   title,
   description,
   tone = "light",
@@ -64,6 +65,7 @@ export function LeadForm({
   submitLabel?: string;
   className?: string;
   defaultService?: string;
+  defaultSpecialty?: string;
   title?: string;
   description?: string;
   tone?: "light" | "dark";
@@ -79,7 +81,7 @@ export function LeadForm({
     email: "",
     phone: "",
     practiceName: "",
-    specialty: "",
+    specialty: defaultSpecialty ?? "",
     service: defaultService ?? "",
     monthlyClaims: "",
     providers: "",
@@ -284,10 +286,11 @@ export function LeadForm({
             <Select
               id={`${source}-specialty`}
               name="specialty"
+              required
               value={form.specialty}
               onChange={(event) => update("specialty", event.target.value)}
             >
-              <option value="">Select specialty</option>
+              <option value="" disabled>Select specialty</option>
               {specialtyOptions.map((option) => (
                 <option key={option} value={option}>
                   {option}
