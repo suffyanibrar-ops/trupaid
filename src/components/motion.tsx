@@ -11,6 +11,7 @@ import {
   animate,
 } from "framer-motion";
 import Lenis from "lenis";
+import { usePathname } from "next/navigation";
 import { ArrowUp } from "lucide-react";
 import * as React from "react";
 import { useReducedMotionPref } from "@/components/preferences";
@@ -71,15 +72,16 @@ export function TypewriterLine({ phrases = DEFAULT_TYPEWRITER_PHRASES, className
 /* ------------------------------------------------------------------ */
 
 export function PageTransition({ children }: { children: React.ReactNode }) {
-  const useReduced = useReducedMotion();
-  const osReduced = useReduced;
+  const pathname = usePathname();
+  const osReduced = useReducedMotion();
   const prefReduced = useReducedMotionPref();
   const reduced = osReduced || prefReduced;
   return (
     <motion.div
-      initial={reduced ? undefined : { opacity: 0, y: 10 }}
+      key={pathname}
+      initial={reduced ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: EASE }}
+      transition={{ duration: reduced ? 0 : 0.28, ease: EASE }}
     >
       {children}
     </motion.div>
