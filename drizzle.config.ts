@@ -5,8 +5,7 @@ import type { Config } from "drizzle-kit";
  * Drizzle config — reads DATABASE_URL from the environment so the same file works
  * locally, in CI, and on Vercel/Netlify/Render (no hardcoded credentials).
  */
-const url =
-  process.env.DATABASE_URL?.trim() || "postgresql://postgres:postgres@127.0.0.1:5432/app_db";
+const url = process.env.DATABASE_URL?.trim() ?? "";
 
 export default {
   dialect: "postgresql",

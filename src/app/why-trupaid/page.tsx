@@ -119,7 +119,7 @@ export default function WhyTrupaidPage() {
               <figure className="image-frame">
                 <Photo
                   src="/images/trupaid-revenue-team.jpg"
-                  alt="Billing specialists reviewing claims together at a desk"
+                  alt="Illustrative photo of billing specialists reviewing claims at a desk"
                   className="h-[260px] w-full object-cover"
                   loading="lazy"
                 />

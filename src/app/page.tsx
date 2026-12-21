@@ -90,7 +90,7 @@ export default async function HomePage() {
             <figure className="image-frame relative">
               <Photo
                 src="/images/trupaid-revenue-team.jpg"
-                alt="Care team at a modern clinic supported by TruPaid's revenue cycle specialists"
+                alt="Illustrative healthcare team at a modern clinic; not identified as TruPaid staff"
                 className="h-[300px] w-full object-cover sm:h-[430px] lg:h-[500px]"
                 loading="lazy"
               />

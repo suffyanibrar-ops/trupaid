@@ -4,6 +4,8 @@
  * Requires a running server and Chrome (puppeteer-core).
  */
 const puppeteer = require("puppeteer-core");
+const fs = require("node:fs");
+const path = require("node:path");
 
 const BASE = process.argv[2] || "http://localhost:3000";
 const CHROME = process.env.PUPPETEER_EXECUTABLE_PATH || "/home/user/.cache/puppeteer/chrome/linux-131.0.6778.204/chrome-linux64/chrome";
@@ -75,6 +77,10 @@ async function dialogText(page) {
   await sleep(600);
   text = await dialogText(page);
   check("B1b", "Stage 1 offer appears after engagement", text.includes("billing review") && text.includes("find where your billing workflow"), text ? "stage 1 shown" : "no dialog");
+  if (text) {
+    fs.mkdirSync(path.resolve("reports/browser"), { recursive: true });
+    await page.screenshot({ path: path.resolve("reports/browser/exit-intent-desktop.png"), fullPage: false });
+  }
 
   const focusInside = await page.evaluate(() => {
     const dialog = document.querySelector('[role="dialog"][aria-modal="true"]');
@@ -200,7 +206,18 @@ async function dialogText(page) {
   check("B12", "Mobile reports coarse pointer (fallback path in use)", !mobilePointer, `pointer:fine = ${mobilePointer}`);
   await page5.close();
 
-  check("B13", "No uncaught page errors during the sequence", consoleErrors.length === 0, consoleErrors.slice(0, 2).join(" | ") || "none");
+  /* Visual capture: mobile dialog uses a hydrated FIRST_OPEN state to avoid waiting for an exit gesture. */
+  const page6 = await browser.newPage();
+  await page6.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+  await page6.evaluateOnNewDocument(() => sessionStorage.setItem("tp-exit-state", "FIRST_OPEN"));
+  await page6.goto(`${BASE}/`, { waitUntil: "domcontentloaded" });
+  await sleep(900);
+  const mobileDialog = await dialogText(page6);
+  if (mobileDialog) await page6.screenshot({ path: path.resolve("reports/browser/exit-intent-mobile.png"), fullPage: false });
+  check("B12b", "Mobile exit offer renders within the safe viewport", mobileDialog.includes("find where your billing workflow"), mobileDialog ? "mobile offer captured" : "no dialog");
+  await page6.close();
+
+  check("B13",  "No uncaught page errors during the sequence", consoleErrors.length === 0, consoleErrors.slice(0, 2).join(" | ") || "none");
 
   await browser.close();
 

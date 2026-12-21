@@ -51,10 +51,11 @@ npm run start
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `DATABASE_URL` | Yes (for forms, CMS, analytics) | PostgreSQL connection string |
+| `DATABASE_URL` | Required in production | PostgreSQL connection URL used for enquiries, admin sessions, rate limits, CMS and analytics |
 | `ADMIN_PASSCODE` | Required in production | Unique passcode of at least 16 characters for `/admin` |
 | `ADMIN_SESSION_SECRET` | Required in production | Independent random secret of at least 32 characters used to sign expiring admin sessions |
 | `TRUSTED_PROXY_HOPS` | Required in production | Integer 1–5 only when the ingress sanitizes/overwrites `X-Forwarded-For`; see `docs/SECURITY-OPERATIONS.md` |
+| `ROBOTS_NOINDEX` | Recommended for staging | Set to `1` on staging/preview hosts to send `X-Robots-Tag: noindex`, disallow crawling, and add page-level noindex metadata |
 
 Notes:
 
@@ -75,15 +76,14 @@ Notes:
 3. Add `DATABASE_URL`, `ADMIN_PASSCODE`, `ADMIN_SESSION_SECRET`, and the verified
    `TRUSTED_PROXY_HOPS` value under **Settings → Environment Variables**. Do not copy
    production secrets into Preview or Development.
-4. Deploy, then run the migration once against the production database:
+4. Before deploying application code, apply the reviewed, versioned migration once against the production database:
 
    ```bash
-   DATABASE_URL="postgres://…" npx drizzle-kit push
+   npm run db:migrate
+   npm run db:check
    ```
 
-   (The app can create missing schema objects on first request, but run reviewed schema
-   migrations before rollout. It seeds bundled editorial articles only; public demo leads
-   and patient statement fixtures are not auto-inserted.)
+   Configure `DATABASE_URL` through the host's secret manager; never put credentials in source control or shell history. Take a provider snapshot/PITR checkpoint first. Do not use `drizzle-kit push` in production or seed demo leads. See [Database operations](docs/DATABASE-OPERATIONS.md) for backup, restore and rollback guidance.
 
 ### Other platforms
 
@@ -145,15 +145,17 @@ paragraphs. Cover images can be picked from the bundled library or any URL.
 | --- | --- |
 | `leads` | Form submissions with qualification, journey intent, UTM attribution and an `is_demo` flag excluded from production-facing queues and metrics |
 | `lead_status_changes` | Non-sensitive status transition audit trail for enquiry updates |
+| `admin_session_revocations` | Hashed token revocation records with automatic expiry cleanup |
+| `api_rate_limits` | Atomic shared rate-limit windows for production instances |
 | `subscribers` | Newsletter list |
 | `patient_statements` | Legacy table retained for compatibility; online lookup/payment routes are disabled and the demo seed no longer populates it |
 | `articles` | Blog/CMS content with draft → published workflow and view counts |
 | `page_views` | First-party, cookie-free traffic events (path, device class, referrer host) |
 | `events` | Conversion events (lead submitted, CTA click, phone/email click) — no PII |
 
-`src/db/ensure.ts` performs idempotent, individually guarded `CREATE TABLE IF NOT EXISTS`
-plus seeding, so a fresh database works on first request. Each statement is wrapped so
-concurrent cold starts cannot fail a request.
+`drizzle/` contains the versioned, reviewed PostgreSQL migrations. Deployments must run
+`npm run db:migrate` and verify with `npm run db:check` before serving traffic. Runtime
+requests perform only a database readiness probe; they never create or alter tables or seed data.
 
 ## 7. Project structure
 
@@ -170,7 +172,7 @@ src/
     globals.css  design tokens + embedded webfonts
   components/    hero, sections, motion, live feed, forms, Photo, Logo, map, UI primitives
   db/            Drizzle schema, client, bootstrap/seed
-  lib/           content, specialties (20 programs), company (case studies, locations,
+  lib/           content, specialties (24 programs), company (case studies, locations,
                  integrations, security), assets (remote fallbacks), CMS + analytics
 ```
 
@@ -181,15 +183,13 @@ src/
   network fetch, no FOUT caused by a separate request.
 - Images are local, pre-optimized JPEGs rendered through `<Photo>`, which swaps to a
   branded gradient panel if a file is ever unavailable — layouts never break.
-- `src/db/ensure.ts` guards every DDL statement and skips seeding when the database is
-  unreachable, so a request can never crash on schema setup.
+- Schema changes are applied by the versioned deployment migrations; runtime readiness
+  checks do not attempt schema repair or seeding.
 - The live revenue-desk feed is a short JSON poll (`/api/live`), **not** a long-lived
   stream, so it is safe on serverless platforms with short function limits.
 - `pg` is listed in `serverExternalPackages` so the native driver is never bundled.
 - Analytics are first-party and cookie-free; the admin area is excluded from tracking.
-- `/api/health` always returns `200` while the app can serve requests and reports
-  `{ status: "healthy" | "degraded", database: true | false }`, so a platform health
-  check never takes a working site offline because of a transient database blip.
+- `/api/health` is a liveness endpoint and reports `{ status: "healthy" | "degraded", database: true | false }`; `/api/ready` returns `503` until PostgreSQL is reachable and required migrated tables exist. Route traffic only after readiness succeeds.
 - If the database is unreachable, pages render from bundled fallback content, forms
   return a clear JSON message, and nothing throws at build or request time.
 - Images degrade gracefully: local file -> remote URL (`src/lib/assets.ts`) -> gradient

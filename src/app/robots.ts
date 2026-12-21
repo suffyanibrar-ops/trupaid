@@ -14,6 +14,11 @@ import type { MetadataRoute } from "next";
  *    ranking tactic. Reversing it is a one-line change here.
  */
 export default function robots(): MetadataRoute.Robots {
+  const isPreview = process.env.ROBOTS_NOINDEX === "1" || process.env.VERCEL_ENV === "preview" || process.env.VERCEL_ENV === "development" || process.env.NODE_ENV === "development";
+  if (isPreview) {
+    return { rules: { userAgent: "*", disallow: "/" } };
+  }
+
   const aiAgents = [
     "GPTBot",
     "OAI-SearchBot",

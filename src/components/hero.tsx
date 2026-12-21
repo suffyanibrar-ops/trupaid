@@ -154,7 +154,7 @@ export function HomeHero() {
             <div className="relative overflow-hidden rounded-[1.8rem] border border-line bg-forest shadow-lift">
               <Photo
                 src="/images/trupaid-hero-team.jpg"
-                alt="A diverse healthcare team reviewing practice revenue data together"
+                alt="Illustrative healthcare team reviewing practice revenue data together"
                 className="h-[270px] w-full object-cover object-[center_30%] sm:h-[400px] lg:h-[440px]"
                 loading="eager"
               />

@@ -47,12 +47,24 @@ type Payload = {
   featured?: boolean;
 };
 
+export function validArticleImageSource(value: string) {
+  const image = value.trim();
+  if (/^\/(images|brand)\/[A-Za-z0-9._/-]+$/.test(image) && !image.includes("..")) return true;
+  try {
+    const url = new URL(image);
+    return url.protocol === "https:" && Boolean(url.hostname) && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+}
+
 function validArticleFields(body: Record<string, unknown>) {
   const limits: Record<string, number> = { title: 240, slug: 180, excerpt: 2000, category: 80, author: 120, authorRole: 120, image: 500, readTime: 40, content: 200_000 };
   for (const [field, max] of Object.entries(limits)) {
     const value = body[field];
     if (value !== undefined && (typeof value !== "string" || value.length > max)) return false;
   }
+  if (body.image !== undefined && (typeof body.image !== "string" || !validArticleImageSource(body.image))) return false;
   if (body.featured !== undefined && typeof body.featured !== "boolean") return false;
   if (body.status !== undefined && (typeof body.status !== "string" || !["draft", "published", "archived"].includes(body.status))) return false;
   if (body.id !== undefined && (!Number.isSafeInteger(body.id) || Number(body.id) <= 0)) return false;

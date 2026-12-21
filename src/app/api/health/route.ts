@@ -14,15 +14,18 @@ export const runtime = "nodejs";
  */
 async function databaseReachable() {
   if (!hasDatabase) return false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     const probe = db.execute(sql`select 1`);
-    const timeout = new Promise<never>((_, reject) =>
-      setTimeout(() => reject(new Error("database probe timed out")), 3000),
-    );
+    const timeout = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => reject(new Error("database probe timed out")), 3000);
+    });
     await Promise.race([probe, timeout]);
     return true;
   } catch {
     return false;
+  } finally {
+    if (timer) clearTimeout(timer);
   }
 }
 

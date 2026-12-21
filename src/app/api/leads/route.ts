@@ -30,6 +30,9 @@ function toNumeric(value: unknown) {
 }
 
 export async function POST(request: Request) {
+  if (request.headers.get("origin") && !isSameOriginRequest(request)) {
+    return NextResponse.json({ ok: false, error: "Cross-origin request rejected." }, { status: 403 });
+  }
   const limited = await rateLimit(request, "leads", 5, 60_000);
   if (limited) return limited;
   try {
@@ -58,13 +61,29 @@ export async function POST(request: Request) {
     const rawIntent = clean(body.intent, 40) ?? "general";
     const intent = allowedIntents.has(rawIntent) ? rawIntent : "general";
 
-    const [created] = await db
-      .insert(leads)
-      .values({
+    const practiceName = clean(body.practiceName, 200);
+    const [created, duplicate] = await db.transaction(async (tx) => {
+      // Serialize the brief retry window by contact/source so rapid retries from
+      // concurrent tabs do not create duplicate queue entries.
+      await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtext(${email}), hashtext(${source}))`);
+      const existing = await tx.execute(sql`
+        SELECT id FROM leads
+        WHERE lower(email) = ${email}
+          AND source = ${source}
+          AND intent = ${intent}
+          AND practice_name IS NOT DISTINCT FROM ${practiceName}
+          AND created_at >= now() - interval '5 minutes'
+          AND is_demo = false
+        ORDER BY created_at DESC
+        LIMIT 1
+      `);
+      const existingId = existing.rows[0]?.id;
+      if (existingId) return [{ id: Number(existingId) }, true] as const;
+      const [inserted] = await tx.insert(leads).values({
         fullName,
         email,
         phone,
-        practiceName: clean(body.practiceName, 200),
+        practiceName,
         specialty: clean(body.specialty, 120),
         service: clean(body.service, 120),
         monthlyClaims: clean(body.monthlyClaims, 60),
@@ -80,9 +99,13 @@ export async function POST(request: Request) {
         // Callback/patient-support submissions do not need free text; never persist it.
         message: source === "patient-helpdesk" || intent === "callback" ? null : clean(body.message, 4000),
         source,
-      })
-      .returning({ id: leads.id });
-    if (!created?.id) throw new Error("Lead insert returned no persisted row.");
+      }).returning({ id: leads.id });
+      if (!inserted?.id) throw new Error("Lead insert returned no persisted row.");
+      return [{ id: inserted.id }, false] as const;
+    });
+    if (duplicate) {
+      return NextResponse.json({ ok: true, id: created.id, duplicate: true }, { status: 200 });
+    }
 
     // Conversion event — recorded only after the lead is safely stored.
     try {

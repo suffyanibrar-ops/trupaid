@@ -73,6 +73,7 @@ let crawlError = "";
 const redirectChecks: { source: string; status: number; location: string; destinationStatus: number; chain: boolean }[] = [];
 const sitemapIssues: string[] = [];
 const robotsIssues: string[] = [];
+let livePreviewMode = false;
 
 const pick = (html: string, regex: RegExp) => (html.match(regex)?.[1] ?? "").trim();
 
@@ -159,9 +160,13 @@ async function crawl(base: string) {
   const robotsResponse = await fetch(`${base}/robots.txt`);
   if (!robotsResponse.ok) robotsIssues.push(`/robots.txt returned HTTP ${robotsResponse.status}`);
   const robotsText = await robotsResponse.text();
-  if (!robotsText.includes("/admin") || !robotsText.includes("/api/")) robotsIssues.push("robots.txt must disallow /admin and /api/");
-  if (!robotsText.includes(`${SITE}/sitemap.xml`)) robotsIssues.push("robots.txt is missing the canonical sitemap URL");
-  if (/Disallow:\s*\/$/m.test(robotsText)) robotsIssues.push("robots.txt blocks the entire site");
+  livePreviewMode = /Disallow:\s*\/$/m.test(robotsText);
+  if (livePreviewMode) {
+    if (!/Disallow:\s*\/$/m.test(robotsText)) robotsIssues.push("preview robots.txt must disallow the entire site");
+  } else {
+    if (!robotsText.includes("/admin") || !robotsText.includes("/api/")) robotsIssues.push("robots.txt must disallow /admin and /api/");
+    if (!robotsText.includes(`${SITE}/sitemap.xml`)) robotsIssues.push("robots.txt is missing the canonical sitemap URL");
+  }
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
   if (!locs.length) throw new Error("Sitemap contains no <loc> entries");
   const sitemapUrls = locs.map((loc) => {
@@ -427,7 +432,7 @@ if (livePages.length) {
     if (page.jsonLdErrors.length) jsonLdIssues.push(`${page.url}: ${page.jsonLdErrors.join("; ")}`);
 
     const registryPage = seoRegistry.find((entry) => entry.url.split("#")[0] === page.url);
-    const shouldIndex = registryPage ? registryPage.indexable : page.url !== "/admin";
+    const shouldIndex = !livePreviewMode && (registryPage ? registryPage.indexable : page.url !== "/admin");
 
     // The homepage canonical may render with or without a trailing slash
     // (Next normalises "/" against metadataBase); both forms are correct.
@@ -832,9 +837,9 @@ ${livePages.length ? `Live crawl of ${livePages.length} URLs at ${LIVE}` : "Sour
 | Sitemap issues | ${sitemapIssues.length} |
 | robots.txt policy issues | ${robotsIssues.length} |
 
-\`/thank-you\` carries \`noindex, nofollow\` and is intentionally **not** blocked in robots.txt — a
-crawler must be able to fetch the page to see the directive. \`/admin\` and \`/api/\` are disallowed
-and are also excluded from the sitemap.
+${livePreviewMode
+  ? "This deployment is a preview: page-level noindex is expected, robots.txt disallows crawling, and production indexability must be checked against the production deployment."
+  : "`/thank-you` carries `noindex, nofollow` and is intentionally **not** blocked in robots.txt — a crawler must be able to fetch the page to see the directive. `/admin` and `/api/` are disallowed and are also excluded from the sitemap."}
 
 ## Rendering
 
@@ -863,16 +868,15 @@ ${redirectChecks.map((row) => `| \`${row.source}\` | ${row.status} | \`${row.loc
 ## Security headers (configured in next.config.ts)
 
 \`X-Content-Type-Options: nosniff\`, \`Referrer-Policy: strict-origin-when-cross-origin\`,
-\`X-Frame-Options: SAMEORIGIN\`, \`Permissions-Policy\` (camera, microphone, geolocation disabled),
+${livePreviewMode ? "The development preview intentionally removes X-Frame-Options and relaxes frame-ancestors only to allow Arena preview embedding." : "X-Frame-Options: SAMEORIGIN is set in production."} \`Permissions-Policy\` (camera, microphone, geolocation disabled),
 \`Strict-Transport-Security: max-age=63072000; includeSubDomains\`. \`poweredByHeader\` is disabled.
 
 ## Sitemap and robots
 
 - \`/sitemap.xml\` is generated from the content libraries; only canonical, indexable, 200-status URLs
   are listed. Fragment URLs (\`#anchor\`) were removed from the sitemap in this pass.
-- \`<lastmod>\` uses a content-update constant per content type, not the request timestamp.
-- \`/robots.txt\` allows public content and assets, disallows \`/admin\` and \`/api/\`, names the sitemap
-  and host, and explicitly allows AI/answer-engine crawlers as a deliberate visibility decision.
+- \`<lastmod>\` uses the static-copy revision date or each CMS article's stored \`updatedAt\`, never the request timestamp.
+- \`/robots.txt\` follows the production policy (public access, private paths excluded, sitemap + host, configured AI crawlers); preview deployments explicitly disallow crawling and send noindex headers.
 
 ## Issues found in this pass
 

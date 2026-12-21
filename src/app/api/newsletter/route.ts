@@ -1,4 +1,4 @@
-import { readJsonObject } from "@/lib/request-validation";
+import { isSameOriginRequest, readJsonObject } from "@/lib/request-validation";
 import { rateLimit } from "@/lib/rate-limit";
 import { NextResponse } from "next/server";
 import { db } from "@/db";
@@ -8,6 +8,9 @@ import { subscribers } from "@/db/schema";
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export async function POST(request: Request) {
+  if (request.headers.get("origin") && !isSameOriginRequest(request)) {
+    return NextResponse.json({ ok: false, error: "Cross-origin request rejected." }, { status: 403 });
+  }
   const limited = await rateLimit(request, "newsletter", 5, 60_000);
   if (limited) return limited;
   try {

@@ -140,13 +140,13 @@ export async function getPublishedArticles(): Promise<ArticleRecord[]> {
   if (!hasDatabase) return fallbackArticles();
   try {
     await ensureSchema();
-    const rows = await db
-      .select()
-      .from(articles)
-      .where(eq(articles.status, "published"))
-      .orderBy(desc(articles.publishedAt));
-    if (!rows.length) return fallbackArticles();
-    return rows.map(toRecord);
+    const rows = await db.select().from(articles).orderBy(desc(articles.publishedAt));
+    const storedSlugs = new Set(rows.map((row) => row.slug));
+    const published = rows.filter((row) => row.status === "published").map(toRecord);
+    // Keep bundled editorial content visible while allowing DB records to replace
+    // a seeded article by slug (including draft/archive suppression).
+    const bundled = fallbackArticles().filter((article) => !storedSlugs.has(article.slug));
+    return [...published, ...bundled];
   } catch {
     return fallbackArticles();
   }

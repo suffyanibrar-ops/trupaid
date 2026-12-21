@@ -37,6 +37,10 @@ jobs:
         run: npm run seed:safety:test
       - name: Specialty icon coverage and uniqueness
         run: npm run specialty:icons:test
+      - name: Database migration safety checks
+        run: npm run db:migration:test
+      - name: CMS image URL validation
+        run: npm run article:image:test
       - name: Audit production dependencies
         run: npm audit --omit=dev
       - name: Content regression tests
@@ -58,6 +62,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     needs: quality
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: trupaid
+          POSTGRES_PASSWORD: ci-only-trupaid-password
+          POSTGRES_DB: trupaid_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U trupaid -d trupaid_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -65,6 +83,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Apply migrations and verify PostgreSQL schema
+        env:
+          DATABASE_URL: postgresql://trupaid:ci-only-trupaid-password@localhost:5432/trupaid_test
+        run: npm run db:migrate && npm run db:check
       - name: Install Chrome
         id: setup-chrome
         uses: browser-actions/setup-chrome@v1
@@ -72,6 +94,7 @@ jobs:
         run: npm run build
       - name: Start production server
         env:
+          DATABASE_URL: postgresql://trupaid:ci-only-trupaid-password@localhost:5432/trupaid_test
           ADMIN_PASSCODE: ci-only-not-a-production-credential-938421
           ADMIN_SESSION_SECRET: ci-session-secret-for-build-and-smoke-tests-000000000000000000000000
           TRUSTED_PROXY_HOPS: "1"
@@ -79,11 +102,23 @@ jobs:
           npm run start -- --hostname 127.0.0.1 > /tmp/trupaid-next.log 2>&1 &
           echo $! > /tmp/trupaid-next.pid
           for attempt in $(seq 1 60); do
-            if curl --fail --silent http://127.0.0.1:3000/ > /dev/null; then exit 0; fi
+            if curl --fail --silent http://127.0.0.1:3000/ > /dev/null && curl --fail --silent http://127.0.0.1:3000/api/ready > /dev/null; then exit 0; fi
             sleep 2
           done
           cat /tmp/trupaid-next.log
           exit 1
+      - name: Lead storage and duplicate-retry integration test
+        env:
+          DATABASE_URL: postgresql://trupaid:ci-only-trupaid-password@localhost:5432/trupaid_test
+        run: npm run leads:integration -- http://127.0.0.1:3000
+      - name: Admin login, authorization and revocation integration test
+        env:
+          ADMIN_PASSCODE: ci-only-not-a-production-credential-938421
+        run: npm run admin:session:integration -- http://127.0.0.1:3000
+      - name: CMS draft and publication lifecycle integration test
+        env:
+          ADMIN_PASSCODE: ci-only-not-a-production-credential-938421
+        run: npm run cms:integration -- http://127.0.0.1:3000
       - name: Live SEO crawl and regression gate
         run: npx tsx scripts/seo-audit.ts --live=http://127.0.0.1:3000 --test
       - name: Measure Lighthouse performance and accessibility
@@ -98,10 +133,14 @@ jobs:
             --output=json --output-path=reports/seo/lighthouse-home.json --quiet
       - name: Enforce Lighthouse minimum budgets
         run: node scripts/check-lighthouse.mjs reports/seo/lighthouse-home.json
-      - name: Browser UI and responsive smoke tests
+      - name: Browser UI smoke tests
         env:
           PUPPETEER_EXECUTABLE_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
         run: node scripts/ui-browser-test.cjs http://127.0.0.1:3000
+      - name: Responsive visual regression and screenshots
+        env:
+          PUPPETEER_EXECUTABLE_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
+        run: node scripts/responsive-visual-test.cjs http://127.0.0.1:3000
       - name: Browser exit-intent tests
         env:
           PUPPETEER_EXECUTABLE_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
@@ -113,4 +152,5 @@ jobs:
           name: live-seo-and-smoke-reports
           path: |
             reports/seo/
+            reports/browser/
             /tmp/trupaid-next.log

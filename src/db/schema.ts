@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm";
 import {
   boolean,
   index,
@@ -39,7 +40,10 @@ export const leads = pgTable(
     isDemo: boolean("is_demo").notNull().default(false),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (table) => [index("leads_created_at_idx").on(table.createdAt)],
+  (table) => [
+    index("leads_created_at_idx").on(table.createdAt),
+    index("leads_email_lower_idx").on(sql`lower(${table.email})`),
+  ],
 );
 
 /**
@@ -57,37 +61,32 @@ export const leadStatusChanges = pgTable(
   (table) => [index("lead_status_changes_lead_idx").on(table.leadId, table.changedAt)],
 );
 
+export const adminSessionRevocations = pgTable(
+  "admin_session_revocations",
+  {
+    tokenHash: varchar("token_hash", { length: 64 }).primaryKey(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  },
+  (table) => [index("admin_session_revocations_expiry_idx").on(table.expiresAt)],
+);
+
+export const apiRateLimits = pgTable(
+  "api_rate_limits",
+  {
+    bucketKey: varchar("bucket_key", { length: 64 }).primaryKey(),
+    hits: integer("hits").notNull(),
+    windowStarted: timestamp("window_started", { withTimezone: true }).notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index("api_rate_limits_updated_idx").on(table.updatedAt)],
+);
+
 export const subscribers = pgTable("subscribers", {
   id: serial("id").primaryKey(),
   email: varchar("email", { length: 200 }).notNull().unique(),
   source: varchar("source", { length: 60 }).notNull().default("footer"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
-
-/**
- * Patient billing statements used by the Patient Helpdesk lookup.
- * Only non-sensitive demo data is stored for this experience.
- */
-export const patientStatements = pgTable(
-  "patient_statements",
-  {
-    id: serial("id").primaryKey(),
-    statementNumber: varchar("statement_number", { length: 40 }).notNull().unique(),
-    lastName: varchar("last_name", { length: 120 }).notNull(),
-    dateOfBirth: varchar("date_of_birth", { length: 10 }).notNull(),
-    provider: varchar("provider", { length: 160 }).notNull(),
-    serviceDate: varchar("service_date", { length: 20 }).notNull(),
-    description: varchar("description", { length: 200 }).notNull(),
-    totalCharges: numeric("total_charges", { precision: 10, scale: 2 }).notNull(),
-    insurancePaid: numeric("insurance_paid", { precision: 10, scale: 2 }).notNull(),
-    patientBalance: numeric("patient_balance", { precision: 10, scale: 2 }).notNull(),
-    insuranceStatus: varchar("insurance_status", { length: 80 }).notNull(),
-    dueDate: varchar("due_date", { length: 20 }).notNull(),
-    paid: boolean("paid").notNull().default(false),
-    lastUpdated: timestamp("last_updated", { withTimezone: true }).notNull().defaultNow(),
-  },
-  (table) => [index("statements_number_idx").on(table.statementNumber)],
-);
 
 /**
  * Blog / insight articles managed from the admin console.
@@ -153,4 +152,3 @@ export type Article = typeof articles.$inferSelect;
 export type NewArticle = typeof articles.$inferInsert;
 export type Lead = typeof leads.$inferSelect;
 export type NewLead = typeof leads.$inferInsert;
-export type PatientStatement = typeof patientStatements.$inferSelect;

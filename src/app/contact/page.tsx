@@ -79,7 +79,7 @@ export default function ContactPage() {
           <div className="glass-strong overflow-hidden rounded-2xl">
             <Photo
               src={images.frontDesk}
-              alt="Practice team discussing a billing agreement with a specialist"
+              alt="Illustrative photo of a practice team discussing its billing workflow"
               className="h-40 w-full object-cover"
               loading="lazy"
             />

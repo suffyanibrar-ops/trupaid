@@ -9,7 +9,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = "https://trupaidbilling.com";
   // <lastmod> reflects the last meaningful content change, not the request time.
   const coreUpdated = new Date(CONTENT_DATES.coreContent);
-  const articleUpdated = new Date(CONTENT_DATES.articles);
 
   const staticRoutes = [
     "",
@@ -41,14 +40,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/accessibility-statement",
   ].map((route) => ({
     url: `${base}${route || "/"}`,
-    lastModified: coreUpdated,
+    ...(route === "" ? { lastModified: coreUpdated } : {}),
     changeFrequency: "monthly" as const,
     priority: route === "" ? 1 : 0.8,
   }));
 
   const serviceRoutes = services.map((service) => ({
     url: `${base}/services/${service.slug}`,
-    lastModified: coreUpdated,
     changeFrequency: "monthly" as const,
     priority: 0.75,
   }));
@@ -65,7 +63,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const articles = await getPublishedArticles();
     articleRoutes = articles.map((article) => ({
       url: `${base}/blog/${article.slug}`,
-      lastModified: articleUpdated,
+      lastModified: new Date(article.updatedAt),
       changeFrequency: "monthly" as const,
       priority: 0.6,
     }));
