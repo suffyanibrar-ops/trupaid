@@ -64,10 +64,24 @@ fs.mkdirSync(out, { recursive: true });
   if (!story) failures.push("Homepage horizontal RCM story heading missing");
   else {
     await story.evaluate((node) => node.scrollIntoView({ block: "start" }));
-    await new Promise((resolve) => setTimeout(resolve, 900));
+    // The horizontal chapter animation is loaded dynamically; wait until its
+    // chapter indices are wired before scrolling through the pinned section.
+    await page.waitForFunction(
+      () => document.querySelectorAll("[data-rcm-chapter][data-chapter-index]").length === 8,
+      { timeout: 10000 },
+    ).catch(() => {});
+    await new Promise((resolve) => setTimeout(resolve, 300));
     const before = await page.$eval(".rcm-story [aria-live='polite']", (node) => node.textContent);
     await page.mouse.wheel({ deltaY: 1800 });
-    await new Promise((resolve) => setTimeout(resolve, 900));
+    try {
+      await page.waitForFunction(
+        (initial) => document.querySelector(".rcm-story [aria-live='polite']")?.textContent !== initial,
+        { timeout: 5000 },
+        before,
+      );
+    } catch {
+      // Keep the final observed value in the failure diagnostic below.
+    }
     const after = await page.$eval(".rcm-story [aria-live='polite']", (node) => node.textContent);
     const cards = await page.$$eval("[data-rcm-chapter]", (nodes) => nodes.length);
     if (cards !== 8) failures.push(`RCM journey expected 8 chapters, found ${cards}`);
