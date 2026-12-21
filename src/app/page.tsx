@@ -31,7 +31,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = buildMetadata({
   title: "Medical Billing & RCM Company | TruPaid Billing",
   description:
-    "TruPaid Billing is a US medical billing and revenue cycle management partner. Coding specialists, denial management, credentialing, A/R recovery and a live revenue dashboard. Serving providers across the United States.",
+    "TruPaid Billing supports US healthcare practices with medical billing and revenue cycle workflows, including coding support, denial management, credentialing, and A/R follow-up. Explore services and request a scoped conversation.",
   path: "/",
 });
 
@@ -66,7 +66,7 @@ export default async function HomePage() {
                 The numbers a practice should see <span className="text-evergreen">every month.</span>
               </>
             }
-            description="Collections, claim status, A/R ageing and denial reasons — the four views we review with practices. The sample below is illustrative; your dashboard is built from your own claims."
+            description="An illustrative view of collections, claim status, A/R ageing, and denial reasons. The graphic is a sample interface, not a representation of a live TruPaid client dashboard or a promised reporting feature."
             action={
               <Button asChild variant="secondary">
                 <Link href="/case-studies">
@@ -459,13 +459,12 @@ export default async function HomePage() {
             <Reveal delay={0.1}>
               <div className="mt-6 rounded-2xl border border-line bg-paper p-5">
                 <div className="flex flex-wrap gap-2">
-                  <Badge tone="mint">No setup fees</Badge>
-                  <Badge tone="mint">Month-to-month</Badge>
-                  <Badge tone="mint">Named billing lead</Badge>
+                  <Badge tone="mint">Scope agreed in writing</Badge>
+                  <Badge tone="mint">Practice-side roles clarified</Badge>
+                  <Badge tone="mint">No PHI in marketing forms</Badge>
                 </div>
                 <p className="mt-3 text-[0.84rem] leading-relaxed text-muted">
-                  Bring us your last 90 days of claims. We will tell you what we would change — even if you
-                  choose to keep billing in-house.
+                  Start with your specialty, system names, and the workflow you want to improve. Do not send patient information through this public form; any data review is scoped and secured first.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   <Button asChild size="sm">
@@ -513,7 +512,7 @@ export default async function HomePage() {
               eyebrow="Getting started"
               icon="Handshake"
               title="Every engagement starts with a look at your own numbers"
-              caption="We review 90 days of claims, denials and A/R ageing, then return a written summary — useful whether you work with us or not."
+              caption="Start with a non-identifying conversation about your practice, systems, and revenue-cycle priorities. Any review scope and deliverables are agreed before information is shared."
               chips={["No setup fee", "48–72h onboarding", "Month-to-month"]}
               href="/how-it-works"
               hrefLabel="See the process"

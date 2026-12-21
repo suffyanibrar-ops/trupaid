@@ -8,6 +8,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "content:audit": "tsx scripts/content-audit.ts",
+    "editorial:audit": "tsx scripts/editorial-audit.ts",
+    "editorial:test": "tsx scripts/editorial-audit-test.ts",
     "content:test": "tsx scripts/content-test.ts",
     "content:baseline": "tsx scripts/content-audit.ts --update-baseline",
     "verify": "npm run typecheck && npm run lint && npm run contrast:audit && npm run exit:test && npm run content:test && npm run seo:audit && node scripts/check-assets.mjs",

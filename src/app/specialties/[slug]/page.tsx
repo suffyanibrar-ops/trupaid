@@ -167,9 +167,9 @@ export default async function SpecialtyDetailPage({ params }: PageProps) {
                 </p>
                 <ul className="mt-2 space-y-1.5 text-[0.82rem] text-on-dark/70">
                   {[
-                    "Dedicated specialty billing team",
-                    "Payer-specific rule maintenance",
-                    "Monthly performance review",
+                    "Work queues and ownership defined in scope",
+                    "Payer requirements checked against available guidance",
+                    "Review cadence agreed with the practice",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2">
                       <Check className="mt-0.5 size-3.5 text-mint" strokeWidth={3} /> {item}
@@ -346,7 +346,7 @@ export default async function SpecialtyDetailPage({ params }: PageProps) {
 
       <CtaBand
         title={`See what ${specialty.name.toLowerCase()} billing should look like.`}
-        description="We will review 90 days of claims and show you the denial categories, coding patterns and A/R movement costing your practice revenue."
+        description="Tell us your specialty and the revenue-cycle question you want to investigate. Start with summary-level context only; scope, secure information handling, and any review outputs are agreed first."
       />
     </>
   );

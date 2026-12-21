@@ -1,0 +1,714 @@
+{
+  "generatedAt": "2026-12-21T19:25:54.108Z",
+  "specialtyCount": 24,
+  "serviceCount": 11,
+  "pageCount": 63,
+  "method": "heuristic coverage triage, not human approval",
+  "findings": [
+    {
+      "url": "/about",
+      "type": "static",
+      "intent": "Mixed; confirm from page copy",
+      "audience": "Vendor evaluation; company and approach",
+      "priority": "medium",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources"
+      ]
+    },
+    {
+      "url": "/accessibility-statement",
+      "type": "static",
+      "intent": "Mixed; confirm from page copy",
+      "audience": "Accessibility notice",
+      "priority": "medium",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources"
+      ]
+    },
+    {
+      "url": "/blog",
+      "type": "static",
+      "intent": "Mixed; confirm from page copy",
+      "audience": "Informational research and current guidance",
+      "priority": "medium",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources"
+      ]
+    },
+    {
+      "url": "/blog/[slug]",
+      "type": "article",
+      "intent": "Informational",
+      "audience": "Editorial review required",
+      "priority": "medium",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources",
+        "Confirm intended audience and unique search intent"
+      ]
+    },
+    {
+      "url": "/case-studies",
+      "type": "static",
+      "intent": "Mixed; confirm from page copy",
+      "audience": "Evidence and results methodology",
+      "priority": "high",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources"
+      ]
+    },
+    {
+      "url": "/contact",
+      "type": "static",
+      "intent": "Mixed; confirm from page copy",
+      "audience": "Contact conversion",
+      "priority": "medium",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources"
+      ]
+    },
+    {
+      "url": "/faq",
+      "type": "static",
+      "intent": "Mixed; confirm from page copy",
+      "audience": "Mixed provider/patient questions; audience separation review",
+      "priority": "medium",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources"
+      ]
+    },
+    {
+      "url": "/guides",
+      "type": "static",
+      "intent": "Mixed; confirm from page copy",
+      "audience": "Informational research",
+      "priority": "medium",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources"
+      ]
+    },
+    {
+      "url": "/hipaa-privacy",
+      "type": "static",
+      "intent": "Mixed; confirm from page copy",
+      "audience": "Risk and privacy evaluation",
+      "priority": "high",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources"
+      ]
+    },
+    {
+      "url": "/how-it-works",
+      "type": "static",
+      "intent": "Mixed; confirm from page copy",
+      "audience": "Implementation evaluation; onboarding and responsibilities",
+      "priority": "medium",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources"
+      ]
+    },
+    {
+      "url": "/integrations",
+      "type": "static",
+      "intent": "Mixed; confirm from page copy",
+      "audience": "Technical fit; existing EHR and PM workflows",
+      "priority": "high",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources"
+      ]
+    },
+    {
+      "url": "/locations",
+      "type": "static",
+      "intent": "Mixed; confirm from page copy",
+      "audience": "Geographic/service-area validation",
+      "priority": "medium",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources"
+      ]
+    },
+    {
+      "url": "/patient-helpdesk",
+      "type": "static",
+      "intent": "Mixed; confirm from page copy",
+      "audience": "Patient-facing billing assistance; capability boundaries",
+      "priority": "high",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources"
+      ]
+    },
+    {
+      "url": "/pricing",
+      "type": "static",
+      "intent": "Mixed; confirm from page copy",
+      "audience": "Vendor evaluation; scope and cost",
+      "priority": "high",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources"
+      ]
+    },
+    {
+      "url": "/privacy-policy",
+      "type": "static",
+      "intent": "Mixed; confirm from page copy",
+      "audience": "Legal / privacy notice",
+      "priority": "medium",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources"
+      ]
+    },
+    {
+      "url": "/provider-resources",
+      "type": "static",
+      "intent": "Mixed; confirm from page copy",
+      "audience": "Operational education",
+      "priority": "medium",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources"
+      ]
+    },
+    {
+      "url": "/request-billing-review",
+      "type": "static",
+      "intent": "Mixed; confirm from page copy",
+      "audience": "Assessment conversion and form privacy",
+      "priority": "high",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources"
+      ]
+    },
+    {
+      "url": "/request-consultation",
+      "type": "static",
+      "intent": "Mixed; confirm from page copy",
+      "audience": "Consultation conversion",
+      "priority": "medium",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources"
+      ]
+    },
+    {
+      "url": "/resources",
+      "type": "static",
+      "intent": "Mixed; confirm from page copy",
+      "audience": "Research and evaluation",
+      "priority": "medium",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources"
+      ]
+    },
+    {
+      "url": "/roi-calculator",
+      "type": "static",
+      "intent": "Mixed; confirm from page copy",
+      "audience": "Early-stage financial exploration; assumptions/disclaimers",
+      "priority": "medium",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources"
+      ]
+    },
+    {
+      "url": "/security",
+      "type": "static",
+      "intent": "Mixed; confirm from page copy",
+      "audience": "Risk and vendor evaluation",
+      "priority": "high",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources"
+      ]
+    },
+    {
+      "url": "/services",
+      "type": "static",
+      "intent": "Mixed; confirm from page copy",
+      "audience": "Commercial service discovery",
+      "priority": "medium",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources"
+      ]
+    },
+    {
+      "url": "/services/ar-follow-up",
+      "type": "service",
+      "intent": "Commercial investigation",
+      "audience": "Practice owners, administrators, and billing leads evaluating this service",
+      "priority": "medium",
+      "score": 72,
+      "gaps": [
+        "Explain service scope and operational boundaries in greater detail",
+        "Only 3 service FAQs; add buyer/implementation questions"
+      ]
+    },
+    {
+      "url": "/services/ar-management",
+      "type": "service",
+      "intent": "Commercial investigation",
+      "audience": "Practice owners, administrators, and billing leads evaluating this service",
+      "priority": "medium",
+      "score": 72,
+      "gaps": [
+        "Explain service scope and operational boundaries in greater detail",
+        "Only 3 service FAQs; add buyer/implementation questions"
+      ]
+    },
+    {
+      "url": "/services/charge-payment-posting",
+      "type": "service",
+      "intent": "Commercial investigation",
+      "audience": "Practice owners, administrators, and billing leads evaluating this service",
+      "priority": "medium",
+      "score": 72,
+      "gaps": [
+        "Explain service scope and operational boundaries in greater detail",
+        "Only 3 service FAQs; add buyer/implementation questions"
+      ]
+    },
+    {
+      "url": "/services/credentialing-enrollment",
+      "type": "service",
+      "intent": "Commercial investigation",
+      "audience": "Practice owners, administrators, and billing leads evaluating this service",
+      "priority": "medium",
+      "score": 72,
+      "gaps": [
+        "Explain service scope and operational boundaries in greater detail",
+        "Only 3 service FAQs; add buyer/implementation questions"
+      ]
+    },
+    {
+      "url": "/services/denial-management-appeals",
+      "type": "service",
+      "intent": "Commercial investigation",
+      "audience": "Practice owners, administrators, and billing leads evaluating this service",
+      "priority": "medium",
+      "score": 72,
+      "gaps": [
+        "Explain service scope and operational boundaries in greater detail",
+        "Only 3 service FAQs; add buyer/implementation questions"
+      ]
+    },
+    {
+      "url": "/services/eligibility-verification",
+      "type": "service",
+      "intent": "Commercial investigation",
+      "audience": "Practice owners, administrators, and billing leads evaluating this service",
+      "priority": "medium",
+      "score": 72,
+      "gaps": [
+        "Explain service scope and operational boundaries in greater detail",
+        "Only 3 service FAQs; add buyer/implementation questions"
+      ]
+    },
+    {
+      "url": "/services/financial-reporting",
+      "type": "service",
+      "intent": "Commercial investigation",
+      "audience": "Practice owners, administrators, and billing leads evaluating this service",
+      "priority": "medium",
+      "score": 72,
+      "gaps": [
+        "Explain service scope and operational boundaries in greater detail",
+        "Only 3 service FAQs; add buyer/implementation questions"
+      ]
+    },
+    {
+      "url": "/services/medical-billing-rcm",
+      "type": "service",
+      "intent": "Commercial investigation",
+      "audience": "Practice owners, administrators, and billing leads evaluating this service",
+      "priority": "medium",
+      "score": 72,
+      "gaps": [
+        "Explain service scope and operational boundaries in greater detail",
+        "Only 3 service FAQs; add buyer/implementation questions"
+      ]
+    },
+    {
+      "url": "/services/medical-coding",
+      "type": "service",
+      "intent": "Commercial investigation",
+      "audience": "Practice owners, administrators, and billing leads evaluating this service",
+      "priority": "medium",
+      "score": 72,
+      "gaps": [
+        "Explain service scope and operational boundaries in greater detail",
+        "Only 3 service FAQs; add buyer/implementation questions"
+      ]
+    },
+    {
+      "url": "/services/patient-helpdesk",
+      "type": "service",
+      "intent": "Commercial investigation",
+      "audience": "Practice owners, administrators, and billing leads evaluating this service",
+      "priority": "medium",
+      "score": 72,
+      "gaps": [
+        "Explain service scope and operational boundaries in greater detail",
+        "Only 3 service FAQs; add buyer/implementation questions"
+      ]
+    },
+    {
+      "url": "/services/prior-authorization",
+      "type": "service",
+      "intent": "Commercial investigation",
+      "audience": "Practice owners, administrators, and billing leads evaluating this service",
+      "priority": "medium",
+      "score": 72,
+      "gaps": [
+        "Explain service scope and operational boundaries in greater detail",
+        "Only 3 service FAQs; add buyer/implementation questions"
+      ]
+    },
+    {
+      "url": "/sitemap",
+      "type": "static",
+      "intent": "Mixed; confirm from page copy",
+      "audience": "Crawl/navigation support",
+      "priority": "medium",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources"
+      ]
+    },
+    {
+      "url": "/specialties",
+      "type": "static",
+      "intent": "Mixed; confirm from page copy",
+      "audience": "Commercial specialty discovery",
+      "priority": "medium",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources"
+      ]
+    },
+    {
+      "url": "/specialties/behavioral-health",
+      "type": "specialty",
+      "intent": "Commercial investigation",
+      "audience": "Behavioral Health practice owners and administrators",
+      "priority": "medium",
+      "score": 79,
+      "gaps": [
+        "Only 2 visible specialty FAQs; review buyer questions and expand with evidence"
+      ]
+    },
+    {
+      "url": "/specialties/cardiology",
+      "type": "specialty",
+      "intent": "Commercial investigation",
+      "audience": "Cardiology practice owners and administrators",
+      "priority": "medium",
+      "score": 79,
+      "gaps": [
+        "Only 2 visible specialty FAQs; review buyer questions and expand with evidence"
+      ]
+    },
+    {
+      "url": "/specialties/dermatology",
+      "type": "specialty",
+      "intent": "Commercial investigation",
+      "audience": "Dermatology practice owners and administrators",
+      "priority": "medium",
+      "score": 79,
+      "gaps": [
+        "Only 2 visible specialty FAQs; review buyer questions and expand with evidence"
+      ]
+    },
+    {
+      "url": "/specialties/endocrinology",
+      "type": "specialty",
+      "intent": "Commercial investigation",
+      "audience": "Endocrinology practice owners and administrators",
+      "priority": "medium",
+      "score": 79,
+      "gaps": [
+        "Only 2 visible specialty FAQs; review buyer questions and expand with evidence"
+      ]
+    },
+    {
+      "url": "/specialties/gastroenterology",
+      "type": "specialty",
+      "intent": "Commercial investigation",
+      "audience": "Gastroenterology practice owners and administrators",
+      "priority": "medium",
+      "score": 79,
+      "gaps": [
+        "Only 2 visible specialty FAQs; review buyer questions and expand with evidence"
+      ]
+    },
+    {
+      "url": "/specialties/general-surgery",
+      "type": "specialty",
+      "intent": "Commercial investigation",
+      "audience": "General & Vascular Surgery practice owners and administrators",
+      "priority": "medium",
+      "score": 79,
+      "gaps": [
+        "Only 2 visible specialty FAQs; review buyer questions and expand with evidence"
+      ]
+    },
+    {
+      "url": "/specialties/internal-medicine",
+      "type": "specialty",
+      "intent": "Commercial investigation",
+      "audience": "Internal Medicine practice owners and administrators",
+      "priority": "medium",
+      "score": 79,
+      "gaps": [
+        "Only 2 visible specialty FAQs; review buyer questions and expand with evidence"
+      ]
+    },
+    {
+      "url": "/specialties/mental-health",
+      "type": "specialty",
+      "intent": "Commercial investigation",
+      "audience": "Mental Health Counselling practice owners and administrators",
+      "priority": "medium",
+      "score": 79,
+      "gaps": [
+        "Only 2 visible specialty FAQs; review buyer questions and expand with evidence"
+      ]
+    },
+    {
+      "url": "/specialties/neurology",
+      "type": "specialty",
+      "intent": "Commercial investigation",
+      "audience": "Neurology practice owners and administrators",
+      "priority": "medium",
+      "score": 79,
+      "gaps": [
+        "Only 2 visible specialty FAQs; review buyer questions and expand with evidence"
+      ]
+    },
+    {
+      "url": "/specialties/obstetrics-gynecology",
+      "type": "specialty",
+      "intent": "Commercial investigation",
+      "audience": "Obstetrics & Gynecology practice owners and administrators",
+      "priority": "medium",
+      "score": 79,
+      "gaps": [
+        "Only 2 visible specialty FAQs; review buyer questions and expand with evidence"
+      ]
+    },
+    {
+      "url": "/specialties/occupational-therapy",
+      "type": "specialty",
+      "intent": "Commercial investigation",
+      "audience": "Occupational Therapy practice owners and administrators",
+      "priority": "medium",
+      "score": 79,
+      "gaps": [
+        "Only 2 visible specialty FAQs; review buyer questions and expand with evidence"
+      ]
+    },
+    {
+      "url": "/specialties/oncology",
+      "type": "specialty",
+      "intent": "Commercial investigation",
+      "audience": "Oncology & Hematology practice owners and administrators",
+      "priority": "medium",
+      "score": 79,
+      "gaps": [
+        "Only 2 visible specialty FAQs; review buyer questions and expand with evidence"
+      ]
+    },
+    {
+      "url": "/specialties/ophthalmology",
+      "type": "specialty",
+      "intent": "Commercial investigation",
+      "audience": "Ophthalmology & Optometry practice owners and administrators",
+      "priority": "medium",
+      "score": 79,
+      "gaps": [
+        "Only 2 visible specialty FAQs; review buyer questions and expand with evidence"
+      ]
+    },
+    {
+      "url": "/specialties/orthopedics",
+      "type": "specialty",
+      "intent": "Commercial investigation",
+      "audience": "Orthopedics & Sports Medicine practice owners and administrators",
+      "priority": "medium",
+      "score": 79,
+      "gaps": [
+        "Only 2 visible specialty FAQs; review buyer questions and expand with evidence"
+      ]
+    },
+    {
+      "url": "/specialties/otolaryngology-ent",
+      "type": "specialty",
+      "intent": "Commercial investigation",
+      "audience": "Otolaryngology (ENT) practice owners and administrators",
+      "priority": "medium",
+      "score": 79,
+      "gaps": [
+        "Only 2 visible specialty FAQs; review buyer questions and expand with evidence"
+      ]
+    },
+    {
+      "url": "/specialties/pain-management",
+      "type": "specialty",
+      "intent": "Commercial investigation",
+      "audience": "Pain Management practice owners and administrators",
+      "priority": "medium",
+      "score": 79,
+      "gaps": [
+        "Only 2 visible specialty FAQs; review buyer questions and expand with evidence"
+      ]
+    },
+    {
+      "url": "/specialties/pediatrics",
+      "type": "specialty",
+      "intent": "Commercial investigation",
+      "audience": "Pediatrics practice owners and administrators",
+      "priority": "medium",
+      "score": 79,
+      "gaps": [
+        "Only 2 visible specialty FAQs; review buyer questions and expand with evidence"
+      ]
+    },
+    {
+      "url": "/specialties/physical-therapy",
+      "type": "specialty",
+      "intent": "Commercial investigation",
+      "audience": "Physical & Occupational Therapy practice owners and administrators",
+      "priority": "medium",
+      "score": 79,
+      "gaps": [
+        "Only 2 visible specialty FAQs; review buyer questions and expand with evidence"
+      ]
+    },
+    {
+      "url": "/specialties/podiatry",
+      "type": "specialty",
+      "intent": "Commercial investigation",
+      "audience": "Podiatry practice owners and administrators",
+      "priority": "medium",
+      "score": 79,
+      "gaps": [
+        "Only 2 visible specialty FAQs; review buyer questions and expand with evidence"
+      ]
+    },
+    {
+      "url": "/specialties/primary-care",
+      "type": "specialty",
+      "intent": "Commercial investigation",
+      "audience": "Primary Care & Family Medicine practice owners and administrators",
+      "priority": "medium",
+      "score": 79,
+      "gaps": [
+        "Only 2 visible specialty FAQs; review buyer questions and expand with evidence"
+      ]
+    },
+    {
+      "url": "/specialties/pulmonology",
+      "type": "specialty",
+      "intent": "Commercial investigation",
+      "audience": "Pulmonology practice owners and administrators",
+      "priority": "medium",
+      "score": 79,
+      "gaps": [
+        "Only 2 visible specialty FAQs; review buyer questions and expand with evidence"
+      ]
+    },
+    {
+      "url": "/specialties/telehealth",
+      "type": "specialty",
+      "intent": "Commercial investigation",
+      "audience": "Telehealth & Virtual Care practice owners and administrators",
+      "priority": "medium",
+      "score": 79,
+      "gaps": [
+        "Only 2 visible specialty FAQs; review buyer questions and expand with evidence"
+      ]
+    },
+    {
+      "url": "/specialties/urgent-care",
+      "type": "specialty",
+      "intent": "Commercial investigation",
+      "audience": "Urgent Care practice owners and administrators",
+      "priority": "medium",
+      "score": 79,
+      "gaps": [
+        "Only 2 visible specialty FAQs; review buyer questions and expand with evidence"
+      ]
+    },
+    {
+      "url": "/specialties/urology",
+      "type": "specialty",
+      "intent": "Commercial investigation",
+      "audience": "Urology practice owners and administrators",
+      "priority": "medium",
+      "score": 79,
+      "gaps": [
+        "Only 2 visible specialty FAQs; review buyer questions and expand with evidence"
+      ]
+    },
+    {
+      "url": "/switching-to-trupaid",
+      "type": "static",
+      "intent": "Mixed; confirm from page copy",
+      "audience": "Replacement evaluation; transition risk",
+      "priority": "medium",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources"
+      ]
+    },
+    {
+      "url": "/terms-of-service",
+      "type": "static",
+      "intent": "Mixed; confirm from page copy",
+      "audience": "Legal / terms",
+      "priority": "medium",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources"
+      ]
+    },
+    {
+      "url": "/thank-you",
+      "type": "static",
+      "intent": "Mixed; confirm from page copy",
+      "audience": "Transactional form confirmation",
+      "priority": "medium",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources"
+      ]
+    },
+    {
+      "url": "/why-trupaid",
+      "type": "static",
+      "intent": "Mixed; confirm from page copy",
+      "audience": "Vendor evaluation; fit and differentiation",
+      "priority": "medium",
+      "score": 50,
+      "gaps": [
+        "Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources"
+      ]
+    }
+  ]
+}

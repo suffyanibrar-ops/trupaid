@@ -55,7 +55,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           <>
             <Button asChild size="lg">
               <Link href="/request-billing-review">
-                Request a free assessment <ArrowRight className="size-4" />
+                Discuss this service <ArrowRight className="size-4" />
               </Link>
             </Button>
             <Button asChild size="lg" variant="secondary">
@@ -159,7 +159,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           <SectionHeading
             eyebrow="FAQ"
             title="Service questions, answered."
-            description="Still unsure whether this fits your practice? Our team will tell you honestly during the free assessment."
+            description="Still unsure whether this fits your practice? Discuss the work you need, current systems, and practice-side responsibilities before agreeing on scope."
           />
           <div className="rounded-2xl border border-line bg-paper px-6 py-2 shadow-soft">
             <FaqList items={service.faqs} />
@@ -273,7 +273,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
       <CtaBand
         title={`Ready to strengthen your ${service.shortTitle.toLowerCase()}?`}
-        description="Book a free assessment and we will review the last 90 days of claims, denials and A/R — then show you the numbers that matter."
+        description="Describe your practice and the workflow you want to discuss. Start with non-identifying summary information; any data review and deliverables are scoped before access is arranged."
       />
     </>
   );

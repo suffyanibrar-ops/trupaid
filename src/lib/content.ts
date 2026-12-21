@@ -879,108 +879,22 @@ export const services: Service[] = [
 export { specialtyGroups } from "@/lib/specialties";
 export type { Specialty, SpecialtyFaq } from "@/lib/specialties";
 
-/**
- * Engagement models.
- *
- * No rates are published: pricing depends on specialty, volume, coding scope and
- * credentialing needs, and is confirmed in a written proposal. Any "from" figure
- * previously shown here has been removed (see docs/BUSINESS-FACTS.md).
- */
-export const pricingPlans = [
-  {
-    name: "Billing Essentials",
-    price: "Percentage of collections",
-    unit: "quoted after review",
-    description:
-      "For established practices that need reliable claim submission, payment posting and A/R follow-up.",
-    features: [
-      "Eligibility verification support",
-      "Charge entry & claim scrubbing",
-      "Electronic claim submission",
-      "ERA/EOB payment posting",
-      "A/R follow-up",
-      "Standard monthly reporting",
-      "Email & phone support",
-    ],
-    cta: "Request a Billing Review",
-    featured: false,
-    badge: "Solo & small practices",
-  },
-  {
-    name: "Full RCM Partner",
-    price: "Percentage of collections",
-    unit: "quoted after review",
-    description:
-      "Our most complete model: a revenue cycle team with coding and denial management included.",
-    features: [
-      "Everything in Billing Essentials",
-      "Certified medical coding",
-      "Denial management & appeals",
-      "Prior authorisation support",
-      "Credentialing support",
-      "Patient statement & helpdesk support",
-      "Monthly performance review",
-    ],
-    cta: "Request a Billing Review",
-    featured: true,
-    badge: "Most chosen",
-  },
-  {
-    name: "Enterprise & Multi-Site",
-    price: "Custom scope",
-    unit: "for groups and MSOs",
-    description:
-      "For multi-location groups and specialty networks needing dedicated capacity and custom reporting.",
-    features: [
-      "Everything in Full RCM Partner",
-      "Dedicated billing & coding team",
-      "Multi-location / multi-TIN setup",
-      "Full credentialing lifecycle",
-      "Custom reporting",
-      "Payer contract analysis",
-      "Quarterly executive reviews",
-      "Custom SLAs",
-    ],
-    cta: "Request a Consultation",
-    featured: false,
-    badge: "Groups & MSOs",
-  },
-];
-
-export const pricingAddOns = [
-  { name: "Credentialing — new provider", price: "Quoted per payer", note: "Medicare, Medicaid & commercial" },
-  { name: "CAQH setup or attestation", price: "Quoted per provider", note: "Includes documentation review" },
-  { name: "Coding audit", price: "Quoted by sample size", note: "Includes provider education" },
-  { name: "Old A/R recovery", price: "Project or performance-based", note: "Scoped after segmentation" },
-  { name: "Patient helpdesk only", price: "Monthly, quoted by volume", note: "billing support team" },
-  { name: "Financial reporting only", price: "Monthly, quoted by scope", note: "Custom dashboards & reviews" },
+/** Pricing-page decision factors; not a published package or promise of inclusion. */
+export const pricingFactors = [
+  { title: "Work included", detail: "Which listed revenue-cycle functions are in scope, and which remain with the practice or another vendor?" },
+  { title: "Practice profile", detail: "Specialty mix, provider and location count, claim volume, payer mix, and existing staffing shape the work." },
+  { title: "Starting inventory", detail: "New claims, unresolved denials, aged A/R, enrollment tasks, and transition work may require different scope." },
+  { title: "Systems and handoffs", detail: "The current EHR/PM, clearinghouse, remittance workflow, access model, and practice-side responsibilities need review." },
+  { title: "Reporting and review", detail: "Agree which measures, source reports, cadence, owners, and escalation paths are practical for the engagement." },
 ];
 
 export const pricingFaqs = [
-  {
-    q: "Is there a setup fee?",
-    a: "No setup fee for standard billing engagements. We absorb onboarding, payer mapping and system configuration so you can start without capital outlay.",
-  },
-  {
-    q: "Do you require a long-term contract?",
-    a: "No. Our standard agreement is month-to-month with a 30-day notice period. We would rather keep your business through performance than paperwork.",
-  },
-  {
-    q: "What determines our percentage rate?",
-    a: "Collections volume, claim complexity, coding requirements, credentialing needs and specialty mix. Your quote is confirmed after the free revenue assessment.",
-  },
-  {
-    q: "Who pays for the EHR and clearinghouse?",
-    a: "You keep your existing EHR/PM and clearinghouse contracts. We work inside your systems. If you do not have a clearinghouse, we can recommend cost-effective options.",
-  },
-  {
-    q: "What if we only need one service?",
-    a: "That is fine. Coding, credentialing, A/R cleanup and patient helpdesk are available as standalone services or bundled with full RCM.",
-  },
-  {
-    q: "How quickly can we start?",
-    a: "Once we receive your documents and EHR access, onboarding usually completes in 48–72 hours. Old A/R projects can begin in parallel.",
-  },
+  { q: "Does the website publish a rate or a standard package?", a: "No. TruPaid does not publish a confirmed rate card or universally applicable package here. The scope and commercial terms need to be discussed and documented for the practice." },
+  { q: "What information helps scope a conversation?", a: "A high-level description of your specialty, provider and location count, payer mix, systems, current staffing, and the workflows you want help with is enough for an initial discussion. Do not send patient names, dates of birth, claim screenshots, or other PHI through this marketing form." },
+  { q: "Can I ask about one service rather than full RCM?", a: "Yes. Ask about a listed service such as credentialing, coding, A/R follow-up, eligibility, prior authorization, or reporting. Whether a standalone engagement is available and what it includes must be confirmed in writing." },
+  { q: "Are setup fees, contract length, and notice periods fixed?", a: "Those terms are not confirmed on this page. Ask TruPaid to document any setup charges, minimum term, renewal, termination notice, pass-through costs, and exclusions in a written proposal and agreement." },
+  { q: "What determines the fee?", a: "Scope, claim and encounter volume, specialty and payer mix, coding or enrollment complexity, historical A/R, systems, and practice-side responsibilities are reasonable items to review. The actual pricing model and fee must be confirmed by TruPaid." },
+  { q: "Should I share patient data to get a quote?", a: "No patient-level information is needed through the public marketing form. Share only non-identifying operational context initially. If an assessment later requires PHI, discuss secure transfer, access controls, and the BAA before any PHI is provided." },
 ];
 
 /**
