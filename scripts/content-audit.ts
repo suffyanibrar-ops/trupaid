@@ -149,6 +149,7 @@ for (const specialty of specialtyGroups) {
     { heading: "Introduction", text: `${specialty.tagline} ${specialty.description}`, source: "editorial" },
     { heading: "Challenges", text: specialty.challenges.join(" "), source: "editorial" },
     { heading: "Approach", text: specialty.approach.join(" "), source: "editorial" },
+    ...(specialty.billingWorkflow ? [{ heading: "Billing workflow", text: specialty.billingWorkflow, source: "editorial" as const }] : []),
     { heading: "FAQs", text: specialty.faqs.map((f) => `${f.q} ${f.a}`).join(" "), source: "editorial" },
   ];
   addDoc({

@@ -1,6 +1,6 @@
 # Content uniqueness report
 
-Generated 2026-12-21T16:21:34.180Z
+Generated 2026-12-21T17:52:42.530Z
 Corpus compared: **47 documents** with at least 60 words.
 
 ## Verdicts
@@ -17,7 +17,7 @@ Corpus compared: **47 documents** with at least 60 words.
 | Duplicate titles | 0 | Build failure |
 | Duplicate descriptions | 0 | Review warning |
 | Duplicate H1s | 0 | Review warning |
-| Thin pages | 26 | Report only |
+| Thin pages | 0 | Report only |
 | Broken internal links | 0 | Build failure |
 | Canonical issues | 0 | Build failure |
 
@@ -34,30 +34,30 @@ Similarity is measured **after stripping the specialty name**, so a page that on
 
 | Specialty page | Distinctive token ratio | Closest other specialty | Similarity after name strip | Verdict |
 | --- | --- | --- | --- | --- |
-| `/specialties/physical-therapy` | 3% | `/specialties/occupational-therapy` | 14.8% | distinct |
-| `/specialties/occupational-therapy` | 4% | `/specialties/physical-therapy` | 14.8% | distinct |
-| `/specialties/endocrinology` | 16% | `/specialties/internal-medicine` | 8.8% | distinct |
-| `/specialties/internal-medicine` | 13% | `/specialties/endocrinology` | 8.8% | distinct |
-| `/specialties/behavioral-health` | 13% | `/specialties/mental-health` | 4.9% | distinct |
-| `/specialties/mental-health` | 13% | `/specialties/behavioral-health` | 4.9% | distinct |
-| `/specialties/ophthalmology` | 19% | `/specialties/podiatry` | 2.7% | distinct |
-| `/specialties/podiatry` | 15% | `/specialties/ophthalmology` | 2.7% | distinct |
-| `/specialties/pulmonology` | 22% | `/specialties/podiatry` | 1.9% | distinct |
-| `/specialties/primary-care` | 20% | `/specialties/internal-medicine` | 1.7% | distinct |
-| `/specialties/cardiology` | 19% | `/specialties/telehealth` | 1.7% | distinct |
-| `/specialties/pediatrics` | 19% | `/specialties/ophthalmology` | 1.7% | distinct |
-| `/specialties/neurology` | 22% | `/specialties/pulmonology` | 1.7% | distinct |
-| `/specialties/telehealth` | 26% | `/specialties/mental-health` | 1.7% | distinct |
-| `/specialties/urology` | 10% | `/specialties/oncology` | 1.6% | distinct |
-| `/specialties/oncology` | 26% | `/specialties/telehealth` | 1.6% | distinct |
-| `/specialties/orthopedics` | 17% | `/specialties/physical-therapy` | 1.5% | distinct |
-| `/specialties/dermatology` | 13% | `/specialties/physical-therapy` | 1.5% | distinct |
-| `/specialties/pain-management` | 11% | `/specialties/physical-therapy` | 1.5% | distinct |
-| `/specialties/gastroenterology` | 17% | `/specialties/physical-therapy` | 1.4% | distinct |
-| `/specialties/otolaryngology-ent` | 22% | `/specialties/physical-therapy` | 1.4% | distinct |
-| `/specialties/general-surgery` | 18% | `/specialties/physical-therapy` | 1.4% | distinct |
-| `/specialties/urgent-care` | 20% | `/specialties/physical-therapy` | 1.3% | distinct |
-| `/specialties/obstetrics-gynecology` | 28% | `/specialties/physical-therapy` | 1.3% | distinct |
+| `/specialties/physical-therapy` | 2% | `/specialties/occupational-therapy` | 9.7% | distinct |
+| `/specialties/occupational-therapy` | 3% | `/specialties/physical-therapy` | 9.7% | distinct |
+| `/specialties/endocrinology` | 13% | `/specialties/internal-medicine` | 6.1% | distinct |
+| `/specialties/internal-medicine` | 11% | `/specialties/endocrinology` | 6.1% | distinct |
+| `/specialties/behavioral-health` | 8% | `/specialties/mental-health` | 3.5% | distinct |
+| `/specialties/mental-health` | 10% | `/specialties/behavioral-health` | 3.5% | distinct |
+| `/specialties/ophthalmology` | 14% | `/specialties/podiatry` | 1.9% | distinct |
+| `/specialties/podiatry` | 13% | `/specialties/ophthalmology` | 1.9% | distinct |
+| `/specialties/primary-care` | 17% | `/specialties/pediatrics` | 1.5% | distinct |
+| `/specialties/pediatrics` | 15% | `/specialties/primary-care` | 1.5% | distinct |
+| `/specialties/pain-management` | 5% | `/specialties/oncology` | 1.4% | distinct |
+| `/specialties/gastroenterology` | 12% | `/specialties/mental-health` | 1.4% | distinct |
+| `/specialties/neurology` | 17% | `/specialties/pulmonology` | 1.4% | distinct |
+| `/specialties/oncology` | 20% | `/specialties/pain-management` | 1.4% | distinct |
+| `/specialties/pulmonology` | 16% | `/specialties/neurology` | 1.4% | distinct |
+| `/specialties/cardiology` | 13% | `/specialties/oncology` | 1.3% | distinct |
+| `/specialties/general-surgery` | 12% | `/specialties/primary-care` | 1.3% | distinct |
+| `/specialties/dermatology` | 11% | `/specialties/internal-medicine` | 1.2% | distinct |
+| `/specialties/telehealth` | 18% | `/specialties/mental-health` | 1.2% | distinct |
+| `/specialties/urgent-care` | 16% | `/specialties/pediatrics` | 1.1% | distinct |
+| `/specialties/otolaryngology-ent` | 17% | `/specialties/behavioral-health` | 1.1% | distinct |
+| `/specialties/urology` | 7% | `/specialties/oncology` | 1.1% | distinct |
+| `/specialties/orthopedics` | 14% | `/specialties/physical-therapy` | 1.0% | distinct |
+| `/specialties/obstetrics-gynecology` | 22% | `/specialties/physical-therapy` | 0.9% | distinct |
 
 ## Keyword ownership
 
@@ -65,32 +65,7 @@ No two indexable pages claim the same primary keyword.
 
 ## Thin content review
 
-- `/specialties/behavioral-health` (specialty) — 165 words, guideline minimum 170
-- `/specialties/cardiology` (specialty) — 168 words, guideline minimum 170
-- `/specialties/orthopedics` (specialty) — 156 words, guideline minimum 170
-- `/specialties/pediatrics` (specialty) — 152 words, guideline minimum 170
-- `/specialties/dermatology` (specialty) — 143 words, guideline minimum 170
-- `/specialties/pain-management` (specialty) — 148 words, guideline minimum 170
-- `/specialties/physical-therapy` (specialty) — 148 words, guideline minimum 170
-- `/specialties/gastroenterology` (specialty) — 156 words, guideline minimum 170
-- `/specialties/neurology` (specialty) — 165 words, guideline minimum 170
-- `/specialties/otolaryngology-ent` (specialty) — 166 words, guideline minimum 170
-- `/specialties/urology` (specialty) — 167 words, guideline minimum 170
-- `/specialties/endocrinology` (specialty) — 160 words, guideline minimum 170
-- `/specialties/pulmonology` (specialty) — 148 words, guideline minimum 170
-- `/specialties/general-surgery` (specialty) — 160 words, guideline minimum 170
-- `/specialties/telehealth` (specialty) — 164 words, guideline minimum 170
-- `/specialties/mental-health` (specialty) — 168 words, guideline minimum 170
-- `/guides#how-the-revenue-cycle-works` (guide) — 206 words, guideline minimum 220
-- `/guides#why-claims-are-denied` (guide) — 186 words, guideline minimum 220
-- `/guides#days-in-a-r-explained` (guide) — 158 words, guideline minimum 220
-- `/guides#credentialing-basics` (guide) — 167 words, guideline minimum 220
-- `/guides#evaluating-a-billing-partner` (guide) — 189 words, guideline minimum 220
-- `/guides#eligibility-and-prior-authorization` (guide) — 146 words, guideline minimum 220
-- `/blog/credentialing-timeline-guide` (article) — 314 words, guideline minimum 320
-- `/blog/patient-billing-experience` (article) — 228 words, guideline minimum 320
-- `/blog/ehr-transition-billing-checklist` (article) — 262 words, guideline minimum 320
-- `/blog/modifier-25-common-errors` (article) — 215 words, guideline minimum 320
+No page fell below its type-specific word guideline. Word count is only ever a prompt for review, never a quality verdict.
 
 ## Method and limits
 

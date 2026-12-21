@@ -1,3 +1,4 @@
+import { isSameOriginRequest, readJsonObject } from "@/lib/request-validation";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { NextResponse } from "next/server";
 import { db } from "@/db";
@@ -45,21 +46,38 @@ type Payload = {
   featured?: boolean;
 };
 
+function validArticleFields(body: Record<string, unknown>) {
+  const limits: Record<string, number> = { title: 240, slug: 180, excerpt: 2000, category: 80, author: 120, authorRole: 120, image: 500, readTime: 40, content: 200_000 };
+  for (const [field, max] of Object.entries(limits)) {
+    const value = body[field];
+    if (value !== undefined && (typeof value !== "string" || value.length > max)) return false;
+  }
+  if (body.featured !== undefined && typeof body.featured !== "boolean") return false;
+  if (body.status !== undefined && (typeof body.status !== "string" || !["draft", "published", "archived"].includes(body.status))) return false;
+  if (body.id !== undefined && (!Number.isSafeInteger(body.id) || Number(body.id) <= 0)) return false;
+  return true;
+}
+
 export async function POST(request: Request) {
+  if (!isSameOriginRequest(request)) return NextResponse.json({ ok: false, error: "Cross-origin request rejected." }, { status: 403 });
   if (!(await authorized())) {
     return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
   }
   try {
     await ensureSchema();
-    const body = (await request.json()) as Payload;
+    const body = await readJsonObject(request, 256_000) as Payload | null;
+    if (!body) return NextResponse.json({ ok: false, error: "Invalid or oversized JSON request." }, { status: 400 });
+    if (!validArticleFields(body)) return NextResponse.json({ ok: false, error: "Invalid article fields." }, { status: 422 });
     const title = body.title?.trim();
     const content = body.content?.trim();
-    if (!title || !content) {
-      return NextResponse.json({ ok: false, error: "Title and content are required." }, { status: 422 });
+    if (!title || !content || title.length > 240 || content.length > 200_000 ||
+      (body.excerpt !== undefined && (typeof body.excerpt !== "string" || body.excerpt.length > 2_000)) ||
+      (body.image !== undefined && (typeof body.image !== "string" || body.image.length > 500))) {
+      return NextResponse.json({ ok: false, error: "Please check required fields and field lengths." }, { status: 422 });
     }
 
     const baseSlug = slugify(body.slug || title) || `article-${Date.now()}`;
-    const slug = `${baseSlug}-${Date.now().toString().slice(-4)}`.replace(/-(\d{4})$/, "-$1");
+    const slug = `${baseSlug}-${crypto.randomUUID().slice(0, 8)}`;
 
     const blocks = markdownToBlocks(content);
     const excerpt =
@@ -95,16 +113,25 @@ export async function POST(request: Request) {
 }
 
 export async function PATCH(request: Request) {
+  if (!isSameOriginRequest(request)) return NextResponse.json({ ok: false, error: "Cross-origin request rejected." }, { status: 403 });
   if (!(await authorized())) {
     return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
   }
   try {
     await ensureSchema();
-    const body = (await request.json()) as Payload & { id: number };
-    if (!body.id) {
+    const body = await readJsonObject(request, 256_000) as (Payload & { id: number }) | null;
+    if (!body) return NextResponse.json({ ok: false, error: "Invalid or oversized JSON request." }, { status: 400 });
+    if (!validArticleFields(body)) return NextResponse.json({ ok: false, error: "Invalid article fields." }, { status: 422 });
+    if (!Number.isSafeInteger(body.id) || body.id <= 0) {
       return NextResponse.json({ ok: false, error: "Article id required." }, { status: 422 });
     }
 
+    if ((body.title !== undefined && (typeof body.title !== "string" || body.title.trim().length > 240)) ||
+      (body.content !== undefined && (typeof body.content !== "string" || body.content.length > 200_000)) ||
+      (body.excerpt !== undefined && (typeof body.excerpt !== "string" || body.excerpt.length > 2_000)) ||
+      (body.image !== undefined && (typeof body.image !== "string" || body.image.length > 500))) {
+      return NextResponse.json({ ok: false, error: "Please check field types and lengths." }, { status: 422 });
+    }
     const updates: Record<string, unknown> = { updatedAt: new Date() };
     if (typeof body.title === "string" && body.title.trim()) updates.title = body.title.trim();
     if (typeof body.excerpt === "string") updates.excerpt = body.excerpt.trim();
@@ -137,6 +164,7 @@ export async function PATCH(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  if (!isSameOriginRequest(request)) return NextResponse.json({ ok: false, error: "Cross-origin request rejected." }, { status: 403 });
   if (!(await authorized())) {
     return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
   }

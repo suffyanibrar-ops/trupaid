@@ -45,6 +45,24 @@ async function safeRun(label: string, statement: ReturnType<typeof sql>) {
 
 async function bootstrapTables() {
   await safeRun(
+    "admin_session_revocations",
+    sql`CREATE TABLE IF NOT EXISTS admin_session_revocations (
+      token_hash varchar(64) PRIMARY KEY,
+      expires_at timestamptz NOT NULL
+    )`,
+  );
+  await safeRun("admin_session_revocations expiry idx", sql`CREATE INDEX IF NOT EXISTS admin_session_revocations_expiry_idx ON admin_session_revocations (expires_at)`);
+  await safeRun(
+    "api_rate_limits",
+    sql`CREATE TABLE IF NOT EXISTS api_rate_limits (
+      bucket_key varchar(64) PRIMARY KEY,
+      hits integer NOT NULL,
+      window_started timestamptz NOT NULL,
+      updated_at timestamptz NOT NULL DEFAULT now()
+    )`,
+  );
+  await safeRun("api_rate_limits updated idx", sql`CREATE INDEX IF NOT EXISTS api_rate_limits_updated_idx ON api_rate_limits (updated_at)`);
+  await safeRun(
     "leads",
     sql`
       CREATE TABLE IF NOT EXISTS leads (
@@ -218,8 +236,8 @@ async function seedArticles() {
 }
 
 
-async function bootstrap() {
-  if (!hasDatabase) return;
+async function bootstrap(): Promise<boolean> {
+  if (!hasDatabase) return true;
 
   // Fast-fail probe: if the database is unreachable or misconfigured, skip the
   // remaining DDL instead of waiting on every statement. Pages then render from
@@ -231,16 +249,20 @@ async function bootstrap() {
       "[db:ensure] database unreachable — serving bundled fallback content",
       error instanceof Error ? error.message : error,
     );
-    return;
+    return false;
   }
 
   await bootstrapTables();
   await seedArticles();
+  return true;
 }
 
 export function ensureSchema() {
   if (!bootstrapPromise) {
-    bootstrapPromise = bootstrap().catch((error) => {
+    bootstrapPromise = bootstrap().then((ready) => {
+      // A failed connectivity probe is retryable; do not cache a degraded boot forever.
+      if (!ready) bootstrapPromise = null;
+    }).catch((error) => {
       // Reset so a later request can retry once the environment is healthy.
       bootstrapPromise = null;
       console.warn("[db:ensure] bootstrap failed", error instanceof Error ? error.message : error);

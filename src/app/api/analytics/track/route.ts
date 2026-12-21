@@ -1,3 +1,4 @@
+import { readJsonObject, safePublicPath } from "@/lib/request-validation";
 import { rateLimit } from "@/lib/rate-limit";
 import { NextResponse } from "next/server";
 import { db } from "@/db";
@@ -12,15 +13,17 @@ function deviceFromUserAgent(userAgent: string | null) {
 }
 
 export async function POST(request: Request) {
-  const limited = rateLimit(request, "pageviews", 120, 60_000);
+  const limited = await rateLimit(request, "pageviews", 120, 60_000);
   if (limited) return limited;
   try {
     await ensureSchema();
-    const body = (await request.json().catch(() => ({}))) as { path?: string; referrer?: string };
-    const path = typeof body.path === "string" && body.path.startsWith("/") ? body.path.slice(0, 300) : "/";
+    const body = await readJsonObject(request, 4096);
+    if (!body) return NextResponse.json({ ok: false, error: "Invalid or oversized JSON request." }, { status: 400 });
+    const path = safePublicPath(body.path);
+    if (!path) return NextResponse.json({ ok: false, error: "Invalid page path." }, { status: 422 });
 
     let referrer: string | null = null;
-    const rawReferrer = body.referrer ?? request.headers.get("referer") ?? "";
+    const rawReferrer = request.headers.get("referer") ?? "";
     if (rawReferrer) {
       try {
         const host = new URL(rawReferrer).hostname.replace(/^www\./, "");

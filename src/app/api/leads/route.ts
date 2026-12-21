@@ -1,3 +1,4 @@
+import { isSameOriginRequest, readJsonObject, safePublicPath } from "@/lib/request-validation";
 import { rateLimit } from "@/lib/rate-limit";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { desc, eq } from "drizzle-orm";
@@ -7,26 +8,34 @@ import { ensureSchema } from "@/db/ensure";
 import { events, leads } from "@/db/schema";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const allowedSources = new Set(["website", "contact", "patient-helpdesk", "request-billing-review", "request-consultation", "exit-intent-first", "roi-calculator"]);
+const allowedIntents = new Set(["general", "billing-review", "consultation", "callback"]);
+
+function marketingTag(value: unknown, max: number) {
+  const tag = clean(value, max);
+  return tag && /^[a-zA-Z0-9._ -]+$/.test(tag) ? tag : null;
+}
 
 function clean(value: unknown, max = 500) {
   if (typeof value !== "string") return null;
   const trimmed = value.trim();
-  if (!trimmed) return null;
-  return trimmed.slice(0, max);
+  if (!trimmed || trimmed.length > max) return null;
+  return trimmed;
 }
 
 function toNumeric(value: unknown) {
   const number = typeof value === "number" ? value : Number(value);
-  if (!Number.isFinite(number) || number <= 0) return null;
+  if (!Number.isFinite(number) || number <= 0 || number > 9_999_999_999.99) return null;
   return number.toFixed(2);
 }
 
 export async function POST(request: Request) {
-  const limited = rateLimit(request, "leads", 5, 60_000);
+  const limited = await rateLimit(request, "leads", 5, 60_000);
   if (limited) return limited;
   try {
     await ensureSchema();
-    const body = (await request.json()) as Record<string, unknown>;
+    const body = await readJsonObject(request, 16_384);
+    if (!body) return NextResponse.json({ ok: false, error: "Invalid or oversized JSON request." }, { status: 400 });
 
     // honeypot
     if (clean(body.website)) {
@@ -44,6 +53,10 @@ export async function POST(request: Request) {
     }
 
     const phone = clean(body.phone, 40);
+    const rawSource = clean(body.source, 60) ?? "website";
+    const source = allowedSources.has(rawSource) ? rawSource : "website";
+    const rawIntent = clean(body.intent, 40) ?? "general";
+    const intent = allowedIntents.has(rawIntent) ? rawIntent : "general";
 
     const [created] = await db
       .insert(leads)
@@ -57,24 +70,25 @@ export async function POST(request: Request) {
         monthlyClaims: clean(body.monthlyClaims, 60),
         providers: clean(body.providers, 40),
         currentSetup: clean(body.currentSetup, 80),
-        intent: clean(body.intent, 40) ?? "general",
-        landingPage: clean(body.landingPage, 200),
-        utmSource: clean(body.utmSource, 80),
-        utmMedium: clean(body.utmMedium, 80),
-        utmCampaign: clean(body.utmCampaign, 120),
+        intent,
+        landingPage: safePublicPath(body.landingPage, 200),
+        utmSource: marketingTag(body.utmSource, 80),
+        utmMedium: marketingTag(body.utmMedium, 80),
+        utmCampaign: marketingTag(body.utmCampaign, 120),
         monthlyCollections: toNumeric(body.monthlyCollections),
         estimatedRecovery: toNumeric(body.estimatedRecovery),
-        message: clean(body.source, 60) === "patient-helpdesk" ? null : clean(body.message, 4000),
-        source: clean(body.source, 60) ?? "website",
+        message: source === "patient-helpdesk" ? null : clean(body.message, 4000),
+        source,
       })
       .returning({ id: leads.id });
+    if (!created?.id) throw new Error("Lead insert returned no persisted row.");
 
     // Conversion event — recorded only after the lead is safely stored.
     try {
       await db.insert(events).values({
         name: "lead_submitted",
-        label: clean(body.source, 60) ?? "website",
-        path: clean(body.landingPage, 200) ?? clean(body.source, 60),
+        label: source,
+        path: safePublicPath(body.landingPage, 200) ?? "/",
       });
     } catch (eventError) {
       console.warn("[leads] conversion event not recorded", eventError);
@@ -108,16 +122,18 @@ export async function GET() {
 }
 
 export async function PATCH(request: Request) {
+  if (!isSameOriginRequest(request)) return NextResponse.json({ ok: false, error: "Cross-origin request rejected." }, { status: 403 });
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
   }
   try {
-    const body = (await request.json()) as { id?: number; status?: string };
+    const body = await readJsonObject(request, 2048);
+    if (!body) return NextResponse.json({ ok: false, error: "Invalid or oversized JSON request." }, { status: 400 });
     const statuses = ["new", "contacted", "qualified", "won", "closed"];
-    if (!body.id || !body.status || !statuses.includes(body.status)) {
+    if (!Number.isSafeInteger(body.id) || Number(body.id) <= 0 || typeof body.status !== "string" || !statuses.includes(body.status)) {
       return NextResponse.json({ ok: false, error: "Invalid payload" }, { status: 422 });
     }
-    await db.update(leads).set({ status: body.status }).where(eq(leads.id, body.id));
+    await db.update(leads).set({ status: body.status }).where(eq(leads.id, Number(body.id)));
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("[leads] update failed", error);

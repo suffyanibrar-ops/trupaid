@@ -17,6 +17,7 @@ import { join, resolve } from "node:path";
 import { createHash } from "node:crypto";
 
 import { buildIdf, combinedSimilarity, normalize, shingles, jaccard } from "./lib/similarity";
+import { canUpdateSeoBaseline, compareSeoBaseline, isCompleteSeoCrawl, type SeoBaselineRow } from "./lib/seo-regression";
 import { seoRegistry, type SeoPage } from "./lib/seo-registry";
 import { services, specialtyGroups } from "../src/lib/content";
 import { faqInventory } from "../src/lib/faq";
@@ -67,7 +68,11 @@ type LivePage = {
 };
 
 const livePages: LivePage[] = [];
+let crawlComplete = false;
+let crawlError = "";
 const redirectChecks: { source: string; status: number; location: string; destinationStatus: number; chain: boolean }[] = [];
+const sitemapIssues: string[] = [];
+const robotsIssues: string[] = [];
 
 const pick = (html: string, regex: RegExp) => (html.match(regex)?.[1] ?? "").trim();
 
@@ -147,11 +152,35 @@ async function fetchPage(base: string, path: string): Promise<LivePage> {
 }
 
 async function crawl(base: string) {
-  const sitemap = await fetch(`${base}/sitemap.xml`).then((r) => r.text()).catch(() => "");
-  const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) =>
-    m[1].replace(SITE, "") || "/",
-  );
+  const sitemapResponse = await fetch(`${base}/sitemap.xml`);
+  if (!sitemapResponse.ok) throw new Error(`/sitemap.xml returned HTTP ${sitemapResponse.status}`);
+  const sitemap = await sitemapResponse.text();
+  if (!sitemap.includes("<urlset") && !sitemap.includes("<sitemapindex")) throw new Error("/sitemap.xml did not return a valid sitemap document");
+  const robotsResponse = await fetch(`${base}/robots.txt`);
+  if (!robotsResponse.ok) robotsIssues.push(`/robots.txt returned HTTP ${robotsResponse.status}`);
+  const robotsText = await robotsResponse.text();
+  if (!robotsText.includes("/admin") || !robotsText.includes("/api/")) robotsIssues.push("robots.txt must disallow /admin and /api/");
+  if (!robotsText.includes(`${SITE}/sitemap.xml`)) robotsIssues.push("robots.txt is missing the canonical sitemap URL");
+  if (/Disallow:\s*\/$/m.test(robotsText)) robotsIssues.push("robots.txt blocks the entire site");
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+  if (!locs.length) throw new Error("Sitemap contains no <loc> entries");
+  const sitemapUrls = locs.map((loc) => {
+    try {
+      const url = new URL(loc);
+      if (url.origin !== SITE) sitemapIssues.push(`non-canonical host in sitemap: ${loc}`);
+      if (url.search || url.hash) sitemapIssues.push(`query or fragment in sitemap URL: ${loc}`);
+      return `${url.pathname}${url.search}${url.hash}` || "/";
+    } catch {
+      sitemapIssues.push(`invalid sitemap URL: ${loc}`);
+      return loc;
+    }
+  });
+  if (new Set(sitemapUrls).size !== sitemapUrls.length) sitemapIssues.push("duplicate URL entries");
   const registryPaths = seoRegistry.map((page) => page.url.split("#")[0]);
+  const requiredIndexablePaths = seoRegistry.filter((page) => page.indexable).map((page) => page.url.split("#")[0]);
+  const sitemapPathSet = new Set(sitemapUrls);
+  for (const path of requiredIndexablePaths) if (!sitemapPathSet.has(path)) sitemapIssues.push(`missing indexable URL ${path}`);
+  for (const path of sitemapUrls) if (path === "/admin" || path.startsWith("/api/") || path === "/thank-you") sitemapIssues.push(`non-indexable/private URL listed: ${path}`);
   const targets = [...new Set([...sitemapUrls, "/thank-you", "/admin", ...registryPaths])];
 
   for (const path of targets) {
@@ -164,6 +193,13 @@ async function crawl(base: string) {
     source: m[1],
     destination: m[2],
   }));
+  const aliasBlock = config.match(/const specialtyAliases:\s*Record<string,\s*string>\s*=\s*\{([\s\S]*?)\n\};/);
+  if (!aliasBlock) throw new Error("Could not parse specialty redirect aliases from next.config.ts");
+  const specialtyRules = [...aliasBlock[1].matchAll(/[\"']([^\"']+)[\"']:\s*[\"']([^\"']+)[\"']/g)].map((match) => ({
+    source: `/specialties/${match[1]}`,
+    destination: `/specialties/${match[2]}`,
+  }));
+  rules.push(...specialtyRules);
   for (const rule of rules) {
     if (rule.source.includes(":path*")) continue;
     const response = await fetch(`${base}${rule.source}`, {
@@ -182,6 +218,17 @@ async function crawl(base: string) {
       chain: Boolean(destinationResponse && destinationResponse.status >= 300 && destinationResponse.status < 400),
     });
   }
+  const pageCrawlOk = livePages.length === targets.length && livePages.every((page) => page.status === 200);
+  const redirectsOk = redirectChecks.length === rules.filter((rule) => !rule.source.includes(":path*")).length &&
+    redirectChecks.every((check) => [301, 308].includes(check.status) && check.destinationStatus === 200 && !check.chain);
+  crawlComplete = isCompleteSeoCrawl({
+    expectedPages: targets.length,
+    pages: livePages,
+    expectedRedirects: rules.filter((rule) => !rule.source.includes(":path*")).length,
+    redirects: redirectChecks,
+  });
+  if (!pageCrawlOk) throw new Error(`Incomplete crawl: ${livePages.filter((p) => p.status === 200).length}/${targets.length} requested pages returned HTTP 200`);
+  if (!redirectsOk) throw new Error(`Incomplete crawl: ${redirectChecks.filter((c) => [301, 308].includes(c.status) && c.destinationStatus === 200 && !c.chain).length}/${rules.filter((r) => !r.source.includes(":path*")).length} redirects passed`);
 }
 
 /* ------------------------------------------------------------------ */
@@ -336,7 +383,15 @@ ${(["awareness", "problem", "solution", "vendor", "implementation", "operations"
 /* Live crawl (awaited)                                                */
 /* ------------------------------------------------------------------ */
 
-if (LIVE) await crawl(LIVE);
+if (LIVE) {
+  try {
+    await crawl(LIVE);
+  } catch (error) {
+    crawlError = error instanceof Error ? error.message : "Unknown live-crawl failure";
+    crawlComplete = false;
+    console.error(`[seo] live crawl failed: ${crawlError}`);
+  }
+}
 
 /* ------------------------------------------------------------------ */
 /* Live findings                                                       */
@@ -358,7 +413,6 @@ const noindexIssues: string[] = [];
 const jsonLdIssues: string[] = [];
 const altIssues: string[] = [];
 const orphanPages: string[] = [];
-const sitemapIssues: string[] = [];
 
 if (livePages.length) {
   for (const page of livePages) {
@@ -452,6 +506,7 @@ if (livePages.length) {
   if (orphanPages.length) warn(`live: ${orphanPages.length} page(s) with no inbound internal links`);
   if (altIssues.length) warn(`live: ${altIssues.length} image(s) without alt attributes`);
   if (sitemapIssues.length) critical(`sitemap: ${sitemapIssues.join("; ")}`);
+  if (robotsIssues.length) critical(`robots.txt: ${robotsIssues.join("; ")}`);
 }
 
 /* ------------------------------------------------------------------ */
@@ -575,7 +630,7 @@ const corpusDocs = [
     url: `/specialties/${specialty.slug}`,
     text: normalize(
       [specialty.name, specialty.tagline, specialty.description, specialty.challenges.join(" "),
-       specialty.approach.join(" "), specialty.faqs.map((f) => `${f.q} ${f.a}`).join(" ")].join(" "),
+       specialty.approach.join(" "), specialty.billingWorkflow ?? "", specialty.faqs.map((f) => `${f.q} ${f.a}`).join(" ")].join(" "),
     ),
   })),
 ];
@@ -598,7 +653,7 @@ const specialtyStripped = specialtyGroups.map((specialty) => {
   const nameTokens = normalize(specialty.name).split(" ").filter((token) => token.length > 2);
   let text = normalize(
     [specialty.tagline, specialty.description, specialty.challenges.join(" "), specialty.approach.join(" "),
-     specialty.faqs.map((f) => `${f.q} ${f.a}`).join(" ")].join(" "),
+     specialty.billingWorkflow ?? "", specialty.faqs.map((f) => `${f.q} ${f.a}`).join(" ")].join(" "),
   );
   for (const token of nameTokens) text = text.replace(new RegExp(`\\b${token}\\b`, "g"), " ");
   return { slug: specialty.slug, set: shingles(text, 5) };
@@ -696,40 +751,38 @@ write(
 
 // regression baseline
 const BASELINE = join(OUT, "seo-baseline.json");
-type BaselineRow = { title: string; description: string; canonical: string; h1: string; status: number };
+type BaselineRow = SeoBaselineRow;
 const snapshot: Record<string, BaselineRow> = {};
-for (const page of livePages) {
-  snapshot[page.url] = {
-    title: page.title,
-    description: page.description,
-    canonical: page.canonical,
-    h1: page.h1s[0] ?? "",
-    status: page.status,
-  };
-}
-const previous: Record<string, BaselineRow> = existsSync(BASELINE) ? JSON.parse(readFileSync(BASELINE, "utf8")) : {};
-const regressions: string[] = [];
-for (const [url, before] of Object.entries(previous)) {
-  const now = snapshot[url];
-  if (!now) {
-    regressions.push(`removed: \`${url}\``);
-    continue;
+if (crawlComplete) {
+  for (const page of livePages) {
+    snapshot[page.url] = {
+      title: page.title,
+      description: page.description,
+      canonical: page.canonical,
+      h1: page.h1s[0] ?? "",
+      status: page.status,
+    };
   }
-  if (now.status !== before.status && now.status !== 200) regressions.push(`status changed: \`${url}\` ${before.status} → ${now.status}`);
-  if (before.title && before.title !== now.title) regressions.push(`title changed: \`${url}\``);
-  if (before.description && before.description !== now.description) regressions.push(`description changed: \`${url}\``);
-  if (before.canonical && before.canonical !== now.canonical) regressions.push(`canonical changed: \`${url}\``);
-  if (before.h1 && before.h1 !== now.h1) regressions.push(`H1 changed: \`${url}\``);
 }
+const previousDocument: unknown = existsSync(BASELINE) ? JSON.parse(readFileSync(BASELINE, "utf8")) : {};
+const previousRecord = previousDocument && typeof previousDocument === "object" ? previousDocument as Record<string, unknown> : {};
+const previous = (previousRecord.pages && typeof previousRecord.pages === "object"
+  ? previousRecord.pages
+  : previousRecord) as Record<string, BaselineRow>;
+const previousGeneratedAt = typeof previousRecord.generatedAt === "string" ? previousRecord.generatedAt : null;
+const comparison = compareSeoBaseline(previous, snapshot, crawlComplete);
+const regressions = comparison.regressions;
+if (comparison.compared && regressions.length) critical(`SEO regression baseline differences: ${regressions.length}; review the report before approving baseline refresh`);
 
 write(
   "seo-regression-report.md",
   `# SEO regression report
 
 Generated ${new Date().toISOString().slice(0, 10)}
-Baseline: ${Object.keys(previous).length ? `${Object.keys(previous).length} URLs from the previous run` : "no baseline yet — this run establishes it"}
+Audit mode: ${LIVE ? (crawlComplete ? `complete live crawl at ${LIVE}` : `live crawl failed/incomplete: ${crawlError || "not all routes/redirects were verified"}`) : "source-only (regression comparison skipped)"}
+Baseline: ${Object.keys(previous).length ? `${Object.keys(previous).length} URLs from the last valid crawl${previousGeneratedAt ? ` (${previousGeneratedAt})` : " (legacy snapshot; timestamp unavailable)"}` : "no valid live baseline yet"}
 
-${regressions.length ? regressions.map((line) => `- ${line}`).join("\n") : "No SEO regressions detected against the stored baseline."}
+${!comparison.compared ? "Comparison skipped: a complete successful live crawl is required; existing baseline preserved." : regressions.length ? regressions.map((line) => `- ${line}`).join("\n") : "No SEO regressions detected against the stored baseline."}
 
 ## What is compared
 
@@ -740,7 +793,21 @@ Baseline refresh: \`npm run seo:baseline\`
 `,
 );
 
-if (UPDATE_BASELINE) writeFileSync(BASELINE, `${JSON.stringify(snapshot, null, 2)}\n`);
+if (UPDATE_BASELINE) {
+  if (!canUpdateSeoBaseline({ live: Boolean(LIVE), complete: crawlComplete, count: Object.keys(snapshot).length })) {
+    console.error("[seo] baseline not updated: provide a complete successful --live crawl with at least one URL");
+    process.exitCode = 1;
+  } else {
+    const baselineDocument = {
+      schemaVersion: 1,
+      generatedAt: new Date().toISOString(),
+      source: LIVE,
+      pageCount: Object.keys(snapshot).length,
+      pages: snapshot,
+    };
+    writeFileSync(BASELINE, `${JSON.stringify(baselineDocument, null, 2)}\n`);
+  }
+}
 
 write(
   "technical-seo-report.md",
@@ -762,6 +829,8 @@ ${livePages.length ? `Live crawl of ${livePages.length} URLs at ${LIVE}` : "Sour
 | JSON-LD parse errors | ${jsonLdIssues.length} |
 | Broken internal links | ${brokenLinks.length} |
 | Redirects checked (status + destination + chain) | ${redirectChecks.length} |
+| Sitemap issues | ${sitemapIssues.length} |
+| robots.txt policy issues | ${robotsIssues.length} |
 
 \`/thank-you\` carries \`noindex, nofollow\` and is intentionally **not** blocked in robots.txt — a
 crawler must be able to fetch the page to see the directive. \`/admin\` and \`/api/\` are disallowed
@@ -879,6 +948,11 @@ console.log("──────────────────────�
 if (findings.critical.length) console.error(findings.critical.map((item) => `  ✗ ${item}`).join("\n"));
 if (findings.warnings.length) console.warn(findings.warnings.map((item) => `  ! ${item}`).join("\n"));
 if (TEST_MODE && findings.critical.length) process.exitCode = 1;
+if (TEST_MODE && !LIVE) {
+  console.error("[seo] source-only audit cannot satisfy the live SEO gate; supply --live=<baseUrl>");
+  process.exitCode = 1;
+}
+if (TEST_MODE && LIVE && !crawlComplete) process.exitCode = 1;
 }
 
 void main();

@@ -36,7 +36,17 @@ function buildConfig(): PoolConfig {
     Boolean(process.env.NETLIFY);
 
   const config: PoolConfig = {
-    connectionString: databaseUrl,
+    connectionString: (() => {
+      // Node-postgres lets URL sslmode override the explicit TLS object. Remove
+      // that setting so certificate verification below is always enforced.
+      try {
+        const url = new URL(databaseUrl);
+        url.searchParams.delete("sslmode");
+        return url.toString();
+      } catch {
+        return databaseUrl;
+      }
+    })(),
     // Serverless functions should reuse a small number of connections.
     max: serverless ? 1 : 5,
     idleTimeoutMillis: 10_000,
@@ -45,7 +55,7 @@ function buildConfig(): PoolConfig {
   };
 
   if (needsSsl(databaseUrl)) {
-    config.ssl = { rejectUnauthorized: false };
+    config.ssl = { rejectUnauthorized: true };
   }
 
   return config;

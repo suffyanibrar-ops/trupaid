@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T16:21:34.170Z",
+  "generatedAt": "2026-12-21T17:52:42.518Z",
   "totals": {
     "documents": 75,
     "indexable": 74,
@@ -92,7 +92,7 @@
       ],
       "intent": "informational",
       "audience": "Practice owners, administrators, billing managers",
-      "wordCount": 314,
+      "wordCount": 405,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -131,6 +131,14 @@
         {
           "heading": "block-7",
           "words": 20
+        },
+        {
+          "heading": "A tracker that survives handoffs",
+          "words": 0
+        },
+        {
+          "heading": "block-9",
+          "words": 84
         }
       ]
     },
@@ -214,7 +222,7 @@
       ],
       "intent": "informational",
       "audience": "Practice owners, administrators, billing managers",
-      "wordCount": 262,
+      "wordCount": 348,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -253,6 +261,14 @@
         {
           "heading": "block-7",
           "words": 24
+        },
+        {
+          "heading": "A cutover reconciliation worksheet",
+          "words": 0
+        },
+        {
+          "heading": "block-9",
+          "words": 80
         }
       ]
     },
@@ -269,7 +285,7 @@
       ],
       "intent": "informational",
       "audience": "Practice owners, administrators, billing managers",
-      "wordCount": 215,
+      "wordCount": 376,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -303,7 +319,15 @@
         },
         {
           "heading": "block-6",
-          "words": 35
+          "words": 98
+        },
+        {
+          "heading": "A defensible review sequence",
+          "words": 0
+        },
+        {
+          "heading": "block-8",
+          "words": 92
         }
       ]
     },
@@ -320,7 +344,7 @@
       ],
       "intent": "informational",
       "audience": "Practice owners, administrators, billing managers",
-      "wordCount": 228,
+      "wordCount": 373,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -342,7 +366,7 @@
         },
         {
           "heading": "block-3",
-          "words": 25
+          "words": 80
         },
         {
           "heading": "Offer a plan before patients ask",
@@ -359,6 +383,14 @@
         {
           "heading": "block-7",
           "words": 36
+        },
+        {
+          "heading": "A clearer statement review",
+          "words": 0
+        },
+        {
+          "heading": "block-9",
+          "words": 84
         }
       ]
     },
@@ -536,7 +568,7 @@
       "secondaryKeywords": [],
       "intent": "informational",
       "audience": "Practice owners and administrators",
-      "wordCount": 167,
+      "wordCount": 226,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -554,7 +586,7 @@
         },
         {
           "heading": "Test before you assume",
-          "words": 37
+          "words": 96
         }
       ]
     },
@@ -569,7 +601,7 @@
       "secondaryKeywords": [],
       "intent": "informational",
       "audience": "Practice owners and administrators",
-      "wordCount": 158,
+      "wordCount": 229,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -583,7 +615,7 @@
         },
         {
           "heading": "Why averages mislead",
-          "words": 35
+          "words": 106
         },
         {
           "heading": "The three fastest levers",
@@ -602,7 +634,7 @@
       "secondaryKeywords": [],
       "intent": "informational",
       "audience": "Practice owners and administrators",
-      "wordCount": 146,
+      "wordCount": 271,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -620,7 +652,7 @@
         },
         {
           "heading": "Do not forget the patient side",
-          "words": 25
+          "words": 150
         }
       ]
     },
@@ -635,7 +667,7 @@
       "secondaryKeywords": [],
       "intent": "informational",
       "audience": "Practice owners and administrators",
-      "wordCount": 189,
+      "wordCount": 252,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -653,7 +685,7 @@
         },
         {
           "heading": "Check the exit",
-          "words": 31
+          "words": 94
         },
         {
           "heading": "Ask what they will not claim",
@@ -672,7 +704,7 @@
       "secondaryKeywords": [],
       "intent": "informational",
       "audience": "Practice owners and administrators",
-      "wordCount": 206,
+      "wordCount": 264,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -690,7 +722,7 @@
         },
         {
           "heading": "What to measure",
-          "words": 39
+          "words": 97
         }
       ]
     },
@@ -705,7 +737,7 @@
       "secondaryKeywords": [],
       "intent": "informational",
       "audience": "Practice owners and administrators",
-      "wordCount": 186,
+      "wordCount": 241,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -723,7 +755,7 @@
         },
         {
           "heading": "Close the loop",
-          "words": 31
+          "words": 86
         }
       ]
     },
@@ -1652,7 +1684,7 @@
       ],
       "intent": "commercial",
       "audience": "Behavioral Health practices",
-      "wordCount": 165,
+      "wordCount": 241,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -1676,6 +1708,10 @@
           "words": 19
         },
         {
+          "heading": "Billing workflow",
+          "words": 74
+        },
+        {
           "heading": "FAQs",
           "words": 78
         }
@@ -1696,7 +1732,7 @@
       ],
       "intent": "commercial",
       "audience": "Cardiology practices",
-      "wordCount": 168,
+      "wordCount": 235,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -1720,6 +1756,10 @@
           "words": 15
         },
         {
+          "heading": "Billing workflow",
+          "words": 65
+        },
+        {
           "heading": "FAQs",
           "words": 85
         }
@@ -1740,7 +1780,7 @@
       ],
       "intent": "commercial",
       "audience": "Dermatology practices",
-      "wordCount": 143,
+      "wordCount": 207,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -1764,6 +1804,10 @@
           "words": 15
         },
         {
+          "heading": "Billing workflow",
+          "words": 62
+        },
+        {
           "heading": "FAQs",
           "words": 68
         }
@@ -1784,7 +1828,7 @@
       ],
       "intent": "commercial",
       "audience": "Endocrinology practices",
-      "wordCount": 160,
+      "wordCount": 221,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -1808,6 +1852,10 @@
           "words": 22
         },
         {
+          "heading": "Billing workflow",
+          "words": 59
+        },
+        {
           "heading": "FAQs",
           "words": 64
         }
@@ -1828,7 +1876,7 @@
       ],
       "intent": "commercial",
       "audience": "Gastroenterology practices",
-      "wordCount": 156,
+      "wordCount": 220,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -1852,6 +1900,10 @@
           "words": 23
         },
         {
+          "heading": "Billing workflow",
+          "words": 62
+        },
+        {
           "heading": "FAQs",
           "words": 69
         }
@@ -1872,7 +1924,7 @@
       ],
       "intent": "commercial",
       "audience": "General & Vascular Surgery practices",
-      "wordCount": 160,
+      "wordCount": 222,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -1896,6 +1948,10 @@
           "words": 26
         },
         {
+          "heading": "Billing workflow",
+          "words": 60
+        },
+        {
           "heading": "FAQs",
           "words": 61
         }
@@ -1916,7 +1972,7 @@
       ],
       "intent": "commercial",
       "audience": "Internal Medicine practices",
-      "wordCount": 190,
+      "wordCount": 255,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -1940,6 +1996,10 @@
           "words": 29
         },
         {
+          "heading": "Billing workflow",
+          "words": 63
+        },
+        {
           "heading": "FAQs",
           "words": 73
         }
@@ -1960,7 +2020,7 @@
       ],
       "intent": "commercial",
       "audience": "Mental Health Counselling practices",
-      "wordCount": 168,
+      "wordCount": 234,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -1984,6 +2044,10 @@
           "words": 27
         },
         {
+          "heading": "Billing workflow",
+          "words": 64
+        },
+        {
           "heading": "FAQs",
           "words": 60
         }
@@ -2004,7 +2068,7 @@
       ],
       "intent": "commercial",
       "audience": "Neurology practices",
-      "wordCount": 165,
+      "wordCount": 229,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -2028,6 +2092,10 @@
           "words": 22
         },
         {
+          "heading": "Billing workflow",
+          "words": 62
+        },
+        {
           "heading": "FAQs",
           "words": 73
         }
@@ -2048,7 +2116,7 @@
       ],
       "intent": "commercial",
       "audience": "Obstetrics & Gynecology practices",
-      "wordCount": 183,
+      "wordCount": 255,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -2072,6 +2140,10 @@
           "words": 25
         },
         {
+          "heading": "Billing workflow",
+          "words": 70
+        },
+        {
           "heading": "FAQs",
           "words": 79
         }
@@ -2092,7 +2164,7 @@
       ],
       "intent": "commercial",
       "audience": "Occupational Therapy practices",
-      "wordCount": 170,
+      "wordCount": 237,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -2116,6 +2188,10 @@
           "words": 26
         },
         {
+          "heading": "Billing workflow",
+          "words": 65
+        },
+        {
           "heading": "FAQs",
           "words": 57
         }
@@ -2136,7 +2212,7 @@
       ],
       "intent": "commercial",
       "audience": "Oncology & Hematology practices",
-      "wordCount": 175,
+      "wordCount": 242,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -2160,6 +2236,10 @@
           "words": 25
         },
         {
+          "heading": "Billing workflow",
+          "words": 65
+        },
+        {
           "heading": "FAQs",
           "words": 77
         }
@@ -2180,7 +2260,7 @@
       ],
       "intent": "commercial",
       "audience": "Ophthalmology & Optometry practices",
-      "wordCount": 170,
+      "wordCount": 237,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -2204,6 +2284,10 @@
           "words": 23
         },
         {
+          "heading": "Billing workflow",
+          "words": 65
+        },
+        {
           "heading": "FAQs",
           "words": 71
         }
@@ -2224,7 +2308,7 @@
       ],
       "intent": "commercial",
       "audience": "Orthopedics & Sports Medicine practices",
-      "wordCount": 156,
+      "wordCount": 221,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -2248,6 +2332,10 @@
           "words": 20
         },
         {
+          "heading": "Billing workflow",
+          "words": 63
+        },
+        {
           "heading": "FAQs",
           "words": 69
         }
@@ -2268,7 +2356,7 @@
       ],
       "intent": "commercial",
       "audience": "Otolaryngology (ENT) practices",
-      "wordCount": 166,
+      "wordCount": 228,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -2292,6 +2380,10 @@
           "words": 24
         },
         {
+          "heading": "Billing workflow",
+          "words": 60
+        },
+        {
           "heading": "FAQs",
           "words": 65
         }
@@ -2312,7 +2404,7 @@
       ],
       "intent": "commercial",
       "audience": "Pain Management practices",
-      "wordCount": 148,
+      "wordCount": 213,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -2336,6 +2428,10 @@
           "words": 15
         },
         {
+          "heading": "Billing workflow",
+          "words": 63
+        },
+        {
           "heading": "FAQs",
           "words": 70
         }
@@ -2356,7 +2452,7 @@
       ],
       "intent": "commercial",
       "audience": "Pediatrics practices",
-      "wordCount": 152,
+      "wordCount": 221,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -2380,6 +2476,10 @@
           "words": 16
         },
         {
+          "heading": "Billing workflow",
+          "words": 67
+        },
+        {
           "heading": "FAQs",
           "words": 72
         }
@@ -2400,7 +2500,7 @@
       ],
       "intent": "commercial",
       "audience": "Physical & Occupational Therapy practices",
-      "wordCount": 148,
+      "wordCount": 211,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -2424,6 +2524,10 @@
           "words": 18
         },
         {
+          "heading": "Billing workflow",
+          "words": 61
+        },
+        {
           "heading": "FAQs",
           "words": 58
         }
@@ -2444,7 +2548,7 @@
       ],
       "intent": "commercial",
       "audience": "Podiatry practices",
-      "wordCount": 202,
+      "wordCount": 271,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -2468,6 +2572,10 @@
           "words": 32
         },
         {
+          "heading": "Billing workflow",
+          "words": 67
+        },
+        {
           "heading": "FAQs",
           "words": 84
         }
@@ -2488,7 +2596,7 @@
       ],
       "intent": "commercial",
       "audience": "Primary Care & Family Medicine practices",
-      "wordCount": 207,
+      "wordCount": 283,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -2512,6 +2620,10 @@
           "words": 24
         },
         {
+          "heading": "Billing workflow",
+          "words": 74
+        },
+        {
           "heading": "FAQs",
           "words": 96
         }
@@ -2532,7 +2644,7 @@
       ],
       "intent": "commercial",
       "audience": "Pulmonology practices",
-      "wordCount": 148,
+      "wordCount": 213,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -2556,6 +2668,10 @@
           "words": 20
         },
         {
+          "heading": "Billing workflow",
+          "words": 63
+        },
+        {
           "heading": "FAQs",
           "words": 64
         }
@@ -2576,7 +2692,7 @@
       ],
       "intent": "commercial",
       "audience": "Telehealth & Virtual Care practices",
-      "wordCount": 164,
+      "wordCount": 226,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -2600,6 +2716,10 @@
           "words": 24
         },
         {
+          "heading": "Billing workflow",
+          "words": 60
+        },
+        {
           "heading": "FAQs",
           "words": 66
         }
@@ -2620,7 +2740,7 @@
       ],
       "intent": "commercial",
       "audience": "Urgent Care practices",
-      "wordCount": 192,
+      "wordCount": 266,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -2644,6 +2764,10 @@
           "words": 30
         },
         {
+          "heading": "Billing workflow",
+          "words": 72
+        },
+        {
           "heading": "FAQs",
           "words": 80
         }
@@ -2664,7 +2788,7 @@
       ],
       "intent": "commercial",
       "audience": "Urology practices",
-      "wordCount": 167,
+      "wordCount": 226,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -2686,6 +2810,10 @@
         {
           "heading": "Approach",
           "words": 23
+        },
+        {
+          "heading": "Billing workflow",
+          "words": 57
         },
         {
           "heading": "FAQs",

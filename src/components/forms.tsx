@@ -22,13 +22,17 @@ import { cn, formatCurrency } from "@/lib/utils";
 type Status = "idle" | "loading" | "success" | "error";
 
 async function postJson(url: string, payload: unknown) {
-  const response = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-  const data = (await response.json().catch(() => ({}))) as Record<string, unknown>;
-  return { ok: response.ok, data };
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = (await response.json().catch(() => ({}))) as Record<string, unknown>;
+    return { ok: response.ok, data };
+  } catch {
+    return { ok: false, data: { ok: false, error: "The request could not reach the server. Please check your connection and retry." } as Record<string, unknown> };
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -134,9 +138,17 @@ export function LeadForm({
       utmCampaign: params.get("utm_campaign") ?? undefined,
     });
 
-    if (!ok || data.ok === false) {
+    if (!ok || data.ok !== true || !data.id) {
+      try {
+        if (window.sessionStorage.getItem("tp_last_submit") === fingerprint) {
+          window.sessionStorage.removeItem("tp_last_submit");
+          window.sessionStorage.removeItem("tp_last_submit_at");
+        }
+      } catch {
+        /* ignore */
+      }
       setStatus("error");
-      setError(typeof data.error === "string" ? data.error : "Something went wrong. Please call +1 (475) 347-7370.");
+      setError(typeof data.error === "string" ? data.error : "We could not confirm that your request was saved. Please retry or contact us directly.");
       return;
     }
     setStatus("success");
@@ -378,9 +390,12 @@ export function LeadForm({
               id={`${source}-message`}
               name="message"
               placeholder="Biggest billing challenges, payers, EHR, current A/R, or anything specific you'd like covered."
+              maxLength={4000}
+              aria-describedby={`${source}-message-guidance`}
               value={form.message}
               onChange={(event) => update("message", event.target.value)}
             />
+            <p id={`${source}-message-guidance`} className="mt-1.5 text-xs text-muted">Do not include patient names, dates of birth, account details, or other patient health information.</p>
           </div>
         ) : null}
       </div>

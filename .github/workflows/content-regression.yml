@@ -1,13 +1,17 @@
-name: Content regression
+name: Quality and regression checks
 
 on:
   pull_request:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
-  content:
+  quality:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,25 +23,88 @@ jobs:
         run: npm run typecheck
       - name: Lint
         run: npm run lint
-      - name: Content audit (duplication, metadata, keywords, links)
-        run: npm run content:audit
       - name: Contrast audit (WCAG 2.2 AA token pairs)
         run: npm run contrast:audit
       - name: Exit-intent state machine tests
         run: npm run exit:test
+      - name: SEO baseline safety scenarios
+        run: npm run seo:regression:test
+      - name: Proxy identity handling smoke tests
+        run: npm run security:smoke
+      - name: Admin session signing and expiry tests
+        run: npm run admin:session:test
+      - name: Audit production dependencies
+        run: npm audit --omit=dev
       - name: Content regression tests
         run: npm run content:test
+      - name: Source SEO audit
+        run: npm run seo:audit
+      - name: Build production application
+        run: npm run build
       - name: Asset audit
         run: node scripts/check-assets.mjs
-      - name: SEO audit (metadata, keywords, schema policy, links)
-        run: npm run seo:audit
-      - name: SEO gates
-        run: npx tsx scripts/seo-audit.ts --test
-      - name: Upload content reports
+      - name: Upload source reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: content-reports
+          name: source-quality-reports
+          path: reports/
+
+  live-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    needs: quality
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install Chrome
+        id: setup-chrome
+        uses: browser-actions/setup-chrome@v1
+      - name: Build production application
+        run: npm run build
+      - name: Start production server
+        env:
+          ADMIN_PASSCODE: ci-only-not-a-production-credential-938421
+          ADMIN_SESSION_SECRET: ci-session-secret-for-build-and-smoke-tests-000000000000000000000000
+          TRUSTED_PROXY_HOPS: "1"
+        run: |
+          npm run start -- --hostname 127.0.0.1 > /tmp/trupaid-next.log 2>&1 &
+          echo $! > /tmp/trupaid-next.pid
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:3000/ > /dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/trupaid-next.log
+          exit 1
+      - name: Live SEO crawl and regression gate
+        run: npx tsx scripts/seo-audit.ts --live=http://127.0.0.1:3000 --test
+      - name: Measure Lighthouse performance and accessibility
+        env:
+          CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
+        run: |
+          mkdir -p reports/seo
+          npx --yes lighthouse@12.8.2 http://127.0.0.1:3000 \
+            --chrome-path="$CHROME_PATH" \
+            --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+            --only-categories=performance,accessibility,best-practices,seo \
+            --output=json --output-path=reports/seo/lighthouse-home.json --quiet
+      - name: Browser UI and responsive smoke tests
+        env:
+          PUPPETEER_EXECUTABLE_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
+        run: node scripts/ui-browser-test.cjs http://127.0.0.1:3000
+      - name: Browser exit-intent tests
+        env:
+          PUPPETEER_EXECUTABLE_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
+        run: node scripts/exit-intent-browser-test.cjs http://127.0.0.1:3000
+      - name: Upload live reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-seo-and-smoke-reports
           path: |
-            reports/
             reports/seo/
+            /tmp/trupaid-next.log

@@ -16,6 +16,8 @@ Source-of-truth audit only (no --live flag).
 | JSON-LD parse errors | 0 |
 | Broken internal links | 0 |
 | Redirects checked (status + destination + chain) | 0 |
+| Sitemap issues | 0 |
+| robots.txt policy issues | 0 |
 
 `/thank-you` carries `noindex, nofollow` and is intentionally **not** blocked in robots.txt — a
 crawler must be able to fetch the page to see the directive. `/admin` and `/api/` are disallowed

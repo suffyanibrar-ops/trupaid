@@ -1,3 +1,4 @@
+import { readJsonObject, safePublicPath } from "@/lib/request-validation";
 import { rateLimit } from "@/lib/rate-limit";
 import { NextResponse } from "next/server";
 import { db } from "@/db";
@@ -35,21 +36,22 @@ const allowed = new Set([
 ]);
 
 export async function POST(request: Request) {
-  const limited = rateLimit(request, "events", 60, 60_000);
+  const limited = await rateLimit(request, "events", 60, 60_000);
   if (limited) return limited;
   try {
     await ensureSchema();
-    const body = (await request.json().catch(() => ({}))) as {
-      name?: string;
-      label?: string;
-      path?: string;
-    };
+    const body = await readJsonObject(request, 4096);
+    if (!body) return NextResponse.json({ ok: false, error: "Invalid or oversized JSON request." }, { status: 400 });
 
-    const name = typeof body.name === "string" && allowed.has(body.name) ? body.name : "custom";
-    const label = typeof body.label === "string" ? body.label.slice(0, 120) : null;
-    const path = typeof body.path === "string" && body.path.startsWith("/") ? body.path.slice(0, 200) : "/";
+    if (typeof body.name !== "string" || !allowed.has(body.name)) {
+      return NextResponse.json({ ok: false, error: "Unsupported event." }, { status: 422 });
+    }
+    const path = safePublicPath(body.path, 200);
+    if (!path) return NextResponse.json({ ok: false, error: "Invalid event path." }, { status: 422 });
 
-    await db.insert(events).values({ name, label, path });
+    // Labels are deliberately discarded: clients must never be able to persist
+    // user-entered names, phone numbers, emails, or health information as metadata.
+    await db.insert(events).values({ name: body.name, label: null, path });
 
     return NextResponse.json({ ok: true });
   } catch (error) {

@@ -1,26 +1,58 @@
 import { NextResponse } from "next/server";
-import { adminCookie, adminSessionMaxAge, allowLoginAttempt, isAdminAuthenticated, issueAdminSession, matchesPasscode } from "@/lib/admin-auth";
+import { adminCookie, adminSessionMaxAge, isAdminAuthenticated, issueAdminSession, matchesPasscode, revokeAdminSession } from "@/lib/admin-auth";
+import { cookies } from "next/headers";
+import { rateLimit } from "@/lib/rate-limit";
+import { isSameOriginRequest, readJsonObject } from "@/lib/request-validation";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 export async function GET() {
-  return NextResponse.json({ ok: true, authenticated: await isAdminAuthenticated() });
+  return NextResponse.json({ ok: true, authenticated: await isAdminAuthenticated() }, { headers: { "Cache-Control": "no-store" } });
 }
+
 export async function POST(request: Request) {
-  const body = (await request.json().catch(() => ({}))) as { passcode?: string; action?: string };
-  const response = NextResponse.json({ ok: true, authenticated: false });
-  if (body.action === "logout") {
-    response.cookies.set(adminCookie, "", { httpOnly: true, sameSite: "lax", path: "/", maxAge: 0, secure: process.env.NODE_ENV === "production" });
+  if (!isSameOriginRequest(request)) return NextResponse.json({ ok: false, error: "Cross-origin request rejected." }, { status: 403 });
+  if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
+    return NextResponse.json({ ok: false, error: "Expected a JSON request." }, { status: 415 });
+  }
+  const declaredLength = Number(request.headers.get("content-length") ?? 0);
+  if (declaredLength > 2048) return NextResponse.json({ ok: false, error: "Request is too large." }, { status: 413 });
+  const body = await readJsonObject(request, 2048);
+  if (!body) return NextResponse.json({ ok: false, error: "Invalid or oversized JSON request." }, { status: 400 });
+  const input = body as { passcode?: unknown; action?: unknown };
+  if (input.action === "logout") {
+    const token = (await cookies()).get(adminCookie)?.value;
+    let sessionInvalidated = false;
+    try {
+      sessionInvalidated = await revokeAdminSession(token);
+    } catch {
+      // Clear this browser's cookie regardless; production auth will fail closed
+      // if revocation storage is unavailable.
+    }
+    const response = NextResponse.json({ ok: true, authenticated: false, sessionInvalidated }, { headers: { "Cache-Control": "no-store" } });
+    response.cookies.set(adminCookie, "", { httpOnly: true, sameSite: "strict", path: "/", maxAge: 0, secure: process.env.NODE_ENV === "production" });
     return response;
   }
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  if (!allowLoginAttempt(ip)) return NextResponse.json({ ok: false, error: "Too many attempts. Try again in 15 minutes." }, { status: 429 });
+  if (input.action !== "login" || typeof input.passcode !== "string" || input.passcode.length > 256) {
+    return NextResponse.json({ ok: false, error: "Invalid login request." }, { status: 422 });
+  }
+  const limited = await rateLimit(request, "admin-login", 5, 15 * 60_000);
+  if (limited) return limited;
   const expected = process.env.ADMIN_PASSCODE;
   if (!expected || expected.length < 16 || !process.env.ADMIN_SESSION_SECRET || process.env.ADMIN_SESSION_SECRET.length < 32) {
-    return NextResponse.json({ ok: false, error: "Admin authentication is not configured. Set a strong passcode and session secret." }, { status: 503 });
+    return NextResponse.json({ ok: false, error: "Admin authentication is not configured." }, { status: 503 });
   }
-  if (typeof body.passcode !== "string" || !matchesPasscode(body.passcode, expected)) {
+  if (!matchesPasscode(input.passcode, expected)) {
     return NextResponse.json({ ok: false, error: "Incorrect passcode." }, { status: 401 });
   }
-  const success = NextResponse.json({ ok: true, authenticated: true });
-  success.cookies.set(adminCookie, issueAdminSession(), { httpOnly: true, sameSite: "strict", path: "/", maxAge: adminSessionMaxAge, secure: process.env.NODE_ENV === "production" });
-  return success;
+  const response = NextResponse.json({ ok: true, authenticated: true }, { headers: { "Cache-Control": "no-store" } });
+  response.cookies.set(adminCookie, issueAdminSession(), {
+    httpOnly: true,
+    sameSite: "strict",
+    path: "/",
+    maxAge: adminSessionMaxAge,
+    secure: process.env.NODE_ENV === "production",
+  });
+  return response;
 }

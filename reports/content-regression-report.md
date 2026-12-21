@@ -1,11 +1,11 @@
 # Content regression report
 
-Generated 2026-12-21T16:21:34.170Z
+Generated 2026-12-21T17:52:42.518Z
 Baseline: previous snapshot present
 
 ## Findings
 
-- **description-changed** — `/services/patient-helpdesk`: Meta description changed
+No regressions detected against the stored baseline.
 
 ## Policy
 

@@ -6,7 +6,7 @@
 const puppeteer = require("puppeteer-core");
 
 const BASE = process.argv[2] || "http://localhost:3000";
-const CHROME = "/home/user/.cache/puppeteer/chrome/linux-131.0.6778.204/chrome-linux64/chrome";
+const CHROME = process.env.PUPPETEER_EXECUTABLE_PATH || "/home/user/.cache/puppeteer/chrome/linux-131.0.6778.204/chrome-linux64/chrome";
 
 const results = [];
 const check = (id, name, ok, detail) => {
@@ -35,7 +35,7 @@ async function dialogText(page) {
 (async () => {
   const browser = await puppeteer.launch({
     executablePath: CHROME,
-    headless: "new",
+    headless: true,
     args: ["--no-sandbox", "--disable-dev-shm-usage", "--window-size=1440,900"],
   });
 

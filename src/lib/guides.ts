@@ -43,7 +43,7 @@ export const guides = [
       {
         h: "What to measure",
         p: [
-          "Days in A/R by ageing bucket, clean-claim rate, denial rate by reason family, and net collections against expected reimbursement. If you measure nothing else, measure those four — and make sure the numbers come from your own system.",
+          "Days in A/R by ageing bucket, clean-claim rate, denial rate by reason family, and net collections against expected reimbursement. If you measure nothing else, measure those four — and make sure the numbers come from your own system. A useful weekly review starts with one service-date cohort: compare completed encounters with charges entered, claims accepted, remittances posted and unresolved denials. Assign each handoff to a role, record the age of the oldest unworked item, and review exceptions rather than only the overall total. Trends are meaningful only when numerator, denominator and date range stay consistent.",
         ],
       },
     ],
@@ -75,7 +75,7 @@ export const guides = [
       {
         h: "Close the loop",
         p: [
-          "A denial report is only valuable if it changes documentation behaviour next week. Reviewing two or three real charts monthly with clinicians is the cheapest revenue improvement available to a practice.",
+          "A denial report is only valuable if it changes documentation behaviour next week. Reviewing two or three real charts monthly with clinicians is the cheapest revenue improvement available to a practice. Keep a simple denial log with the original reason, responsible workflow step, correction, resubmission or appeal date, and final disposition. Group repeat errors by root cause instead of treating every claim as an isolated case. Share de-identified examples with the relevant team, then check the next month whether the same preventable reason has recurred.",
         ],
       },
     ],
@@ -100,7 +100,7 @@ export const guides = [
       {
         h: "Why averages mislead",
         p: [
-          "A practice can report an acceptable average while carrying a large block of unworked 120-day claims, because recent high-dollar charges dilute the average. Always look at the ageing distribution alongside the headline number.",
+          "A practice can report an acceptable average while carrying a large block of unworked 120-day claims, because recent high-dollar charges dilute the average. Always look at the ageing distribution alongside the headline number. For example, a practice with $300,000 in receivables and $10,000 in average daily net charges calculates to 30 net days under that formula; the ratio alone does not show whether balances are concentrated in a payer or age bucket. Compare like periods, separate credit balances, inspect the oldest claims, and document which follow-up queue owns them. There is no single target that fits every specialty and payer mix.",
         ],
       },
       {
@@ -137,7 +137,7 @@ export const guides = [
       {
         h: "Test before you assume",
         p: [
-          "A provider can be approved and still denied because the group affiliation did not load. Submit a small batch of claims and check for 'provider not recognised' or 'not participating' rejections daily for the first two weeks.",
+          "A provider can be approved and still denied because the group affiliation did not load. Submit a small batch of claims and check for 'provider not recognised' or 'not participating' rejections daily for the first two weeks. Keep one enrollment record per payer and provider with submission date, application/reference number, group and location links, current status, follow-up owner, next contact date and effective date confirmation. Save written payer responses in the practice’s approved secure system, not in a general email thread. Escalate incomplete applications before the planned start date and record unresolved dependencies.",
         ],
       },
     ],
@@ -168,7 +168,7 @@ export const guides = [
       {
         h: "Check the exit",
         p: [
-          "Ask what happens to your data, your open A/R and your payer enrolments if the relationship ends. A partner who cannot answer that question in writing is telling you something.",
+          "Ask what happens to your data, your open A/R and your payer enrolments if the relationship ends. A partner who cannot answer that question in writing is telling you something. Use a consistent comparison sheet: list each proposed service, its accountable role, reporting sample, access controls, transition steps, contract term, fees and exit deliverables. Ask the same questions of each candidate and request written answers for exceptions. Validate references and security documents through your own review process; a polished demonstration is not a substitute for evidence about the workflow you will actually receive.",
         ],
       },
       {
@@ -205,7 +205,7 @@ export const guides = [
       {
         h: "Do not forget the patient side",
         p: [
-          "Patients with high deductibles need to know their responsibility before the visit, not after. Clear estimates reduce complaints, speed payment and protect the clinical relationship.",
+          "Patients with high deductibles need to know their responsibility before the visit, not after. Clear estimates reduce complaints, speed payment and protect the clinical relationship. Give staff a shared escalation path for a missing response, conflicting member details or an authorization that does not match the booked service. Record who contacted the payer, what was confirmed and when the next check is due. Review a sample of completed verifications each month to find where information fails to reach scheduling or the billing work queue. At each verification, record the coverage response date, payer and plan, service being checked, quoted benefits, referral or authorization result, reference number when available, and any unresolved question. Recheck when the service date or plan changes; eligibility is a point-in-time response, not a guarantee of payment. Route unclear coverage to a person before service and explain that final patient responsibility depends on payer adjudication.",
         ],
       },
     ],
