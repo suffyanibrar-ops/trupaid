@@ -96,13 +96,20 @@ const nextConfig: NextConfig = {
     }));
   },
   async headers() {
+    // Arena serves the development preview inside a cross-origin iframe. Keep the
+    // production clickjacking policy strict, but do not block that dev-only frame.
+    const isDevelopment = process.env.NODE_ENV !== "production";
     const securityHeaders = [
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-      { key: "X-Frame-Options", value: "SAMEORIGIN" },
+      ...(!isDevelopment ? [{ key: "X-Frame-Options", value: "SAMEORIGIN" }] : []),
       { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
       { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
       { key: "X-DNS-Prefetch-Control", value: "on" },
+      {
+        key: "Content-Security-Policy",
+        value: `default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors ${isDevelopment ? "*" : "'self'"}; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; upgrade-insecure-requests`,
+      },
     ];
 
     return [

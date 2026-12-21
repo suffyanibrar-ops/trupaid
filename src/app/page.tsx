@@ -21,6 +21,7 @@ import { getPublishedArticles } from "@/lib/articles";
 import { resultsFramework } from "@/lib/company";
 import { differentiators, services as allServices } from "@/lib/content";
 import { company, images, providerFaqs, specialtyGroups } from "@/lib/content";
+import { specialtyIcon } from "@/lib/specialty-icons";
 import { formatDate } from "@/lib/utils";
 import { buildMetadata } from "@/lib/seo";
 import { ImageBand } from "@/components/image-band";
@@ -311,14 +312,14 @@ export default async function HomePage() {
                   className="group flex h-full items-start gap-3 rounded-xl border border-line bg-paper p-4 transition-all hover:-translate-y-0.5 hover:border-evergreen/30 hover:shadow-soft"
                 >
                   <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-mint/60 text-pine transition-colors group-hover:bg-evergreen group-hover:text-paper">
-                    <Icon name={specialty.icon} className="size-4" strokeWidth={1.8} />
+                    <Icon name={specialtyIcon(specialty.slug)} className="size-4" strokeWidth={1.8} />
                   </span>
                   <span>
                     <span className="block text-[0.88rem] font-semibold leading-snug text-heading">
                       {specialty.name}
                     </span>
                     <span className="mt-1 block text-[0.72rem] leading-snug text-faint">
-                      {specialty.volume}
+                      {specialty.tagline}
                     </span>
                   </span>
                 </Link>

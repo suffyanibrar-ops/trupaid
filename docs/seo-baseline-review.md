@@ -20,4 +20,8 @@ The older SEO/content baselines predate the current copy already present in the 
 - The first regression comparison reported only the four descriptions listed above; no status, title, canonical, or H1 differences.
 - Baseline refreshed explicitly after review using `--live` and `--update-baseline`; later changes remain reportable and fail the live SEO CI gate until reviewed.
 
+## Later review: global description correction
+
+On 2026-12-21 the global site description was corrected to remove the malformed phrase “Request a Billing Review available.” A complete local production crawl then reported one expected difference on `/admin`, which inherits the root metadata description while remaining `noindex,nofollow`. The `/admin` baseline row was updated only for this explicitly requested global description change. The patient-helpdesk baseline rows were not changed by this later review. The live crawl verified 70 pages, 0 critical findings and 0 warnings after this one-row adjustment.
+
 This review is an engineering record of the current content state, not evidence of search-engine indexing, rankings, or external validation.

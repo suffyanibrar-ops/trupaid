@@ -9,8 +9,8 @@ export async function register() {
   if (sessionSecret.length < 32 || /^change[-_ ]?me/i.test(sessionSecret) || sessionSecret === passcode) {
     throw new Error("Production startup blocked: configure an independent ADMIN_SESSION_SECRET of at least 32 characters.");
   }
-  const trustedProxyHops = Number.parseInt(process.env.TRUSTED_PROXY_HOPS ?? "", 10);
-  if (!Number.isInteger(trustedProxyHops) || trustedProxyHops < 1 || trustedProxyHops > 5) {
+  const trustedProxyHops = process.env.TRUSTED_PROXY_HOPS ?? "";
+  if (!/^[1-5]$/.test(trustedProxyHops)) {
     throw new Error("Production startup blocked: configure TRUSTED_PROXY_HOPS for a proxy that sanitizes X-Forwarded-For.");
   }
 }

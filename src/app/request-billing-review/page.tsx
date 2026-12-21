@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/fields";
 import { businessFacts } from "@/lib/business-facts";
 import { company, providerFaqs } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
+import { getSpecialty } from "@/lib/specialties";
 import { ImageBand } from "@/components/image-band";
 
 export const metadata: Metadata = buildMetadata({
@@ -50,7 +51,9 @@ const prepare = [
   "A note on your biggest billing frustration",
 ];
 
-export default function RequestBillingReviewPage() {
+export default async function RequestBillingReviewPage({ searchParams }: { searchParams: Promise<{ specialty?: string }> }) {
+  const { specialty = "" } = await searchParams;
+  const safeSpecialty = getSpecialty(specialty)?.name ?? "";
   return (
     <>
       <PageHero
@@ -188,6 +191,7 @@ export default function RequestBillingReviewPage() {
               description="Tell us where to send the findings. A revenue specialist will confirm receipt and agree the next step with you."
               submitLabel="Request a Billing Review"
               defaultService="Medical Billing & RCM"
+              defaultSpecialty={safeSpecialty}
             />
           </Reveal>
         </div>

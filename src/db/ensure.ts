@@ -86,11 +86,24 @@ async function bootstrapTables() {
         message text,
         source varchar(60) NOT NULL DEFAULT 'website',
         status varchar(30) NOT NULL DEFAULT 'new',
+        is_demo boolean NOT NULL DEFAULT false,
         created_at timestamptz NOT NULL DEFAULT now()
       )
     `,
   );
   await safeRun("leads idx", sql`CREATE INDEX IF NOT EXISTS leads_created_at_idx ON leads (created_at)`);
+  await safeRun("leads email lookup idx", sql`CREATE INDEX IF NOT EXISTS leads_email_lower_idx ON leads (lower(email))`);
+  await safeRun("leads demo marker", sql`ALTER TABLE leads ADD COLUMN IF NOT EXISTS is_demo boolean NOT NULL DEFAULT false`);
+  // Retire known historical fixtures from dashboard totals without deleting lead rows.
+  await safeRun("mark historical seed fixtures", sql`UPDATE leads SET is_demo = true WHERE is_demo = false AND lower(email) IN ('dana@riversidefamilymed.com', 'mlee@hartfordcardio.com')`);
+  await safeRun("lead status audit table", sql`CREATE TABLE IF NOT EXISTS lead_status_changes (
+    id serial PRIMARY KEY,
+    lead_id integer NOT NULL REFERENCES leads(id) ON DELETE CASCADE,
+    previous_status varchar(30) NOT NULL,
+    next_status varchar(30) NOT NULL,
+    changed_at timestamptz NOT NULL DEFAULT now()
+  )`);
+  await safeRun("lead status audit index", sql`CREATE INDEX IF NOT EXISTS lead_status_changes_lead_idx ON lead_status_changes (lead_id, changed_at)`);
 
   // Additive migrations for databases created by an earlier build.
   for (const [column, type] of [
@@ -179,13 +192,19 @@ async function bootstrapTables() {
         status varchar(20) NOT NULL DEFAULT 'draft',
         featured boolean NOT NULL DEFAULT false,
         views integer NOT NULL DEFAULT 0,
-        published_at timestamptz NOT NULL DEFAULT now(),
+        published_at timestamptz,
         created_at timestamptz NOT NULL DEFAULT now(),
         updated_at timestamptz NOT NULL DEFAULT now(),
         CONSTRAINT articles_slug_unique UNIQUE (slug)
       )
     `,
   );
+  // Additive, rerunnable migration: draft rows have no public date; legacy published
+  // rows retain their existing date (falling back to creation time only if absent).
+  await safeRun("articles published_at nullable", sql`ALTER TABLE articles ALTER COLUMN published_at DROP NOT NULL`);
+  await safeRun("articles published_at default", sql`ALTER TABLE articles ALTER COLUMN published_at DROP DEFAULT`);
+  await safeRun("articles draft dates", sql`UPDATE articles SET published_at = NULL WHERE status <> 'published'`);
+  await safeRun("articles published date backfill", sql`UPDATE articles SET published_at = created_at WHERE status = 'published' AND published_at IS NULL`);
   await safeRun("articles idx", sql`CREATE INDEX IF NOT EXISTS articles_status_idx ON articles (status)`);
 
   await safeRun(

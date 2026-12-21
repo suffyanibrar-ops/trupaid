@@ -52,15 +52,16 @@ npm run start
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `DATABASE_URL` | Yes (for forms, CMS, analytics) | PostgreSQL connection string |
-| `ADMIN_PASSCODE` | Required for admin | Unique passcode of at least 16 characters for `/admin` |
-| `ADMIN_SESSION_SECRET` | Required for admin | Random secret of at least 32 characters used to sign expiring admin sessions |
+| `ADMIN_PASSCODE` | Required in production | Unique passcode of at least 16 characters for `/admin` |
+| `ADMIN_SESSION_SECRET` | Required in production | Independent random secret of at least 32 characters used to sign expiring admin sessions |
+| `TRUSTED_PROXY_HOPS` | Required in production | Integer 1–5 only when the ingress sanitizes/overwrites `X-Forwarded-For`; see `docs/SECURITY-OPERATIONS.md` |
 
 Notes:
 
-- The site **never throws** if `DATABASE_URL` is missing. Pages render from bundled
-  fallback content, and form/CMS/analytics endpoints return clean JSON errors instead of
-  crashing the build. This is what makes build-time environments (including Vercel's)
-  safe.
+- A missing `DATABASE_URL` does not prevent static/build-time rendering. Database-backed
+  forms, CMS, analytics, sessions, and distributed rate limits require PostgreSQL and
+  return safe errors or fail closed when it is unavailable; do not treat fallback pages
+  as evidence that those operations are healthy.
 - Hosted Postgres (Neon, Supabase, Vercel Postgres, Railway, Render, RDS…) is detected
   automatically and connected over TLS. `?sslmode=require` in the URL also works.
 - On serverless platforms the pool automatically drops to a single connection per
@@ -71,16 +72,18 @@ Notes:
 1. Push the repository to GitHub/GitLab/Bitbucket and import it in Vercel.
 2. Framework preset: **Next.js** (auto-detected). Build command `npm run build`,
    output `.next` — the defaults are correct.
-3. Add `DATABASE_URL` and `ADMIN_PASSCODE` under **Settings → Environment Variables**
-   for Production, Preview and Development.
+3. Add `DATABASE_URL`, `ADMIN_PASSCODE`, `ADMIN_SESSION_SECRET`, and the verified
+   `TRUSTED_PROXY_HOPS` value under **Settings → Environment Variables**. Do not copy
+   production secrets into Preview or Development.
 4. Deploy, then run the migration once against the production database:
 
    ```bash
    DATABASE_URL="postgres://…" npx drizzle-kit push
    ```
 
-   (Or keep the app self-bootstrapping: the first request creates any missing tables
-   and seeds demo content automatically.)
+   (The app can create missing schema objects on first request, but run reviewed schema
+   migrations before rollout. It seeds bundled editorial articles only; public demo leads
+   and patient statement fixtures are not auto-inserted.)
 
 ### Other platforms
 
@@ -140,9 +143,10 @@ paragraphs. Cover images can be picked from the bundled library or any URL.
 
 | Table | Purpose |
 | --- | --- |
-| `leads` | All form submissions with qualification (providers, current billing setup), journey intent and UTM attribution |
+| `leads` | Form submissions with qualification, journey intent, UTM attribution and an `is_demo` flag excluded from production-facing queues and metrics |
+| `lead_status_changes` | Non-sensitive status transition audit trail for enquiry updates |
 | `subscribers` | Newsletter list |
-| `patient_statements` | Non-sensitive demo statements for the patient helpdesk lookup |
+| `patient_statements` | Legacy table retained for compatibility; online lookup/payment routes are disabled and the demo seed no longer populates it |
 | `articles` | Blog/CMS content with draft → published workflow and view counts |
 | `page_views` | First-party, cookie-free traffic events (path, device class, referrer host) |
 | `events` | Conversion events (lead submitted, CTA click, phone/email click) — no PII |
@@ -191,7 +195,7 @@ src/
 - Images degrade gracefully: local file -> remote URL (`src/lib/assets.ts`) -> gradient
   panel. The logo degrades to an inline SVG wordmark. See `ASSETS.md` for every link.
 - Internal linking is verified: `node scripts/check-assets.mjs` audits assets, and every
-  route in the header, footer and `/sitemap` hub resolves (`sitemap.ts` lists 56 URLs).
+  route in the header, footer and `/sitemap` hub resolves; `src/app/sitemap.ts` derives entries from the current content registries and database-backed published articles.
 
 ## 9. Content regression system
 
@@ -319,7 +323,7 @@ npm run build       # production build
 npm run start       # production server
 npm run lint        # ESLint
 npm run typecheck   # TypeScript, no emit
-node scripts/seed.mjs        # optional: seed demo statements + leads (local only)
+ALLOW_DEMO_SEED=YES_I_UNDERSTAND node scripts/seed.mjs  # local loopback dev/test DB only; inserts marked demo leads, never statements
 node scripts/check-assets.mjs # verify every referenced image exists and has a remote link
 npm run content:audit        # duplication, metadata, keyword and link audit
 npm run content:test         # content regression tests

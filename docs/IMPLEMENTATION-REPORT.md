@@ -97,9 +97,11 @@ Map embed, breadcrumbs (via `PageHero`), legal page template, analytics tracker.
 - **Structured data:** Organization, WebSite, ProfessionalService (real office, hours, phone —
   no ratings), Service + BreadcrumbList on service and specialty pages, FAQPage on specialty
   pages, Article on blog posts. No aggregateRating or Review schema (nothing verified).
-- **Technical:** XML sitemap generated from content (56 URLs incl. 11 services, 24
-  specialties, published articles), `robots.txt` with admin/API disallow, Open Graph and
-  Twitter metadata with a local OG image, clean URL structure.
+- **Technical:** XML sitemap is generated from the current route/content registries and
+  published articles; it should be checked with the live SEO crawl rather than a fixed URL
+  count. `robots.txt` disallows admin/API paths, and pages use Open Graph/Twitter metadata
+  with the local OG image. Source registry and live crawl counts are reported by
+  `npm run seo:audit` and `npm run seo:live` respectively.
 - **Migration:** 47 redirect rules in `next.config.ts` — 10 legacy WordPress URLs mapped 1:1
   to their new equivalents, 24 `-medical-billing` specialty aliases, plus retired-route and
   convenience aliases. All verified returning **308** to the correct destination in one hop

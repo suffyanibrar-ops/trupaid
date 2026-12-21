@@ -36,6 +36,7 @@ export const leads = pgTable(
     message: text("message"),
     source: varchar("source", { length: 60 }).notNull().default("website"),
     status: varchar("status", { length: 30 }).notNull().default("new"),
+    isDemo: boolean("is_demo").notNull().default(false),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [index("leads_created_at_idx").on(table.createdAt)],
@@ -44,6 +45,18 @@ export const leads = pgTable(
 /**
  * Newsletter / insight list subscribers.
  */
+export const leadStatusChanges = pgTable(
+  "lead_status_changes",
+  {
+    id: serial("id").primaryKey(),
+    leadId: integer("lead_id").notNull().references(() => leads.id, { onDelete: "cascade" }),
+    previousStatus: varchar("previous_status", { length: 30 }).notNull(),
+    nextStatus: varchar("next_status", { length: 30 }).notNull(),
+    changedAt: timestamp("changed_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index("lead_status_changes_lead_idx").on(table.leadId, table.changedAt)],
+);
+
 export const subscribers = pgTable("subscribers", {
   id: serial("id").primaryKey(),
   email: varchar("email", { length: 200 }).notNull().unique(),
@@ -96,7 +109,7 @@ export const articles = pgTable(
     status: varchar("status", { length: 20 }).notNull().default("draft"),
     featured: boolean("featured").notNull().default(false),
     views: integer("views").notNull().default(0),
-    publishedAt: timestamp("published_at", { withTimezone: true }).notNull().defaultNow(),
+    publishedAt: timestamp("published_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },

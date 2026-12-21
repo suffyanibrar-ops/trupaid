@@ -10,8 +10,8 @@ async function run() {
     process.env.TRUSTED_PROXY_HOPS = "1";
     checks.push(["uses configured proxy-sanitized address", requestRateLimitIdentity(new Request("https://unit.test", { headers: { "x-forwarded-for": "203.0.113.9" } })) === "203.0.113.9"]);
     checks.push(["rejects malformed proxy value", requestRateLimitIdentity(new Request("https://unit.test", { headers: { "x-forwarded-for": "attacker, 203.0.113.9/evil" } })) === "anonymous"]);
-    process.env.TRUSTED_PROXY_HOPS = "not-a-number";
-    checks.push(["rejects invalid trust configuration", requestRateLimitIdentity(new Request("https://unit.test", { headers: { "x-forwarded-for": "203.0.113.9" } })) === "anonymous"]);
+    process.env.TRUSTED_PROXY_HOPS = "1junk";
+    checks.push(["rejects malformed and partially numeric trust configuration", requestRateLimitIdentity(new Request("https://unit.test", { headers: { "x-forwarded-for": "203.0.113.9" } })) === "anonymous"]);
   } finally {
     if (original === undefined) delete process.env.TRUSTED_PROXY_HOPS;
     else process.env.TRUSTED_PROXY_HOPS = original;

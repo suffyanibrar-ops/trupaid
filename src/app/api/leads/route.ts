@@ -1,11 +1,11 @@
 import { isSameOriginRequest, readJsonObject, safePublicPath } from "@/lib/request-validation";
 import { rateLimit } from "@/lib/rate-limit";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq, ilike, or, sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { ensureSchema } from "@/db/ensure";
-import { events, leads } from "@/db/schema";
+import { events, leadStatusChanges, leads } from "@/db/schema";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const allowedSources = new Set(["website", "contact", "patient-helpdesk", "request-billing-review", "request-consultation", "exit-intent-first", "roi-calculator"]);
@@ -77,7 +77,8 @@ export async function POST(request: Request) {
         utmCampaign: marketingTag(body.utmCampaign, 120),
         monthlyCollections: toNumeric(body.monthlyCollections),
         estimatedRecovery: toNumeric(body.estimatedRecovery),
-        message: source === "patient-helpdesk" ? null : clean(body.message, 4000),
+        // Callback/patient-support submissions do not need free text; never persist it.
+        message: source === "patient-helpdesk" || intent === "callback" ? null : clean(body.message, 4000),
         source,
       })
       .returning({ id: leads.id });
@@ -108,13 +109,32 @@ export async function POST(request: Request) {
   }
 }
 
-export async function GET() {
+export async function GET(request: Request) {
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
   }
   try {
-    const rows = await db.select().from(leads).orderBy(desc(leads.createdAt)).limit(100);
-    return NextResponse.json({ ok: true, leads: rows });
+    await ensureSchema();
+    const params = new URL(request.url).searchParams;
+    const page = Math.max(1, Math.min(10_000, Number.parseInt(params.get("page") ?? "1", 10) || 1));
+    const limit = Math.max(10, Math.min(100, Number.parseInt(params.get("limit") ?? "50", 10) || 50));
+    const offset = (page - 1) * limit;
+    const search = (params.get("q") ?? "").trim().slice(0, 100).replace(/[\\%_]/g, "\\$&");
+    const conditions = [eq(leads.isDemo, false)];
+    if (search) conditions.push(or(
+      ilike(leads.fullName, `%${search}%`),
+      ilike(leads.email, `%${search}%`),
+      ilike(leads.practiceName, `%${search}%`),
+      ilike(leads.specialty, `%${search}%`),
+      ilike(leads.source, `%${search}%`),
+    )!);
+    const condition = and(...conditions);
+    const [rows, [{ total }], [{ pipelineValue }]] = await Promise.all([
+      db.select().from(leads).where(condition).orderBy(desc(leads.createdAt), desc(leads.id)).limit(limit).offset(offset),
+      db.select({ total: sql<number>`count(*)::int` }).from(leads).where(condition),
+      db.select({ pipelineValue: sql<number>`coalesce(sum(${leads.estimatedRecovery}), 0)` }).from(leads).where(eq(leads.isDemo, false)),
+    ]);
+    return NextResponse.json({ ok: true, leads: rows, pagination: { page, limit, total: Number(total), pages: Math.ceil(Number(total) / limit) }, pipelineValue: Number(pipelineValue) }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     console.error("[leads] list failed", error);
     return NextResponse.json({ ok: false, error: "Could not load leads." }, { status: 500 });
@@ -133,7 +153,20 @@ export async function PATCH(request: Request) {
     if (!Number.isSafeInteger(body.id) || Number(body.id) <= 0 || typeof body.status !== "string" || !statuses.includes(body.status)) {
       return NextResponse.json({ ok: false, error: "Invalid payload" }, { status: 422 });
     }
-    await db.update(leads).set({ status: body.status }).where(eq(leads.id, Number(body.id)));
+    await ensureSchema();
+    const leadId = Number(body.id);
+    const nextStatus = body.status as string;
+    const updated = await db.transaction(async (tx) => {
+      const [lead] = await tx.select({ id: leads.id, status: leads.status }).from(leads)
+        .where(and(eq(leads.id, leadId), eq(leads.isDemo, false))).limit(1).for("update");
+      if (!lead) return false;
+      if (lead.status !== nextStatus) {
+        await tx.update(leads).set({ status: nextStatus }).where(eq(leads.id, lead.id));
+        await tx.insert(leadStatusChanges).values({ leadId: lead.id, previousStatus: lead.status, nextStatus });
+      }
+      return true;
+    });
+    if (!updated) return NextResponse.json({ ok: false, error: "Lead not found." }, { status: 404 });
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("[leads] update failed", error);

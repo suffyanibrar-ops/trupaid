@@ -25,12 +25,17 @@ export async function POST(request: Request) {
     const token = (await cookies()).get(adminCookie)?.value;
     let sessionInvalidated = false;
     try {
-      sessionInvalidated = await revokeAdminSession(token);
+      sessionInvalidated = token ? await revokeAdminSession(token) : true;
     } catch {
       // Clear this browser's cookie regardless; production auth will fail closed
       // if revocation storage is unavailable.
     }
-    const response = NextResponse.json({ ok: true, authenticated: false, sessionInvalidated }, { headers: { "Cache-Control": "no-store" } });
+    const response = NextResponse.json(
+      sessionInvalidated
+        ? { ok: true, authenticated: false, sessionInvalidated: true }
+        : { ok: false, authenticated: false, sessionInvalidated: false, error: "Server-side session revocation failed. This browser cookie was cleared, but copied tokens may remain valid until expiry; retry logout when the service is available." },
+      { status: sessionInvalidated ? 200 : 503, headers: { "Cache-Control": "no-store" } },
+    );
     response.cookies.set(adminCookie, "", { httpOnly: true, sameSite: "strict", path: "/", maxAge: 0, secure: process.env.NODE_ENV === "production" });
     return response;
   }

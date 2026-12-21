@@ -50,7 +50,7 @@ export function getPrimaryNav(): NavItem[] {
     children: specialtyGroups.slice(0, 8).map((specialty) => ({
       label: specialty.name,
       href: `/specialties/${specialty.slug}`,
-      description: specialty.volume,
+      description: specialty.tagline,
     })),
     promo: {
       text: `We support ${specialtyGroups.length} specialty programs, each with its own coding rules.`,

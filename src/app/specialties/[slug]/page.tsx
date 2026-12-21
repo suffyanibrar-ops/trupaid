@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/fields";
 import { caseStudies } from "@/lib/company";
 import { services } from "@/lib/content";
 import { specialtyGroups, getSpecialty } from "@/lib/specialties";
+import { specialtyIcon } from "@/lib/specialty-icons";
 import { breadcrumbNode, buildMetadata, faqNode, jsonLd, serviceNodeAt, webPageNode } from "@/lib/seo";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -49,6 +50,7 @@ export default async function SpecialtyDetailPage({ params }: PageProps) {
 
   return (
     <>
+      <a id="enquiry-form" className="sr-only" tabIndex={-1} />
       <PageHero
         eyebrow="Specialty billing"
         title={
@@ -64,7 +66,7 @@ export default async function SpecialtyDetailPage({ params }: PageProps) {
         actions={
           <>
             <Button asChild size="lg">
-              <Link href="/request-billing-review">
+              <Link href={`/request-billing-review?specialty=${encodeURIComponent(specialty.slug)}`}>
                 Request a Billing Review <ArrowRight className="size-4" />
               </Link>
             </Button>
@@ -77,20 +79,18 @@ export default async function SpecialtyDetailPage({ params }: PageProps) {
           <div className="glass-strong overflow-hidden rounded-2xl">
             <Photo
               src={specialty.image}
-              alt={`${specialty.name} care team supported by TruPaid Billing`}
-              className="h-40 w-full object-cover"
+              alt={`Illustrative healthcare image related to ${specialty.name}`}
+              className="h-40 w-full object-cover object-center"
               loading="eager"
             />
             <div className="glass p-5">
-              <div className="flex items-center gap-2">
-                <span className="grid size-9 place-items-center rounded-lg bg-evergreen text-paper">
-                  <Icon name={specialty.icon} className="size-4.5" strokeWidth={1.8} />
+              <div className="flex items-start gap-3">
+                <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-evergreen text-paper">
+                  <Icon name={specialtyIcon(specialty.slug)} className="size-4.5" strokeWidth={1.8} />
                 </span>
-                <div>
-                  <p className="text-[0.62rem] font-bold uppercase tracking-[0.14em] text-faint">
-                    Typical volume
-                  </p>
-                  <p className="num text-[0.84rem] font-semibold text-heading">{specialty.volume}</p>
+                <div className="min-w-0">
+                  <p className="text-[0.62rem] font-bold uppercase tracking-[0.14em] text-faint">Review focus</p>
+                  <p className="mt-1 text-[0.82rem] leading-relaxed text-heading">{specialty.challenges[0]}</p>
                 </div>
               </div>
               <div className="mt-4 flex flex-wrap gap-1.5">

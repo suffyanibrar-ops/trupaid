@@ -10,6 +10,7 @@ import { Logo } from "@/components/brand-logo";
 import { AccessibilityPanel, ThemeToggle } from "@/components/preferences";
 import { Button } from "@/components/ui/button";
 import { company, getPrimaryNav } from "@/lib/content";
+import { specialtyIcon } from "@/lib/specialty-icons";
 import { cn } from "@/lib/utils";
 
 /** Icons for non-service menu groups, so every mega menu reads the same way. */
@@ -135,7 +136,10 @@ export function SiteHeader() {
         blurb: serviceBlurbs[slug] ?? "",
       };
     }
-    if (group === "Specialties") return { icon: "HeartPulse", blurb: "" };
+    if (group === "Specialties") {
+      const slug = href.replace("/specialties/", "");
+      return { icon: specialtyIcon(slug), blurb: "" };
+    }
     const icons = groupIcons[group] ?? [];
     return { icon: icons[index] ?? "Sparkles", blurb: "" };
   };

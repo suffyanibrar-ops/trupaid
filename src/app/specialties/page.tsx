@@ -7,6 +7,7 @@ import { CtaBand, PageHero, PayerMarquee, SectionHeading } from "@/components/se
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/fields";
 import { specialtyGroups } from "@/lib/content";
+import { specialtyIcon } from "@/lib/specialty-icons";
 import { breadcrumbNode, itemListNode, jsonLd, webPageNode,  buildMetadata } from "@/lib/seo";
 import { ImageBand } from "@/components/image-band";
 
@@ -87,10 +88,10 @@ export default function SpecialtiesPage() {
                 >
                   <div className="flex items-start justify-between">
                     <span className="grid size-11 place-items-center rounded-xl bg-mint/60 text-pine transition-colors group-hover:bg-evergreen group-hover:text-paper">
-                      <Icon name={specialty.icon} className="size-5" strokeWidth={1.8} />
+                      <Icon name={specialtyIcon(specialty.slug)} className="size-5" strokeWidth={1.8} />
                     </span>
                     <span className="rounded-full bg-sage px-2.5 py-1 text-[0.62rem] font-bold uppercase tracking-[0.1em] text-pine">
-                      {specialty.volume}
+                      {specialty.services.length} related services
                     </span>
                   </div>
                   <h2 className="mt-4 text-[1.1rem] font-semibold text-heading">{specialty.name}</h2>
