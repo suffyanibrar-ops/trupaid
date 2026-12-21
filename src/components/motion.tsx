@@ -324,6 +324,10 @@ export function StaggerItem({
 /* Animated number counter                                             */
 /* ------------------------------------------------------------------ */
 
+const subscribeHydration = () => () => {};
+const getHydratedSnapshot = () => true;
+const getServerHydrationSnapshot = () => false;
+
 export function Counter({
   value,
   decimals = 0,
@@ -343,7 +347,12 @@ export function Counter({
   const osReduced = useReduced;
   const prefReduced = useReducedMotionPref();
   const reduced = osReduced || prefReduced;
-  const motionValue = useMotionValue(reduced ? value : 0);
+  const hydrated = React.useSyncExternalStore(subscribeHydration, getHydratedSnapshot, getServerHydrationSnapshot);
+  const motionValue = useMotionValue(value);
+  const formatted = `${prefix}${value.toLocaleString("en-US", {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  })}${suffix}`;
   const display = useTransform(motionValue, (latest) =>
     `${prefix}${latest.toLocaleString("en-US", {
       minimumFractionDigits: decimals,
@@ -352,16 +361,17 @@ export function Counter({
   );
 
   React.useEffect(() => {
-    if (!inView) return;
+    if (!hydrated || !inView) return;
     if (reduced) {
       motionValue.set(value);
       return;
     }
+    motionValue.set(0);
     const controls = animate(motionValue, value, { duration: 1.8, ease: EASE });
     return () => controls.stop();
-  }, [inView, motionValue, reduced, value]);
+  }, [hydrated, inView, motionValue, reduced, value]);
 
-  return <motion.span ref={ref} className={cn("num", className)}>{display}</motion.span>;
+  return <motion.span ref={ref} className={cn("num", className)}>{hydrated ? display : formatted}</motion.span>;
 }
 
 /* ------------------------------------------------------------------ */

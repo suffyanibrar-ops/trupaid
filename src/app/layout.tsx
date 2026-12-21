@@ -34,6 +34,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: company.name }],
   creator: company.name,
+  icons: { icon: "/brand/mark-dark.png" },
   openGraph: {
     type: "website",
     locale: "en_US",

@@ -94,9 +94,11 @@ fs.mkdirSync(out, { recursive: true });
   if (timelineTabs.length !== 8) failures.push(`How It Works timeline expected 8 selectable stages, found ${timelineTabs.length}`);
   else {
     await page.click("#stage-tab-coding");
+    await page.waitForFunction(() => document.querySelector("#stage-tab-coding")?.getAttribute("aria-selected") === "true", { timeout: 5000 });
     const selectedTitle = await page.$eval('[role="tabpanel"] h3', (node) => node.textContent);
     if (!selectedTitle?.includes("Coding")) failures.push(`Timeline click did not select Coding stage (${selectedTitle})`);
     await page.keyboard.press("ArrowRight");
+    await page.waitForFunction(() => [...document.querySelectorAll('[role="tab"]')].some((node) => node.textContent?.includes("Claim submission") && node.getAttribute("aria-selected") === "true"), { timeout: 5000 });
     const nextSelected = await page.$eval('[role="tab"][aria-selected="true"]', (node) => node.textContent);
     if (!nextSelected?.includes("Claim submission")) failures.push(`Timeline ArrowRight did not advance to Claim submission (${nextSelected})`);
     await page.screenshot({ path: path.join(out, "how-it-works-timeline-1440.png"), fullPage: false });
@@ -115,6 +117,7 @@ fs.mkdirSync(out, { recursive: true });
     else {
       await page.screenshot({ path: path.join(out, "mobile-navigation-390.png"), fullPage: false });
       await page.keyboard.press("Escape");
+      await new Promise((resolve) => setTimeout(resolve, 450));
       const closed = await page.$("[role='dialog'][aria-label='Site navigation']");
       const returned = await page.evaluate(() => document.activeElement === document.querySelector("button[aria-label='Open menu']"));
       if (closed || !returned) failures.push("Mobile Escape did not close the drawer and restore focus");
