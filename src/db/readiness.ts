@@ -12,12 +12,17 @@ export const requiredDatabaseTables = [
   "events",
 ] as const;
 
+export function buildDatabaseReadinessQuery() {
+  const tableNames = requiredDatabaseTables.map((tableName) => sql`${tableName}`);
+  return sql`
+    SELECT table_name, to_regclass('public.' || table_name) IS NOT NULL AS present
+    FROM unnest(ARRAY[${sql.join(tableNames, sql`, `)}]::text[]) AS required_tables(table_name)
+  `;
+}
+
 export async function checkDatabaseReadiness() {
   if (!hasDatabase) return { ready: false, missing: [...requiredDatabaseTables] };
-  const result = await db.execute(sql`
-    SELECT table_name, to_regclass('public.' || table_name) IS NOT NULL AS present
-    FROM unnest(${[...requiredDatabaseTables]}::text[]) AS required_tables(table_name)
-  `);
+  const result = await db.execute(buildDatabaseReadinessQuery());
   const missing = result.rows.filter((row) => row.present !== true).map((row) => String(row.table_name));
   return { ready: missing.length === 0, missing };
 }

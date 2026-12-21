@@ -23,6 +23,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:check": "tsx scripts/db-readiness.ts",
+    "db:readiness:test": "tsx scripts/db-readiness-test.ts",
     "db:migration:test": "node scripts/db-migration-test.mjs",
     "leads:integration": "tsx scripts/leads-integration.ts",
     "admin:session:integration": "tsx scripts/admin-session-integration.ts",

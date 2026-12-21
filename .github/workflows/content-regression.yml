@@ -39,6 +39,8 @@ jobs:
         run: npm run specialty:icons:test
       - name: Database migration safety checks
         run: npm run db:migration:test
+      - name: Database readiness query regression
+        run: npm run db:readiness:test
       - name: CMS image URL validation
         run: npm run article:image:test
       - name: Audit production dependencies
