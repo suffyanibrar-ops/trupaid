@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T19:45:17.865Z",
+  "generatedAt": "2026-12-21T21:33:48.468Z",
   "source": "http://localhost:3000",
   "pageCount": 70,
   "pages": {
@@ -34,7 +34,7 @@
     },
     "/how-it-works": {
       "title": "How It Works | Onboarding &amp; RCM Workflow | TruPaid Billing",
-      "description": "See how TruPaid Billing onboards new practices in 48–72 hours, runs the revenue cycle day to day, and reports performance. Includes our full claims workflow and integration list.",
+      "description": "See the proposed onboarding sequence for medical billing, including scope definition, secure access, workflow mapping, system checks, daily work and reporting. Onboarding can typically begin within 48–72 hours after documents and EHR access are received.",
       "canonical": "https://trupaidbilling.com/how-it-works",
       "h1": "A revenue cycle you can see, step by step.",
       "status": 200
@@ -48,21 +48,21 @@
     },
     "/why-trupaid": {
       "title": "Why TruPaid — Why Practices Choose Us | TruPaid Billing",
-      "description": "Why healthcare practices choose TruPaid Billing: named ownership, documented turnaround targets, transparent reporting, specialty knowledge, and no long-term contracts or setup fees.",
+      "description": "Why healthcare practices consider TruPaid Billing: understand its operating model, reporting approach, system fit, security posture and the questions to confirm before an engagement.",
       "canonical": "https://trupaidbilling.com/why-trupaid",
       "h1": "A billing partner that behaves like part of your team.",
       "status": 200
     },
     "/switching-to-trupaid": {
       "title": "Switching to TruPaid — Transition Process | TruPaid Billing",
-      "description": "How to switch medical billing companies without losing revenue: a transition plan that protects aged A/R, keeps your EHR, and gets new claims moving within 48–72 hours.",
+      "description": "A practical medical billing transition checklist: clarify aged A/R ownership, keep your existing EHR, validate payer access and agree on a controlled cutover plan.",
       "canonical": "https://trupaidbilling.com/switching-to-trupaid",
-      "h1": "Change billing partners without losing a month of revenue.",
+      "h1": "Change billing partners with a controlled transition plan.",
       "status": 200
     },
     "/case-studies": {
-      "title": "Results &amp; Case Studies — How We Measure Improvement | TruPaid Billing",
-      "description": "How TruPaid Billing measures and reports revenue cycle performance: baseline from your own reports, monthly metrics, and verification method. Client case studies are published only with written permission.",
+      "title": "Reporting &amp; Measurement — How We Evaluate Performance | TruPaid Billing",
+      "description": "Learn how to define revenue-cycle measures, select source data and compare periods responsibly. No client case studies are published without written permission.",
       "canonical": "https://trupaidbilling.com/case-studies",
       "h1": "We would rather show you the method than a number.",
       "status": 200
@@ -75,10 +75,10 @@
       "status": 200
     },
     "/security": {
-      "title": "Security &amp; HIPAA Compliance | TruPaid Billing",
-      "description": "How TruPaid Billing protects patient and claims data: business associate agreements, role-based access, encryption, workforce training, exclusion screening and incident response.",
+      "title": "Security &amp; BAA Diligence | TruPaid Billing",
+      "description": "Review TruPaid Billing&#x27;s business associate agreement posture and the security, access, staffing, incident-response and data-handling questions practices should confirm before sharing PHI.",
       "canonical": "https://trupaidbilling.com/security",
-      "h1": "Patient data is treated like clinical data.",
+      "h1": "Confirm the safeguards before PHI access.",
       "status": 200
     },
     "/locations": {
@@ -125,14 +125,14 @@
     },
     "/contact": {
       "title": "Contact TruPaid Billing | TruPaid Billing",
-      "description": "Talk to TruPaid Billing about medical billing, coding, credentialing or A/R support. Call +1 (475) 347-7370, email info@trupaidbilling.com, or send a message and hear back within one business day.",
+      "description": "Contact TruPaid Billing about medical billing, coding, credentialing or A/R support. Call +1 (475) 347-7370, email info@trupaidbilling.com, or send a non-identifying message through the contact form.",
       "canonical": "https://trupaidbilling.com/contact",
       "h1": "Let&#x27;s talk about simplifying your billing.",
       "status": 200
     },
     "/request-billing-review": {
       "title": "Request a Billing Review | TruPaid Billing",
-      "description": "Request a review of your practice&#x27;s medical billing: claims, denials, A/R ageing and credentialing exposure. No obligation, no EHR access required to start, and no patient information needed.",
+      "description": "Start a conversation about your practice&#x27;s medical billing, denials and A/R priorities. Agree on review scope and secure data-transfer steps before sharing patient or claim information.",
       "canonical": "https://trupaidbilling.com/request-billing-review",
       "h1": "Let&#x27;s take a closer look at your revenue cycle.",
       "status": 200
@@ -145,10 +145,10 @@
       "status": 200
     },
     "/roi-calculator": {
-      "title": "Revenue Leak Calculator | TruPaid Billing",
-      "description": "Model what preventable denials and slow A/R could be costing your practice. Enter your monthly collections, denial rate and days in A/R for an instant estimate.",
+      "title": "Denied-Charge Scenario Tool | TruPaid Billing",
+      "description": "Annualize a monthly denied-charge amount using your own summary-level figures. This scenario tool does not estimate recoverability, promise results, or require patient information.",
       "canonical": "https://trupaidbilling.com/roi-calculator",
-      "h1": "Find the leak. Then fix it.",
+      "h1": "Put your denied-charge figure in context.",
       "status": 200
     },
     "/patient-helpdesk": {
@@ -160,7 +160,7 @@
     },
     "/sitemap": {
       "title": "Sitemap — Every Page on This Website | TruPaid Billing",
-      "description": "A complete index of TruPaid Billing pages: services, specialties, case studies, pricing, patient helpdesk and resources.",
+      "description": "A complete index of TruPaid Billing pages: services, specialties, reporting and measurement, pricing, patient helpdesk and resources.",
       "canonical": "https://trupaidbilling.com/sitemap",
       "h1": "Everything on this site, in one place.",
       "status": 200
@@ -181,7 +181,7 @@
     },
     "/hipaa-privacy": {
       "title": "HIPAA Privacy Information | TruPaid Billing",
-      "description": "How TruPaid Billing handles protected health information as a HIPAA business associate: BAAs, minimum necessary access, safeguards, breach notification and patient rights.",
+      "description": "TruPaid Billing says it will sign a business associate agreement before receiving PHI. Review how to confirm permitted uses, access, safeguards, subcontractors, incident notice and data-return terms.",
       "canonical": "https://trupaidbilling.com/hipaa-privacy",
       "h1": "How we handle protected health information.",
       "status": 200
