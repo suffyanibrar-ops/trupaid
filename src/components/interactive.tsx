@@ -6,6 +6,7 @@ import Link from "next/link";
 import * as React from "react";
 import { useReducedMotionPref } from "@/components/preferences";
 import { cn } from "@/lib/utils";
+import { MOTION } from "@/lib/motion-tokens";
 
 /* ------------------------------------------------------------------ */
 /* Interactive revenue-cycle explorer                                  */
@@ -17,6 +18,8 @@ type Stage = {
   summary: string;
   owner: string;
   target: string;
+  friction: string;
+  response: string;
   service: { label: string; href: string };
 };
 
@@ -28,6 +31,8 @@ const stages: Stage[] = [
       "Coverage, copay, deductible remaining and authorisation requirements are confirmed before the visit, so the claim is not denied for a registration reason weeks later.",
     owner: "Front-end specialist",
     target: "Before the visit",
+    friction: "Coverage and authorization details can vary by payer and may change between scheduling and service.",
+    response: "Confirm eligibility, benefits and authorization requirements, then record the source and date checked.",
     service: { label: "Eligibility & Benefits Verification", href: "/services/eligibility-verification" },
   },
   {
@@ -37,6 +42,8 @@ const stages: Stage[] = [
       "Coding specialists read the documentation, confirm E/M levels, modifiers and payer-specific rules, and query the clinician where support is missing.",
     owner: "Coding specialist",
     target: "24–48 hours",
+    friction: "Incomplete documentation, mismatched modifiers or payer-specific edits can hold a charge for review.",
+    response: "Compare the charge with the record and applicable payer guidance; route documentation questions for clarification.",
     service: { label: "Medical Coding", href: "/services/medical-coding" },
   },
   {
@@ -46,6 +53,8 @@ const stages: Stage[] = [
       "Claims are scrubbed against payer rulesets and submitted electronically. Rejections are triaged the same day rather than discovered at month end.",
     owner: "Billing lead",
     target: "Same day",
+    friction: "Demographic, coding or formatting edits may cause a rejection before adjudication.",
+    response: "Review front-end edits, submit through the agreed workflow and route rejections to an owner for correction.",
     service: { label: "Medical Billing & RCM", href: "/services/medical-billing-rcm" },
   },
   {
@@ -55,6 +64,8 @@ const stages: Stage[] = [
       "Claims without a payer response are followed on a documented schedule. We do not wait for the next remittance to find out something is stuck.",
     owner: "A/R specialist",
     target: "First follow-up agreed at onboarding",
+    friction: "A claim with no payer response can age without a clear next action or reference trail.",
+    response: "Track status, document payer contacts and set the next follow-up based on the agreed work queue.",
     service: { label: "A/R Management", href: "/services/ar-management" },
   },
   {
@@ -64,6 +75,8 @@ const stages: Stage[] = [
       "Remittances are posted daily, contractual adjustments applied from the fee schedule, and allowed amounts compared with contracted rates to catch short-pays.",
     owner: "Posting specialist",
     target: "Daily",
+    friction: "Remittance details may not match expected contractual adjustments or the submitted claim.",
+    response: "Post remittance details, compare allowed amounts with the applicable fee schedule and flag variances for review.",
     service: { label: "Charge & Payment Posting", href: "/services/charge-payment-posting" },
   },
   {
@@ -73,6 +86,8 @@ const stages: Stage[] = [
       "Open balances are worked by age, dollar value and payer behaviour, with documented payer contact, reference numbers and next-action dates.",
     owner: "A/R specialist",
     target: "Daily work queues",
+    friction: "Open balances can be overlooked when age, payer behavior and prior actions are not visible together.",
+    response: "Prioritize balances by agreed criteria and preserve payer reference numbers, next steps and follow-up dates.",
     service: { label: "A/R Management", href: "/services/ar-management" },
   },
   {
@@ -82,6 +97,8 @@ const stages: Stage[] = [
       "Every denial is triaged inside 48 hours, categorised by reason family and either corrected, appealed or recommended for write-off with your approval.",
     owner: "Denials specialist",
     target: "Triage 48h · appeal ≤7 days",
+    friction: "Appeal windows, missing records and recurring denial reasons can be missed without timely triage.",
+    response: "Categorize the denial, check the applicable payer rule and documentation, then correct, appeal or request practice direction.",
     service: { label: "Denial Management & Appeals", href: "/services/denial-management-appeals" },
   },
   {
@@ -91,6 +108,8 @@ const stages: Stage[] = [
       "You receive clean-claim rate, days in A/R by bucket, denial trends and provider-level detail — the same numbers we use internally, reviewed with you monthly.",
     owner: "Account manager",
     target: "Monthly review call",
+    friction: "Summary totals alone may hide aging balances, recurring denial reasons or payer-specific patterns.",
+    response: "Review available reporting by agreed measures and document follow-up actions with the practice.",
     service: { label: "Financial Reporting & Analytics", href: "/services/financial-reporting" },
   },
 ];
@@ -187,7 +206,7 @@ export function RevenueCycleInteractive() {
               initial={reduced ? { opacity: 1 } : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={reduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: MOTION.duration.standard, ease: MOTION.ease }}
             >
               <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-evergreen">
                 Stage {String(active + 1).padStart(2, "0")} of {stages.length}
@@ -197,15 +216,24 @@ export function RevenueCycleInteractive() {
               </h3>
               <p className="mt-3 max-w-xl text-[0.94rem] leading-relaxed text-muted">{stage.summary}</p>
 
-              <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-line pt-5">
+              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                <div className="rounded-2xl border border-line bg-cream/60 p-4">
+                  <p className="text-[0.6rem] font-bold uppercase tracking-[0.12em] text-faint">Common operational friction</p>
+                  <p className="mt-2 text-[0.82rem] leading-relaxed text-muted">{stage.friction}</p>
+                </div>
+                <div className="rounded-2xl border border-evergreen/20 bg-sage/60 p-4">
+                  <p className="text-[0.6rem] font-bold uppercase tracking-[0.12em] text-evergreen">TruPaid workflow</p>
+                  <p className="mt-2 text-[0.82rem] leading-relaxed text-muted">{stage.response}</p>
+                </div>
+              </div>
+
+              <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-line pt-4">
                 <div>
                   <dt className="text-[0.6rem] font-bold uppercase tracking-[0.12em] text-faint">Owner</dt>
                   <dd className="mt-1 text-[0.86rem] font-semibold text-heading">{stage.owner}</dd>
                 </div>
                 <div>
-                  <dt className="text-[0.6rem] font-bold uppercase tracking-[0.12em] text-faint">
-                    Turnaround target
-                  </dt>
+                  <dt className="text-[0.6rem] font-bold uppercase tracking-[0.12em] text-faint">Turnaround target</dt>
                   <dd className="mt-1 text-[0.86rem] font-semibold text-heading">{stage.target}</dd>
                 </div>
               </dl>
@@ -221,6 +249,67 @@ export function RevenueCycleInteractive() {
         </div>
       </div>
     </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Illustrative workflow comparison (not client performance data)      */
+/* ------------------------------------------------------------------ */
+
+export function WorkflowComparison() {
+  const [position, setPosition] = React.useState(50);
+
+  return (
+    <section aria-labelledby="workflow-comparison-title" className="rounded-3xl border border-line bg-paper p-5 shadow-soft sm:p-8">
+      <div className="max-w-2xl">
+        <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-evergreen">Illustrative workflow view</p>
+        <h3 id="workflow-comparison-title" className="mt-2 font-display text-[1.4rem] font-semibold tracking-[-0.03em] text-heading sm:text-[1.7rem]">
+          Compare an unstructured queue with a documented work queue.
+        </h3>
+        <p className="mt-2 text-[0.86rem] leading-relaxed text-muted">
+          A conceptual example only. It contains no client records, performance metrics or claim outcomes.
+        </p>
+      </div>
+
+      <div className="relative mt-6 min-h-[280px] overflow-hidden rounded-2xl border border-line bg-cream sm:min-h-[220px]" aria-hidden="true">
+        <div className="absolute inset-0 p-4 sm:p-6">
+          <p className="text-[0.62rem] font-bold uppercase tracking-[0.12em] text-faint">Unstructured</p>
+          <div className="mt-5 grid gap-3 text-[0.76rem] text-muted sm:grid-cols-3">
+            <p className="rounded-lg border border-line bg-paper p-3">Claim status: unclear</p>
+            <p className="rounded-lg border border-line bg-paper p-3">Last action: not recorded</p>
+            <p className="rounded-lg border border-line bg-paper p-3">Next step: unassigned</p>
+          </div>
+        </div>
+        <div className="absolute inset-0 z-[1] bg-sage p-4 sm:p-6" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
+          <p className="text-[0.62rem] font-bold uppercase tracking-[0.12em] text-evergreen">Documented queue</p>
+          <div className="mt-5 grid gap-3 text-[0.76rem] text-muted sm:grid-cols-3">
+            <p className="rounded-lg border border-evergreen/20 bg-paper p-3">Claim status: tracked</p>
+            <p className="rounded-lg border border-evergreen/20 bg-paper p-3">Last action: recorded</p>
+            <p className="rounded-lg border border-evergreen/20 bg-paper p-3">Next step: owner + date</p>
+          </div>
+        </div>
+        <div className="pointer-events-none absolute inset-y-0 z-10 border-l-2 border-evergreen" style={{ left: `${position}%` }}>
+          <span className="absolute left-0 top-1/2 grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-evergreen bg-paper text-evergreen shadow-soft" aria-hidden="true">↔</span>
+        </div>
+      </div>
+      <label htmlFor="workflow-comparison-range" className="mt-4 block text-[0.76rem] font-semibold text-heading">
+        Drag or use arrow keys to compare the illustrative views
+      </label>
+      <input
+        id="workflow-comparison-range"
+        type="range"
+        min="15"
+        max="85"
+        value={position}
+        onChange={(event) => setPosition(Number(event.target.value))}
+        aria-valuetext={`Comparison divider at ${position} percent`}
+        className="mt-2 min-h-11 w-full cursor-ew-resize accent-evergreen focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-evergreen"
+      />
+      <p className="sr-only">Text alternative: the unstructured example has unclear claim status, no recorded last action and no assigned next step. The documented queue shows tracked status, a recorded action and an owner with a next-action date.</p>
+      <p className="mt-1 text-[0.72rem] leading-relaxed text-faint">
+        This interaction is illustrative; actual workflows, reporting and responsibilities are scoped with each practice.
+      </p>
+    </section>
   );
 }
 

@@ -11,7 +11,7 @@ import {
   SectionHeading,
   StatsBand,
 } from "@/components/sections";
-import { RevenueCycleInteractive } from "@/components/interactive";
+import { RevenueCycleInteractive, WorkflowComparison } from "@/components/interactive";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/fields";
 import { ehrSystems, images, providerFaqs } from "@/lib/content";
@@ -215,11 +215,14 @@ export default function HowItWorksPage() {
           <SectionHeading
             eyebrow="Explore the revenue cycle"
             title="Pick a stage. See who owns it."
-            description="Eight stages, each with a named owner and a turnaround target. Use the arrow keys or click to move through the cycle."
+            description="Explore eight stages, common operational friction, the documented workflow response, ownership and timing. Use the arrow keys or click to move through the cycle."
             align="center"
           />
           <div className="mt-10">
             <RevenueCycleInteractive />
+          </div>
+          <div className="mt-8">
+            <WorkflowComparison />
           </div>
         </div>
       </section>

@@ -15,8 +15,9 @@ import { ArrowUp } from "lucide-react";
 import * as React from "react";
 import { useReducedMotionPref } from "@/components/preferences";
 import { cn } from "@/lib/utils";
+import { MOTION } from "@/lib/motion-tokens";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+const EASE = MOTION.ease;
 
 /* ------------------------------------------------------------------ */
 /* Page transitions                                                    */
