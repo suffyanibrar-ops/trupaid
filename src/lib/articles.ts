@@ -20,7 +20,7 @@ export type ArticleRecord = {
   featured: boolean;
   views: number;
   date: string;
-  publishedAt: string;
+  publishedAt: string | null;
   updatedAt: string;
 };
 
@@ -130,8 +130,8 @@ function toRecord(row: typeof articles.$inferSelect): ArticleRecord {
     status: row.status,
     featured: row.featured,
     views: row.views,
-    date: row.publishedAt.toISOString(),
-    publishedAt: row.publishedAt.toISOString(),
+    date: (row.publishedAt ?? row.createdAt).toISOString(),
+    publishedAt: row.publishedAt?.toISOString() ?? null,
     updatedAt: row.updatedAt.toISOString(),
   };
 }
@@ -273,8 +273,8 @@ async function collectTraffic(): Promise<TrafficSummary> {
     db
       .select({ count: sql<number>`count(*)::int` })
       .from(leads)
-      .where(gte(leads.createdAt, sql`now() - interval '7 days'`)),
-    db.select({ count: sql<number>`count(*)::int` }).from(leads),
+      .where(and(eq(leads.isDemo, false), gte(leads.createdAt, sql`now() - interval '7 days'`))),
+    db.select({ count: sql<number>`count(*)::int` }).from(leads).where(eq(leads.isDemo, false)),
     db
       .select({ name: events.name, count: sql<number>`count(*)::int` })
       .from(events)
@@ -285,7 +285,7 @@ async function collectTraffic(): Promise<TrafficSummary> {
     db
       .select({ source: leads.source, count: sql<number>`count(*)::int` })
       .from(leads)
-      .where(gte(leads.createdAt, sql`now() - interval '30 days'`))
+      .where(and(eq(leads.isDemo, false), gte(leads.createdAt, sql`now() - interval '30 days'`)))
       .groupBy(leads.source)
       .orderBy(desc(sql`count(*)`))
       .limit(8),

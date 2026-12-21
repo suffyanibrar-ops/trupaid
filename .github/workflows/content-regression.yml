@@ -33,6 +33,8 @@ jobs:
         run: npm run security:smoke
       - name: Admin session signing and expiry tests
         run: npm run admin:session:test
+      - name: Demo seed safety tests
+        run: npm run seed:safety:test
       - name: Audit production dependencies
         run: npm audit --omit=dev
       - name: Content regression tests
@@ -92,6 +94,8 @@ jobs:
             --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
             --only-categories=performance,accessibility,best-practices,seo \
             --output=json --output-path=reports/seo/lighthouse-home.json --quiet
+      - name: Enforce Lighthouse minimum budgets
+        run: node scripts/check-lighthouse.mjs reports/seo/lighthouse-home.json
       - name: Browser UI and responsive smoke tests
         env:
           PUPPETEER_EXECUTABLE_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}

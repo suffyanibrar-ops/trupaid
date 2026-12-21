@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s | TruPaid Billing",
   },
   description:
-    "TruPaid Billing is a US medical billing and RCM partner for healthcare providers — clean claims, denial management, coding, credentialing, A/R recovery and transparent reporting. Request a Billing Review available.",
+    "TruPaid Billing provides medical billing and revenue cycle management services for healthcare practices, including claims, coding, credentialing, denial management, accounts receivable follow-up and reporting.",
   keywords: [
     "medical billing company",
     "revenue cycle management",

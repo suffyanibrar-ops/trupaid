@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { ensureSchema } from "@/db/ensure";
 import { articles } from "@/db/schema";
+import { sql } from "drizzle-orm";
 import { getAllArticles, markdownToBlocks, blocksToMarkdown } from "@/lib/articles";
 
 async function authorized() {
@@ -101,7 +102,7 @@ export async function POST(request: Request) {
         content: JSON.stringify(blocks),
         status,
         featured: Boolean(body.featured),
-        publishedAt: new Date(),
+        publishedAt: status === "published" ? new Date() : null,
       })
       .returning();
 
@@ -142,6 +143,13 @@ export async function PATCH(request: Request) {
     if (typeof body.featured === "boolean") updates.featured = body.featured;
     if (typeof body.status === "string" && ["draft", "published", "archived"].includes(body.status)) {
       updates.status = body.status;
+      // Preserve the first publication timestamp through edits; unpublishing clears it,
+      // and a later republish starts a new public lifecycle timestamp.
+      updates.publishedAt = sql`CASE
+        WHEN ${articles.status} = 'published' AND ${body.status} <> 'published' THEN NULL
+        WHEN ${articles.status} <> 'published' AND ${body.status} = 'published' THEN now()
+        ELSE ${articles.publishedAt}
+      END`;
     }
     if (typeof body.content === "string" && body.content.trim()) {
       updates.content = JSON.stringify(markdownToBlocks(body.content));

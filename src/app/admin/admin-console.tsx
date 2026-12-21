@@ -66,7 +66,7 @@ type Article = {
   status: string;
   featured: boolean;
   views: number;
-  publishedAt: string;
+  publishedAt: string | null;
   updatedAt: string;
 };
 
@@ -118,6 +118,10 @@ export function AdminConsole({ initiallyAuthenticated }: { initiallyAuthenticate
   const [tab, setTab] = React.useState<TabId>("overview");
 
   const [leads, setLeads] = React.useState<Lead[]>([]);
+  const [leadPage, setLeadPage] = React.useState(1);
+  const [leadPages, setLeadPages] = React.useState(1);
+  const [leadTotal, setLeadTotal] = React.useState(0);
+  const [pipelineValue, setPipelineValue] = React.useState(0);
   const [traffic, setTraffic] = React.useState<Traffic | null>(null);
   const [articles, setArticles] = React.useState<Article[]>([]);
   const [loading, setLoading] = React.useState(false);
@@ -132,14 +136,17 @@ export function AdminConsole({ initiallyAuthenticated }: { initiallyAuthenticate
   const [showEditor, setShowEditor] = React.useState(false);
 
   const loadLeads = React.useCallback(async () => {
-    const response = await fetch("/api/leads", { cache: "no-store" });
-    const data = (await response.json().catch(() => ({}))) as { ok?: boolean; leads?: Lead[] };
+    const response = await fetch(`/api/leads?page=${leadPage}&limit=50&q=${encodeURIComponent(query.trim())}`, { cache: "no-store" });
+    const data = (await response.json().catch(() => ({}))) as { ok?: boolean; leads?: Lead[]; pagination?: { pages?: number; total?: number }; pipelineValue?: number };
     if (response.ok && data.ok) {
       setLeads(data.leads ?? []);
+      setLeadPages(data.pagination?.pages ?? 1);
+      setLeadTotal(data.pagination?.total ?? 0);
+      setPipelineValue(data.pipelineValue ?? 0);
     } else if (response.status === 401) {
       setAuthenticated(false);
     }
-  }, []);
+  }, [leadPage, query]);
 
   const loadTraffic = React.useCallback(async () => {
     const response = await fetch("/api/admin/analytics", { cache: "no-store" });
@@ -191,24 +198,41 @@ export function AdminConsole({ initiallyAuthenticated }: { initiallyAuthenticate
   };
 
   const logout = async () => {
-    await fetch("/api/admin/session", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "logout" }),
-    });
+    let failure = "";
+    try {
+      const response = await fetch("/api/admin/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "logout" }),
+      });
+      const data = (await response.json().catch(() => ({}))) as { error?: string };
+      if (!response.ok) failure = data.error ?? "Server-side logout could not be confirmed. Revoke the session when the service is available.";
+    } catch {
+      failure = "Server-side logout could not be confirmed. Revoke the session when the service is available.";
+    }
     setAuthenticated(false);
+    setLoginError(failure);
     setLeads([]);
+    setLeadTotal(0);
+    setPipelineValue(0);
     setArticles([]);
     setTraffic(null);
   };
 
   const updateStatus = async (id: number, status: string) => {
-    setLeads((prev) => prev.map((lead) => (lead.id === id ? { ...lead, status } : lead)));
-    await fetch("/api/leads", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, status }),
-    });
+    const previous = leads.find((lead) => lead.id === id)?.status;
+    setLeads((items) => items.map((lead) => (lead.id === id ? { ...lead, status } : lead)));
+    try {
+      const response = await fetch("/api/leads", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, status }),
+      });
+      if (!response.ok) throw new Error("Lead status update failed.");
+    } catch {
+      setLeads((items) => items.map((lead) => (lead.id === id && previous ? { ...lead, status: previous } : lead)));
+      setError("The enquiry status could not be saved. Please retry.");
+    }
   };
 
   const startNew = () => {
@@ -342,7 +366,7 @@ export function AdminConsole({ initiallyAuthenticated }: { initiallyAuthenticate
     const haystack = `${lead.fullName} ${lead.email} ${lead.practiceName ?? ""} ${lead.specialty ?? ""} ${lead.source}`.toLowerCase();
     return haystack.includes(query.toLowerCase());
   });
-  const pipeline = leads.reduce((total, lead) => total + Number(lead.estimatedRecovery ?? 0), 0);
+  const pipeline = pipelineValue;
   const trend = traffic && traffic.previous7d > 0
     ? Math.round(((traffic.views7d - traffic.previous7d) / traffic.previous7d) * 100)
     : 0;
@@ -393,7 +417,7 @@ export function AdminConsole({ initiallyAuthenticated }: { initiallyAuthenticate
               {item.label}
               {item.id === "enquiries" && leads.length ? (
                 <span className={cn("rounded-full px-1.5 py-0.5 text-[0.6rem]", active ? "bg-white/20" : "bg-mint text-pine")}>
-                  {leads.length}
+                  {leadTotal}
                 </span>
               ) : null}
             </button>
@@ -426,7 +450,7 @@ export function AdminConsole({ initiallyAuthenticated }: { initiallyAuthenticate
               {
                 label: "New enquiries · 7 days",
                 value: traffic ? traffic.newLeads7d : "—",
-                meta: `${leads.length} total in the queue`,
+                meta: `${leadTotal} total in the queue`,
                 icon: Mail,
               },
               {
@@ -622,7 +646,7 @@ export function AdminConsole({ initiallyAuthenticated }: { initiallyAuthenticate
                 <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-heading/30" />
                 <input
                   value={query}
-                  onChange={(event) => setQuery(event.target.value)}
+                  onChange={(event) => { setQuery(event.target.value); setLeadPage(1); }}
                   placeholder="Search name, practice…"
                   className="h-8 w-44 rounded-full border border-line bg-cream/60 pl-8 pr-3 text-[0.76rem] text-heading placeholder:text-faint focus:border-evergreen focus:outline-none"
                 />
@@ -683,6 +707,13 @@ export function AdminConsole({ initiallyAuthenticated }: { initiallyAuthenticate
                   ) : null}
                 </tbody>
               </table>
+            </div>
+            <div className="flex items-center justify-between border-t border-line px-4 py-3 text-xs text-muted">
+              <span>{leadTotal ? `${(leadPage - 1) * 50 + 1}–${Math.min(leadPage * 50, leadTotal)} of ${leadTotal}` : "No enquiries"}</span>
+              <div className="flex gap-2">
+                <Button variant="secondary" size="sm" disabled={leadPage <= 1 || loading} onClick={() => setLeadPage((page) => Math.max(1, page - 1))}>Previous</Button>
+                <Button variant="secondary" size="sm" disabled={leadPage >= leadPages || loading} onClick={() => setLeadPage((page) => Math.min(leadPages, page + 1))}>Next</Button>
+              </div>
             </div>
           </div>
 

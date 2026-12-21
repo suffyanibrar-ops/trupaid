@@ -12,8 +12,9 @@ const buckets = new Map<string, { hits: number; expires: number }>();
  * never treated as an authenticated source IP.
  */
 export function requestRateLimitIdentity(request: Request) {
-  const trustedHops = Number.parseInt(process.env.TRUSTED_PROXY_HOPS ?? "0", 10);
-  if (!Number.isInteger(trustedHops) || trustedHops < 1 || trustedHops > 5) return "anonymous";
+  const configuredHops = process.env.TRUSTED_PROXY_HOPS ?? "";
+  if (!/^[1-5]$/.test(configuredHops)) return "anonymous";
+  const trustedHops = Number(configuredHops);
   const chain = request.headers.get("x-forwarded-for")?.split(",").map((part) => part.trim()) ?? [];
   if (chain.length < trustedHops) return "anonymous";
   // Operator configures the hop count for the proxy-sanitized X-Forwarded-For chain.
