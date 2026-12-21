@@ -88,19 +88,28 @@ jobs:
           DATABASE_URL: postgresql://trupaid:ci-only-trupaid-password@localhost:5432/trupaid_test
         run: |
           set +e
-          npm run db:migrate > /tmp/db-migrate.log 2>&1
-          migration_status=$?
-          cat /tmp/db-migrate.log
-          if [ "$migration_status" -ne 0 ]; then
-            while IFS= read -r line; do
-              safe_line=$(printf '%s' "$line" | sed -E 's#(postgres(ql)?://)[^[:space:]]+#\1[redacted]#g' | cut -c1-400)
-              safe_line=${safe_line//'%'/'%25'}
-              safe_line=${safe_line//$'\r'/'%0D'}
-              printf '::error title=Database migration diagnostic::%s\n' "$safe_line"
-            done < /tmp/db-migrate.log
-            exit "$migration_status"
-          fi
-          npm run db:check
+          run_checked() {
+            label="$1"
+            shift
+            log="/tmp/${label}.log"
+            "$@" > "$log" 2>&1
+            status=$?
+            cat "$log"
+            if [ "$status" -ne 0 ]; then
+              while IFS= read -r line; do
+                safe_line=$(printf '%s' "$line" | sed -E 's#(postgres(ql)?://)[^[:space:]]+#\1[redacted]#g' | cut -c1-400)
+                safe_line=${safe_line//'%'/'%25'}
+                safe_line=${safe_line//$'\r'/'%0D'}
+                printf '::error title=%s diagnostic::%s\n' "$label" "$safe_line"
+              done < "$log"
+            fi
+            return "$status"
+          }
+          run_checked drizzle-migrate npm run db:migrate
+          status=$?
+          if [ "$status" -ne 0 ]; then exit "$status"; fi
+          run_checked database-readiness npm run db:check
+          exit $?
       - name: Install Chrome
         id: setup-chrome
         uses: browser-actions/setup-chrome@v1
