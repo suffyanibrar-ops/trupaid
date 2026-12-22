@@ -7,9 +7,42 @@ const widths = [360, 390, 768, 1024, 1440, 1920];
 const failures = [];
 const out = path.resolve("reports/browser");
 fs.mkdirSync(out, { recursive: true });
+const withTimeout = (promise, ms, label) => new Promise((resolve, reject) => {
+  const timer = setTimeout(() => reject(new Error(`${label} exceeded ${ms}ms`)), ms);
+  promise.then((value) => { clearTimeout(timer); resolve(value); }, (error) => { clearTimeout(timer); reject(error); });
+});
 
 (async () => {
-  const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+  const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"], timeout: 30000 });
+  const originalNewPage = browser.newPage.bind(browser);
+  browser.newPage = async (...args) => {
+    const p = await originalNewPage(...args);
+    p.setDefaultNavigationTimeout(30000);
+    p.setDefaultTimeout(10000);
+    const goto = p.goto.bind(p);
+    p.goto = async (url, options = {}) => {
+      const started = Date.now();
+      console.log(`[browser] goto start ${url}`);
+      try {
+        const response = await goto(url, { ...options, timeout: Math.min(options.timeout ?? 30000, 30000) });
+        console.log(`[browser] goto done ${url} ${response?.status()} in ${Date.now() - started}ms`);
+        return response;
+      } catch (error) {
+        console.error(`[browser] goto failed ${url} after ${Date.now() - started}ms: ${error.message}`);
+        throw error;
+      }
+    };
+    const screenshot = p.screenshot.bind(p);
+    p.screenshot = async (...shotArgs) => {
+      const started = Date.now();
+      const destination = shotArgs[0]?.path || "buffer";
+      console.log(`[browser] screenshot start ${destination}`);
+      const result = await withTimeout(screenshot(...shotArgs), 20000, `Screenshot ${destination}`);
+      console.log(`[browser] screenshot done ${destination} in ${Date.now() - started}ms`);
+      return result;
+    };
+    return p;
+  };
   const page = await browser.newPage();
   // Force full responses on repeated routes; cached 304s are valid, but obscure the
   // rendered-page status and were incorrectly treated as failures by this smoke test.

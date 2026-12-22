@@ -124,14 +124,6 @@ jobs:
         env:
           PUPPETEER_EXECUTABLE_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
         run: node scripts/ui-browser-test.cjs http://127.0.0.1:3000
-      - name: Responsive visual regression and screenshots
-        env:
-          PUPPETEER_EXECUTABLE_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
-        run: node scripts/responsive-visual-test.cjs http://127.0.0.1:3000
-      - name: Browser exit-intent tests
-        env:
-          PUPPETEER_EXECUTABLE_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
-        run: node scripts/exit-intent-browser-test.cjs http://127.0.0.1:3000
       - name: Upload live reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -139,5 +131,97 @@ jobs:
           name: live-seo-and-smoke-reports
           path: |
             reports/seo/
+            reports/browser/
+            /tmp/trupaid-next.log
+
+  responsive-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: quality
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install Chrome
+        id: setup-chrome
+        uses: browser-actions/setup-chrome@v1
+      - name: Build production application
+        run: npm run build
+      - name: Start production server
+        env:
+          SQLITE_DATABASE_PATH: /var/data/trupaid-ci.sqlite
+          ADMIN_BOOTSTRAP_PASSWORD: ci-only-not-a-production-credential-938421
+          ADMIN_SESSION_SECRET: ci-session-secret-for-smoke-tests-000000000000000000000000
+          TRUSTED_PROXY_HOPS: "1"
+        run: |
+          sudo mkdir -p /var/data
+          sudo mount -t tmpfs tmpfs /var/data
+          npm run start -- --hostname 127.0.0.1 > /tmp/trupaid-next.log 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:3000/ > /dev/null && curl --fail --silent http://127.0.0.1:3000/api/ready > /dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/trupaid-next.log
+          exit 1
+      - name: Responsive visual regression and screenshots
+        timeout-minutes: 14
+        env:
+          PUPPETEER_EXECUTABLE_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
+        run: timeout --signal=TERM 13m node scripts/responsive-visual-test.cjs http://127.0.0.1:3000
+      - name: Upload responsive diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: responsive-browser-diagnostics
+          path: |
+            reports/browser/
+            /tmp/trupaid-next.log
+
+  exit-intent-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: quality
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install Chrome
+        id: setup-chrome
+        uses: browser-actions/setup-chrome@v1
+      - name: Build production application
+        run: npm run build
+      - name: Start production server
+        env:
+          SQLITE_DATABASE_PATH: /var/data/trupaid-ci.sqlite
+          ADMIN_BOOTSTRAP_PASSWORD: ci-only-not-a-production-credential-938421
+          ADMIN_SESSION_SECRET: ci-session-secret-for-smoke-tests-000000000000000000000000
+          TRUSTED_PROXY_HOPS: "1"
+        run: |
+          sudo mkdir -p /var/data
+          sudo mount -t tmpfs tmpfs /var/data
+          npm run start -- --hostname 127.0.0.1 > /tmp/trupaid-next.log 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:3000/ > /dev/null && curl --fail --silent http://127.0.0.1:3000/api/ready > /dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/trupaid-next.log
+          exit 1
+      - name: Browser exit-intent tests
+        timeout-minutes: 6
+        env:
+          PUPPETEER_EXECUTABLE_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
+        run: timeout --signal=TERM 5m node scripts/exit-intent-browser-test.cjs http://127.0.0.1:3000
+      - name: Upload exit-intent diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: exit-intent-browser-diagnostics
+          path: |
             reports/browser/
             /tmp/trupaid-next.log
