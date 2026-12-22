@@ -1,19 +1,21 @@
-# Render blueprint settings for the existing Node web service.
-# Add these to the already-created production service; do not create a second
-# database or change DATABASE_URL until its current data/backup is confirmed.
+# Render web service with a persistent disk mounted at /var/data.
+# No production database is created or migrated by this blueprint change itself.
 services:
   - type: web
     name: trupaid
     runtime: node
+    numInstances: 1
     buildCommand: npm ci && npm run build
     startCommand: npm run start -- --hostname 0.0.0.0
     healthCheckPath: /api/ready
+    disk:
+      name: trupaid-data
+      mountPath: /var/data
+      sizeGB: 1
     envVars:
-      - key: DATABASE_URL
-        sync: false
-      - key: ADMIN_PASSCODE
+      - key: SQLITE_DATABASE_PATH
+        value: /var/data/trupaid.sqlite
+      - key: ADMIN_BOOTSTRAP_PASSWORD
         sync: false
       - key: ADMIN_SESSION_SECRET
-        sync: false
-      - key: TRUSTED_PROXY_HOPS
         sync: false

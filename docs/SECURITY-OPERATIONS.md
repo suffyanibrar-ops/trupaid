@@ -2,25 +2,20 @@
 
 ## Admin authentication
 
-Production startup now requires a unique `ADMIN_PASSCODE` (at least 16 characters) and a separate `ADMIN_SESSION_SECRET` (at least 32 characters). Store both in the deployment secret manager; never put production values in `.env.example` or source control. The signed, HTTP-only, SameSite=Strict session cookie expires after eight hours. Logout records a token hash in PostgreSQL so the signed cookie is rejected even if copied before logout. Production authorization fails closed if the revocation table cannot be checked. Logout reports HTTP 503 and an explicit failure if the server-side revocation write is unavailable, while clearing the current browser cookie; copied tokens may remain valid until their eight-hour expiry in that failure case and must not be treated as revoked.
+Admin credentials are stored in the SQLite `admin_credentials` table as random-salt scrypt hashes. `ADMIN_BOOTSTRAP_PASSWORD` is read only when the database has no admin credential; it is never served to browser code. Bootstrap login sets the mandatory-change flag. Admin APIs deny access until password change. The change endpoint requires same-origin POST, a valid current session and current password, matching confirmation, and a 12–128 character password containing upper/lowercase, a number and a symbol. It increments the credential auth generation, invalidating older sessions. Session cookies are signed with independent `ADMIN_SESSION_SECRET`, HTTP-only, SameSite Strict, secure in production, and expire after eight hours. Logout stores a SHA-256 token revocation in SQLite and fails closed if persistence is unavailable.
 
-## Shared request limiting and proxy identity
+Configure `ADMIN_SESSION_SECRET` (32+ random characters) and one-time `ADMIN_BOOTSTRAP_PASSWORD` in a secret manager. Remove the bootstrap secret after first initialization and password change. Do not put either value in the repository, `.env.example`, logs, build arguments, or chat. Production rejects legacy `ADMIN_PASSCODE` and `DATABASE_URL` variables.
 
-Login and public write endpoints use an atomic PostgreSQL window keyed by a SHA-256 digest, shared across app instances. In production, if `DATABASE_URL` or the limiter table is unavailable, protected writes fail with 503 rather than silently falling back to process-local counters. `ensureSchema()` creates the supporting limiter and revocation tables; provision database access for this DDL or create the tables through the deployment migration process before enabling these routes.
+## Rate limiting and proxy identity
 
-Forwarded client IP headers are ignored by default in development. Production startup requires `TRUSTED_PROXY_HOPS` to be set from 1–5, and the deployment ingress must sanitize/overwrite `X-Forwarded-For` so the configured hop count matches the chain delivered to the app. This repository does not identify or verify the deployed hosting ingress/header chain; determine it from the actual hosting configuration and observed sanitized request headers before setting the value. Do not copy the CI value or guess `1`. If proxy trust is not configured, production fails startup rather than assigning every visitor to one shared anonymous bucket. Do not trust `x-real-ip` or arbitrary client-supplied forwarding values.
+Rate limits are atomically persisted in SQLite, keyed by a SHA-256 hash, and share the same local persistent volume as the application. Because SQLite file storage is not shared across hosts, keep Render at one service instance. Configure `TRUSTED_PROXY_HOPS` only after confirming the ingress sanitizes/overwrites `X-Forwarded-For`; do not guess a hop count. If it is unset, all requests share a conservative anonymous bucket and no forwarded header is trusted. This fallback is safe but lowers availability under bursts or abuse.
 
-## Database transport
+## SQLite security, durability and recovery
 
-Hosted TLS is configured with certificate verification enabled. Database URLs with `sslmode` are normalized so the URL cannot override the explicit verified TLS settings. If the database uses a private CA, deploy that CA through the runtime’s trusted certificate store rather than disabling verification.
+Production requires `SQLITE_DATABASE_PATH` under `/var/data`; startup verifies an actual `/var/data` mount before creating the file and fails closed if it is absent. SQLite uses WAL and enforced foreign keys. Set restrictive ownership/permissions on the disk; use protected backups and an off-host copy. `VACUUM INTO` snapshots are integrity checked. Stop the app before restore; retain and protect the generated pre-restore copy. Validate after restart with `/api/ready`, table counts and authorized CRUD checks.
 
-## Database rollout, backup, and recovery
+Render's `render.yaml` requests a 1 GB persistent disk at `/var/data`, but the repository cannot confirm that it is provisioned or mounted on the current live service. Verify in Render before serving production writes. Do not claim an ephemeral file is durable.
 
-Back up PostgreSQL before schema rollout using the provider's managed backup/PITR controls or `pg_dump --format=custom "$DATABASE_URL" > trupaid-predeploy.dump` from a restricted operator environment. Verify restore procedures against a non-production database before relying on a backup. Apply reviewed additive migrations with the app offline or during a controlled deployment window; the runtime bootstrap contains idempotent additive article-date and lead-demo-marker migrations and does not drop tables or patient records. Demo seeding is a separate local-only script and refuses production, remote databases, and runs without the explicit `ALLOW_DEMO_SEED=YES_I_UNDERSTAND` authorization.
+## Request and data handling
 
-## Operational follow-up
-
-- Monitor rate-limit storage errors and table growth; expired buckets/revocation records should be pruned under an approved maintenance policy.
-- Keep database access restricted to the application role, with only the DDL permissions needed for first-run bootstrap (or provision schema separately).
-- No PHI should be entered into public forms. The form message field now explicitly warns users not to submit patient identifiers or health details.
-- Email delivery is intentionally not implemented in this repository task.
+Public writes enforce validation, rate limits and same-origin checks. Server authorization is required on admin endpoints. Do not enter PHI into public forms. The patient lookup and payment APIs intentionally return HTTP 410 and must not be described as active functionality.

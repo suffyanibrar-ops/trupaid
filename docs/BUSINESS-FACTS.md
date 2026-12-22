@@ -72,7 +72,7 @@ compliance statements are defined — every page reads from it).
     years-in-business figures worth publishing.
 12. **Social profile URLs.** Confirm the Facebook, Instagram and YouTube destinations.
 13. **Email notification service.** No transactional email provider is configured; leads are
-    stored in PostgreSQL and visible in `/admin`. Confirm the mailbox to notify, and we can
+    stored in the application's configured SQLite database and visible in `/admin`. Confirm the mailbox to notify, and we can
     wire a provider (Resend/Postmark/SES) with an env var.
 14. **Accessibility contact.** Confirm the email address to publish in the accessibility
     statement (currently `info@trupaidbilling.com`).

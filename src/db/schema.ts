@@ -1,152 +1,45 @@
 import { sql } from "drizzle-orm";
-import {
-  boolean,
-  index,
-  integer,
-  numeric,
-  pgTable,
-  serial,
-  text,
-  timestamp,
-  varchar,
-} from "drizzle-orm/pg-core";
+import { index, integer, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
-/**
- * Leads captured from consultation / audit / contact / callback forms.
- */
-export const leads = pgTable(
-  "leads",
-  {
-    id: serial("id").primaryKey(),
-    fullName: varchar("full_name", { length: 160 }).notNull(),
-    email: varchar("email", { length: 200 }).notNull(),
-    phone: varchar("phone", { length: 40 }),
-    practiceName: varchar("practice_name", { length: 200 }),
-    specialty: varchar("specialty", { length: 120 }),
-    service: varchar("service", { length: 120 }),
-    monthlyClaims: varchar("monthly_claims", { length: 60 }),
-    providers: varchar("providers", { length: 40 }),
-    currentSetup: varchar("current_setup", { length: 80 }),
-    intent: varchar("intent", { length: 40 }).notNull().default("general"),
-    landingPage: varchar("landing_page", { length: 200 }),
-    utmSource: varchar("utm_source", { length: 80 }),
-    utmMedium: varchar("utm_medium", { length: 80 }),
-    utmCampaign: varchar("utm_campaign", { length: 120 }),
-    monthlyCollections: numeric("monthly_collections", { precision: 12, scale: 2 }),
-    estimatedRecovery: numeric("estimated_recovery", { precision: 12, scale: 2 }),
-    message: text("message"),
-    source: varchar("source", { length: 60 }).notNull().default("website"),
-    status: varchar("status", { length: 30 }).notNull().default("new"),
-    isDemo: boolean("is_demo").notNull().default(false),
-    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-  },
-  (table) => [
-    index("leads_created_at_idx").on(table.createdAt),
-    index("leads_email_lower_idx").on(sql`lower(${table.email})`),
-  ],
-);
+const createdAt = () => integer("created_at", { mode: "timestamp_ms" }).notNull().default(sql`(unixepoch() * 1000)`);
 
-/**
- * Newsletter / insight list subscribers.
- */
-export const leadStatusChanges = pgTable(
-  "lead_status_changes",
-  {
-    id: serial("id").primaryKey(),
-    leadId: integer("lead_id").notNull().references(() => leads.id, { onDelete: "cascade" }),
-    previousStatus: varchar("previous_status", { length: 30 }).notNull(),
-    nextStatus: varchar("next_status", { length: 30 }).notNull(),
-    changedAt: timestamp("changed_at", { withTimezone: true }).notNull().defaultNow(),
-  },
-  (table) => [index("lead_status_changes_lead_idx").on(table.leadId, table.changedAt)],
-);
+export const leads = sqliteTable("leads", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  fullName: text("full_name").notNull(), email: text("email").notNull(), phone: text("phone"),
+  practiceName: text("practice_name"), specialty: text("specialty"), service: text("service"),
+  monthlyClaims: text("monthly_claims"), providers: text("providers"), currentSetup: text("current_setup"),
+  intent: text("intent").notNull().default("general"), landingPage: text("landing_page"),
+  utmSource: text("utm_source"), utmMedium: text("utm_medium"), utmCampaign: text("utm_campaign"),
+  monthlyCollections: real("monthly_collections"), estimatedRecovery: real("estimated_recovery"),
+  message: text("message"), source: text("source").notNull().default("website"),
+  status: text("status").notNull().default("new"), isDemo: integer("is_demo", { mode: "boolean" }).notNull().default(false),
+  createdAt: createdAt(),
+}, (t) => [index("leads_created_at_idx").on(t.createdAt), index("leads_email_lower_idx").on(sql`lower(${t.email})`), index("leads_status_idx").on(t.status), index("leads_source_idx").on(t.source)]);
 
-export const adminSessionRevocations = pgTable(
-  "admin_session_revocations",
-  {
-    tokenHash: varchar("token_hash", { length: 64 }).primaryKey(),
-    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
-  },
-  (table) => [index("admin_session_revocations_expiry_idx").on(table.expiresAt)],
-);
+export const leadStatusChanges = sqliteTable("lead_status_changes", {
+  id: integer("id").primaryKey({ autoIncrement: true }), leadId: integer("lead_id").notNull().references(() => leads.id, { onDelete: "cascade" }),
+  previousStatus: text("previous_status").notNull(), nextStatus: text("next_status").notNull(), changedAt: integer("changed_at", { mode: "timestamp_ms" }).notNull().default(sql`(unixepoch() * 1000)`),
+}, (t) => [index("lead_status_changes_lead_idx").on(t.leadId, t.changedAt)]);
 
-export const apiRateLimits = pgTable(
-  "api_rate_limits",
-  {
-    bucketKey: varchar("bucket_key", { length: 64 }).primaryKey(),
-    hits: integer("hits").notNull(),
-    windowStarted: timestamp("window_started", { withTimezone: true }).notNull(),
-    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
-  },
-  (table) => [index("api_rate_limits_updated_idx").on(table.updatedAt)],
-);
-
-export const subscribers = pgTable("subscribers", {
-  id: serial("id").primaryKey(),
-  email: varchar("email", { length: 200 }).notNull().unique(),
-  source: varchar("source", { length: 60 }).notNull().default("footer"),
-  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-});
-
-/**
- * Blog / insight articles managed from the admin console.
- * `content` holds a JSON array of blocks: paragraph, h2, list or quote.
- */
-export const articles = pgTable(
-  "articles",
-  {
-    id: serial("id").primaryKey(),
-    slug: varchar("slug", { length: 180 }).notNull().unique(),
-    title: varchar("title", { length: 240 }).notNull(),
-    excerpt: text("excerpt").notNull(),
-    category: varchar("category", { length: 80 }).notNull().default("Insights"),
-    author: varchar("author", { length: 120 }).notNull().default("TruPaid Revenue Team"),
-    authorRole: varchar("author_role", { length: 120 }).notNull().default("RCM leadership"),
-    image: text("image").notNull().default("/images/hero-clinic.jpg"),
-    readTime: varchar("read_time", { length: 40 }).notNull().default("5 min read"),
-    content: text("content").notNull(),
-    status: varchar("status", { length: 20 }).notNull().default("draft"),
-    featured: boolean("featured").notNull().default(false),
-    views: integer("views").notNull().default(0),
-    publishedAt: timestamp("published_at", { withTimezone: true }),
-    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
-  },
-  (table) => [index("articles_status_idx").on(table.status)],
-);
-
-/**
- * Lightweight, privacy-conscious page-view events for the traffic dashboard.
- * No cookies, no personal identifiers — path + referrer host only.
- */
-export const pageViews = pgTable(
-  "page_views",
-  {
-    id: serial("id").primaryKey(),
-    path: varchar("path", { length: 300 }).notNull(),
-    referrer: varchar("referrer", { length: 200 }),
-    device: varchar("device", { length: 20 }).notNull().default("desktop"),
-    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-  },
-  (table) => [index("page_views_created_idx").on(table.createdAt)],
-);
-
-/**
- * Conversion events (first-party). Used to measure successful actions such as
- * form submissions, phone clicks and CTA clicks. No personal data or PHI.
- */
-export const events = pgTable(
-  "events",
-  {
-    id: serial("id").primaryKey(),
-    name: varchar("name", { length: 60 }).notNull(),
-    label: varchar("label", { length: 120 }),
-    path: varchar("path", { length: 200 }),
-    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-  },
-  (table) => [index("events_name_idx").on(table.name)],
-);
-
+export const adminSessionRevocations = sqliteTable("admin_session_revocations", {
+  tokenHash: text("token_hash").primaryKey(), expiresAt: integer("expires_at", { mode: "timestamp_ms" }).notNull(),
+}, (t) => [index("admin_session_revocations_expiry_idx").on(t.expiresAt)]);
+export const apiRateLimits = sqliteTable("api_rate_limits", {
+  bucketKey: text("bucket_key").primaryKey(), hits: integer("hits").notNull(), windowStarted: integer("window_started", { mode: "timestamp_ms" }).notNull(), updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().default(sql`(unixepoch() * 1000)`),
+}, (t) => [index("api_rate_limits_updated_idx").on(t.updatedAt)]);
+export const subscribers = sqliteTable("subscribers", { id: integer("id").primaryKey({ autoIncrement: true }), email: text("email").notNull(), source: text("source").notNull().default("footer"), createdAt: createdAt() }, (t) => [uniqueIndex("subscribers_email_unique").on(t.email)]);
+export const articles = sqliteTable("articles", {
+  id: integer("id").primaryKey({ autoIncrement: true }), slug: text("slug").notNull(), title: text("title").notNull(), excerpt: text("excerpt").notNull(),
+  category: text("category").notNull().default("Insights"), author: text("author").notNull().default("TruPaid Revenue Team"), authorRole: text("author_role").notNull().default("RCM leadership"),
+  image: text("image").notNull().default("/images/hero-clinic.jpg"), readTime: text("read_time").notNull().default("5 min read"), content: text("content").notNull(),
+  status: text("status").notNull().default("draft"), featured: integer("featured", { mode: "boolean" }).notNull().default(false), views: integer("views").notNull().default(0),
+  publishedAt: integer("published_at", { mode: "timestamp_ms" }), createdAt: createdAt(), updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().default(sql`(unixepoch() * 1000)`),
+}, (t) => [uniqueIndex("articles_slug_unique").on(t.slug), index("articles_status_idx").on(t.status), index("articles_updated_idx").on(t.updatedAt)]);
+export const pageViews = sqliteTable("page_views", { id: integer("id").primaryKey({ autoIncrement: true }), path: text("path").notNull(), referrer: text("referrer"), device: text("device").notNull().default("desktop"), createdAt: createdAt() }, (t) => [index("page_views_created_idx").on(t.createdAt), index("page_views_path_idx").on(t.path)]);
+export const events = sqliteTable("events", { id: integer("id").primaryKey({ autoIncrement: true }), name: text("name").notNull(), label: text("label"), path: text("path"), createdAt: createdAt() }, (t) => [index("events_name_idx").on(t.name), index("events_created_idx").on(t.createdAt)]);
+export const adminCredentials = sqliteTable("admin_credentials", { id: integer("id").primaryKey({ autoIncrement: true }), passwordHash: text("password_hash").notNull(), mustChangePassword: integer("must_change_password", { mode: "boolean" }).notNull().default(true), authVersion: integer("auth_version").notNull().default(0), passwordChangedAt: integer("password_changed_at", { mode: "timestamp_ms" }), updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().default(sql`(unixepoch() * 1000)`) });
+export const adminSettings = sqliteTable("admin_settings", { key: text("key").primaryKey(), value: text("value").notNull(), updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().default(sql`(unixepoch() * 1000)`) });
+export const adminAuditLogs = sqliteTable("admin_audit_logs", { id: integer("id").primaryKey({ autoIncrement: true }), actor: text("actor").notNull().default("admin"), action: text("action").notNull(), entity: text("entity"), entityId: text("entity_id"), details: text("details"), createdAt: createdAt() }, (t) => [index("admin_audit_logs_created_idx").on(t.createdAt), index("admin_audit_logs_action_idx").on(t.action)]);
 export type ConversionEvent = typeof events.$inferSelect;
 export type Article = typeof articles.$inferSelect;
 export type NewArticle = typeof articles.$inferInsert;

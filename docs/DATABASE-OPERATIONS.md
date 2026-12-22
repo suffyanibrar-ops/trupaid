@@ -1,38 +1,38 @@
-# Database operations
+# SQLite database operations
 
-## Required production setup
+## Architecture and storage
 
-Production uses PostgreSQL for lead capture, admin sessions/revocation, the shared rate limiter, CMS articles and first-party analytics. Set `DATABASE_URL` in the host's secret/environment manager; production startup refuses to run without a syntactically valid PostgreSQL URL. Use a managed connection pooler when required by the provider and require verified TLS. Do not place credentials in shell history, logs, source control or support tickets.
+The application uses Drizzle ORM with `@libsql/client` and local SQLite. `SQLITE_DATABASE_PATH` selects the database file; local default is `./data/trupaid.sqlite`. Production must use an absolute path on a mounted persistent volume. The Render blueprint mounts one 1 GB disk at `/var/data` and configures `/var/data/trupaid.sqlite`; one application instance only. This is a repository configuration request, not evidence that the live service has that disk attached. Do not run the live service on its ephemeral filesystem.
 
-## Apply schema changes
+On Node server start, `ensureSchema()` enables WAL, foreign keys and busy timeout; Drizzle's versioned migration runner applies pending migrations from `drizzle-sqlite/`; startup then runs SQLite integrity and foreign-key checks. In production, the DB module requires a path under `/var/data` and verifies `/var/data` is an actual mount before creating a DB file; otherwise startup fails closed. Builds use an in-memory DB so prerender cannot create a deployable DB. The migration journal is persistent and startup does not drop tables or clear records. Existing database data stays in place. For an already initialized database, changing `ADMIN_BOOTSTRAP_PASSWORD` does not reset the admin credential.
 
-Deploy schema changes before deploying application code that requires them:
+## Migration and readiness
 
 ```sh
-npm ci
+npm run db:generate
 npm run db:migrate
 npm run db:check
-npm run build
 ```
 
-`drizzle/` contains the versioned SQL migration history. The initial migration is designed to be safe for databases previously provisioned by the retired request-time bootstrap: creates are guarded, compatibility columns are additive, and existing patient-statement data is not dropped. Do not use `drizzle-kit push` in production; review and commit generated migrations (`npm run db:generate`) instead. Never run migrations concurrently from every application instance.
+Review generated SQL and commit the migration file plus `drizzle-sqlite/meta/_journal.json`. Startup invokes the same Drizzle migrator safely. `npm run db:check` runs migrations and verifies required tables and integrity. Do not use `drizzle-kit push` or execute migrations concurrently across multiple service instances. SQLite on a local Render disk is a single-instance architecture; it is not a shared multi-host database.
 
-The runtime readiness probe does not create tables, alter schema, or seed records. A missing migration is an operational error, not a successful request-time repair. `npm run db:check` verifies connectivity and the required application tables without printing connection information.
+## Backup and restore
 
-## Backups and recovery
+The service creates a consistent `VACUUM INTO` snapshot in a sibling `backups/` directory after initialization and every 24 hours, retains the newest seven snapshots, and validates each snapshot's integrity before considering it complete. Disk backups are not a substitute for off-host backups. Configure a protected off-host copy/retention process appropriate to the business recovery objectives and periodically test restore.
 
-Enable the managed provider's automated encrypted backups and point-in-time recovery (PITR), set a retention period that meets the business's documented recovery objectives, and restrict restore permissions to operators. This repository does not have provider credentials and cannot configure or verify remote backups.
-
-Before a risky migration, take a provider snapshot or `pg_dump --format=custom` backup using a protected `PGSERVICE`/secret source (never put the password in command arguments). Verify restore procedures on a separate, access-controlled database at least quarterly. Example restore flow after configuring a secure libpq service entry:
+Manual operations:
 
 ```sh
-PGSERVICE=trupaid-prod pg_dump --format=custom --file=trupaid-predeploy.dump trupaid-prod
-PGSERVICE=trupaid-restore createdb trupaid_restore_check
-PGSERVICE=trupaid-restore pg_restore --no-owner --dbname=trupaid_restore_check trupaid-predeploy.dump
+npm run db:backup
+npm run db:backup -- /absolute/path/to/backup.sqlite
+# Stop the application before restore; keep SQLITE_DATABASE_PATH pointed at the target.
+npm run db:restore -- /absolute/path/to/backup.sqlite
 ```
 
-For rollback, stop or roll back application traffic first, restore a pre-deployment snapshot/PITR point when a migration is not backward-compatible, and then redeploy the previous application version. Do not blindly reverse migrations that may have accepted real enquiries. The baseline migration here is additive/idempotent and retains legacy patient-statement rows; cleanup of any old patient-data table requires a separately reviewed retention decision and a verified backup.
+Restore validates the source tables and integrity, preserves an existing target as a timestamped pre-restore copy, writes a temporary restore file, replaces the target, and rechecks integrity. Stop all application processes before restoring, then restart and verify `/api/ready` and key CRUD paths. Protect backup copies as sensitive business data; restrict filesystem permissions and never add SQLite files/backups to Git.
 
-## Readiness and failure behavior
+## Fresh setup and bootstrap
 
-`GET /api/health` reports process/application health and database reachability separately; an HTTP 200 with `database: false` is degraded, not production-ready. Run `npm run db:check` after migration and before traffic is enabled. Lead submissions return a clear failure unless a successful database insert is confirmed. Rate limiting and admin session revocation fail closed in production when PostgreSQL is unavailable.
+On a truly new database, set `ADMIN_BOOTSTRAP_PASSWORD` through a secure environment/secret manager for first startup. The application stores only a random-salt scrypt hash and flags the account to require password change. Remove the bootstrap variable after initialization/change. Never store that value in code, Git, logs or client bundles. Admin password changes validate the current password, enforce complexity and increment a credential generation, invalidating all pre-existing signed sessions; the successful browser receives a new session.
+
+The user authorized a fresh SQLite deployment in this coding task, but no production service was changed. The local tests use isolated disposable databases. Before a live change, independently confirm the disk mount, take an off-host backup, run production tests against the candidate release, and apply it during a controlled deployment.

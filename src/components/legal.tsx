@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { PageHero } from "@/components/sections";
+import { EditorialVisual } from "@/components/editorial-visual";
 import { Button } from "@/components/ui/button";
 import { company } from "@/lib/content";
 
@@ -13,6 +14,7 @@ export function LegalPage({
   updated,
   sections,
   path,
+  visual,
 }: {
   eyebrow: string;
   title: string;
@@ -20,6 +22,7 @@ export function LegalPage({
   updated: string;
   sections: LegalSection[];
   path: string;
+  visual: { src: string; alt: string; eyebrow: string; title: string; description: string };
 }) {
   return (
     <>
@@ -61,6 +64,9 @@ export function LegalPage({
           </div>
         }
       />
+      <section className="section pb-0 pt-4">
+        <div className="shell"><EditorialVisual {...visual} /></div>
+      </section>
       <section className="section">
         <div className="shell grid gap-10 lg:grid-cols-[0.28fr_0.72fr] lg:items-start">
           <aside className="hidden lg:sticky lg:top-28 lg:block">

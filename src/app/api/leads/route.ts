@@ -1,11 +1,11 @@
 import { isSameOriginRequest, readJsonObject, safePublicPath } from "@/lib/request-validation";
 import { rateLimit } from "@/lib/rate-limit";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
-import { and, desc, eq, ilike, or, sql } from "drizzle-orm";
+import { and, desc, eq, like, or, sql, gte, isNull } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { ensureSchema } from "@/db/ensure";
-import { events, leadStatusChanges, leads } from "@/db/schema";
+import { adminAuditLogs, events, leadStatusChanges, leads } from "@/db/schema";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const allowedSources = new Set(["website", "contact", "patient-helpdesk", "request-billing-review", "request-consultation", "exit-intent-first", "roi-calculator"]);
@@ -26,7 +26,7 @@ function clean(value: unknown, max = 500) {
 function toNumeric(value: unknown) {
   const number = typeof value === "number" ? value : Number(value);
   if (!Number.isFinite(number) || number <= 0 || number > 9_999_999_999.99) return null;
-  return number.toFixed(2);
+  return Number(number.toFixed(2));
 }
 
 export async function POST(request: Request) {
@@ -63,22 +63,10 @@ export async function POST(request: Request) {
 
     const practiceName = clean(body.practiceName, 200);
     const [created, duplicate] = await db.transaction(async (tx) => {
-      // Serialize the brief retry window by contact/source so rapid retries from
-      // concurrent tabs do not create duplicate queue entries.
-      await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtext(${email}), hashtext(${source}))`);
-      const existing = await tx.execute(sql`
-        SELECT id FROM leads
-        WHERE lower(email) = ${email}
-          AND source = ${source}
-          AND intent = ${intent}
-          AND practice_name IS NOT DISTINCT FROM ${practiceName}
-          AND created_at >= now() - interval '5 minutes'
-          AND is_demo = false
-        ORDER BY created_at DESC
-        LIMIT 1
-      `);
-      const existingId = existing.rows[0]?.id;
-      if (existingId) return [{ id: Number(existingId) }, true] as const;
+      const duplicateConditions = [eq(leads.email, email), eq(leads.source, source), eq(leads.intent, intent), eq(leads.isDemo, false), gte(leads.createdAt, new Date(Date.now() - 5 * 60_000))];
+      duplicateConditions.push(practiceName ? eq(leads.practiceName, practiceName) : isNull(leads.practiceName));
+      const [existing] = await tx.select({ id: leads.id }).from(leads).where(and(...duplicateConditions)).orderBy(desc(leads.createdAt)).limit(1);
+      if (existing) return [{ id: existing.id }, true] as const;
       const [inserted] = await tx.insert(leads).values({
         fullName,
         email,
@@ -145,16 +133,16 @@ export async function GET(request: Request) {
     const search = (params.get("q") ?? "").trim().slice(0, 100).replace(/[\\%_]/g, "\\$&");
     const conditions = [eq(leads.isDemo, false)];
     if (search) conditions.push(or(
-      ilike(leads.fullName, `%${search}%`),
-      ilike(leads.email, `%${search}%`),
-      ilike(leads.practiceName, `%${search}%`),
-      ilike(leads.specialty, `%${search}%`),
-      ilike(leads.source, `%${search}%`),
+      like(leads.fullName, `%${search}%`),
+      like(leads.email, `%${search}%`),
+      like(leads.practiceName, `%${search}%`),
+      like(leads.specialty, `%${search}%`),
+      like(leads.source, `%${search}%`),
     )!);
     const condition = and(...conditions);
     const [rows, [{ total }], [{ pipelineValue }]] = await Promise.all([
       db.select().from(leads).where(condition).orderBy(desc(leads.createdAt), desc(leads.id)).limit(limit).offset(offset),
-      db.select({ total: sql<number>`count(*)::int` }).from(leads).where(condition),
+      db.select({ total: sql<number>`count(*)` }).from(leads).where(condition),
       db.select({ pipelineValue: sql<number>`coalesce(sum(${leads.estimatedRecovery}), 0)` }).from(leads).where(eq(leads.isDemo, false)),
     ]);
     return NextResponse.json({ ok: true, leads: rows, pagination: { page, limit, total: Number(total), pages: Math.ceil(Number(total) / limit) }, pipelineValue: Number(pipelineValue) }, { headers: { "Cache-Control": "no-store" } });
@@ -181,11 +169,12 @@ export async function PATCH(request: Request) {
     const nextStatus = body.status as string;
     const updated = await db.transaction(async (tx) => {
       const [lead] = await tx.select({ id: leads.id, status: leads.status }).from(leads)
-        .where(and(eq(leads.id, leadId), eq(leads.isDemo, false))).limit(1).for("update");
+        .where(and(eq(leads.id, leadId), eq(leads.isDemo, false))).limit(1);
       if (!lead) return false;
       if (lead.status !== nextStatus) {
         await tx.update(leads).set({ status: nextStatus }).where(eq(leads.id, lead.id));
         await tx.insert(leadStatusChanges).values({ leadId: lead.id, previousStatus: lead.status, nextStatus });
+        await tx.insert(adminAuditLogs).values({ action: "lead.status_changed", entity: "lead", entityId: String(lead.id), details: `${lead.status} -> ${nextStatus}` });
       }
       return true;
     });
@@ -194,5 +183,27 @@ export async function PATCH(request: Request) {
   } catch (error) {
     console.error("[leads] update failed", error);
     return NextResponse.json({ ok: false, error: "Could not update lead." }, { status: 500 });
+  }
+}
+
+export async function DELETE(request: Request) {
+  if (!isSameOriginRequest(request)) return NextResponse.json({ ok: false, error: "Cross-origin request rejected." }, { status: 403 });
+  if (!(await isAdminAuthenticated())) return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
+  try {
+    const body = await readJsonObject(request, 2048);
+    if (!body || !Number.isSafeInteger(body.id) || Number(body.id) <= 0) return NextResponse.json({ ok: false, error: "A valid lead id is required." }, { status: 422 });
+    await ensureSchema();
+    const leadId = Number(body.id);
+    const deleted = await db.transaction(async (tx) => {
+      const [lead] = await tx.select({ id: leads.id }).from(leads).where(and(eq(leads.id, leadId), eq(leads.isDemo, false))).limit(1);
+      if (!lead) return false;
+      await tx.insert(adminAuditLogs).values({ action: "lead.deleted", entity: "lead", entityId: String(leadId) });
+      await tx.delete(leads).where(eq(leads.id, leadId));
+      return true;
+    });
+    return deleted ? NextResponse.json({ ok: true }) : NextResponse.json({ ok: false, error: "Lead not found." }, { status: 404 });
+  } catch (error) {
+    console.error("[leads] delete failed", error);
+    return NextResponse.json({ ok: false, error: "Could not delete lead." }, { status: 500 });
   }
 }

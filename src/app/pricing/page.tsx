@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check, FileText, ShieldCheck } from "lucide-react";
 import { CtaBand, FaqList, PageHero, SectionHeading } from "@/components/sections";
+import { EditorialVisual } from "@/components/editorial-visual";
 import { Reveal } from "@/components/motion";
 import { Button } from "@/components/ui/button";
 import { pricingFactors, pricingFaqs } from "@/lib/content";
@@ -32,6 +33,12 @@ export default function PricingPage() {
           <p className="mt-4 rounded-xl border border-line bg-cream p-3 text-xs leading-relaxed text-muted">Do not send patient names, dates of birth, claim screenshots, or other protected health information through this marketing website.</p>
         </div>}
       />
+
+      <section className="section-air pb-0">
+        <div className="shell">
+          <EditorialVisual src="/images/finance-team.jpg" alt="Finance team reviewing figures together" eyebrow="Scope before fees" title="A useful proposal begins with the real workflow." description="Discuss the work, responsibilities, reporting and written terms before comparing a price." />
+        </div>
+      </section>
 
       <section className="section-air">
         <div className="shell">

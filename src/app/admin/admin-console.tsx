@@ -12,6 +12,7 @@ import {
   Globe2,
   LayoutDashboard,
   Loader2,
+  Settings,
   LogOut,
   Mail,
   Monitor,
@@ -91,6 +92,7 @@ const tabs = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
   { id: "enquiries", label: "Enquiries", icon: Mail },
   { id: "articles", label: "Articles", icon: Newspaper },
+  { id: "settings", label: "Settings", icon: Settings },
 ] as const;
 
 type TabId = (typeof tabs)[number]["id"];
@@ -110,12 +112,19 @@ const emptyDraft = {
   featured: false,
 };
 
-export function AdminConsole({ initiallyAuthenticated }: { initiallyAuthenticated: boolean }) {
+export function AdminConsole({ initiallyAuthenticated, initiallyMustChangePassword }: { initiallyAuthenticated: boolean; initiallyMustChangePassword: boolean }) {
   const [authenticated, setAuthenticated] = React.useState(initiallyAuthenticated);
+  const [mustChangePassword, setMustChangePassword] = React.useState(initiallyMustChangePassword);
+  const [passwordMessage, setPasswordMessage] = React.useState("");
+  const [passwordError, setPasswordError] = React.useState("");
+  const [changingPassword, setChangingPassword] = React.useState(false);
+  const [currentPassword, setCurrentPassword] = React.useState("");
+  const [newPassword, setNewPassword] = React.useState("");
+  const [confirmPassword, setConfirmPassword] = React.useState("");
   const [passcode, setPasscode] = React.useState("");
   const [loginError, setLoginError] = React.useState("");
   const [loggingIn, setLoggingIn] = React.useState(false);
-  const [tab, setTab] = React.useState<TabId>("overview");
+  const [tab, setTab] = React.useState<TabId>(initiallyMustChangePassword ? "settings" : "overview");
 
   const [leads, setLeads] = React.useState<Lead[]>([]);
   const [leadPage, setLeadPage] = React.useState(1);
@@ -173,10 +182,10 @@ export function AdminConsole({ initiallyAuthenticated }: { initiallyAuthenticate
   }, [loadLeads, loadTraffic, loadArticles]);
 
   React.useEffect(() => {
-    if (!authenticated) return;
+    if (!authenticated || mustChangePassword) return;
     const timer = setTimeout(() => void refresh(), 0);
     return () => clearTimeout(timer);
-  }, [authenticated, refresh]);
+  }, [authenticated, mustChangePassword, refresh]);
 
   const login = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -187,14 +196,29 @@ export function AdminConsole({ initiallyAuthenticated }: { initiallyAuthenticate
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ passcode, action: "login" }),
     });
-    const data = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+    const data = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string; mustChangePassword?: boolean };
     setLoggingIn(false);
     if (response.ok && data.ok) {
       setAuthenticated(true);
+      setMustChangePassword(Boolean(data.mustChangePassword));
+      if (data.mustChangePassword) setTab("settings");
       setPasscode("");
     } else {
       setLoginError(data.error ?? "Incorrect passcode.");
     }
+  };
+
+  const changePassword = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setChangingPassword(true); setPasswordError(""); setPasswordMessage("");
+    try {
+      const response = await fetch("/api/admin/password", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ currentPassword, newPassword, confirmPassword }) });
+      const result = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string; message?: string };
+      if (!response.ok || !result.ok) throw new Error(result.error ?? "Password change failed.");
+      setMustChangePassword(false); setPasswordMessage(result.message ?? "Password updated.");
+      setCurrentPassword(""); setNewPassword(""); setConfirmPassword(""); setTab("overview");
+    } catch (error) { setPasswordError(error instanceof Error ? error.message : "Password change failed."); }
+    finally { setChangingPassword(false); }
   };
 
   const logout = async () => {
@@ -331,7 +355,7 @@ export function AdminConsole({ initiallyAuthenticated }: { initiallyAuthenticate
             Enquiries, website traffic and article publishing — in one place.
           </p>
           <form onSubmit={login} className="mt-6">
-            <Label htmlFor="passcode">Console passcode</Label>
+            <Label htmlFor="passcode">Admin password</Label>
             <Input
               id="passcode"
               type="password"
@@ -346,8 +370,7 @@ export function AdminConsole({ initiallyAuthenticated }: { initiallyAuthenticate
             </Button>
           </form>
           <p className="mt-4 rounded-xl bg-sage/70 p-3 text-[0.74rem] leading-relaxed text-muted">
-            Admin access requires a configured strong passcode and signed-session secret. Configure
-            the <code className="text-heading">ADMIN_PASSCODE</code> environment variable.
+            Admin access uses a securely hashed bootstrap password and signed, revocable sessions. Change the bootstrap password at first login.
           </p>
           <Link href="/" className="mt-4 inline-flex items-center gap-1.5 text-[0.78rem] font-semibold text-evergreen">
             <ArrowLeft className="size-3.5" /> Back to website
@@ -401,7 +424,7 @@ export function AdminConsole({ initiallyAuthenticated }: { initiallyAuthenticate
 
       {/* tabs */}
       <div className="mt-6 flex gap-1 overflow-x-auto rounded-full border border-line bg-paper p-1">
-        {tabs.map((item) => {
+        {tabs.filter((item) => !mustChangePassword || item.id === "settings").map((item) => {
           const active = tab === item.id;
           return (
             <button
@@ -426,6 +449,22 @@ export function AdminConsole({ initiallyAuthenticated }: { initiallyAuthenticate
       </div>
 
       {error ? <p className="mt-4 rounded-xl border border-clay/30 bg-clay/5 p-3 text-sm text-clay">{error}</p> : null}
+
+      {tab === "settings" ? (
+        <section className="mt-6 max-w-2xl rounded-2xl border border-line bg-paper p-6 shadow-soft" aria-labelledby="admin-settings-title">
+          <h2 id="admin-settings-title" className="text-xl font-semibold text-heading">Admin settings</h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted">{mustChangePassword ? "Set a new password to continue. The bootstrap password is one-time only." : "Change your admin password. Other active sessions will be invalidated."}</p>
+          {passwordError ? <p role="alert" className="mt-3 text-sm text-clay">{passwordError}</p> : null}
+          {passwordMessage ? <p role="status" className="mt-3 text-sm text-evergreen">{passwordMessage}</p> : null}
+          <form className="mt-5 grid gap-4" onSubmit={changePassword}>
+            <div><Label htmlFor="current-password">Current password</Label><Input id="current-password" type="password" autoComplete="current-password" required value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} /></div>
+            <div><Label htmlFor="new-password">New password</Label><Input id="new-password" type="password" autoComplete="new-password" minLength={12} required value={newPassword} onChange={(e) => setNewPassword(e.target.value)} /><p className="mt-1 text-xs text-muted">At least 12 characters with uppercase, lowercase, a number and a symbol.</p></div>
+            <div><Label htmlFor="confirm-password">Confirm new password</Label><Input id="confirm-password" type="password" autoComplete="new-password" minLength={12} required value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} /></div>
+            <Button type="submit" disabled={changingPassword}>{changingPassword ? <Loader2 className="size-4 animate-spin" /> : "Update password"}</Button>
+          </form>
+          {!mustChangePassword ? <Button className="mt-4" variant="secondary" onClick={() => void logout()}>Sign out</Button> : null}
+        </section>
+      ) : null}
 
       {/* ------------------------------------------------------------ */}
       {/* Overview                                                     */}
@@ -1033,7 +1072,7 @@ export function AdminConsole({ initiallyAuthenticated }: { initiallyAuthenticate
 
       <p className="mt-6 text-[0.68rem] leading-relaxed text-faint">
         Analytics are first-party and cookie-free: page path, device class and referrer host only. Article
-        publish state, views and enquiries are stored in PostgreSQL.
+        publish state, views and enquiries are stored in the SQLite database.
       </p>
     </div>
   );

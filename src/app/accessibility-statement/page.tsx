@@ -75,6 +75,7 @@ export default function AccessibilityStatementPage() {
       updated="February 2026"
       sections={sections}
       path="/accessibility-statement"
+      visual={{ src: "/images/care-team-wide.jpg", alt: "Healthcare team sharing information around a table", eyebrow: "Designed for more ways to engage", title: "Clarity should be available to every visitor.", description: "We keep accessibility work visible and keep improving the paths people use to understand our services and contact our team." }}
     />
   );
 }

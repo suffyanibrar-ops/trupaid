@@ -76,7 +76,7 @@ Map embed, breadcrumbs (via `PageHero`), legal page template, analytics tracker.
   confirmation page, conversion event on successful storage.
 - **Confirmation flow:** high-intent journeys redirect to `/thank-you?intent=…` with next steps
   and direct contact options (no promised response time — unverified).
-- **Lead handling:** stored in PostgreSQL (`leads`) with source page, service, specialty,
+- **Lead handling:** stored in SQLite (`leads`) with source page, service, specialty,
   intent, landing page and UTM parameters; visible in `/admin` → Enquiries with status
   pipeline. Email notification provider is **not configured** (documented gap, §H).
 - **Analytics events:** `lead_submitted` (server-side, only after a successful write),
@@ -116,12 +116,12 @@ Map embed, breadcrumbs (via `PageHero`), legal page template, analytics tracker.
 
 | Area | Detail |
 | --- | --- |
-| Stack | Next.js 16 (App Router), React 19, TypeScript strict, Tailwind CSS v4, Drizzle ORM + PostgreSQL |
+| Stack | Next.js 16 (App Router), React 19, TypeScript strict, Tailwind CSS v4, Drizzle ORM + SQLite (`@libsql/client`), WAL-backed local persistent database |
 | Libraries | framer-motion, gsap, lenis, lucide-react, clsx, tailwind-merge, class-variance-authority, @radix-ui/react-accordion, @radix-ui/react-slot |
-| New dependencies this phase | none |
-| Database changes | `leads` + `providers`, `current_setup`, `intent`, `landing_page`, `utm_source`, `utm_medium`, `utm_campaign`; new `events` table (conversion tracking). Applied idempotently via `src/db/ensure.ts` (`ADD COLUMN IF NOT EXISTS`, `CREATE TABLE IF NOT EXISTS`) — safe on existing databases |
+| Database dependencies | `@libsql/client` + Drizzle SQLite dialect; PostgreSQL `pg` runtime removed |
+| Database changes | `leads` + `providers`, `current_setup`, `intent`, `landing_page`, `utm_source`, `utm_medium`, `utm_campaign`; new `events` table (conversion tracking). Versioned in `drizzle-sqlite/`; startup runs Drizzle migrations idempotently, enables WAL/foreign keys, and checks integrity without destructive schema changes. |
 | API routes | Existing: `/api/health`, `/api/leads`, `/api/newsletter`, `/api/patient/*`, `/api/live`, `/api/analytics/track`, `/api/admin/*`. **New:** `/api/analytics/event` |
-| Env vars | `DATABASE_URL`, `ADMIN_PASSCODE` (unique, 16+ chars), `ADMIN_SESSION_SECRET` (independent, 32+ chars), and verified `TRUSTED_PROXY_HOPS` are required at production startup; none have code defaults. Build-time rendering does not require production secrets. |
+| Env vars | `SQLITE_DATABASE_PATH` (absolute path on persistent disk), `ADMIN_SESSION_SECRET` (independent, 32+ chars), are required at production startup. `TRUSTED_PROXY_HOPS` is optional; without a verified value the application uses a shared anonymous rate-limit bucket. `ADMIN_BOOTSTRAP_PASSWORD` is supplied only for initial empty-database provisioning and removed after password change. Build-time rendering does not require production secrets. |
 | Build resilience | Builds with no env and no binary assets; DB unreachable → pages render from bundled content, APIs return clean JSON errors, `/api/health` still returns 200 with `database:false` |
 
 ---

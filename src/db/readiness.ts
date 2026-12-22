@@ -1,28 +1,12 @@
-import { sql } from "drizzle-orm";
-import { db, hasDatabase } from "@/db";
+import { client } from "@/db";
+import { ensureSchema } from "@/db/ensure";
 
-export const requiredDatabaseTables = [
-  "leads",
-  "lead_status_changes",
-  "admin_session_revocations",
-  "api_rate_limits",
-  "subscribers",
-  "articles",
-  "page_views",
-  "events",
-] as const;
-
-export function buildDatabaseReadinessQuery() {
-  const tableNames = requiredDatabaseTables.map((tableName) => sql`${tableName}`);
-  return sql`
-    SELECT table_name, to_regclass('public.' || table_name) IS NOT NULL AS present
-    FROM unnest(ARRAY[${sql.join(tableNames, sql`, `)}]::text[]) AS required_tables(table_name)
-  `;
-}
+export const requiredDatabaseTables = ["leads", "lead_status_changes", "admin_session_revocations", "api_rate_limits", "subscribers", "articles", "page_views", "events", "admin_credentials", "admin_settings", "admin_audit_logs"] as const;
 
 export async function checkDatabaseReadiness() {
-  if (!hasDatabase) return { ready: false, missing: [...requiredDatabaseTables] };
-  const result = await db.execute(buildDatabaseReadinessQuery());
-  const missing = result.rows.filter((row) => row.present !== true).map((row) => String(row.table_name));
-  return { ready: missing.length === 0, missing };
+  await ensureSchema();
+  const result = await client.execute("SELECT name FROM sqlite_master WHERE type='table'");
+  const names = new Set(result.rows.map((row) => String(row.name)));
+  const missing = requiredDatabaseTables.filter((name) => !names.has(name));
+  return { ready: missing.length === 0, missing: [...missing] };
 }

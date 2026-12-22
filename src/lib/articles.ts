@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, gte, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gte, isNotNull, lt, sql } from "drizzle-orm";
 import { db, hasDatabase } from "@/db";
 import { ensureSchema } from "@/db/ensure";
 import { articles, events, leads, pageViews } from "@/db/schema";
@@ -231,61 +231,61 @@ export async function getTrafficSummary(): Promise<TrafficSummary> {
 async function collectTraffic(): Promise<TrafficSummary> {
 
   const [views30d, views7d, prev7d, paths, devices, referrers, series, newLeadRows, totalLeadRows, conversionRows, sourceRows] = await Promise.all([
-    db.select({ count: sql<number>`count(*)::int` }).from(pageViews).where(gte(pageViews.createdAt, sql`now() - interval '30 days'`)),
-    db.select({ count: sql<number>`count(*)::int` }).from(pageViews).where(gte(pageViews.createdAt, sql`now() - interval '7 days'`)),
+    db.select({ count: sql<number>`count(*)` }).from(pageViews).where(gte(pageViews.createdAt, new Date(Date.now() - 30 * 86_400_000))),
+    db.select({ count: sql<number>`count(*)` }).from(pageViews).where(gte(pageViews.createdAt, new Date(Date.now() - 7 * 86_400_000))),
     db
-      .select({ count: sql<number>`count(*)::int` })
+      .select({ count: sql<number>`count(*)` })
       .from(pageViews)
       .where(
         and(
-          gte(pageViews.createdAt, sql`now() - interval '14 days'`),
-          sql`${pageViews.createdAt} < now() - interval '7 days'`,
+          gte(pageViews.createdAt, new Date(Date.now() - 14 * 86_400_000)),
+          lt(pageViews.createdAt, new Date(Date.now() - 7 * 86_400_000)),
         ),
       ),
     db
-      .select({ path: pageViews.path, count: sql<number>`count(*)::int` })
+      .select({ path: pageViews.path, count: sql<number>`count(*)` })
       .from(pageViews)
-      .where(gte(pageViews.createdAt, sql`now() - interval '30 days'`))
+      .where(gte(pageViews.createdAt, new Date(Date.now() - 30 * 86_400_000)))
       .groupBy(pageViews.path)
       .orderBy(desc(sql`count(*)`))
       .limit(8),
     db
-      .select({ device: pageViews.device, count: sql<number>`count(*)::int` })
+      .select({ device: pageViews.device, count: sql<number>`count(*)` })
       .from(pageViews)
-      .where(gte(pageViews.createdAt, sql`now() - interval '30 days'`))
+      .where(gte(pageViews.createdAt, new Date(Date.now() - 30 * 86_400_000)))
       .groupBy(pageViews.device),
     db
-      .select({ referrer: pageViews.referrer, count: sql<number>`count(*)::int` })
+      .select({ referrer: pageViews.referrer, count: sql<number>`count(*)` })
       .from(pageViews)
-      .where(and(gte(pageViews.createdAt, sql`now() - interval '30 days'`), sql`${pageViews.referrer} is not null`))
+      .where(and(gte(pageViews.createdAt, new Date(Date.now() - 30 * 86_400_000)), isNotNull(pageViews.referrer)))
       .groupBy(pageViews.referrer)
       .orderBy(desc(sql`count(*)`))
       .limit(5),
     db
       .select({
-        date: sql<string>`to_char(date_trunc('day', ${pageViews.createdAt}), 'YYYY-MM-DD')`,
-        count: sql<number>`count(*)::int`,
+        date: sql<string>`strftime('%Y-%m-%d', ${pageViews.createdAt} / 1000, 'unixepoch')`,
+        count: sql<number>`count(*)`,
       })
       .from(pageViews)
-      .where(gte(pageViews.createdAt, sql`now() - interval '14 days'`))
-      .groupBy(sql`date_trunc('day', ${pageViews.createdAt})`)
-      .orderBy(asc(sql`date_trunc('day', ${pageViews.createdAt})`)),
+      .where(gte(pageViews.createdAt, new Date(Date.now() - 14 * 86_400_000)))
+      .groupBy(sql`strftime('%Y-%m-%d', ${pageViews.createdAt} / 1000, 'unixepoch')`)
+      .orderBy(asc(sql`strftime('%Y-%m-%d', ${pageViews.createdAt} / 1000, 'unixepoch')`)),
     db
-      .select({ count: sql<number>`count(*)::int` })
+      .select({ count: sql<number>`count(*)` })
       .from(leads)
-      .where(and(eq(leads.isDemo, false), gte(leads.createdAt, sql`now() - interval '7 days'`))),
-    db.select({ count: sql<number>`count(*)::int` }).from(leads).where(eq(leads.isDemo, false)),
+      .where(and(eq(leads.isDemo, false), gte(leads.createdAt, new Date(Date.now() - 7 * 86_400_000)))),
+    db.select({ count: sql<number>`count(*)` }).from(leads).where(eq(leads.isDemo, false)),
     db
-      .select({ name: events.name, count: sql<number>`count(*)::int` })
+      .select({ name: events.name, count: sql<number>`count(*)` })
       .from(events)
-      .where(gte(events.createdAt, sql`now() - interval '30 days'`))
+      .where(gte(events.createdAt, new Date(Date.now() - 30 * 86_400_000)))
       .groupBy(events.name)
       .orderBy(desc(sql`count(*)`))
       .limit(8),
     db
-      .select({ source: leads.source, count: sql<number>`count(*)::int` })
+      .select({ source: leads.source, count: sql<number>`count(*)` })
       .from(leads)
-      .where(and(eq(leads.isDemo, false), gte(leads.createdAt, sql`now() - interval '30 days'`)))
+      .where(and(eq(leads.isDemo, false), gte(leads.createdAt, new Date(Date.now() - 30 * 86_400_000))))
       .groupBy(leads.source)
       .orderBy(desc(sql`count(*)`))
       .limit(8),

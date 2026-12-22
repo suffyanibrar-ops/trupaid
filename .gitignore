@@ -31,6 +31,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 
+# Local persistent database and snapshots
+/data/
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+/backups/
+
 # vercel / other platforms
 .vercel
 .netlify

@@ -1,8 +1,8 @@
 export {};
 
 const base = process.argv[2] ?? "http://127.0.0.1:3000";
-const passcode = process.env.ADMIN_PASSCODE;
-if (!passcode) throw new Error("ADMIN_PASSCODE is required for CMS integration tests.");
+const passcode = process.env.ADMIN_TEST_PASSWORD ?? process.env.ADMIN_BOOTSTRAP_PASSWORD;
+if (!passcode) throw new Error("ADMIN_BOOTSTRAP_PASSWORD is required for CMS integration tests.");
 
 async function main() {
   const login = await fetch(`${base}/api/admin/session`, {

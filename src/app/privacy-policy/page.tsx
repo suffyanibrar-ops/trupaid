@@ -111,6 +111,7 @@ export default function PrivacyPolicyPage() {
       updated="February 2026"
       sections={sections}
       path="/privacy-policy"
+      visual={{ src: "/images/workspace.jpg", alt: "Organized desk with documents and a laptop", eyebrow: "Information handling", title: "Trust starts with knowing what is shared.", description: "This policy explains how information is handled and where to find the right contact for privacy questions." }}
     />
   );
 }

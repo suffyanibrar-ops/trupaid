@@ -104,6 +104,7 @@ export default function HipaaPrivacyPage() {
       updated="February 2026"
       sections={sections}
       path="/hipaa-privacy"
+      visual={{ src: "/images/doctor-tablet.jpg", alt: "Clinician reviewing information on a tablet", eyebrow: "Privacy and safeguards", title: "A careful conversation comes before access.", description: "Review the written scope, safeguards, permissions and secure transfer process before any protected information is shared." }}
     />
   );
 }
