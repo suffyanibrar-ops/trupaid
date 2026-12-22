@@ -130,7 +130,7 @@ const waitForFonts = async (page, label) => {
     if (!visibleHeading) failures.push("RCM journey heading is not visible on desktop");
     const liveRegion = "section[aria-labelledby='rcm-story-title'] [aria-live='polite']";
     const before = await page.$eval(liveRegion, (node) => node.textContent);
-    await page.$eval('[data-rcm-chapter-index="4"]', (node) => node.scrollIntoView({ block: "center" }));
+    await page.$eval('[data-chapter-index="4"]', (node) => node.scrollIntoView({ block: "center" }));
     try {
       await page.waitForFunction(
         (initial) => document.querySelector("section[aria-labelledby='rcm-story-title'] [aria-live='polite']")?.textContent !== initial,
