@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import { constants } from "node:fs";
 import path from "node:path";
 import { createClient } from "@libsql/client";
+import { isWithinPersistentDisk } from "../src/lib/production-env";
 
 async function main() {
   const source = process.argv[2];
@@ -9,6 +10,13 @@ async function main() {
   if (!source || !target || !path.isAbsolute(target)) throw new Error("Usage: npm run db:restore -- /absolute/path/to/backup.sqlite with SQLITE_DATABASE_PATH set to an absolute path.");
   const backupPath = path.resolve(source); const targetPath = path.resolve(target);
   if (backupPath === targetPath) throw new Error("Restore source and target must be different files.");
+  if (process.env.NODE_ENV === "production") {
+    const mounted = await fs.readFile("/proc/self/mountinfo", "utf8").then((mounts) => mounts.split("\n").some((line) => {
+      const mountPoint = line.split(" ")[4]?.replace(/\\([0-7]{3})/g, (_match, octal: string) => String.fromCharCode(Number.parseInt(octal, 8)));
+      return mountPoint === "/var/data";
+    })).catch(() => false);
+    if (!isWithinPersistentDisk(targetPath) || !mounted) throw new Error("Production restore target must be under /var/data on an actual persistent mount.");
+  }
   const verifier = createClient({ url: `file:${backupPath}` });
   try {
     const check = await verifier.execute("PRAGMA integrity_check");

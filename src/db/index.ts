@@ -3,6 +3,7 @@ import { drizzle } from "drizzle-orm/libsql";
 import fs from "node:fs";
 import path from "node:path";
 import * as schema from "./schema";
+import { isWithinPersistentDisk } from "@/lib/production-env";
 
 const isProductionBuild = process.env.NEXT_PHASE === "phase-production-build";
 function persistentDiskIsMounted() {
@@ -22,15 +23,15 @@ function resolveDatabaseUrl() {
   if (isProductionBuild) return "file::memory:";
 
   const configured = process.env.SQLITE_DATABASE_PATH?.trim();
+  const filename = path.resolve(/*turbopackIgnore: true*/ configured || "./data/trupaid.sqlite");
   if (process.env.NODE_ENV === "production") {
-    if (!configured || !path.isAbsolute(configured) || !configured.startsWith("/var/data/")) {
-      throw new Error("Production SQLITE_DATABASE_PATH must be an absolute file path under /var/data.");
+    if (!configured || !isWithinPersistentDisk(filename)) {
+      throw new Error("Production SQLITE_DATABASE_PATH must resolve to a database file under /var/data.");
     }
     // Do not create a look-alike database on the container's ephemeral layer if the
     // persistent Render disk is absent or mounted elsewhere.
     if (!persistentDiskIsMounted()) throw new Error("Persistent storage is not mounted at /var/data; refusing to create a production SQLite database.");
   }
-  const filename = path.resolve(/*turbopackIgnore: true*/ configured || "./data/trupaid.sqlite");
   fs.mkdirSync(path.dirname(filename), { recursive: true, mode: 0o700 });
   return `file:${filename}`;
 }

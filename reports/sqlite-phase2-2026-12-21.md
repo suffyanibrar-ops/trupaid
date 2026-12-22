@@ -4,6 +4,10 @@
 **Branch:** `arena/3a5e4680-trupaid`  
 **Deployment:** No live Render deployment was changed. The Render disk declaration is code/config only; actual service settings and persistence remain unverified.
 
+## Reconciliation note
+
+This report describes the implementation on the feature branch, not GitHub `main`. At reconciliation start, `origin/main` was `79573f506f34de9a80152517b7ae30d4b29c94fa` and still contained the PostgreSQL schema/migrations; PR #6 was open with the SQLite changes on `arena/3a5e4680-trupaid` at `138b0cf1299b7b8831ae01f711668ca268dc34b6`. Therefore the earlier phrase “the application runtime now uses SQLite” applied only to that feature branch and did not mean it was already on `main`. The feature branch includes prior merged work as ancestry; its SQLite conversion is the unmerged PR #6 change set. No production PostgreSQL data was read, migrated, or copied.
+
 ## Implementation summary
 
 The application runtime now uses Drizzle ORM's SQLite dialect with the maintained `@libsql/client` Node driver and local file-backed database. `SQLITE_DATABASE_PATH` controls the location; local default is `./data/trupaid.sqlite`. Node server startup enables WAL, foreign keys and a 5-second busy timeout, applies the checked-in Drizzle migration journal once, runs `integrity_check` / `foreign_key_check`, provisions a scrypt hash for an empty database if `ADMIN_BOOTSTRAP_PASSWORD` is present, and schedules integrity-checked snapshots. No startup migration drops or clears rows. User authorized a clean fresh DB because old DB contents are mock/demo; no existing PostgreSQL production data was read or copied.
@@ -72,5 +76,5 @@ This code change does not prove that the existing Render service has provisioned
 
 - The browser UI and responsive visual scripts could not run because the configured Chromium executable is absent from the sandbox. This is a browser-test environment limitation, not a passing visual test.
 - One attempted leads integration command after its test server had been stopped returned `fetch failed`; the same integration passed earlier while the local production server was running.
-- A production build passed before adding the final protected lead DELETE handler; final build/type/lint/integration rerun is required before marking implementation fully verified.
+- During this reconciliation, after a clean `npm ci`, the current feature-branch tree passed the full local quality suite and production build. Additional checks passed: `npx drizzle-kit check`; `npm audit --omit=dev` (0 vulnerabilities); and the actual `db:backup` / `db:restore` CLI commands against a disposable SQLite file, followed by `PRAGMA integrity_check = ok`. GitHub Actions quality checks passed for the branch revision under review; live-smoke browser checks were still running at the time of this note.
 - Render disk provisioning, live database, remote backup/offsite copy and persistence after a Render deploy/restart are unverified. Live deployment was intentionally not modified.

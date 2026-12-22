@@ -4,6 +4,8 @@ const cases: [string, boolean][] = [
   ["valid SQLite Render configuration passes", productionEnvironmentProblems(valid).length === 0],
   ["missing persistent path and session secret are reported", (() => { const issues = productionEnvironmentProblems({}); return issues.some((x) => x.includes("SQLITE_DATABASE_PATH")) && issues.some((x) => x.includes("ADMIN_SESSION_SECRET")); })()],
   ["relative production database path is rejected", productionEnvironmentProblems({ ...valid, SQLITE_DATABASE_PATH: "./data/db.sqlite" }).some((x) => x.includes("SQLITE_DATABASE_PATH"))],
+  ["persistent-disk path traversal is rejected", productionEnvironmentProblems({ ...valid, SQLITE_DATABASE_PATH: "/var/data/../tmp/ephemeral.sqlite" }).some((x) => x.includes("SQLITE_DATABASE_PATH"))],
+  ["normalized path within the persistent mount is accepted", productionEnvironmentProblems({ ...valid, SQLITE_DATABASE_PATH: "/var/data/backups/../trupaid.sqlite" }).length === 0],
   ["short bootstrap password is rejected", productionEnvironmentProblems({ ...valid, ADMIN_BOOTSTRAP_PASSWORD: "short" }).some((x) => x.includes("ADMIN_BOOTSTRAP_PASSWORD"))],
   ["old PostgreSQL URL is rejected without echo", (() => { const value = "postgresql://private:secret@example/db"; const text = productionEnvironmentProblems({ ...valid, DATABASE_URL: value }).join(" "); return text.includes("DATABASE_URL") && !text.includes("secret"); })()],
   ["old admin passcode is rejected", productionEnvironmentProblems({ ...valid, ADMIN_PASSCODE: "legacy" }).some((x) => x.includes("ADMIN_PASSCODE"))],

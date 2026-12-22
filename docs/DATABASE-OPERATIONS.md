@@ -29,7 +29,7 @@ npm run db:backup -- /absolute/path/to/backup.sqlite
 npm run db:restore -- /absolute/path/to/backup.sqlite
 ```
 
-Restore validates the source tables and integrity, preserves an existing target as a timestamped pre-restore copy, writes a temporary restore file, replaces the target, and rechecks integrity. Stop all application processes before restoring, then restart and verify `/api/ready` and key CRUD paths. Protect backup copies as sensitive business data; restrict filesystem permissions and never add SQLite files/backups to Git.
+Restore validates the source tables and integrity, preserves an existing target as a timestamped pre-restore copy, writes a temporary restore file, replaces the target, and rechecks integrity. With `NODE_ENV=production`, the restore command also requires the normalized target to remain under `/var/data` and verifies that `/var/data` is an actual mount. Stop all application processes before restoring, then restart and verify `/api/ready` and key CRUD paths. Protect backup copies as sensitive business data; restrict filesystem permissions and never add SQLite files/backups to Git.
 
 ## Fresh setup and bootstrap
 
