@@ -40,7 +40,15 @@ async function dialogText(page) {
     executablePath: CHROME,
     headless: true,
     args: ["--no-sandbox", "--disable-dev-shm-usage", "--window-size=1440,900"],
+    timeout: 30000,
   });
+  const originalNewPage = browser.newPage.bind(browser);
+  browser.newPage = async (...args) => {
+    const page = await originalNewPage(...args);
+    page.setDefaultTimeout(10000);
+    page.setDefaultNavigationTimeout(15000);
+    return page;
+  };
 
   const page = await browser.newPage();
   await page.setViewport({ width: 1440, height: 900 });
