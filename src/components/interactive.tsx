@@ -258,55 +258,52 @@ export function RevenueCycleInteractive() {
 
 export function WorkflowComparison() {
   const [position, setPosition] = React.useState(50);
+  const emphasizeDocumented = position > 50;
 
   return (
     <section aria-labelledby="workflow-comparison-title" className="rounded-3xl border border-line bg-paper p-5 shadow-soft sm:p-8">
-      <div className="max-w-2xl">
-        <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-evergreen">Illustrative workflow view</p>
-        <h3 id="workflow-comparison-title" className="mt-2 font-display text-[1.4rem] font-semibold tracking-[-0.03em] text-heading sm:text-[1.7rem]">
+      <div className="max-w-3xl">
+        <p className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-evergreen">Illustrative workflow view</p>
+        <h3 id="workflow-comparison-title" className="mt-2 font-display text-[1.45rem] font-semibold leading-tight tracking-[-0.03em] text-heading sm:text-[1.8rem]">
           Compare an unstructured queue with a documented work queue.
         </h3>
-        <p className="mt-2 text-[0.86rem] leading-relaxed text-muted">
+        <p className="mt-2 max-w-2xl text-[0.9rem] leading-relaxed text-muted">
           A conceptual example only. It contains no client records, performance metrics or claim outcomes.
         </p>
       </div>
 
-      <div className="relative mt-6 min-h-[280px] overflow-hidden rounded-2xl border border-line bg-cream sm:min-h-[220px]" aria-hidden="true">
-        <div className="absolute inset-0 p-4 sm:p-6">
-          <p className="text-[0.62rem] font-bold uppercase tracking-[0.12em] text-faint">Unstructured</p>
-          <div className="mt-5 grid gap-3 text-[0.76rem] text-muted sm:grid-cols-3">
-            <p className="rounded-lg border border-line bg-paper p-3">Claim status: unclear</p>
-            <p className="rounded-lg border border-line bg-paper p-3">Last action: not recorded</p>
-            <p className="rounded-lg border border-line bg-paper p-3">Next step: unassigned</p>
-          </div>
+      <div className="mt-6 grid gap-4 lg:grid-cols-2">
+        <div className={`rounded-2xl border p-5 transition-colors duration-200 sm:p-6 ${!emphasizeDocumented ? "border-evergreen/40 bg-cream shadow-soft" : "border-line bg-cream/60"}`}>
+          <p className="text-[0.65rem] font-bold uppercase tracking-[0.13em] text-faint">Unstructured queue</p>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+            <li className="rounded-xl border border-line bg-paper p-4 text-[0.86rem] leading-relaxed text-muted">Claim status<span className="mt-1 block font-semibold text-heading">Unclear</span></li>
+            <li className="rounded-xl border border-line bg-paper p-4 text-[0.86rem] leading-relaxed text-muted">Last action<span className="mt-1 block font-semibold text-heading">Not recorded</span></li>
+            <li className="rounded-xl border border-line bg-paper p-4 text-[0.86rem] leading-relaxed text-muted">Next step<span className="mt-1 block font-semibold text-heading">Unassigned</span></li>
+          </ul>
         </div>
-        <div className="workflow-comparison-after absolute inset-0 z-[1] bg-sage p-4 sm:p-6" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
-          <p className="text-[0.62rem] font-bold uppercase tracking-[0.12em] text-evergreen">Documented queue</p>
-          <div className="mt-5 grid gap-3 text-[0.76rem] text-muted sm:grid-cols-3">
-            <p className="rounded-lg border border-evergreen/20 bg-paper p-3">Claim status: tracked</p>
-            <p className="rounded-lg border border-evergreen/20 bg-paper p-3">Last action: recorded</p>
-            <p className="rounded-lg border border-evergreen/20 bg-paper p-3">Next step: owner + date</p>
-          </div>
-        </div>
-        <div className="pointer-events-none absolute inset-y-0 z-10 border-l-2 border-evergreen" style={{ left: `${position}%` }}>
-          <span className="absolute left-0 top-1/2 grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-evergreen bg-paper text-evergreen shadow-soft" aria-hidden="true">↔</span>
+        <div className={`rounded-2xl border p-5 transition-colors duration-200 sm:p-6 ${emphasizeDocumented ? "border-evergreen/40 bg-sage shadow-soft" : "border-line bg-sage/50"}`}>
+          <p className="text-[0.65rem] font-bold uppercase tracking-[0.13em] text-evergreen">Documented work queue</p>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+            <li className="rounded-xl border border-evergreen/20 bg-paper p-4 text-[0.86rem] leading-relaxed text-muted">Claim status<span className="mt-1 block font-semibold text-heading">Tracked</span></li>
+            <li className="rounded-xl border border-evergreen/20 bg-paper p-4 text-[0.86rem] leading-relaxed text-muted">Last action<span className="mt-1 block font-semibold text-heading">Recorded</span></li>
+            <li className="rounded-xl border border-evergreen/20 bg-paper p-4 text-[0.86rem] leading-relaxed text-muted">Next step<span className="mt-1 block font-semibold text-heading">Owner + date</span></li>
+          </ul>
         </div>
       </div>
-      <label htmlFor="workflow-comparison-range" className="mt-4 block text-[0.76rem] font-semibold text-heading">
-        Drag or use arrow keys to compare the illustrative views
+      <label htmlFor="workflow-comparison-range" className="mt-5 block text-[0.82rem] font-semibold text-heading">
+        Choose which illustrative view to emphasize
       </label>
       <input
         id="workflow-comparison-range"
         type="range"
-        min="15"
-        max="85"
+        min="0"
+        max="100"
         value={position}
         onChange={(event) => setPosition(Number(event.target.value))}
-        aria-valuetext={`Comparison divider at ${position} percent`}
+        aria-valuetext={`Emphasizing the ${emphasizeDocumented ? "documented work queue" : "unstructured queue"}`}
         className="mt-2 min-h-11 w-full cursor-ew-resize accent-evergreen focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-evergreen"
       />
-      <p className="sr-only">Text alternative: the unstructured example has unclear claim status, no recorded last action and no assigned next step. The documented queue shows tracked status, a recorded action and an owner with a next-action date.</p>
-      <p className="mt-1 text-[0.72rem] leading-relaxed text-faint">
+      <p className="mt-1 text-[0.76rem] leading-relaxed text-faint">
         This interaction is illustrative; actual workflows, reporting and responsibilities are scoped with each practice.
       </p>
     </section>

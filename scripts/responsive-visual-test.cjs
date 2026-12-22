@@ -61,31 +61,31 @@ fs.mkdirSync(out, { recursive: true });
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
   await page.goto(`${BASE}/`, { waitUntil: "domcontentloaded", timeout: 60000 });
   const story = await page.$("#rcm-story-title");
-  if (!story) failures.push("Homepage horizontal RCM story heading missing");
+  if (!story) failures.push("Homepage RCM story heading missing");
   else {
     await story.evaluate((node) => node.scrollIntoView({ block: "start" }));
-    // The horizontal chapter animation is loaded dynamically; wait until its
-    // chapter indices are wired before scrolling through the pinned section.
-    await page.waitForFunction(
-      () => document.querySelectorAll("[data-rcm-chapter][data-chapter-index]").length === 8,
-      { timeout: 10000 },
-    ).catch(() => {});
-    await new Promise((resolve) => setTimeout(resolve, 300));
-    const before = await page.$eval(".rcm-story [aria-live='polite']", (node) => node.textContent);
-    await page.mouse.wheel({ deltaY: 1800 });
+    const cards = await page.$$eval("[data-rcm-chapter]", (nodes) => nodes.length);
+    const visibleHeading = await story.evaluate((node) => {
+      const rect = node.getBoundingClientRect();
+      const style = getComputedStyle(node);
+      return rect.width > 0 && rect.height > 0 && style.visibility !== "hidden" && style.display !== "none";
+    });
+    if (cards !== 8) failures.push(`RCM journey expected 8 chapters, found ${cards}`);
+    if (!visibleHeading) failures.push("RCM journey heading is not visible on desktop");
+    const liveRegion = "section[aria-labelledby='rcm-story-title'] [aria-live='polite']";
+    const before = await page.$eval(liveRegion, (node) => node.textContent);
+    await page.$eval('[data-rcm-chapter-index="4"]', (node) => node.scrollIntoView({ block: "center" }));
     try {
       await page.waitForFunction(
-        (initial) => document.querySelector(".rcm-story [aria-live='polite']")?.textContent !== initial,
-        { timeout: 5000 },
+        (initial) => document.querySelector("section[aria-labelledby='rcm-story-title'] [aria-live='polite']")?.textContent !== initial,
+        { timeout: 3000 },
         before,
       );
     } catch {
-      // Keep the final observed value in the failure diagnostic below.
+      // Report the final active state below if the observer failed to update.
     }
-    const after = await page.$eval(".rcm-story [aria-live='polite']", (node) => node.textContent);
-    const cards = await page.$$eval("[data-rcm-chapter]", (nodes) => nodes.length);
-    if (cards !== 8) failures.push(`RCM journey expected 8 chapters, found ${cards}`);
-    if (before === after) failures.push(`RCM journey active chapter did not advance (${before})`);
+    const after = await page.$eval(liveRegion, (node) => node.textContent);
+    if (before === after) failures.push(`RCM active chapter did not follow the visible card (${after})`);
     await page.screenshot({ path: path.join(out, "home-rcm-story-1440.png"), fullPage: false });
   }
   const slider = await page.$("#workflow-comparison-range");
@@ -96,8 +96,10 @@ fs.mkdirSync(out, { recursive: true });
     await page.keyboard.press("ArrowRight");
     const after = await slider.evaluate((node) => Number(node.value));
     if (after <= before) failures.push(`Comparison slider did not respond to ArrowRight (${before} -> ${after})`);
-    const clip = await page.$eval(".workflow-comparison-after", (node) => node.getAttribute("style"));
-    if (!clip?.includes(`${100 - after}%`)) failures.push("Comparison visual divider did not follow the slider value");
+    const valueText = await slider.evaluate((node) => node.getAttribute("aria-valuetext"));
+    if (!valueText?.includes("documented work queue")) failures.push("Comparison slider did not update the documented-queue emphasis");
+    const panels = await page.$$eval("section[aria-labelledby='workflow-comparison-title'] li", (nodes) => nodes.length);
+    if (panels === 0) failures.push("Illustrative comparison panels are not rendered");
     await page.screenshot({ path: path.join(out, "home-comparison-1440.png"), fullPage: false });
   }
 
