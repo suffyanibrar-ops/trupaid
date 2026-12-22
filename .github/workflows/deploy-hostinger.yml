@@ -38,7 +38,10 @@ jobs:
       - name: Package release
         run: |
           npm prune --omit=dev
-          tar -czf /tmp/trupaid-release.tgz .next public node_modules package.json package-lock.json next.config.ts drizzle-sqlite deploy/wait-ready.sh
+          printf '%s\n' "$RELEASE_ID" > .trupaid-release-id
+          tar -czf /tmp/trupaid-release.tgz .next public node_modules package.json package-lock.json next.config.ts drizzle-sqlite deploy/wait-ready.sh .trupaid-release-id
+        env:
+          RELEASE_ID: ${{ github.event.workflow_run.head_sha || github.sha }}
       - name: Install SSH key and known host
         env:
           DEPLOY_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
@@ -55,7 +58,11 @@ jobs:
           VPS_USER: ${{ secrets.VPS_USER }}
           RELEASE_ID: ${{ github.event.workflow_run.head_sha || github.sha }}
         run: |
+          set -euo pipefail
           test -n "$VPS_HOST" && test -n "$VPS_USER"
-          scp /tmp/trupaid-release.tgz "$VPS_USER@$VPS_HOST:/tmp/trupaid-$RELEASE_ID.tgz"
-          scp deploy/deploy-release.sh "$VPS_USER@$VPS_HOST:/tmp/trupaid-deploy-$RELEASE_ID.sh"
-          ssh "$VPS_USER@$VPS_HOST" "bash /tmp/trupaid-deploy-$RELEASE_ID.sh /tmp/trupaid-$RELEASE_ID.tgz $RELEASE_ID"
+          UPLOAD_ID="$(python3 -c 'import secrets; print(secrets.token_hex(16))')"
+          REMOTE_DIR="/tmp/trupaid-upload-$UPLOAD_ID"
+          ssh "$VPS_USER@$VPS_HOST" "umask 077 && mkdir '$REMOTE_DIR'"
+          scp /tmp/trupaid-release.tgz "$VPS_USER@$VPS_HOST:$REMOTE_DIR/release.tgz"
+          scp deploy/deploy-release.sh "$VPS_USER@$VPS_HOST:$REMOTE_DIR/deploy.sh"
+          ssh "$VPS_USER@$VPS_HOST" "bash '$REMOTE_DIR/deploy.sh' '$REMOTE_DIR/release.tgz' '$RELEASE_ID'; status=\$?; rm -rf -- '$REMOTE_DIR'; exit \$status"
