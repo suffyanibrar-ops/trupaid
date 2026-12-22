@@ -1,42 +1,41 @@
 # TruPaid Billing — website and owner console
 
-TruPaid's Next.js 16 / React 19 / TypeScript marketing site, lead intake, analytics, CMS and protected admin console. Data persistence uses **Drizzle ORM with SQLite via the maintained `@libsql/client` Node driver**. The application uses local file-backed SQLite; do not configure a remote libSQL URL for this deployment design.
+TruPaid's Next.js 16 / React 19 / TypeScript marketing site, lead intake, analytics, CMS and protected admin console. Persistence is local SQLite through Drizzle and `@libsql/client`; the Hostinger deployment does not use PostgreSQL or a remote database.
 
-## Quick start
+## Local development
 
 ```sh
 npm ci
 cp .env.example .env
-# Set ADMIN_SESSION_SECRET; set ADMIN_BOOTSTRAP_PASSWORD only for the first empty DB setup.
+# Set ADMIN_SESSION_SECRET; bootstrap password is only for an empty local DB.
 npm run dev
 ```
 
-By default the database is created at `./data/trupaid.sqlite`. The directory is created with restrictive permissions. Set `SQLITE_DATABASE_PATH` to change the location. On Render the blueprint mounts the disk at `/var/data` and configures `/var/data/trupaid.sqlite`. That path is durable only when the service actually has the declared mounted persistent disk; ordinary container storage is ephemeral.
+Locally, SQLite defaults to `./data/trupaid.sqlite` (gitignored); the development process may create that directory. Production is intentionally different: `SQLITE_DATABASE_PATH` must equal `/var/lib/trupaid/trupaid.sqlite`. The pre-provisioned `/var/lib/trupaid` directory must be owned by `deploy`, private and writable. Production refuses missing or invalid provisioned storage and never creates a substitute directory or ephemeral fallback database. Build/prerender uses isolated in-memory SQLite and must not touch production storage.
 
-On Node server startup, the app enables SQLite WAL, foreign keys and a 5-second busy timeout, applies the committed Drizzle migration journal once, performs integrity/foreign-key checks, and securely hashes the bootstrap password if the database has no admin credential. Production requires a path beneath `/var/data` and checks that `/var/data` is mounted before creating the DB; it fails closed rather than falling back to ephemeral storage. Builds use an isolated in-memory database and do not create production files. Existing rows are not dropped by startup migrations. Never run multiple Render instances against a single SQLite disk; the blueprint pins the service to one instance.
+## Production storage and configuration
 
-## Environment variables
+Ubuntu 24.04 / Hostinger KVM 2 target: Node.js 22, systemd service running as non-root `deploy`, Nginx reverse proxy, app bound to `127.0.0.1:3000` only. Data, secrets, and backups live outside versioned release directories. Deploy immutable releases and switch a `current` symlink; rollback switches the application release only, never restores or overwrites the database automatically. Keep one application instance for the SQLite file.
 
-| Variable | Requirement | Purpose |
+| Variable | Production requirement | Purpose |
 |---|---|---|
-| `SQLITE_DATABASE_PATH` | Required in production; absolute path on the persistent mount | SQLite database file. Local default is `./data/trupaid.sqlite`. |
-| `ADMIN_BOOTSTRAP_PASSWORD` | Set only while initializing an empty database | One-time credential hashed with scrypt; remove from the deployment environment after initial bootstrap and password change. Never put its value in source control or browser code. |
-| `ADMIN_SESSION_SECRET` | Required; independent random value of at least 32 characters | Signs HTTP-only, SameSite=Strict, eight-hour session cookies. |
-| `TRUSTED_PROXY_HOPS` | Optional | Set to verified integer 1–5 only after confirming ingress sanitizes `X-Forwarded-For`; otherwise leave unset and the app uses one conservative shared rate-limit bucket without trusting forwarded headers. |
-| `ROBOTS_NOINDEX` | Optional | `1` for staging only; leave unset or `0` in production. |
-| `INDEXNOW_KEY`, `BASE_URL`, `URLS` | Optional | Only used by the manual IndexNow helper. |
+| `NODE_ENV` | `production` | Enables fail-closed storage and environment validation. |
+| `SQLITE_DATABASE_PATH` | Exactly `/var/lib/trupaid/trupaid.sqlite` | Durable SQLite file, outside releases. |
+| `ADMIN_SESSION_SECRET` | Independent random value, 32+ characters | Signs admin session cookies; keep in root-readable deployment environment file. |
+| `ADMIN_BOOTSTRAP_PASSWORD` | Temporary, only for first empty-database initialization | Hashed with scrypt. Remove after initial admin setup and password change. |
+| `TRUSTED_PROXY_HOPS` | Optional; set only after verifying Nginx overwrites client forwarding headers | Otherwise the app uses the conservative shared rate-limit bucket. |
+| `ROBOTS_NOINDEX` | Not `1` in production | Prevents accidental production noindex configuration. |
+| `PORT` | `3000` | Local-only app port; firewall must not expose it publicly. |
 
-`DATABASE_URL` and `ADMIN_PASSCODE` are obsolete and are rejected by production environment validation. Use Render's secret manager for bootstrap and session secrets. The bootstrap password is not shipped in this repository.
+`DATABASE_URL` and `ADMIN_PASSCODE` are obsolete and rejected. Never place secret values in Git or a workflow log. Configure secrets in the VPS-managed environment file, not in a release directory.
 
-## Migrations, backups and restore
+## SQLite operations
 
-Versioned Drizzle SQLite migrations and their journal live in `drizzle-sqlite/`. Generate reviewed changes using `npm run db:generate`; `npm run db:migrate` runs the application's migration/readiness path. Do not use destructive schema pushes in production.
+Startup enables WAL, foreign keys and a 5-second busy timeout, applies checked-in Drizzle migrations, then checks SQLite integrity and foreign-key integrity. Migrations are additive/managed via `drizzle-sqlite/`; review generated SQL and never use destructive schema pushes. Existing rows are not intentionally removed by startup migrations.
 
-The process makes an integrity-checked online SQLite snapshot into a sibling `backups/` folder on startup and every 24 hours while running, retaining the newest seven timestamped snapshots. For a manual snapshot: `npm run db:backup` (optional absolute destination). For restore, **stop the web service first**, set `SQLITE_DATABASE_PATH` to the live file location, then run `npm run db:restore -- /absolute/path/to/backup.sqlite`; the script validates the source, preserves a pre-restore copy of an existing target, restores atomically and checks integrity. Restart the service afterward. Keep backups on the persistent disk and copy them periodically to protected off-host storage; local disk backups do not protect against disk loss. Verify backup schedules and restore drills operationally.
+The app creates an integrity-checked online snapshot under `/var/lib/trupaid/backups` on startup and daily, retaining seven. This is not an off-host disaster-recovery strategy: configure encrypted off-host backup copies and retention independently, and perform restore drills. Do not point backups at a release directory. For manual backup use `npm run db:backup` as `deploy` with the production environment loaded. For restore, stop the service, preserve the live DB and WAL/SHM state, then run `npm run db:restore -- /absolute/path/to/backup.sqlite`; the tool rejects unsafe paths/symlinks and keeps a pre-restore copy. Restart and verify `/api/ready`, data counts and authorized CRUD. Never use restore as an application rollback mechanism.
 
-Render configuration in `render.yaml` requests one 1 GB persistent disk mounted at `/var/data`. Review and apply this configuration to the existing service; this repository change does not deploy it, provision a disk, or verify production persistence. A service with a SQLite database on ephemeral storage is not production-ready.
-
-## Checks
+## Verification
 
 ```sh
 npm run typecheck
@@ -47,20 +46,13 @@ npm run db:sqlite:test
 npm run production:env:test
 npm run security:smoke
 npm run admin:session:test
-npm run leads:integration -- http://127.0.0.1:3000
-npm run cms:integration -- http://127.0.0.1:3000
 ```
 
-The SQLite integration test uses an isolated temporary database and verifies migration, lead/form CRUD and cascade, CMS publish/edit/delete, analytics storage, password hash and session-generation rotation, backup integrity, reopening after client shutdown, and restore integrity. HTTP integration checks require a locally started server, an isolated SQLite path, session secret, and bootstrap password. Do not point tests at production data.
+SQLite tests use isolated temporary databases; they are not evidence of production disk persistence. A real persistence/restart acceptance test must run on the provisioned VPS before claiming durability. HTTP integration checks require an isolated local server/database and must never target production.
 
-## Render deployment notes
+## Deployment status
 
-- Build: `npm ci && npm run build`
-- Start: `npm run start -- --hostname 0.0.0.0`
-- Health/readiness: `/api/ready`
-- Persistent file: `/var/data/trupaid.sqlite` on the mounted disk. Single instance only.
-- Configure `SQLITE_DATABASE_PATH`, `ADMIN_SESSION_SECRET`, and the one-time `ADMIN_BOOTSTRAP_PASSWORD`; remove the bootstrap secret once initialized and changed. Leave `TRUSTED_PROXY_HOPS` unset unless the ingress chain is verified (shared anonymous bucket fallback). Do not configure PostgreSQL variables.
-- Do not modify the live service until local production tests pass and an operator has confirmed the persistent disk is mounted and backups are available.
+Hostinger deployment assets and a gated GitHub Actions deployment workflow are prepared separately. This repository work does not deploy, change DNS, provision the VPS, or verify production persistence. The deployment workflow must run only on approved changes after they reach `main`; required GitHub secret names need confirmation in repository settings. Review the approved workflow, service unit, Nginx configuration, firewall and backups before any operator-triggered production action.
 
 ## Website
 

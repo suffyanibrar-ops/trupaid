@@ -1,0 +1,64 @@
+name: Deploy Hostinger production
+
+on:
+  workflow_run:
+    workflows: [Quality and regression checks]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hostinger-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    # Configure required reviewers on this GitHub Environment before enabling production deployment.
+    environment: production
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run verify
+      - name: Build isolated release
+        run: npm run build
+        env:
+          NODE_ENV: production
+          SQLITE_DATABASE_PATH: /var/lib/trupaid/trupaid.sqlite
+      - name: Package release
+        run: |
+          npm prune --omit=dev
+          tar -czf /tmp/trupaid-release.tgz .next public node_modules package.json package-lock.json next.config.ts drizzle-sqlite
+      - name: Install SSH key and known host
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+      - name: Upload and activate release
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          RELEASE_ID: ${{ github.sha }}
+        run: |
+          test -n "$VPS_HOST" && test -n "$VPS_USER"
+          scp /tmp/trupaid-release.tgz "$VPS_USER@$VPS_HOST:/tmp/trupaid-$RELEASE_ID.tgz"
+          scp deploy/deploy-release.sh "$VPS_USER@$VPS_HOST:/tmp/trupaid-deploy-$RELEASE_ID.sh"
+          ssh "$VPS_USER@$VPS_HOST" "bash /tmp/trupaid-deploy-$RELEASE_ID.sh /tmp/trupaid-$RELEASE_ID.tgz $RELEASE_ID"

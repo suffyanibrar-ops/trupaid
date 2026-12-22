@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-21
 **Scope:** Current implementation status across website, SQLite persistence, admin, SEO, conversion and QA.
-**Branch/deployment status:** This describes the reviewed feature branch. SQLite remains in open PR #6 and is not yet in GitHub `main`; no Render deployment or disk persistence has been verified.
+**Branch/deployment status:** This describes the feature branch. SQLite changes remain in open PR #6 and no Hostinger production deployment or disk persistence has been verified.
 **Companion documents:** [`WEBSITE-AUDIT.md`](./WEBSITE-AUDIT.md) · [`BUSINESS-FACTS.md`](./BUSINESS-FACTS.md)
 
 ---
@@ -121,7 +121,7 @@ Map embed, breadcrumbs (via `PageHero`), legal page template, analytics tracker.
 | Database changes | `leads` + `providers`, `current_setup`, `intent`, `landing_page`, `utm_source`, `utm_medium`, `utm_campaign`; new `events` table (conversion tracking). Versioned in `drizzle-sqlite/`; startup runs Drizzle migrations idempotently, enables WAL/foreign keys, and checks integrity without destructive schema changes. |
 | API routes | Public health/readiness, leads, newsletter, patient, analytics, and live endpoints; protected admin session/password, lead management, analytics, and article CMS endpoints. See `src/app/api/` for the current route tree. |
 | Env vars | `SQLITE_DATABASE_PATH` (absolute path on persistent disk), `ADMIN_SESSION_SECRET` (independent, 32+ chars), are required at production startup. `TRUSTED_PROXY_HOPS` is optional; without a verified value the application uses a shared anonymous rate-limit bucket. `ADMIN_BOOTSTRAP_PASSWORD` is supplied only for initial empty-database provisioning and removed after password change. Build-time rendering does not require production secrets. |
-| Startup safety | Production startup validates the environment, requires a normalized SQLite file path under a real `/var/data` mount, runs migrations and integrity checks, and fails closed if persistent storage is missing. It does not silently fall back to ephemeral or in-memory production storage. Build-time prerender uses an isolated in-memory database. |
+| Startup safety | Production startup validates the environment, requires `/var/lib/trupaid/trupaid.sqlite` in a pre-provisioned directory owned by non-root `deploy`, runs migrations and integrity checks, and fails closed if persistent storage is missing or unwritable. Build-time prerender uses isolated in-memory SQLite. |
 
 ---
 
@@ -144,25 +144,23 @@ A clean `npm ci` completed successfully. It reported four moderate findings acro
 | SQLite schema and migrations | ✅ `npx drizzle-kit check`; `npm run db:readiness:test` (11 tables, migration journal, FK and integrity checks) |
 | SQLite end-to-end storage | ✅ `npm run db:sqlite:test` (fresh migration, admin bootstrap hash, lead/form CRUD and FK cascade, CMS lifecycle, analytics storage, password/session generation, backup verification, reopen and restore integrity) |
 | Backup and restore CLIs | ✅ `npm run db:backup` + `npm run db:restore` on disposable file; subsequent `PRAGMA integrity_check` returned `ok` |
-| Production environment guard | ✅ 11/11, including rejection of `/var/data/../tmp/...` traversal |
+| Production environment guard | ✅ 18/18, including missing storage/backups, private permissions, symlink and legacy-path rejection |
 | Security, session, SEO/content regressions | ✅ security 12/12, session 7/7, SEO regression 12/12, content 17/17 |
 | Contrast and assets | ✅ 46/46 contrast pairs; 49 referenced assets, none missing locally or from manifest |
 | Additional checks | ✅ specialty icons 4/4, article image validation 10/10, `git diff --check` |
 | GitHub Actions | Quality job passed on the preceding feature-branch revision; live-smoke was still running at the time of this update. Check the PR run for final status. |
 
-Browser-rendered review in this coding sandbox is not equivalent to automated browser checks. No live Render request or production persistence test was performed. Email delivery remains unconfigured; screen-reader testing remains outstanding.
+Browser-rendered review in this coding sandbox is not equivalent to automated browser checks. No live Hostinger request or production persistence test was performed. Email delivery remains unconfigured; screen-reader testing remains outstanding.
 
 ---
 
 ## H. Deployment
 
-- **Status:** repository-side SQLite implementation and local checks are present on the feature branch. SQLite has not yet reached `main` and no live Render deployment was changed.
-- **Target platform:** current checked-in deployment configuration is Render: Node web service, one instance, one requested 1 GB disk mounted at `/var/data`, readiness path `/api/ready`, SQLite file `/var/data/trupaid.sqlite`.
-- **Production preconditions:** configure an independent `ADMIN_SESSION_SECRET`, set `SQLITE_DATABASE_PATH` under the actual persistent mount, and provide `ADMIN_BOOTSTRAP_PASSWORD` only for the first initialization. Runtime rejects normalized paths outside `/var/data` and refuses to start unless `/var/data` is mounted. There is no production in-memory or ephemeral fallback.
-- **Database provisioning:** reviewed, versioned migrations live under `drizzle-sqlite/`; startup runs the migration journal, integrity checks, and first-admin bootstrap. Legacy demo seed utilities were removed. Do not use `drizzle-kit push` for production.
-- **Data migration:** no PostgreSQL production data was read or copied. Existing demo/mock records may be discarded by the user's explicit authorization; do not describe this as a production data migration.
-- **Deployment blocker:** the Render service plan, actual disk attachment, environment variables, proxy trust chain, and persistence after a real service restart remain unverified. The blueprint is a request, not proof of an attached disk. A merge may trigger deployment depending on Render's auto-deploy settings; confirm the mounted disk and rollout plan before changing the live service.
-- **Rollback/recovery:** use the verified SQLite backup and restore procedure in [`DATABASE-OPERATIONS.md`](./DATABASE-OPERATIONS.md). Keep an off-host protected backup; on-disk rotating snapshots alone are not disaster recovery.
+- **Status:** Hostinger deployment preparation on the open feature branch; no production deployment, DNS change or real persistence check has occurred.
+- **Target:** Ubuntu 24.04 / Hostinger KVM 2, Node.js 22, systemd as non-root `deploy`, Nginx, local-only port 3000, SQLite at `/var/lib/trupaid/trupaid.sqlite`.
+- **Data boundary:** DB, backups and secrets remain outside immutable release directories. Release rollback changes application code only and never restores or replaces the database.
+- **Provisioning blocker:** VPS directory ownership/permissions, systemd/Nginx installation, firewall, secrets, existing data, off-host backups and restart persistence remain unverified. GitHub deploy secret names were not accessible for confirmation; configure the documented VPS secrets and production Environment approval before enabling deployment.
+- **Migration/recovery:** versioned migrations and startup integrity checks are retained. Use [`DATABASE-OPERATIONS.md`](./DATABASE-OPERATIONS.md); maintain protected off-host backups and test restores.
 
 ---
 

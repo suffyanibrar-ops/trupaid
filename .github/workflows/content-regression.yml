@@ -79,13 +79,16 @@ jobs:
         run: npm run build
       - name: Start production server
         env:
-          SQLITE_DATABASE_PATH: /var/data/trupaid-ci.sqlite
+          SQLITE_DATABASE_PATH: /var/lib/trupaid/trupaid.sqlite
           ADMIN_BOOTSTRAP_PASSWORD: ci-only-not-a-production-credential-938421
           ADMIN_SESSION_SECRET: ci-session-secret-for-smoke-tests-000000000000000000000000
           TRUSTED_PROXY_HOPS: "1"
         run: |
-          sudo mkdir -p /var/data
-          sudo mount -t tmpfs tmpfs /var/data
+          sudo mkdir -p /var/lib/trupaid
+          sudo mount -t tmpfs tmpfs /var/lib/trupaid
+          sudo mkdir -p /var/lib/trupaid/backups
+          sudo chown "$USER" /var/lib/trupaid /var/lib/trupaid/backups
+          sudo chmod 0700 /var/lib/trupaid /var/lib/trupaid/backups
           npm run start -- --hostname 127.0.0.1 > /tmp/trupaid-next.log 2>&1 &
           echo $! > /tmp/trupaid-next.pid
           for attempt in $(seq 1 60); do
@@ -96,7 +99,7 @@ jobs:
           exit 1
       - name: Lead storage and duplicate-retry integration test
         env:
-          SQLITE_DATABASE_PATH: /var/data/trupaid-ci.sqlite
+          SQLITE_DATABASE_PATH: /var/lib/trupaid/trupaid.sqlite
         run: npm run leads:integration -- http://127.0.0.1:3000
       - name: Admin login, authorization and revocation integration test
         env:
@@ -152,13 +155,16 @@ jobs:
         run: npm run build
       - name: Start production server
         env:
-          SQLITE_DATABASE_PATH: /var/data/trupaid-ci.sqlite
+          SQLITE_DATABASE_PATH: /var/lib/trupaid/trupaid.sqlite
           ADMIN_BOOTSTRAP_PASSWORD: ci-only-not-a-production-credential-938421
           ADMIN_SESSION_SECRET: ci-session-secret-for-smoke-tests-000000000000000000000000
           TRUSTED_PROXY_HOPS: "1"
         run: |
-          sudo mkdir -p /var/data
-          sudo mount -t tmpfs tmpfs /var/data
+          sudo mkdir -p /var/lib/trupaid
+          sudo mount -t tmpfs tmpfs /var/lib/trupaid
+          sudo mkdir -p /var/lib/trupaid/backups
+          sudo chown "$USER" /var/lib/trupaid /var/lib/trupaid/backups
+          sudo chmod 0700 /var/lib/trupaid /var/lib/trupaid/backups
           npm run start -- --hostname 127.0.0.1 > /tmp/trupaid-next.log 2>&1 &
           for attempt in $(seq 1 60); do
             if curl --fail --silent http://127.0.0.1:3000/ > /dev/null && curl --fail --silent http://127.0.0.1:3000/api/ready > /dev/null; then exit 0; fi
@@ -198,13 +204,16 @@ jobs:
         run: npm run build
       - name: Start production server
         env:
-          SQLITE_DATABASE_PATH: /var/data/trupaid-ci.sqlite
+          SQLITE_DATABASE_PATH: /var/lib/trupaid/trupaid.sqlite
           ADMIN_BOOTSTRAP_PASSWORD: ci-only-not-a-production-credential-938421
           ADMIN_SESSION_SECRET: ci-session-secret-for-smoke-tests-000000000000000000000000
           TRUSTED_PROXY_HOPS: "1"
         run: |
-          sudo mkdir -p /var/data
-          sudo mount -t tmpfs tmpfs /var/data
+          sudo mkdir -p /var/lib/trupaid
+          sudo mount -t tmpfs tmpfs /var/lib/trupaid
+          sudo mkdir -p /var/lib/trupaid/backups
+          sudo chown "$USER" /var/lib/trupaid /var/lib/trupaid/backups
+          sudo chmod 0700 /var/lib/trupaid /var/lib/trupaid/backups
           npm run start -- --hostname 127.0.0.1 > /tmp/trupaid-next.log 2>&1 &
           for attempt in $(seq 1 60); do
             if curl --fail --silent http://127.0.0.1:3000/ > /dev/null && curl --fail --silent http://127.0.0.1:3000/api/ready > /dev/null; then exit 0; fi

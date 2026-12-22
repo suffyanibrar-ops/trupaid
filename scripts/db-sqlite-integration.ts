@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -61,11 +62,23 @@ async function main() {
     await reopened.close();
     // Exercise a restore into a distinct path, validate contents and integrity.
     const restoreFile = path.join(dir, "restored.sqlite"); await fs.copyFile(snapshot, restoreFile);
+    const beforeRestore = createClient({ url: `file:${restoreFile}` });
+    await beforeRestore.execute("INSERT INTO events (name, label) VALUES ('restore-only-marker', 'must-disappear')");
+    await beforeRestore.close();
+    execFileSync(process.execPath, ["--import", "tsx", path.join(process.cwd(), "scripts/db-restore.ts"), snapshot], {
+      cwd: process.cwd(),
+      env: { ...process.env, NODE_ENV: "development", SQLITE_DATABASE_PATH: restoreFile },
+      stdio: "pipe",
+    });
     const restored = createClient({ url: `file:${restoreFile}` });
     const restoredCheck = await restored.execute("PRAGMA integrity_check"); assert.equal(String(restoredCheck.rows[0].integrity_check), "ok");
     const restoredCount = await restored.execute("SELECT count(*) AS count FROM articles"); assert.ok(Number(restoredCount.rows[0].count) >= 2);
+    const restoreMarker = await restored.execute("SELECT count(*) AS count FROM events WHERE name='restore-only-marker'");
+    assert.equal(Number(restoreMarker.rows[0].count), 0, "restore CLI should replace target contents with the verified snapshot");
     await restored.close();
-    console.log("SQLite integration passed: fresh migration, bootstrap hash, lead/form CRUD + FK cascade, CMS publish/edit/delete, analytics storage, password hash/session-generation invalidation, backup verification, restart persistence, and restore integrity.");
+    const safetyCopies = (await fs.readdir(dir)).filter((name) => name.includes("pre-restore"));
+    assert.equal(safetyCopies.length, 1, "restore CLI preserves a pre-restore copy");
+    console.log("SQLite integration passed: fresh migration, bootstrap hash, lead/form CRUD + FK cascade, CMS publish/edit/delete, analytics storage, password hash/session-generation invalidation, backup verification, restart persistence, and verified CLI restore with a pre-restore safety copy.");
   } finally {
     try { await client.close(); } catch { /* already closed for restart test */ }
     await fs.rm(dir, { recursive: true, force: true });
