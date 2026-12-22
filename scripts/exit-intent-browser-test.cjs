@@ -14,6 +14,7 @@ const results = [];
 const check = (id, name, ok, detail) => {
   results.push({ id, name, ok, detail });
   console.log(`${ok ? "✓" : "✗"} ${id.padEnd(4)} ${name.padEnd(56)} ${detail}`);
+  if (!ok) console.error(`::error title=Exit-intent ${id}::${name} — ${detail}`);
 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -233,6 +234,7 @@ async function dialogText(page) {
   console.log(`\n${results.length - failed.length} passed, ${failed.length} failed`);
   process.exit(failed.length ? 1 : 0);
 })().catch((error) => {
-  console.error("browser test failed to run:", error.message);
+  console.error("browser test failed to run:", error.stack || error.message);
+  console.error(`::error title=Exit-intent browser test crashed::${String(error.message).replace(/[\r\n]/g, " ").slice(0, 500)}`);
   process.exit(1);
 });
