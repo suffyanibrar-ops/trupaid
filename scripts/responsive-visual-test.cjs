@@ -5,7 +5,12 @@ const BASE = process.argv[2] || "http://localhost:3000";
 const CHROME = process.env.PUPPETEER_EXECUTABLE_PATH || "/home/user/.cache/puppeteer/chrome/linux-131.0.6778.204/chrome-linux64/chrome";
 const widths = [360, 390, 768, 1024, 1440, 1920];
 const failures = [];
+let activeOperation = "startup";
 const isSuccessStatus = (status) => status === 200 || status === 304;
+process.on("SIGTERM", () => {
+  console.error(`::error title=Responsive suite terminated::Terminated while running: ${activeOperation}`);
+  process.exit(124);
+});
 const out = path.resolve("reports/browser");
 fs.mkdirSync(out, { recursive: true });
 const withTimeout = (promise, ms, label) => new Promise((resolve, reject) => {
@@ -13,10 +18,11 @@ const withTimeout = (promise, ms, label) => new Promise((resolve, reject) => {
   promise.then((value) => { clearTimeout(timer); resolve(value); }, (error) => { clearTimeout(timer); reject(error); });
 });
 const waitForFonts = async (page, label) => {
+  activeOperation = `font readiness ${label}`;
   const started = Date.now();
   console.log(`[browser] waiting for fonts ${label}`);
   try {
-    await withTimeout(page.evaluate(() => document.fonts.ready), 10000, `Fonts ${label}`);
+    await withTimeout(page.evaluate(() => document.fonts.ready), 8000, `Fonts ${label}`);
     console.log(`[browser] fonts ready ${label} in ${Date.now() - started}ms`);
   } catch (error) {
     failures.push(error.message);
@@ -29,14 +35,15 @@ const waitForFonts = async (page, label) => {
   const originalNewPage = browser.newPage.bind(browser);
   browser.newPage = async (...args) => {
     const p = await originalNewPage(...args);
-    p.setDefaultNavigationTimeout(30000);
-    p.setDefaultTimeout(10000);
+    p.setDefaultNavigationTimeout(15000);
+    p.setDefaultTimeout(8000);
     const goto = p.goto.bind(p);
     p.goto = async (url, options = {}) => {
       const started = Date.now();
+      activeOperation = `navigation ${url}`;
       console.log(`[browser] goto start ${url}`);
       try {
-        const response = await goto(url, { ...options, timeout: Math.min(options.timeout ?? 30000, 30000) });
+        const response = await goto(url, { ...options, timeout: Math.min(options.timeout ?? 15000, 15000) });
         console.log(`[browser] goto done ${url} ${response?.status()} in ${Date.now() - started}ms`);
         return response;
       } catch (error) {
@@ -48,8 +55,9 @@ const waitForFonts = async (page, label) => {
     p.screenshot = async (...shotArgs) => {
       const started = Date.now();
       const destination = shotArgs[0]?.path || "buffer";
+      activeOperation = `screenshot ${destination}`;
       console.log(`[browser] screenshot start ${destination}`);
-      const result = await withTimeout(screenshot(...shotArgs), 20000, `Screenshot ${destination}`);
+      const result = await withTimeout(screenshot(...shotArgs), 10000, `Screenshot ${destination}`);
       console.log(`[browser] screenshot done ${destination} in ${Date.now() - started}ms`);
       return result;
     };
@@ -230,7 +238,14 @@ const waitForFonts = async (page, label) => {
       await page.screenshot({ path: path.join(out, `${label}-${width}.png`), fullPage: false });
     }
   }
-  await browser.close();
+  console.log("[browser] responsive assertions complete; closing Chrome");
+  try {
+    await withTimeout(browser.close(), 15000, "Chrome shutdown");
+  } catch (error) {
+    failures.push(error.message);
+    console.error(`::error title=Responsive browser shutdown::${error.message}`);
+    browser.process()?.kill("SIGKILL");
+  }
   if (failures.length) {
     for (const failure of failures) {
       console.error(`VISUAL_FAILURE: ${failure}`);
