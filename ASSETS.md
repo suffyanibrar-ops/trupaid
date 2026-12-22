@@ -7,10 +7,11 @@ files are not transferred with the project.
 
 The machine-readable version of this list is `public/assets-manifest.json`.
 
-## Photography
+## Photography and illustration
 
 | Local path | Remote link | Shows |
 | --- | --- | --- |
+| `/images/revenue-cycle-orbit.png` | https://raw.githubusercontent.com/suffyanibrar-ops/trupaid/arena/3a5e4680-trupaid/public/images/revenue-cycle-orbit.png | AI-generated editorial illustration of connected revenue-cycle stages |
 | `/images/hero-clinic.jpg` | https://images.pexels.com/photos/6627866/pexels-photo-6627866.jpeg?auto=compress&cs=tinysrgb&w=1200 | Care team reviewing revenue performance in a bright clinic office |
 | `/images/clinic-interior.jpg` | https://images.pexels.com/photos/6627900/pexels-photo-6627900.jpeg?auto=compress&cs=tinysrgb&w=1200 | Clinician at the front desk of a modern medical practice |
 | `/images/reception.jpg` | https://images.pexels.com/photos/4269274/pexels-photo-4269274.jpeg?auto=compress&cs=tinysrgb&w=1200 | Medical staff at a modern clinic reception |

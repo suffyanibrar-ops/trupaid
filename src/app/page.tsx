@@ -291,6 +291,48 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <section className="relative isolate overflow-hidden border-y border-white/10 bg-forest py-16 text-on-dark sm:py-20">
+        <div aria-hidden className="pointer-events-none absolute -right-24 -top-28 size-[30rem] rounded-full bg-evergreen/30 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 dot-grid opacity-[0.12]" />
+        <div className="shell relative grid items-center gap-8 lg:grid-cols-[0.84fr_1.16fr] lg:gap-14">
+          <Reveal>
+            <p className="flex items-center gap-2 text-[0.68rem] font-bold uppercase tracking-[0.17em] text-mint">
+              <span aria-hidden className="size-1.5 rounded-full bg-gold" /> One connected cycle
+            </p>
+            <h2 className="mt-4 max-w-xl font-display text-[2rem] font-semibold leading-[1.08] tracking-[-0.035em] text-on-dark sm:text-[2.7rem]">
+              Every handoff is part of the bigger picture.
+            </h2>
+            <p className="mt-4 max-w-lg text-[0.94rem] leading-relaxed text-on-dark/70">
+              From eligibility and coding through payment posting, denials, A/R follow-up and reporting—see how the work connects, and who owns each step.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2" aria-label="Revenue cycle stages">
+              {["Eligibility", "Capture", "Code", "Submit", "Posting", "Denials", "A/R follow-up", "Reporting"].map((step, index) => (
+                <span key={step} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.045] px-3 py-1.5 text-[0.7rem] font-medium text-on-dark/80">
+                  <span className="num text-[0.58rem] text-mint/75">0{index + 1}</span>{step}
+                </span>
+              ))}
+            </div>
+            <Button asChild variant="gold" className="mt-7">
+              <Link href="/how-it-works">Explore the full process <ArrowRight className="size-4" /></Link>
+            </Button>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <figure className="group relative overflow-hidden rounded-[1.7rem] border border-white/15 bg-[#0b2824] shadow-lift">
+              <Photo
+                src="/images/revenue-cycle-orbit.png"
+                alt="An abstract luminous loop connects visual symbols for the stages of a healthcare revenue cycle."
+                className="aspect-[1.25/1] w-full object-cover transition-transform duration-700 group-hover:scale-[1.025] sm:aspect-[1.55/1]"
+                loading="lazy"
+              />
+              <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/30 via-transparent to-transparent" />
+              <figcaption className="absolute bottom-3 left-3 rounded-full border border-white/15 bg-ink/55 px-3 py-1.5 text-[0.65rem] font-medium text-white/90 backdrop-blur-md sm:bottom-4 sm:left-4">
+                A clear path from visit to resolution
+              </figcaption>
+            </figure>
+          </Reveal>
+        </div>
+      </section>
+
       <RcmStory />
 
       <section className="section-air">

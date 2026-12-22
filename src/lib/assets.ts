@@ -27,6 +27,7 @@ const ORIGINAL_LOGO =
   "https://trupaidbilling.com/wp-content/uploads/2025/12/Website-white-1.png";
 
 export const assetManifest: AssetEntry[] = [
+  { path: "/images/revenue-cycle-orbit.png", remote: "https://raw.githubusercontent.com/suffyanibrar-ops/trupaid/arena/3a5e4680-trupaid/public/images/revenue-cycle-orbit.png", description: "Generated editorial illustration of connected revenue-cycle stages, represented as a luminous loop of glass stations" },
   { path: "/images/trupaid-hero-team.jpg", remote: "", description: "Healthcare revenue operations team reviewing reports in a bright clinic office" },
   { path: "/images/trupaid-clinic.jpg", remote: "", description: "Physician and patient speaking in a bright modern clinic" },
   { path: "/images/trupaid-analytics.jpg", remote: "", description: "Revenue analyst reviewing healthcare financial reports" },
