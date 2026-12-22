@@ -98,14 +98,14 @@ jobs:
         env:
           SQLITE_DATABASE_PATH: /var/data/trupaid-ci.sqlite
         run: npm run leads:integration -- http://127.0.0.1:3000
-      - name: Admin login, authorization and revocation integration test
-        env:
-          ADMIN_BOOTSTRAP_PASSWORD: ci-only-not-a-production-credential-938421
-        run: npm run admin:session:integration -- http://127.0.0.1:3000
       - name: CMS draft and publication lifecycle integration test
         env:
           ADMIN_BOOTSTRAP_PASSWORD: ci-only-not-a-production-credential-938421
         run: npm run cms:integration -- http://127.0.0.1:3000
+      - name: Admin login, authorization and revocation integration test
+        env:
+          ADMIN_BOOTSTRAP_PASSWORD: ci-only-not-a-production-credential-938421
+        run: npm run admin:session:integration -- http://127.0.0.1:3000
       - name: Live SEO crawl and regression gate
         run: npx tsx scripts/seo-audit.ts --live=http://127.0.0.1:3000 --test
       - name: Measure Lighthouse performance and accessibility
