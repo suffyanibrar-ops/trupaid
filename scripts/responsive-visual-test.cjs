@@ -9,8 +9,10 @@ let activeOperation = "startup";
 const isSuccessStatus = (status) => status === 200 || status === 304;
 process.on("SIGTERM", () => {
   console.error(`::error title=Responsive suite terminated::Terminated while running: ${activeOperation}`);
+  activeBrowser?.process()?.kill("SIGKILL");
   process.exit(124);
 });
+let activeBrowser = null;
 const out = path.resolve("reports/browser");
 fs.mkdirSync(out, { recursive: true });
 const withTimeout = (promise, ms, label) => new Promise((resolve, reject) => {
@@ -32,6 +34,7 @@ const waitForFonts = async (page, label) => {
 
 (async () => {
   const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"], timeout: 30000 });
+  activeBrowser = browser;
   const originalNewPage = browser.newPage.bind(browser);
   browser.newPage = async (...args) => {
     const p = await originalNewPage(...args);
@@ -260,6 +263,8 @@ const waitForFonts = async (page, label) => {
     console.log(`\nAll viewports passed; screenshots saved in ${out}`);
   }
 })().catch((error) => {
-  console.error(`Responsive visual test could not complete: ${error.message}`);
-  process.exitCode = 1;
+  console.error(`Responsive visual test could not complete: ${error.stack || error.message}`);
+  console.error(`::error title=Responsive browser test crashed::${String(error.message).replace(/[\r\n]/g, " ").slice(0, 500)}`);
+  activeBrowser?.process()?.kill("SIGKILL");
+  process.exit(1);
 });
