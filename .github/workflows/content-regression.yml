@@ -35,12 +35,10 @@ jobs:
         run: npm run admin:session:test
       - name: Production deployment environment validation tests
         run: npm run production:env:test
-      - name: Demo seed safety tests
-        run: npm run seed:safety:test
+      - name: SQLite migration, CRUD, persistence, backup and restore integration
+        run: npm run db:sqlite:test
       - name: Specialty icon coverage and uniqueness
         run: npm run specialty:icons:test
-      - name: Database migration safety checks
-        run: npm run db:migration:test
       - name: Database readiness query regression
         run: npm run db:readiness:test
       - name: CMS image URL validation
@@ -66,20 +64,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     needs: quality
-    services:
-      postgres:
-        image: postgres:17-alpine
-        env:
-          POSTGRES_USER: trupaid
-          POSTGRES_PASSWORD: ci-only-trupaid-password
-          POSTGRES_DB: trupaid_test
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U trupaid -d trupaid_test"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -87,33 +71,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Apply migrations and verify PostgreSQL schema
-        env:
-          DATABASE_URL: postgresql://trupaid:ci-only-trupaid-password@localhost:5432/trupaid_test
-        run: |
-          set +e
-          run_checked() {
-            label="$1"
-            shift
-            log="/tmp/${label}.log"
-            "$@" > "$log" 2>&1
-            status=$?
-            cat "$log"
-            if [ "$status" -ne 0 ]; then
-              while IFS= read -r line; do
-                safe_line=$(printf '%s' "$line" | sed -E 's#(postgres(ql)?://)[^[:space:]]+#\1[redacted]#g' | cut -c1-400)
-                safe_line=${safe_line//'%'/'%25'}
-                safe_line=${safe_line//$'\r'/'%0D'}
-                printf '::error title=%s diagnostic::%s\n' "$label" "$safe_line"
-              done < "$log"
-            fi
-            return "$status"
-          }
-          run_checked drizzle-migrate npm run db:migrate
-          status=$?
-          if [ "$status" -ne 0 ]; then exit "$status"; fi
-          run_checked database-readiness npm run db:check
-          exit $?
       - name: Install Chrome
         id: setup-chrome
         uses: browser-actions/setup-chrome@v1
@@ -121,9 +78,9 @@ jobs:
         run: npm run build
       - name: Start production server
         env:
-          DATABASE_URL: postgresql://trupaid:ci-only-trupaid-password@localhost:5432/trupaid_test
-          ADMIN_PASSCODE: ci-only-not-a-production-credential-938421
-          ADMIN_SESSION_SECRET: ci-session-secret-for-build-and-smoke-tests-000000000000000000000000
+          SQLITE_DATABASE_PATH: /tmp/trupaid-ci.sqlite
+          ADMIN_BOOTSTRAP_PASSWORD: ci-only-not-a-production-credential-938421
+          ADMIN_SESSION_SECRET: ci-session-secret-for-smoke-tests-000000000000000000000000
           TRUSTED_PROXY_HOPS: "1"
         run: |
           npm run start -- --hostname 127.0.0.1 > /tmp/trupaid-next.log 2>&1 &
@@ -136,31 +93,18 @@ jobs:
           exit 1
       - name: Lead storage and duplicate-retry integration test
         env:
-          DATABASE_URL: postgresql://trupaid:ci-only-trupaid-password@localhost:5432/trupaid_test
+          SQLITE_DATABASE_PATH: /tmp/trupaid-ci.sqlite
         run: npm run leads:integration -- http://127.0.0.1:3000
       - name: Admin login, authorization and revocation integration test
         env:
-          ADMIN_PASSCODE: ci-only-not-a-production-credential-938421
+          ADMIN_BOOTSTRAP_PASSWORD: ci-only-not-a-production-credential-938421
         run: npm run admin:session:integration -- http://127.0.0.1:3000
       - name: CMS draft and publication lifecycle integration test
         env:
-          ADMIN_PASSCODE: ci-only-not-a-production-credential-938421
+          ADMIN_BOOTSTRAP_PASSWORD: ci-only-not-a-production-credential-938421
         run: npm run cms:integration -- http://127.0.0.1:3000
       - name: Live SEO crawl and regression gate
-        run: |
-          set +e
-          npx tsx scripts/seo-audit.ts --live=http://127.0.0.1:3000 --test > /tmp/live-seo.log 2>&1
-          status=$?
-          cat /tmp/live-seo.log
-          if [ "$status" -ne 0 ]; then
-            while IFS= read -r line; do
-              safe_line=$(printf '%s' "$line" | cut -c1-400)
-              safe_line=${safe_line//'%'/'%25'}
-              safe_line=${safe_line//$'\r'/'%0D'}
-              printf '::error title=Live SEO diagnostic::%s\n' "$safe_line"
-            done < /tmp/live-seo.log
-          fi
-          exit "$status"
+        run: npx tsx scripts/seo-audit.ts --live=http://127.0.0.1:3000 --test
       - name: Measure Lighthouse performance and accessibility
         env:
           CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
@@ -180,39 +124,11 @@ jobs:
       - name: Responsive visual regression and screenshots
         env:
           PUPPETEER_EXECUTABLE_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
-        run: |
-          set +e
-          node scripts/responsive-visual-test.cjs http://127.0.0.1:3000 > /tmp/responsive-test.log 2>&1
-          status=$?
-          cat /tmp/responsive-test.log
-          if [ "$status" -ne 0 ]; then
-            diagnostics=$(grep -E 'VISUAL_FAILURE:|Responsive visual test could not complete|responsive/visual failures' /tmp/responsive-test.log | tail -n 25 || true)
-            if [ -z "$diagnostics" ]; then diagnostics=$(tail -n 12 /tmp/responsive-test.log); fi
-            while IFS= read -r line; do
-              safe_line=$(printf '%s' "$line" | cut -c1-400)
-              safe_line=${safe_line//'%'/'%25'}
-              safe_line=${safe_line//$'\r'/'%0D'}
-              printf '::error title=Responsive browser diagnostic::%s\n' "$safe_line"
-            done <<< "$diagnostics"
-          fi
-          exit "$status"
+        run: node scripts/responsive-visual-test.cjs http://127.0.0.1:3000
       - name: Browser exit-intent tests
         env:
           PUPPETEER_EXECUTABLE_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
-        run: |
-          set +e
-          node scripts/exit-intent-browser-test.cjs http://127.0.0.1:3000 > /tmp/exit-intent-browser.log 2>&1
-          status=$?
-          cat /tmp/exit-intent-browser.log
-          if [ "$status" -ne 0 ]; then
-            tail -n 25 /tmp/exit-intent-browser.log | while IFS= read -r line; do
-              safe_line=$(printf '%s' "$line" | cut -c1-400)
-              safe_line=${safe_line//'%'/'%25'}
-              safe_line=${safe_line//$'\r'/'%0D'}
-              printf '::error title=Exit-intent browser diagnostic::%s\n' "$safe_line"
-            done
-          fi
-          exit "$status"
+        run: node scripts/exit-intent-browser-test.cjs http://127.0.0.1:3000
       - name: Upload live reports
         if: always()
         uses: actions/upload-artifact@v4
