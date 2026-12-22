@@ -1,6 +1,7 @@
 name: Quality and regression checks
 
 on:
+  workflow_dispatch:
   pull_request:
   push:
     branches: [main]
