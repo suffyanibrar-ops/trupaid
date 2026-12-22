@@ -22,7 +22,7 @@ Ubuntu 24.04 / Hostinger KVM 2 target: Node.js 22, systemd service running as no
 | `NODE_ENV` | `production` | Enables fail-closed storage and environment validation. |
 | `SQLITE_DATABASE_PATH` | Exactly `/var/lib/trupaid/trupaid.sqlite` | Durable SQLite file, outside releases. |
 | `ADMIN_SESSION_SECRET` | Independent random value, 32+ characters | Signs admin session cookies; keep in root-readable deployment environment file. |
-| `ADMIN_BOOTSTRAP_PASSWORD` | Temporary, only for first empty-database initialization | Hashed with scrypt. Remove after initial admin setup and password change. |
+| `ADMIN_BOOTSTRAP_PASSWORD` | Required temporarily for first empty production DB initialization; startup fails closed without it | Hashed with scrypt. Remove after initial admin setup and password change. |
 | `TRUSTED_PROXY_HOPS` | Optional; set only after verifying Nginx overwrites client forwarding headers | Otherwise the app uses the conservative shared rate-limit bucket. |
 | `ROBOTS_NOINDEX` | Not `1` in production | Prevents accidental production noindex configuration. |
 | `PORT` | `3000` | Local-only app port; firewall must not expose it publicly. |

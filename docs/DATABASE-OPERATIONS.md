@@ -24,4 +24,4 @@ Run `npm run db:backup` with the production env loaded as `deploy`. For restore,
 
 ## Fresh setup and bootstrap
 
-For a truly new DB only, set `ADMIN_BOOTSTRAP_PASSWORD` through the protected service environment for the first startup. The app stores a salted scrypt hash and requires password change. Remove the bootstrap variable after initial setup/change. Do not place it in code, Git, logs or build arguments. No production service was modified or persistence verified as part of repository preparation.
+For a truly new production DB only, `ADMIN_BOOTSTRAP_PASSWORD` is required in the protected service environment; startup fails closed without it. The app stores a salted scrypt hash and requires password change. Remove the bootstrap variable after initial setup/change. Do not place it in code, Git, logs or build arguments. No production service was modified or persistence verified as part of repository preparation.

@@ -12,6 +12,7 @@ release="$base/releases/$release_id"
 [[ -d /var/lib/trupaid && -w /var/lib/trupaid ]] || { echo 'Persistent data directory is missing or not writable' >&2; exit 1; }
 [[ -d /var/lib/trupaid/backups && -w /var/lib/trupaid/backups ]] || { echo 'Persistent backup directory is missing or not writable' >&2; exit 1; }
 [[ -f /var/lib/trupaid/trupaid.sqlite ]] || { echo 'Provision/restore the production database before deployment; refusing to initialize an empty database' >&2; exit 1; }
+sudo -n -l /usr/bin/systemctl restart trupaid.service >/dev/null 2>&1 && sudo -n -l /usr/bin/systemctl stop trupaid.service >/dev/null 2>&1 || { echo 'deploy lacks required narrowly-scoped systemctl restart/stop permissions' >&2; exit 1; }
 mkdir -p "$base/releases"
 [[ ! -e "$release" ]] || { echo 'release already exists' >&2; exit 1; }
 mkdir "$release"
@@ -28,13 +29,14 @@ rollback() {
   if [[ -n "$previous" ]]; then
     ln -sfn "$previous" "$base/current.rollback"
     mv -Tf "$base/current.rollback" "$base/current"
-    sudo -n systemctl restart trupaid.service || true
+    sudo -n /usr/bin/systemctl restart trupaid.service || true
     echo "Rolled application release back to $previous; database was not changed." >&2
   else
-    echo 'No previous release link exists; operator recovery required.' >&2
+    sudo -n /usr/bin/systemctl stop trupaid.service || true
+    echo "No prior release exists. The failed first release remains linked at $release, but the service has been stopped; inspect logs, fix the cause, then restart it. Database was not rolled back." >&2
   fi
 }
-if ! sudo -n systemctl restart trupaid.service; then
+if ! sudo -n /usr/bin/systemctl restart trupaid.service; then
   rollback
   exit 1
 fi

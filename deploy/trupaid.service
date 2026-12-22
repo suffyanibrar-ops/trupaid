@@ -12,7 +12,8 @@ EnvironmentFile=/etc/trupaid/trupaid.env
 Environment=NODE_ENV=production
 Environment=PORT=3000
 Environment=HOSTNAME=127.0.0.1
-ExecStart=/usr/bin/node /opt/trupaid/current/node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/env node /opt/trupaid/current/node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000
 Restart=on-failure
 RestartSec=5
 UMask=0077

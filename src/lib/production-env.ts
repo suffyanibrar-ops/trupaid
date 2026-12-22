@@ -74,6 +74,16 @@ export function assertProductionSQLiteStorage(
   }
 }
 
+export function assertAdminBootstrapAvailable(
+  hasExistingCredential: boolean,
+  bootstrapPassword: string | undefined,
+  production = process.env.NODE_ENV === "production",
+): void {
+  if (production && !hasExistingCredential && !bootstrapPassword) {
+    throw new Error("ADMIN_BOOTSTRAP_PASSWORD is required to initialize an empty production database.");
+  }
+}
+
 export function productionEnvironmentProblems(env: ProductionEnvironment): string[] {
   const problems: string[] = [];
   const secret = env.ADMIN_SESSION_SECRET ?? "";

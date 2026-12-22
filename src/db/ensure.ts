@@ -5,6 +5,7 @@ import { eq } from "drizzle-orm";
 import { migrate } from "drizzle-orm/libsql/migrator";
 import { client, db } from "@/db";
 import { adminCredentials } from "@/db/schema";
+import { assertAdminBootstrapAvailable } from "@/lib/production-env";
 
 let initialization: Promise<void> | undefined;
 const migrationDirectory = `${process.cwd()}/drizzle-sqlite`;
@@ -24,9 +25,10 @@ async function initialize() {
   if (foreignKeys.rows.length) throw new Error("SQLite foreign-key integrity check failed.");
 
   const [existing] = await db.select({ id: adminCredentials.id }).from(adminCredentials).limit(1);
-  if (!existing) {
-    const password = process.env.ADMIN_BOOTSTRAP_PASSWORD;
-    if (password) await db.insert(adminCredentials).values({ passwordHash: hashPassword(password), mustChangePassword: true });
+  const password = process.env.ADMIN_BOOTSTRAP_PASSWORD;
+  assertAdminBootstrapAvailable(Boolean(existing), password);
+  if (!existing && password) {
+    await db.insert(adminCredentials).values({ passwordHash: hashPassword(password), mustChangePassword: true });
   }
 }
 export async function ensureSchema() {

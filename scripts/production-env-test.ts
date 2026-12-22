@@ -2,11 +2,14 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { assertProductionSQLiteStorage, HOSTINGER_DATABASE_PATH, productionEnvironmentProblems } from "../src/lib/production-env";
+import { assertAdminBootstrapAvailable, assertProductionSQLiteStorage, HOSTINGER_DATABASE_PATH, productionEnvironmentProblems } from "../src/lib/production-env";
 
 const valid = { SQLITE_DATABASE_PATH: HOSTINGER_DATABASE_PATH, ADMIN_BOOTSTRAP_PASSWORD: "Bootstrap-Password-20!", ADMIN_SESSION_SECRET: "separate-session-key-32-characters-or-more-938421", TRUSTED_PROXY_HOPS: "1" };
 const cases: [string, () => boolean | Promise<boolean>][] = [
   ["valid Hostinger SQLite configuration passes", () => productionEnvironmentProblems(valid).length === 0],
+  ["empty production DB refuses to start without admin bootstrap password", () => { assert.throws(() => assertAdminBootstrapAvailable(false, undefined, true), /ADMIN_BOOTSTRAP_PASSWORD is required/); return true; }],
+  ["empty production DB permits configured admin bootstrap", () => { assertAdminBootstrapAvailable(false, valid.ADMIN_BOOTSTRAP_PASSWORD, true); return true; }],
+  ["existing production admin survives after bootstrap secret removal", () => { assertAdminBootstrapAvailable(true, undefined, true); return true; }],
   ["missing persistent path and session secret are reported", () => { const issues = productionEnvironmentProblems({}); return issues.some((x) => x.includes("SQLITE_DATABASE_PATH")) && issues.some((x) => x.includes("ADMIN_SESSION_SECRET")); }],
   ["old Render database path is rejected", () => productionEnvironmentProblems({ ...valid, SQLITE_DATABASE_PATH: "/var/data/trupaid.sqlite" }).some((x) => x.includes("SQLITE_DATABASE_PATH"))],
   ["relative production database path is rejected", () => productionEnvironmentProblems({ ...valid, SQLITE_DATABASE_PATH: "./data/db.sqlite" }).some((x) => x.includes("SQLITE_DATABASE_PATH"))],
