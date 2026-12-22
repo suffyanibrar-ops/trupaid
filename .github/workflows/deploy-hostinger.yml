@@ -38,7 +38,7 @@ jobs:
       - name: Package release
         run: |
           npm prune --omit=dev
-          tar -czf /tmp/trupaid-release.tgz .next public node_modules package.json package-lock.json next.config.ts drizzle-sqlite
+          tar -czf /tmp/trupaid-release.tgz .next public node_modules package.json package-lock.json next.config.ts drizzle-sqlite deploy/wait-ready.sh
       - name: Install SSH key and known host
         env:
           DEPLOY_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}

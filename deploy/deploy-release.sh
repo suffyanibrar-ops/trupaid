@@ -12,7 +12,7 @@ release="$base/releases/$release_id"
 [[ -d /var/lib/trupaid && -w /var/lib/trupaid ]] || { echo 'Persistent data directory is missing or not writable' >&2; exit 1; }
 [[ -d /var/lib/trupaid/backups && -w /var/lib/trupaid/backups ]] || { echo 'Persistent backup directory is missing or not writable' >&2; exit 1; }
 [[ -f /var/lib/trupaid/trupaid.sqlite ]] || { echo 'Provision/restore the production database before deployment; refusing to initialize an empty database' >&2; exit 1; }
-sudo -n -l /usr/bin/systemctl restart trupaid.service >/dev/null 2>&1 && sudo -n -l /usr/bin/systemctl stop trupaid.service >/dev/null 2>&1 || { echo 'deploy lacks required narrowly-scoped systemctl restart/stop permissions' >&2; exit 1; }
+sudo -n -l /usr/bin/systemctl restart trupaid.service >/dev/null 2>&1 && sudo -n -l /usr/bin/systemctl stop trupaid.service >/dev/null 2>&1 && sudo -n -l /usr/bin/systemctl enable trupaid.service >/dev/null 2>&1 || { echo 'deploy lacks required narrowly-scoped systemctl enable/restart/stop permissions' >&2; exit 1; }
 mkdir -p "$base/releases"
 [[ ! -e "$release" ]] || { echo 'release already exists' >&2; exit 1; }
 mkdir "$release"
@@ -42,7 +42,12 @@ if ! sudo -n /usr/bin/systemctl restart trupaid.service; then
 fi
 for attempt in $(seq 1 30); do
   if curl --fail --silent http://127.0.0.1:3000/api/ready >/dev/null; then
-    echo "Release $release_id is ready"
+    if ! sudo -n /usr/bin/systemctl enable trupaid.service; then
+      echo 'Service readiness passed but systemd enable failed; restoring previous application release.' >&2
+      rollback
+      exit 1
+    fi
+    echo "Release $release_id is ready and enabled for boot"
     exit 0
   fi
   sleep 2

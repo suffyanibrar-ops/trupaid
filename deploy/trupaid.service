@@ -2,6 +2,8 @@
 Description=TruPaid Next.js application
 After=network.target
 Wants=network.target
+StartLimitIntervalSec=300
+StartLimitBurst=3
 
 [Service]
 Type=simple
@@ -16,6 +18,8 @@ Environment=PATH=/usr/local/bin:/usr/bin:/bin
 ExecStart=/usr/bin/env node /opt/trupaid/current/node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000
 Restart=on-failure
 RestartSec=5
+TimeoutStartSec=75s
+ExecStartPost=/usr/bin/bash /opt/trupaid/current/deploy/wait-ready.sh
 UMask=0077
 NoNewPrivileges=true
 PrivateTmp=true
