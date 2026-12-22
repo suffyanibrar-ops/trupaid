@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, Compass } from "lucide-react";
 import { Reveal } from "@/components/motion";
 import { CtaBand, PageHero } from "@/components/sections";
+import { EditorialVisual } from "@/components/editorial-visual";
 import { getPublishedArticles } from "@/lib/articles";
 import { caseStudies } from "@/lib/company";
 import { company, services, specialtyGroups } from "@/lib/content";
@@ -130,6 +131,12 @@ export default async function HtmlSitemapPage() {
           </div>
         }
       />
+
+      <section className="section-air pb-0">
+        <div className="shell">
+          <EditorialVisual src="/images/charts-desk.jpg" alt="Desk with charts and planning notes" eyebrow="Find your next step" title="A clear route through every part of the site." description="Browse the service, specialty, patient and resource paths from one organized index." />
+        </div>
+      </section>
 
       <section className="section-air">
         <div className="shell grid gap-6 lg:grid-cols-2">

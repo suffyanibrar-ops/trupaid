@@ -102,25 +102,25 @@
       "path": "/brand/logo-dark.png",
       "remote": "https://trupaidbilling.com/wp-content/uploads/2025/12/Website-white-1.png",
       "source": "https://trupaidbilling.com/",
-      "description": "TruPaid Billing Services logo \u2014 full lockup, dark ink (for light backgrounds)"
+      "description": "TruPaid Billing Services logo — full lockup, dark ink (for light backgrounds)"
     },
     {
       "path": "/brand/logo-white.png",
       "remote": "https://trupaidbilling.com/wp-content/uploads/2025/12/Website-white-1.png",
       "source": "https://trupaidbilling.com/",
-      "description": "TruPaid Billing Services logo \u2014 full lockup, white (for dark backgrounds)"
+      "description": "TruPaid Billing Services logo — full lockup, white (for dark backgrounds)"
     },
     {
       "path": "/brand/mark-dark.png",
       "remote": "https://trupaidbilling.com/wp-content/uploads/2025/12/Website-white-1.png",
       "source": "https://trupaidbilling.com/",
-      "description": "TruPaid TP monogram \u2014 dark ink"
+      "description": "TruPaid TP monogram — dark ink"
     },
     {
       "path": "/brand/mark-white.png",
       "remote": "https://trupaidbilling.com/wp-content/uploads/2025/12/Website-white-1.png",
       "source": "https://trupaidbilling.com/",
-      "description": "TruPaid TP monogram \u2014 white"
+      "description": "TruPaid TP monogram — white"
     },
     {
       "path": "/og-trupaid.jpg",
@@ -217,6 +217,18 @@
       "remote": "",
       "source": "Generated for TruPaid Billing",
       "description": "Physical therapist guiding a patient through a mobility exercise"
+    },
+    {
+      "path": "/images/workflow-before.jpg",
+      "remote": "https://raw.githubusercontent.com/suffyanibrar-ops/trupaid/arena/3a5e4680-trupaid/public/images/workflow-before.jpg",
+      "source": "AI-generated for this website",
+      "description": "AI-generated illustrative billing-workflow scene showing an administrator organizing paperwork; not a client photo."
+    },
+    {
+      "path": "/images/workflow-after.jpg",
+      "remote": "https://raw.githubusercontent.com/suffyanibrar-ops/trupaid/arena/3a5e4680-trupaid/public/images/workflow-after.jpg",
+      "source": "AI-generated for this website",
+      "description": "AI-generated illustrative billing-workflow scene showing colleagues reviewing an organized workflow; not a client photo."
     }
   ]
 }

@@ -112,6 +112,7 @@ export default function TermsPage() {
       updated="February 2026"
       sections={sections}
       path="/terms-of-service"
+      visual={{ src: "/images/billing-team.jpg", alt: "Billing specialists working together at a computer", eyebrow: "Clear working terms", title: "Shared expectations make the work clearer.", description: "These website terms explain how to use the site; an engagement's scope and commercial terms belong in its signed agreement." }}
     />
   );
 }

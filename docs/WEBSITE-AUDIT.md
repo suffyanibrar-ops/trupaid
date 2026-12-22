@@ -1,7 +1,7 @@
 # Phase 0 — Existing Website & Repository Audit
 
 **Project:** TruPaid Billing website redevelopment
-**Audit date:** 2026-02-14
+**Audit date:** 2026-02-14 (historical baseline; deployment architecture superseded by the SQLite migration recorded 2026-12-21)
 **Auditor:** Senior full-stack / SEO / CRO review
 **Sources inspected:** `https://trupaidbilling.com/` (live HTML, `page-sitemap.xml`, `sitemap_index.xml`),
 the existing repository at project root, and previously published page content.
@@ -16,16 +16,16 @@ the existing repository at project root, and previously published page content.
 | Language | TypeScript 5.9 (strict) | **Keep** |
 | Package manager | npm (`package-lock.json` present) | **Keep** |
 | Styling | Tailwind CSS v4 via `@tailwindcss/postcss`, design tokens in `globals.css` | **Keep**, extend tokens |
-| Database | PostgreSQL via Drizzle ORM (`leads`, `subscribers`, `patient_statements`, `articles`, `page_views`) | **Keep**, add `providers` / `current_setup` columns |
+| Database | At the time of this audit: PostgreSQL via Drizzle ORM. Current code has since migrated to versioned local SQLite with `@libsql/client`; no patient statement table is present. | Historical recommendation superseded; see `DATABASE-OPERATIONS.md`. |
 | Content | DB-backed `articles` CMS + typed content libraries in `src/lib` | **Keep**, add business-facts module |
-| Auth | Cookie session for `/admin` (`ADMIN_PASSCODE`), no user accounts | **Keep** |
+| Auth | This historical audit observed a passcode session. Current code uses scrypt-hashed SQLite credentials, forced initial password change, generation-based session invalidation and signed cookies. | See current `SECURITY-OPERATIONS.md`. |
 | API | `/api/health`, `/api/leads`, `/api/newsletter`, `/api/patient/lookup`, `/api/patient/pay`, `/api/live`, `/api/analytics/track`, `/api/admin/*` | **Keep**, extend for events |
 | Email | None configured — lead notification is storage-only | **Documented gap** (see BUSINESS-FACTS.md) |
 | Hosting | Vercel-compatible; also builds with no env (degraded mode) | **Keep** |
 | Analyics | First-party, cookie-free page views + conversion event tracking | **Keep**, extend |
 | Assets | All imagery, logo variants and OG image are local under `public/` | **Keep** |
 
-No technology migration is required and none is performed.
+This document preserves its 2026-02-14 inspection as historical context. Architecture has since changed: the app now uses SQLite. Refer to the Phase 2 migration reports and current database/security operations documentation for present-day status.
 
 ---
 

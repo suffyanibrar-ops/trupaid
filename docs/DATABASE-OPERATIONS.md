@@ -1,38 +1,27 @@
-# Database operations
+# SQLite database operations
 
-## Required production setup
+## Hostinger architecture and storage
 
-Production uses PostgreSQL for lead capture, admin sessions/revocation, the shared rate limiter, CMS articles and first-party analytics. Set `DATABASE_URL` in the host's secret/environment manager; production startup refuses to run without a syntactically valid PostgreSQL URL. Use a managed connection pooler when required by the provider and require verified TLS. Do not place credentials in shell history, logs, source control or support tickets.
+The application uses Drizzle with local SQLite. Local development defaults to `./data/trupaid.sqlite`; production must use exactly `/var/lib/trupaid/trupaid.sqlite` on the VPS's provisioned persistent filesystem. Ubuntu 24.04 / Hostinger KVM 2 target is one Node.js 22 process running as non-root `deploy`, behind Nginx, listening only on `127.0.0.1:3000`. `/var/lib/trupaid` and its `backups/` subdirectory are created by an operator before service start, owned by `deploy`, and not inside deploy releases. Production fails closed when the directory/file is inaccessible, unsafe or unwritable; no ephemeral fallback is permitted.
 
-## Apply schema changes
+Startup enables WAL, foreign keys and a 5-second busy timeout, applies the checked-in Drizzle migration journal, and checks SQLite plus foreign-key integrity. Builds/prerender use isolated in-memory SQLite and must not open or mutate the production DB. Existing data is retained by migrations; do not use `drizzle-kit push` or run multiple app instances against one file. Readiness is `/api/ready` and runs schema readiness checks.
 
-Deploy schema changes before deploying application code that requires them:
+## Migration and readiness
 
 ```sh
-npm ci
+npm run db:generate
 npm run db:migrate
 npm run db:check
-npm run build
 ```
 
-`drizzle/` contains the versioned SQL migration history. The initial migration is designed to be safe for databases previously provisioned by the retired request-time bootstrap: creates are guarded, compatibility columns are additive, and existing patient-statement data is not dropped. Do not use `drizzle-kit push` in production; review and commit generated migrations (`npm run db:generate`) instead. Never run migrations concurrently from every application instance.
+Review generated SQL and commit the migration plus `drizzle-sqlite/meta/_journal.json`. Do not execute migrations concurrently across releases/processes. Deployment must preserve the DB and migrations; release rollback changes application code only and never automatically restores the DB.
 
-The runtime readiness probe does not create tables, alter schema, or seed records. A missing migration is an operational error, not a successful request-time repair. `npm run db:check` verifies connectivity and the required application tables without printing connection information.
+## Backup and restore
 
-## Backups and recovery
+The service creates integrity-checked online `VACUUM INTO` snapshots under `/var/lib/trupaid/backups` at startup and every 24 hours, retaining the newest seven. This local backup is not disaster recovery: configure an encrypted, access-controlled off-host copy and retention, then test restores periodically.
 
-Enable the managed provider's automated encrypted backups and point-in-time recovery (PITR), set a retention period that meets the business's documented recovery objectives, and restrict restore permissions to operators. This repository does not have provider credentials and cannot configure or verify remote backups.
+Run `npm run db:backup` with the production env loaded as `deploy`. For restore, stop the service first, preserve the live database and sidecars, and run `npm run db:restore -- /absolute/path/to/backup.sqlite`. The restore requires the exact production target, refuses symlinks, validates integrity/foreign keys and required tables, keeps a timestamped pre-restore copy, stages a private file in the same directory, then atomically replaces the DB. Restart and verify `/api/ready`, key table counts and authorized CRUD. Protect all backup copies as sensitive data and never add them to Git.
 
-Before a risky migration, take a provider snapshot or `pg_dump --format=custom` backup using a protected `PGSERVICE`/secret source (never put the password in command arguments). Verify restore procedures on a separate, access-controlled database at least quarterly. Example restore flow after configuring a secure libpq service entry:
+## Fresh setup and bootstrap
 
-```sh
-PGSERVICE=trupaid-prod pg_dump --format=custom --file=trupaid-predeploy.dump trupaid-prod
-PGSERVICE=trupaid-restore createdb trupaid_restore_check
-PGSERVICE=trupaid-restore pg_restore --no-owner --dbname=trupaid_restore_check trupaid-predeploy.dump
-```
-
-For rollback, stop or roll back application traffic first, restore a pre-deployment snapshot/PITR point when a migration is not backward-compatible, and then redeploy the previous application version. Do not blindly reverse migrations that may have accepted real enquiries. The baseline migration here is additive/idempotent and retains legacy patient-statement rows; cleanup of any old patient-data table requires a separately reviewed retention decision and a verified backup.
-
-## Readiness and failure behavior
-
-`GET /api/health` reports process/application health and database reachability separately; an HTTP 200 with `database: false` is degraded, not production-ready. Run `npm run db:check` after migration and before traffic is enabled. Lead submissions return a clear failure unless a successful database insert is confirmed. Rate limiting and admin session revocation fail closed in production when PostgreSQL is unavailable.
+For a truly new production DB only, `ADMIN_BOOTSTRAP_PASSWORD` is required in the protected service environment; startup fails closed without it. The app stores a salted scrypt hash and requires password change. Remove the bootstrap variable after initial setup/change. Do not place it in code, Git, logs or build arguments. No production service was modified or persistence verified as part of repository preparation.

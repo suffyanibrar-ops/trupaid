@@ -3,7 +3,7 @@
 **Date:** 2026-02-14
 **Scope:** Objective A (automated content-duplication regression system) and Objective B (premium
 interactive experience), continuing the existing Next.js 16 / React 19 / Tailwind v4 /
-Drizzle / PostgreSQL codebase.
+Drizzle / PostgreSQL codebase at the time of the original report. The database was migrated to SQLite in the 2026-12-21 overhaul; database details here are historical.
 
 ---
 
@@ -219,6 +219,6 @@ against the stated performance targets. Everything still renders if canvas is un
 1. **Dark-mode visual QA.** Compiled CSS confirms the palette swap, but no screenshot review was possible. A human pass is recommended on: hero image overlays, `bg-white/…` glass elements, and the dark gradient bands.
 2. **Thin content (26 pages)** — editorial enrichment recommended (see §A).
 3. **Unverified business facts** are still unpublished; the register lives in `docs/BUSINESS-FACTS.md` (canonical email inbox, after-hours coverage, pricing structure, testimonials, statistics).
-4. **Email delivery** for leads is still unconfigured (stored in PostgreSQL and visible in `/admin`).
+4. **Email delivery** for leads is still unconfigured (stored in the configured SQLite database and visible in `/admin`).
 5. **3D decision** — the brief allowed Three.js "where it adds real value"; this was declined for performance reasons. Revisit only if a genuinely valuable 3D narrative is designed.
 6. **Lighthouse/axe/Playwright** are recommended in CI where a browser is available; the content workflow already runs on every push.

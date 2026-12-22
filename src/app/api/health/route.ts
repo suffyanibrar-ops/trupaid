@@ -1,5 +1,4 @@
-import { sql } from "drizzle-orm";
-import { db, hasDatabase } from "@/db";
+import { client, hasDatabase } from "@/db";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -16,7 +15,7 @@ async function databaseReachable() {
   if (!hasDatabase) return false;
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
-    const probe = db.execute(sql`select 1`);
+    const probe = client.execute("select 1");
     const timeout = new Promise<never>((_, reject) => {
       timer = setTimeout(() => reject(new Error("database probe timed out")), 3000);
     });

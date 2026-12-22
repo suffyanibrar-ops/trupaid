@@ -3,7 +3,7 @@ import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { ensureSchema } from "@/db/ensure";
-import { articles } from "@/db/schema";
+import { adminAuditLogs, articles } from "@/db/schema";
 import { sql } from "drizzle-orm";
 import { getAllArticles, markdownToBlocks, blocksToMarkdown } from "@/lib/articles";
 
@@ -117,6 +117,7 @@ export async function POST(request: Request) {
         publishedAt: status === "published" ? new Date() : null,
       })
       .returning();
+    await db.insert(adminAuditLogs).values({ action: status === "published" ? "article.created_published" : "article.created_draft", entity: "article", entityId: String(created.id) });
 
     return NextResponse.json({ ok: true, article: { ...created, contentMarkdown: blocksToMarkdown(blocks) } }, { status: 201 });
   } catch (error) {
@@ -159,7 +160,7 @@ export async function PATCH(request: Request) {
       // and a later republish starts a new public lifecycle timestamp.
       updates.publishedAt = sql`CASE
         WHEN ${articles.status} = 'published' AND ${body.status} <> 'published' THEN NULL
-        WHEN ${articles.status} <> 'published' AND ${body.status} = 'published' THEN now()
+        WHEN ${articles.status} <> 'published' AND ${body.status} = 'published' THEN (unixepoch() * 1000)
         ELSE ${articles.publishedAt}
       END`;
     }
@@ -176,6 +177,7 @@ export async function PATCH(request: Request) {
     if (!updated) {
       return NextResponse.json({ ok: false, error: "Article not found." }, { status: 404 });
     }
+    await db.insert(adminAuditLogs).values({ action: body.status === "published" ? "article.published_or_updated" : "article.updated", entity: "article", entityId: String(body.id) });
     return NextResponse.json({ ok: true, article: updated });
   } catch (error) {
     console.error("[admin/articles] update", error);
@@ -193,7 +195,12 @@ export async function DELETE(request: Request) {
     const id = Number(searchParams.get("id"));
     if (!id) return NextResponse.json({ ok: false, error: "Article id required." }, { status: 422 });
     const { eq } = await import("drizzle-orm");
-    await db.delete(articles).where(eq(articles.id, id));
+    const [article] = await db.select({ id: articles.id }).from(articles).where(eq(articles.id, id)).limit(1);
+    if (!article) return NextResponse.json({ ok: false, error: "Article not found." }, { status: 404 });
+    await db.transaction(async (tx) => {
+      await tx.delete(articles).where(eq(articles.id, id));
+      await tx.insert(adminAuditLogs).values({ action: "article.deleted", entity: "article", entityId: String(id) });
+    });
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("[admin/articles] delete", error);

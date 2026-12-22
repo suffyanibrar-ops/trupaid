@@ -1,5 +1,8 @@
 import { NextResponse } from "next/server";
-import { adminCookie, adminSessionMaxAge, isAdminAuthenticated, issueAdminSession, matchesPasscode, revokeAdminSession } from "@/lib/admin-auth";
+import { adminCookie, adminSessionMaxAge, isAdminSessionValid, issueAdminSession, revokeAdminSession, verifyAdminPassword } from "@/lib/admin-auth";
+import { db } from "@/db";
+import { ensureSchema } from "@/db/ensure";
+import { adminAuditLogs, adminCredentials } from "@/db/schema";
 import { cookies } from "next/headers";
 import { rateLimit } from "@/lib/rate-limit";
 import { isSameOriginRequest, readJsonObject } from "@/lib/request-validation";
@@ -8,7 +11,14 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  return NextResponse.json({ ok: true, authenticated: await isAdminAuthenticated() }, { headers: { "Cache-Control": "no-store" } });
+  const authenticated = await isAdminSessionValid();
+  let mustChangePassword = false;
+  if (authenticated) {
+    await ensureSchema();
+    const [credential] = await db.select({ mustChangePassword: adminCredentials.mustChangePassword }).from(adminCredentials).limit(1);
+    mustChangePassword = credential?.mustChangePassword ?? false;
+  }
+  return NextResponse.json({ ok: true, authenticated, mustChangePassword }, { headers: { "Cache-Control": "no-store" } });
 }
 
 export async function POST(request: Request) {
@@ -44,15 +54,18 @@ export async function POST(request: Request) {
   }
   const limited = await rateLimit(request, "admin-login", 5, 15 * 60_000);
   if (limited) return limited;
-  const expected = process.env.ADMIN_PASSCODE;
-  if (!expected || expected.length < 16 || !process.env.ADMIN_SESSION_SECRET || process.env.ADMIN_SESSION_SECRET.length < 32) {
+  if (!process.env.ADMIN_SESSION_SECRET || process.env.ADMIN_SESSION_SECRET.length < 32) {
     return NextResponse.json({ ok: false, error: "Admin authentication is not configured." }, { status: 503 });
   }
-  if (!matchesPasscode(input.passcode, expected)) {
-    return NextResponse.json({ ok: false, error: "Incorrect passcode." }, { status: 401 });
+  await ensureSchema();
+  const [credential] = await db.select().from(adminCredentials).limit(1);
+  if (!credential) return NextResponse.json({ ok: false, error: "Admin bootstrap is not configured for this empty database." }, { status: 503 });
+  if (!(await verifyAdminPassword(input.passcode, credential.passwordHash))) {
+    return NextResponse.json({ ok: false, error: "Incorrect password." }, { status: 401 });
   }
-  const response = NextResponse.json({ ok: true, authenticated: true }, { headers: { "Cache-Control": "no-store" } });
-  response.cookies.set(adminCookie, issueAdminSession(), {
+  await db.insert(adminAuditLogs).values({ action: "admin.login", entity: "admin_credentials", entityId: String(credential.id), details: credential.mustChangePassword ? "Bootstrap login; password change required." : "Password login." });
+  const response = NextResponse.json({ ok: true, authenticated: true, mustChangePassword: credential.mustChangePassword }, { headers: { "Cache-Control": "no-store" } });
+  response.cookies.set(adminCookie, issueAdminSession(credential.authVersion), {
     httpOnly: true,
     sameSite: "strict",
     path: "/",

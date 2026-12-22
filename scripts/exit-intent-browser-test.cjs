@@ -14,6 +14,7 @@ const results = [];
 const check = (id, name, ok, detail) => {
   results.push({ id, name, ok, detail });
   console.log(`${ok ? "✓" : "✗"} ${id.padEnd(4)} ${name.padEnd(56)} ${detail}`);
+  if (!ok) console.error(`::error title=Exit-intent ${id}::${name} — ${detail}`);
 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -39,7 +40,15 @@ async function dialogText(page) {
     executablePath: CHROME,
     headless: true,
     args: ["--no-sandbox", "--disable-dev-shm-usage", "--window-size=1440,900"],
+    timeout: 30000,
   });
+  const originalNewPage = browser.newPage.bind(browser);
+  browser.newPage = async (...args) => {
+    const page = await originalNewPage(...args);
+    page.setDefaultTimeout(10000);
+    page.setDefaultNavigationTimeout(15000);
+    return page;
+  };
 
   const page = await browser.newPage();
   await page.setViewport({ width: 1440, height: 900 });
@@ -214,15 +223,20 @@ async function dialogText(page) {
   check("B12", "Mobile reports coarse pointer (fallback path in use)", !mobilePointer, `pointer:fine = ${mobilePointer}`);
   await page5.close();
 
-  /* Visual capture: mobile dialog uses a hydrated FIRST_OPEN state to avoid waiting for an exit gesture. */
+  /* Visual capture: exercise the real mobile return-scroll path, not a stale open state.
+   * Hydration intentionally normalises stored FIRST_OPEN to FIRST_DISMISSED. */
   const page6 = await browser.newPage();
   await page6.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
-  await page6.evaluateOnNewDocument(() => sessionStorage.setItem("tp-exit-state", "FIRST_OPEN"));
   await page6.goto(`${BASE}/`, { waitUntil: "domcontentloaded" });
-  await sleep(900);
+  await sleep(1000); // allow hydration to install engagement and touch listeners
+  await page6.evaluate(() => window.scrollTo(0, 1200));
+  // Engagement threshold is 15s; mobile return-scroll listener arms at 35s.
+  await sleep(36000);
+  await page6.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await sleep(700);
   const mobileDialog = await dialogText(page6);
   if (mobileDialog) await page6.screenshot({ path: path.resolve("reports/browser/exit-intent-mobile.png"), fullPage: false });
-  check("B12b", "Mobile exit offer renders within the safe viewport", mobileDialog.includes("find where your billing workflow"), mobileDialog ? "mobile offer captured" : "no dialog");
+  check("B12b", "Mobile return-scroll offer renders within the safe viewport", mobileDialog.includes("find where your billing workflow"), mobileDialog ? "mobile offer captured" : "no dialog");
   await page6.close();
 
   check("B13",  "No uncaught page errors during the sequence", consoleErrors.length === 0, consoleErrors.slice(0, 2).join(" | ") || "none");
@@ -233,6 +247,7 @@ async function dialogText(page) {
   console.log(`\n${results.length - failed.length} passed, ${failed.length} failed`);
   process.exit(failed.length ? 1 : 0);
 })().catch((error) => {
-  console.error("browser test failed to run:", error.message);
+  console.error("browser test failed to run:", error.stack || error.message);
+  console.error(`::error title=Exit-intent browser test crashed::${String(error.message).replace(/[\r\n]/g, " ").slice(0, 500)}`);
   process.exit(1);
 });

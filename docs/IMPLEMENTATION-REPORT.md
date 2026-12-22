@@ -1,14 +1,15 @@
 # TruPaid Billing — Implementation Report
 
-**Date:** 2026-02-14
-**Scope:** Complete website redevelopment (architecture, content, SEO, conversion, QA)
+**Updated:** 2026-12-21
+**Scope:** Current implementation status across website, SQLite persistence, admin, SEO, conversion and QA.
+**Branch/deployment status:** This describes the feature branch. SQLite changes remain in open PR #6 and no Hostinger production deployment or disk persistence has been verified.
 **Companion documents:** [`WEBSITE-AUDIT.md`](./WEBSITE-AUDIT.md) · [`BUSINESS-FACTS.md`](./BUSINESS-FACTS.md)
 
 ---
 
 ## A. Website architecture
 
-### Pages implemented (38 routes)
+### Routes in the current registry (69 total)
 
 | Group | Routes |
 | --- | --- |
@@ -58,9 +59,7 @@ Map embed, breadcrumbs (via `PageHero`), legal page template, analytics tracker.
   84rem. One H1 per page; H2 per section; H3 inside cards.
 - **Motion:** Lenis smooth scroll, Framer Motion reveals, GSAP ScrollTrigger sequence,
   page transitions; every animation respects `prefers-reduced-motion`.
-- **Imagery:** 16 local photographs of real clinical and administrative settings (no illustrations,
-  no fabricated dashboards). Every image has descriptive alt text. Illustrative UI mock-ups
-  are explicitly labelled.
+- **Imagery:** local photographs plus clearly labelled illustrative dashboard/process visuals. AI-generated before/after workflow scenes are labelled as illustrative—not TruPaid client photos or measured client outcomes. Every image has descriptive alt text; no fabricated business results are presented as real.
 
 ---
 
@@ -76,9 +75,9 @@ Map embed, breadcrumbs (via `PageHero`), legal page template, analytics tracker.
   confirmation page, conversion event on successful storage.
 - **Confirmation flow:** high-intent journeys redirect to `/thank-you?intent=…` with next steps
   and direct contact options (no promised response time — unverified).
-- **Lead handling:** stored in PostgreSQL (`leads`) with source page, service, specialty,
+- **Lead handling:** stored in SQLite (`leads`) with source page, service, specialty,
   intent, landing page and UTM parameters; visible in `/admin` → Enquiries with status
-  pipeline. Email notification provider is **not configured** (documented gap, §H).
+  pipeline. Email notification provider is **not configured** (documented gap, §I).
 - **Analytics events:** `lead_submitted` (server-side, only after a successful write),
   `cta_click`, `phone_click`, `email_click` (delegated click tracking). Reported in
   `/admin` → Overview under “Conversions · 30 days”.
@@ -116,61 +115,56 @@ Map embed, breadcrumbs (via `PageHero`), legal page template, analytics tracker.
 
 | Area | Detail |
 | --- | --- |
-| Stack | Next.js 16 (App Router), React 19, TypeScript strict, Tailwind CSS v4, Drizzle ORM + PostgreSQL |
+| Stack | Next.js 16 (App Router), React 19, TypeScript strict, Tailwind CSS v4, Drizzle ORM + SQLite (`@libsql/client`), WAL-backed local persistent database |
 | Libraries | framer-motion, gsap, lenis, lucide-react, clsx, tailwind-merge, class-variance-authority, @radix-ui/react-accordion, @radix-ui/react-slot |
-| New dependencies this phase | none |
-| Database changes | `leads` + `providers`, `current_setup`, `intent`, `landing_page`, `utm_source`, `utm_medium`, `utm_campaign`; new `events` table (conversion tracking). Applied idempotently via `src/db/ensure.ts` (`ADD COLUMN IF NOT EXISTS`, `CREATE TABLE IF NOT EXISTS`) — safe on existing databases |
-| API routes | Existing: `/api/health`, `/api/leads`, `/api/newsletter`, `/api/patient/*`, `/api/live`, `/api/analytics/track`, `/api/admin/*`. **New:** `/api/analytics/event` |
-| Env vars | `DATABASE_URL`, `ADMIN_PASSCODE` (unique, 16+ chars), `ADMIN_SESSION_SECRET` (independent, 32+ chars), and verified `TRUSTED_PROXY_HOPS` are required at production startup; none have code defaults. Build-time rendering does not require production secrets. |
-| Build resilience | Builds with no env and no binary assets; DB unreachable → pages render from bundled content, APIs return clean JSON errors, `/api/health` still returns 200 with `database:false` |
+| Database dependencies | `@libsql/client` + Drizzle SQLite dialect; PostgreSQL `pg` runtime removed |
+| Database changes | `leads` + `providers`, `current_setup`, `intent`, `landing_page`, `utm_source`, `utm_medium`, `utm_campaign`; new `events` table (conversion tracking). Versioned in `drizzle-sqlite/`; startup runs Drizzle migrations idempotently, enables WAL/foreign keys, and checks integrity without destructive schema changes. |
+| API routes | Public health/readiness, leads, newsletter, patient, analytics, and live endpoints; protected admin session/password, lead management, analytics, and article CMS endpoints. See `src/app/api/` for the current route tree. |
+| Env vars | `SQLITE_DATABASE_PATH` (absolute path on persistent disk), `ADMIN_SESSION_SECRET` (independent, 32+ chars), are required at production startup. `TRUSTED_PROXY_HOPS` is optional; without a verified value the application uses a shared anonymous rate-limit bucket. `ADMIN_BOOTSTRAP_PASSWORD` is supplied only for initial empty-database provisioning and removed after password change. Build-time rendering does not require production secrets. |
+| Startup safety | Production startup validates the environment, requires `/var/lib/trupaid/trupaid.sqlite` in a pre-provisioned directory owned by non-root `deploy`, runs migrations and integrity checks, and fails closed if persistent storage is missing or unwritable. Build-time prerender uses isolated in-memory SQLite. |
 
 ---
 
-## F. Testing
+## F. Admin console feature inventory
+
+**Implemented and exercised:** single-admin login/logout; bootstrap account with required first-login password change; scrypt password hashing; HTTP-only signed sessions; password change that increments the auth generation and invalidates stale sessions; server-side logout revocation; first-party analytics overview; searchable/paginated enquiries with status update and delete; and article create/edit/draft/publish/unpublish/delete. The Settings tab currently contains password management only.
+
+**Not implemented:** general site/brand/SEO configuration, CRUD for the `admin_settings` table (the schema table exists but has no active admin UI/API), multi-user/role/invitation management, password reset/recovery, CSV export, media upload, analytics export, or lead/article email notifications. These must not be represented as existing admin capabilities.
+
+---
+
+## G. Testing (reconciliation run)
+
+A clean `npm ci` completed successfully. It reported four moderate findings across all dependencies; `npm audit --omit=dev` reported zero production vulnerabilities. On the current working tree:
 
 | Check | Result |
 | --- | --- |
-| `npx next typegen` | ✅ passed |
-| `tsc --noEmit` | ✅ no errors |
-| `eslint .` | ✅ 0 errors |
-| `npm run build` | ✅ passed (61 routes emitted) |
-| `build_and_start` + `/api/health` | ✅ `{ status: "healthy", database: true }` |
-| Route smoke test (31 core + 11 services + 24 specialties) | ✅ all 200 |
-| Redirect verification (17 sampled legacy/alias URLs) | ✅ all 308 → correct target |
-| Internal link crawl (85 unique links) | ✅ 0 broken |
-| Lead form submission (`/api/leads`) | ✅ 201, qualification fields stored |
-| Conversion event API | ✅ 200, row stored, no PII |
-| Admin APIs (`/api/leads`, `/api/admin/analytics`, `/api/admin/articles`) | ✅ 200 |
-| Asset audit (`node scripts/check-assets.mjs`) | ✅ 20 referenced, 0 missing, 0 without fallback |
-| Claim audit (grep for removed statistics) | ✅ 0 occurrences of 98.6%, 21 days, 12+, “Rated 5.0”, $112K, 61%, “From 4.5%” on the homepage |
-| Responsive | Layout verified at 360/390/768/1024/1440 breakpoints through Tailwind breakpoint usage; automated Lighthouse run **not** performed in this sandbox (no browser available in the final environment) |
-| Accessibility | Skip link, focus-visible rings, labelled inputs, `aria-expanded` on menus, `aria-label` on icon buttons, semantic landmarks, reduced-motion path. No automated axe audit was run |
+| TypeScript and ESLint | ✅ `npm run typecheck`, `npm run lint` |
+| Production build | ✅ `npm run build` |
+| SQLite schema and migrations | ✅ `npx drizzle-kit check`; `npm run db:readiness:test` (11 tables, migration journal, FK and integrity checks) |
+| SQLite end-to-end storage | ✅ `npm run db:sqlite:test` (fresh migration, admin bootstrap hash, lead/form CRUD and FK cascade, CMS lifecycle, analytics storage, password/session generation, backup verification, reopen and restore integrity) |
+| Backup and restore CLIs | ✅ `npm run db:backup` + `npm run db:restore` on disposable file; subsequent `PRAGMA integrity_check` returned `ok` |
+| Production environment guard | ✅ 18/18, including missing storage/backups, private permissions, symlink and legacy-path rejection |
+| Security, session, SEO/content regressions | ✅ security 12/12, session 7/7, SEO regression 12/12, content 17/17 |
+| Contrast and assets | ✅ 46/46 contrast pairs; 49 referenced assets, none missing locally or from manifest |
+| Additional checks | ✅ specialty icons 4/4, article image validation 10/10, `git diff --check` |
+| GitHub Actions | Quality job passed on the preceding feature-branch revision; live-smoke was still running at the time of this update. Check the PR run for final status. |
 
-**Not verified in this environment:** email delivery (no provider), real Lighthouse scores, and
-screen-reader testing.
+Browser-rendered review in this coding sandbox is not equivalent to automated browser checks. No live Hostinger request or production persistence test was performed. Email delivery remains unconfigured; screen-reader testing remains outstanding.
 
 ---
 
-## G. Deployment
+## H. Deployment
 
-- **Status:** production build verified locally; preview environment running and
-  health-checked.
-- **Platform:** Vercel-compatible (also Netlify, Render, Railway, Docker). `pg` marked
-  `serverExternalPackages`; serverless pool size 1; TLS auto-detected for hosted databases.
-- **Build requirements:** none beyond Node 22 (`engines`/`.nvmrc`) and npm. Fonts embedded,
-  images local, no network calls at build.
-- **Database provisioning:** either run `npx drizzle-kit push` or let the first request
-  self-bootstrap (idempotent). Seeds demo statements and the initial articles.
-- **Rollback:** previous deployment remains available in Vercel; the database changes are
-  additive (new nullable columns + new table), so rolling back the code does not break the
-  prior schema. Redirect rules live in `next.config.ts` and revert with the code.
-- **Post-deploy checklist:** homepage, service page, specialty page, billing review form,
-  consultation form, `/thank-you`, `/api/health`, `sitemap.xml`, `robots.txt`, one legacy
-  redirect (e.g. `/medical-billing-services`), `/admin` login, mobile nav.
+- **Status:** Hostinger deployment preparation on the open feature branch; no production deployment, DNS change or real persistence check has occurred.
+- **Target:** Ubuntu 24.04 / Hostinger KVM 2, Node.js 22, systemd as non-root `deploy`, Nginx, local-only port 3000, SQLite at `/var/lib/trupaid/trupaid.sqlite`.
+- **Data boundary:** DB, backups and secrets remain outside immutable release directories. Release rollback changes application code only and never restores or replaces the database.
+- **Provisioning blocker:** VPS directory ownership/permissions, systemd/Nginx installation, firewall, secrets, existing data, off-host backups and restart persistence remain unverified. GitHub deploy secret names were not accessible for confirmation; configure the documented VPS secrets and production Environment approval before enabling deployment.
+- **Migration/recovery:** versioned migrations and startup integrity checks are retained. Use [`DATABASE-OPERATIONS.md`](./DATABASE-OPERATIONS.md); maintain protected off-host backups and test restores.
 
 ---
 
-## H. Remaining business confirmations
+## I. Remaining business confirmations
 
 All items below are **not published** until confirmed. Full register with sources:
 [`BUSINESS-FACTS.md`](./BUSINESS-FACTS.md).
@@ -195,7 +189,7 @@ All items below are **not published** until confirmed. Full register with source
 
 ---
 
-## I. Significant changes log
+## J. Significant changes log
 
 1. Added `docs/WEBSITE-AUDIT.md`, `docs/BUSINESS-FACTS.md`, `src/lib/business-facts.ts`.
 2. Removed every unverified statistic, testimonial, case-study outcome, star rating and

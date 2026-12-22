@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Clock, Mail, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { EditorialVisual } from "@/components/editorial-visual";
 import { company } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 
@@ -46,7 +47,13 @@ export default async function ThankYouPage({
             {content.heading}
           </h1>
           <p className="mt-4 text-[1rem] leading-relaxed text-muted">{content.lead}</p>
+        </div>
 
+        <div className="mx-auto mt-8 max-w-4xl">
+          <EditorialVisual src="/images/patient-visit.jpg" alt="Clinician speaking with a patient in an exam room" eyebrow="Request received" title="A clear next step starts with a real conversation." description="Your request is in. We will review the information you provided and coordinate a next step without asking you to share patient details here." />
+        </div>
+
+        <div className="mx-auto max-w-2xl">
           <div className="mt-10 grid gap-3 text-left sm:grid-cols-2">
             <div className="rounded-2xl border border-line bg-paper p-5">
               <p className="text-[0.62rem] font-bold uppercase tracking-[0.14em] text-faint">

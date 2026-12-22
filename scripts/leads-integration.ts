@@ -1,4 +1,5 @@
-import { db, pool } from "../src/db";
+import { db, client } from "../src/db";
+import { ensureSchema } from "../src/db/ensure";
 import { events, leads } from "../src/db/schema";
 import { and, eq, gte, sql } from "drizzle-orm";
 
@@ -20,6 +21,7 @@ const run = async () => {
     body: JSON.stringify(body),
   });
   try {
+    await ensureSchema();
     const first = await send();
     const firstBody = await first.json() as { ok?: boolean; id?: number; duplicate?: boolean };
     if (first.status !== 201 || !firstBody.ok || !firstBody.id || firstBody.duplicate) {
@@ -30,11 +32,11 @@ const run = async () => {
     if (retry.status !== 200 || retryBody.id !== firstBody.id || retryBody.duplicate !== true) {
       throw new Error(`Duplicate retry did not resolve to the original lead (HTTP ${retry.status}).`);
     }
-    const [{ count }] = await db.select({ count: sql<number>`count(*)::int` }).from(leads)
-      .where(and(eq(leads.email, email), gte(leads.createdAt, sql`now() - interval '5 minutes'`)));
+    const [{ count }] = await db.select({ count: sql<number>`count(*)` }).from(leads)
+      .where(and(eq(leads.email, email), gte(leads.createdAt, new Date(Date.now() - 300000))));
     if (Number(count) !== 1) throw new Error(`Expected one stored lead row, found ${count}.`);
-    const [{ count: eventCount }] = await db.select({ count: sql<number>`count(*)::int` }).from(events)
-      .where(and(eq(events.name, "lead_submitted"), eq(events.label, "website"), eq(events.path, body.landingPage), gte(events.createdAt, sql`now() - interval '5 minutes'`)));
+    const [{ count: eventCount }] = await db.select({ count: sql<number>`count(*)` }).from(events)
+      .where(and(eq(events.name, "lead_submitted"), eq(events.label, "website"), eq(events.path, body.landingPage), gte(events.createdAt, new Date(Date.now() - 300000))));
     if (Number(eventCount) !== 1) throw new Error("Successful storage was not followed by a conversion event.");
     console.log("Lead integration passed: persisted once, retry deduplicated to original id, conversion event stored after persistence.");
   } finally {
@@ -47,5 +49,5 @@ run().catch((error: unknown) => {
   console.error(error instanceof Error ? error.message : "Lead integration failed.");
   process.exitCode = 1;
 }).finally(async () => {
-  await pool.end();
+  await client.close();
 });
