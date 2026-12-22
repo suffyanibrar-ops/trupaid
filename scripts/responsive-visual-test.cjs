@@ -43,7 +43,7 @@ const waitForFonts = async (page, label) => {
       activeOperation = `navigation ${url}`;
       console.log(`[browser] goto start ${url}`);
       try {
-        const response = await goto(url, { ...options, timeout: Math.min(options.timeout ?? 15000, 15000) });
+        const response = await withTimeout(goto(url, { ...options, timeout: Math.min(options.timeout ?? 15000, 15000) }), 15000, `Navigation ${url}`);
         console.log(`[browser] goto done ${url} ${response?.status()} in ${Date.now() - started}ms`);
         return response;
       } catch (error) {
@@ -70,9 +70,10 @@ const waitForFonts = async (page, label) => {
   page.on("console", (message) => {
     if (message.type() === "error") failures.push(`console error: ${message.text().slice(0, 240)}`);
   });
+  await page.setViewport({ width: widths[0], height: 900, deviceScaleFactor: 1 });
+  const homepageResponse = await page.goto(`${BASE}/`, { waitUntil: "domcontentloaded", timeout: 15000 });
   for (const width of widths) {
     await page.setViewport({ width, height: 900, deviceScaleFactor: 1 });
-    const response = await page.goto(`${BASE}/`, { waitUntil: "domcontentloaded", timeout: 60000 });
     await waitForFonts(page, `${width}px homepage`);
     await new Promise((resolve) => setTimeout(resolve, 300));
     const metrics = await page.evaluate(() => ({
@@ -80,8 +81,8 @@ const waitForFonts = async (page, label) => {
       scroll: document.documentElement.scrollWidth,
       brokenImages: [...document.images].filter((image) => image.complete && image.naturalWidth === 0).map((image) => image.currentSrc || image.src).slice(0, 5),
     }));
-    const ok = isSuccessStatus(response?.status()) && metrics.scroll <= metrics.client + 1 && metrics.brokenImages.length === 0;
-    console.log(`${ok ? "✓" : "✗"} ${width}px viewport: HTTP ${response?.status()}, document ${metrics.client}/${metrics.scroll}px, broken images ${metrics.brokenImages.length}`);
+    const ok = isSuccessStatus(homepageResponse?.status()) && metrics.scroll <= metrics.client + 1 && metrics.brokenImages.length === 0;
+    console.log(`${ok ? "✓" : "✗"} ${width}px viewport: HTTP ${homepageResponse?.status()}, document ${metrics.client}/${metrics.scroll}px, broken images ${metrics.brokenImages.length}`);
     if (!ok) failures.push(`${width}px: ${JSON.stringify(metrics)}`);
     await page.screenshot({ path: path.join(out, `home-${width}.png`), fullPage: false });
   }
@@ -206,12 +207,13 @@ const waitForFonts = async (page, label) => {
     }
   }
 
-  // Selected service and specialty pages across mobile/desktop; specialty loop below.
+  // Selected service page at mobile + desktop widths; resize the same loaded page.
+  await page.setViewport({ width: 390, height: 900, deviceScaleFactor: 1 });
+  const serviceResponse = await page.goto(`${BASE}/services/medical-coding`, { waitUntil: "domcontentloaded", timeout: 15000 });
   for (const width of [390, 1440]) {
     await page.setViewport({ width, height: 900, deviceScaleFactor: 1 });
-    const response = await page.goto(`${BASE}/services/medical-coding`, { waitUntil: "domcontentloaded", timeout: 60000 });
     const metrics = await page.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
-    if (!isSuccessStatus(response?.status()) || metrics.scroll > metrics.client + 1) failures.push(`service ${width}px: HTTP ${response?.status()}, ${JSON.stringify(metrics)}`);
+    if (!isSuccessStatus(serviceResponse?.status()) || metrics.scroll > metrics.client + 1) failures.push(`service ${width}px: HTTP ${serviceResponse?.status()}, ${JSON.stringify(metrics)}`);
     await page.screenshot({ path: path.join(out, `service-medical-coding-${width}.png`), fullPage: false });
   }
 
@@ -226,9 +228,10 @@ const waitForFonts = async (page, label) => {
   await page.emulateMediaFeatures([]);
 
   for (const [route, label] of [["/specialties", "specialties"], ["/specialties/cardiology", "cardiology"]]) {
+    await page.setViewport({ width: 390, height: 900, deviceScaleFactor: 1 });
+    const response = await page.goto(`${BASE}${route}`, { waitUntil: "domcontentloaded", timeout: 15000 });
     for (const width of [390, 1440]) {
       await page.setViewport({ width, height: 900, deviceScaleFactor: 1 });
-      const response = await page.goto(`${BASE}${route}`, { waitUntil: "domcontentloaded", timeout: 60000 });
       await waitForFonts(page, `${label} ${width}px`);
       await new Promise((resolve) => setTimeout(resolve, 300));
       const metrics = await page.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
