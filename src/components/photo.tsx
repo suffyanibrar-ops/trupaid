@@ -52,19 +52,17 @@ export function Photo({
           : { "aria-hidden": true as const })}
         className={cn(
           "flex items-center justify-center",
-          tone === "dark"
-            ? "bg-[radial-gradient(120%_120%_at_20%_0%,#0d4a37_0%,#08281f_55%,#05150f_100%)]"
-            : "bg-[radial-gradient(120%_120%_at_20%_0%,#eaf3ec_0%,#d9f0e4_45%,#f6f3e9_100%)]",
+          tone === "dark" ? "gradient-ink" : "mesh-soft",
           className,
         )}
         style={imageStyle}
       >
-        <svg viewBox="0 0 120 48" className="h-8 w-auto opacity-45" aria-hidden>
-          <path d="M14 18h44M36 18v20" stroke={tone === "dark" ? "#d9f0e4" : "#0c4031"} strokeWidth="4" strokeLinecap="round" />
+        <svg viewBox="0 0 120 48" className={cn("h-8 w-auto opacity-45", tone === "dark" ? "text-white" : "text-brand-blue")} aria-hidden>
+          <path d="M14 18h44M36 18v20" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
           <path
             d="M62 30h8l5-9 6 16 5-7h10"
             fill="none"
-            stroke={tone === "dark" ? "#c2a468" : "#178168"}
+            stroke="var(--c-brand-orange)"
             strokeWidth="2.6"
             strokeLinecap="round"
             strokeLinejoin="round"

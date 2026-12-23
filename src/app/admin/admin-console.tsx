@@ -949,7 +949,7 @@ export function AdminConsole({ initiallyAuthenticated, initiallyMustChangePasswo
                         type="checkbox"
                         checked={draft.featured}
                         onChange={(event) => setDraft({ ...draft, featured: event.target.checked })}
-                        className="size-3.5 accent-[#10604a]"
+                        className="size-3.5 accent-brand-blue"
                       />
                       Feature at the top of the blog
                     </label>

@@ -267,6 +267,7 @@ export function DonutChart({
           <li key={item.label}>
             <button
               type="button"
+              aria-label={`${item.label}, ${percent}%`}
               onMouseEnter={() => setActive(index)}
               onMouseLeave={() => setActive(null)}
               onFocus={() => setActive(index)}

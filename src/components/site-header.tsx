@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import * as React from "react";
 import { Icon, IconBadge, serviceIcon } from "@/components/icon";
 import { Logo } from "@/components/brand-logo";
-import { AccessibilityPanel, ThemeToggle } from "@/components/preferences";
+import { AccessibilityPanel, ThemeToggle, usePreferences } from "@/components/preferences";
 import { Button } from "@/components/ui/button";
 import { company, getPrimaryNav } from "@/lib/content";
 import { specialtyIcon } from "@/lib/specialty-icons";
@@ -39,6 +39,8 @@ const MEGA_GROUPS = new Set(["Services", "Specialties", "Why TruPaid", "Resource
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const { resolvedTheme } = usePreferences();
+  const invertLogo = resolvedTheme === "dark";
   const primaryNav = React.useMemo(() => getPrimaryNav(), []);
   const [scrolled, setScrolled] = React.useState(false);
   const [mobileOpen, setMobileOpen] = React.useState(false);
@@ -207,7 +209,7 @@ export function SiteHeader() {
             )}
           >
             <Link href="/" aria-label="TruPaid Billing home" className="group flex shrink-0 items-center gap-2.5">
-              <Logo className="h-8 w-auto transition-transform duration-500 group-hover:scale-[1.02] sm:h-9" />
+              <Logo invert={invertLogo} className="h-8 w-auto transition-transform duration-500 group-hover:scale-[1.02] sm:h-9" />
             </Link>
 
             <nav aria-label="Main navigation" className="hidden items-center gap-0.5 lg:flex xl:gap-1">
@@ -426,7 +428,7 @@ export function SiteHeader() {
             >
               <div className="flex items-center justify-between border-b border-line px-5 py-4">
                 <Link href="/" onClick={() => setMobileOpen(false)} className="flex items-center gap-2.5">
-                  <Logo className="h-8 w-auto" />
+                  <Logo invert={invertLogo} className="h-8 w-auto" />
                 </Link>
                 <button
                   ref={mobileCloseRef}

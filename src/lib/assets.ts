@@ -32,6 +32,7 @@ export const assetManifest: AssetEntry[] = [
   { path: "/images/trupaid-hero-team.jpg", remote: "", description: "Healthcare revenue operations team reviewing reports in a bright clinic office" },
   { path: "/images/trupaid-clinic.jpg", remote: "", description: "Physician and patient speaking in a bright modern clinic" },
   { path: "/images/trupaid-analytics.jpg", remote: "", description: "Revenue analyst reviewing healthcare financial reports" },
+  { path: "/brand/trupaid-logo-official.png", remote: "https://res.cloudinary.com/bxagjx0k/image/upload/v1798038034/Analysis_output_1.png", description: "Official full-color TruPaid logo lockup, blue and orange on transparent background" },
   { path: "/brand/trupaid-logo-dark.png", remote: "", description: "Supplied TruPaid Billing Services logo in dark ink on transparent background" },
   { path: "/brand/trupaid-logo-white.png", remote: "", description: "Supplied TruPaid Billing Services logo in white on transparent background" },
   { path: "/images/trupaid-revenue-team.jpg", remote: "", description: "A medical revenue operations team reviewing de-identified workflow charts" },

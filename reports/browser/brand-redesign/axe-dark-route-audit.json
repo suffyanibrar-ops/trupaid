@@ -1,0 +1,277 @@
+{
+  "theme": "dark",
+  "routes": [
+    {
+      "route": "/",
+      "violations": []
+    },
+    {
+      "route": "/about",
+      "violations": []
+    },
+    {
+      "route": "/services",
+      "violations": []
+    },
+    {
+      "route": "/specialties",
+      "violations": []
+    },
+    {
+      "route": "/how-it-works",
+      "violations": []
+    },
+    {
+      "route": "/pricing",
+      "violations": []
+    },
+    {
+      "route": "/why-trupaid",
+      "violations": []
+    },
+    {
+      "route": "/switching-to-trupaid",
+      "violations": []
+    },
+    {
+      "route": "/case-studies",
+      "violations": []
+    },
+    {
+      "route": "/integrations",
+      "violations": []
+    },
+    {
+      "route": "/security",
+      "violations": []
+    },
+    {
+      "route": "/locations",
+      "violations": []
+    },
+    {
+      "route": "/resources",
+      "violations": []
+    },
+    {
+      "route": "/guides",
+      "violations": []
+    },
+    {
+      "route": "/provider-resources",
+      "violations": []
+    },
+    {
+      "route": "/blog",
+      "violations": []
+    },
+    {
+      "route": "/faq",
+      "violations": []
+    },
+    {
+      "route": "/contact",
+      "violations": []
+    },
+    {
+      "route": "/request-billing-review",
+      "violations": []
+    },
+    {
+      "route": "/request-consultation",
+      "violations": []
+    },
+    {
+      "route": "/roi-calculator",
+      "violations": []
+    },
+    {
+      "route": "/patient-helpdesk",
+      "violations": []
+    },
+    {
+      "route": "/sitemap",
+      "violations": []
+    },
+    {
+      "route": "/privacy-policy",
+      "violations": []
+    },
+    {
+      "route": "/terms-of-service",
+      "violations": []
+    },
+    {
+      "route": "/hipaa-privacy",
+      "violations": []
+    },
+    {
+      "route": "/accessibility-statement",
+      "violations": []
+    },
+    {
+      "route": "/services/medical-billing-rcm",
+      "violations": []
+    },
+    {
+      "route": "/services/credentialing-enrollment",
+      "violations": []
+    },
+    {
+      "route": "/services/medical-coding",
+      "violations": []
+    },
+    {
+      "route": "/services/charge-payment-posting",
+      "violations": []
+    },
+    {
+      "route": "/services/ar-follow-up",
+      "violations": []
+    },
+    {
+      "route": "/services/financial-reporting",
+      "violations": []
+    },
+    {
+      "route": "/services/patient-helpdesk",
+      "violations": []
+    },
+    {
+      "route": "/services/denial-management-appeals",
+      "violations": []
+    },
+    {
+      "route": "/services/ar-management",
+      "violations": []
+    },
+    {
+      "route": "/services/eligibility-verification",
+      "violations": []
+    },
+    {
+      "route": "/services/prior-authorization",
+      "violations": []
+    },
+    {
+      "route": "/specialties/primary-care",
+      "violations": []
+    },
+    {
+      "route": "/specialties/behavioral-health",
+      "violations": []
+    },
+    {
+      "route": "/specialties/cardiology",
+      "violations": []
+    },
+    {
+      "route": "/specialties/orthopedics",
+      "violations": []
+    },
+    {
+      "route": "/specialties/pediatrics",
+      "violations": []
+    },
+    {
+      "route": "/specialties/dermatology",
+      "violations": []
+    },
+    {
+      "route": "/specialties/pain-management",
+      "violations": []
+    },
+    {
+      "route": "/specialties/physical-therapy",
+      "violations": []
+    },
+    {
+      "route": "/specialties/urgent-care",
+      "violations": []
+    },
+    {
+      "route": "/specialties/gastroenterology",
+      "violations": []
+    },
+    {
+      "route": "/specialties/neurology",
+      "violations": []
+    },
+    {
+      "route": "/specialties/obstetrics-gynecology",
+      "violations": []
+    },
+    {
+      "route": "/specialties/ophthalmology",
+      "violations": []
+    },
+    {
+      "route": "/specialties/otolaryngology-ent",
+      "violations": []
+    },
+    {
+      "route": "/specialties/urology",
+      "violations": []
+    },
+    {
+      "route": "/specialties/endocrinology",
+      "violations": []
+    },
+    {
+      "route": "/specialties/oncology",
+      "violations": []
+    },
+    {
+      "route": "/specialties/pulmonology",
+      "violations": []
+    },
+    {
+      "route": "/specialties/general-surgery",
+      "violations": []
+    },
+    {
+      "route": "/specialties/telehealth",
+      "violations": []
+    },
+    {
+      "route": "/specialties/podiatry",
+      "violations": []
+    },
+    {
+      "route": "/specialties/internal-medicine",
+      "violations": []
+    },
+    {
+      "route": "/specialties/occupational-therapy",
+      "violations": []
+    },
+    {
+      "route": "/specialties/mental-health",
+      "violations": []
+    },
+    {
+      "route": "/blog/reduce-claim-denials-2026-playbook",
+      "violations": []
+    },
+    {
+      "route": "/blog/days-in-ar-benchmarks",
+      "violations": []
+    },
+    {
+      "route": "/blog/credentialing-timeline-guide",
+      "violations": []
+    },
+    {
+      "route": "/blog/patient-billing-experience",
+      "violations": []
+    },
+    {
+      "route": "/blog/ehr-transition-billing-checklist",
+      "violations": []
+    },
+    {
+      "route": "/blog/modifier-25-common-errors",
+      "violations": []
+    }
+  ]
+}

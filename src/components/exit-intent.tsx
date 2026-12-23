@@ -443,9 +443,9 @@ function FirstOffer({ onDismiss, onConvert }: { onDismiss: () => void; onConvert
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div data-modal-header className="relative z-20 shrink-0 rounded-t-3xl bg-[#08281f] px-6 pb-5 pt-6 pr-16 text-white sm:px-8 sm:pr-20">
+      <div data-modal-header className="relative z-20 shrink-0 rounded-t-3xl gradient-ink px-6 pb-5 pt-6 pr-16 text-white sm:px-8 sm:pr-20">
         <DialogCloseButton onDismiss={onDismiss} />
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#d9f0e4]">Billing review</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-orange">Billing review</p>
         <h2 id="exit-intent-title" className="!mt-2 font-display text-[1.5rem] font-semibold leading-tight tracking-[-0.03em] !text-white sm:text-[1.75rem]">
           Find where your billing workflow may be getting stuck.
         </h2>
@@ -600,9 +600,9 @@ function SecondOffer({ onDismiss }: { onDismiss: () => void }) {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div data-modal-header className="relative z-20 shrink-0 rounded-t-3xl bg-[#08281f] px-6 pb-5 pt-6 pr-16 text-white sm:px-8 sm:pr-20">
+      <div data-modal-header className="relative z-20 shrink-0 rounded-t-3xl gradient-ink px-6 pb-5 pt-6 pr-16 text-white sm:px-8 sm:pr-20">
         <DialogCloseButton onDismiss={onDismiss} />
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#d9f0e4]">Billing resources</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-orange">Billing resources</p>
         <h2 id="exit-intent-title" className="!mt-2 font-display text-[1.5rem] font-semibold leading-tight tracking-[-0.03em] !text-white sm:text-[1.75rem]">
           Not ready for a billing conversation yet?
         </h2>

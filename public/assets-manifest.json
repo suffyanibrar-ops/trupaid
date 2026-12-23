@@ -147,6 +147,12 @@
       "description": "Original AI-generated healthcare analytics image"
     },
     {
+      "path": "/brand/trupaid-logo-official.png",
+      "remote": "https://res.cloudinary.com/bxagjx0k/image/upload/v1798038034/Analysis_output_1.png",
+      "source": "https://res.cloudinary.com/bxagjx0k/image/upload/v1798038034/Analysis_output_1.png",
+      "description": "Official full-color TruPaid logo lockup, blue and orange on transparent background"
+    },
+    {
       "path": "/brand/trupaid-logo-dark.png",
       "remote": "",
       "source": "Generated or supplied by the project owner",
