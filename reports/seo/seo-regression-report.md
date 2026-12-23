@@ -2,7 +2,7 @@
 
 Generated 2026-12-23
 Audit mode: complete live crawl at http://localhost:3000
-Baseline: 70 URLs from the last valid crawl (2026-12-23T18:33:24.407Z)
+Baseline: 70 URLs from the last valid crawl (2026-12-23T19:23:24.764Z)
 
 No SEO regressions detected against the stored baseline.
 

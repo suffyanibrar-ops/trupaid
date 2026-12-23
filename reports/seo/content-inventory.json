@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T18:35:20.584Z",
+  "generatedAt": "2026-12-23T19:24:08.039Z",
   "site": "https://trupaidbilling.com",
   "crawled": 70,
   "totals": {
@@ -23,7 +23,7 @@
       "h1": "Medical billing that protects every dollar you earn.",
       "h1Count": 1,
       "h2Count": 15,
-      "renderedWords": 2588,
+      "renderedWords": 2579,
       "primaryKeyword": "medical billing company",
       "secondaryKeywords": [
         "medical billing and revenue cycle management",
@@ -42,8 +42,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 49,
@@ -63,7 +62,7 @@
       "h1": "One partner for every dollar in your revenue cycle.",
       "h1Count": 1,
       "h2Count": 7,
-      "renderedWords": 1541,
+      "renderedWords": 1553,
       "primaryKeyword": "medical billing services",
       "secondaryKeywords": [
         "outsourced medical billing services",
@@ -86,8 +85,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -107,7 +105,7 @@
       "h1": "Billing built around the way your specialty actually gets paid.",
       "h1Count": 1,
       "h2Count": 26,
-      "renderedWords": 1852,
+      "renderedWords": 1856,
       "primaryKeyword": "specialty medical billing",
       "secondaryKeywords": [
         "medical billing by specialty",
@@ -129,8 +127,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 62,
@@ -145,12 +142,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/about",
       "robots": "noindex, nofollow, nocache",
-      "title": "About TruPaid Billing | Medical Billing &amp; RCM Experts | TruPaid Billing",
+      "title": "About Us | Medical Billing &amp; RCM Experts | TruPaid Billing",
       "metaDescription": "Learn about TruPaid Billing, a US-based medical billing and revenue cycle management company delivering accurate RCM, coding and credentialing for healthcare providers.",
       "h1": "Revenue integrity is a discipline, not a promise.",
       "h1Count": 1,
       "h2Count": 6,
-      "renderedWords": 1229,
+      "renderedWords": 1240,
       "primaryKeyword": "about trupaid billing",
       "secondaryKeywords": [
         "trupaid billing company"
@@ -170,8 +167,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -191,7 +187,7 @@
       "h1": "A revenue cycle you can see, step by step.",
       "h1Count": 1,
       "h2Count": 7,
-      "renderedWords": 1709,
+      "renderedWords": 1717,
       "primaryKeyword": "medical billing onboarding process",
       "secondaryKeywords": [
         "how medical billing works",
@@ -209,8 +205,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -230,7 +225,7 @@
       "h1": "A billing partner that behaves like part of your team.",
       "h1Count": 1,
       "h2Count": 4,
-      "renderedWords": 1102,
+      "renderedWords": 1113,
       "primaryKeyword": "why choose a medical billing partner",
       "secondaryKeywords": [
         "medical billing company comparison",
@@ -248,8 +243,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -269,7 +263,7 @@
       "h1": "Change billing partners with a controlled transition plan.",
       "h1Count": 1,
       "h2Count": 9,
-      "renderedWords": 1158,
+      "renderedWords": 1166,
       "primaryKeyword": "switching medical billing companies",
       "secondaryKeywords": [
         "how to change medical billing company",
@@ -287,8 +281,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -308,7 +301,7 @@
       "h1": "A clear scope before a price.",
       "h1Count": 1,
       "h2Count": 7,
-      "renderedWords": 933,
+      "renderedWords": 941,
       "primaryKeyword": "medical billing pricing",
       "secondaryKeywords": [
         "medical billing cost",
@@ -326,8 +319,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -347,7 +339,7 @@
       "h1": "We would rather show you the method than a number.",
       "h1Count": 1,
       "h2Count": 7,
-      "renderedWords": 1082,
+      "renderedWords": 1090,
       "primaryKeyword": "medical billing results measurement",
       "secondaryKeywords": [
         "medical billing case studies",
@@ -365,8 +357,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -382,11 +373,11 @@
       "canonical": "https://trupaidbilling.com/integrations",
       "robots": "noindex, nofollow, nocache",
       "title": "EHR, PM &amp; Clearinghouse Integrations | TruPaid Billing",
-      "metaDescription": "TruPaid Billing works inside your existing EHR, practice management and clearinghouse — Athenahealth, Epic, eClinicalWorks, AdvancedMD, DrChrono, NextGen, Kareo, TherapyNotes and more.",
+      "metaDescription": "Examples of EHR, practice-management and clearinghouse products are listed for reference. Confirm exact system, version, workflow and access compatibility with TruPaid before engagement.",
       "h1": "We work inside your systems.",
       "h1Count": 1,
       "h2Count": 8,
-      "renderedWords": 1027,
+      "renderedWords": 1083,
       "primaryKeyword": "ehr agnostic medical billing",
       "secondaryKeywords": [
         "athenahealth billing services",
@@ -405,8 +396,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -426,7 +416,7 @@
       "h1": "Confirm the safeguards before PHI access.",
       "h1Count": 1,
       "h2Count": 4,
-      "renderedWords": 1212,
+      "renderedWords": 1220,
       "primaryKeyword": "hipaa compliant medical billing",
       "secondaryKeywords": [
         "medical billing business associate agreement",
@@ -444,8 +434,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -467,7 +456,7 @@
       "h1": "Based in Connecticut. Working with providers everywhere.",
       "h1Count": 1,
       "h2Count": 3,
-      "renderedWords": 807,
+      "renderedWords": 816,
       "primaryKeyword": "medical billing company connecticut",
       "secondaryKeywords": [
         "medical billing west hartford ct",
@@ -485,8 +474,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -508,7 +496,7 @@
       "h1": "Useful information, before you talk to anyone.",
       "h1Count": 1,
       "h2Count": 8,
-      "renderedWords": 981,
+      "renderedWords": 989,
       "primaryKeyword": "medical billing resources",
       "secondaryKeywords": [
         "medical billing guides",
@@ -526,8 +514,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 49,
@@ -547,7 +534,7 @@
       "h1": "Revenue cycle mechanics, explained plainly.",
       "h1Count": 1,
       "h2Count": 8,
-      "renderedWords": 2382,
+      "renderedWords": 2390,
       "primaryKeyword": "medical billing guides",
       "secondaryKeywords": [
         "how does the medical revenue cycle work",
@@ -569,8 +556,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 62,
@@ -595,7 +581,7 @@
       "h1": "What to prepare, what it means, what to ask.",
       "h1Count": 1,
       "h2Count": 4,
-      "renderedWords": 1387,
+      "renderedWords": 1395,
       "primaryKeyword": "medical billing glossary",
       "secondaryKeywords": [
         "revenue cycle glossary",
@@ -613,8 +599,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -634,7 +619,7 @@
       "h1": "Revenue cycle knowledge, shared openly.",
       "h1Count": 1,
       "h2Count": 8,
-      "renderedWords": 847,
+      "renderedWords": 855,
       "primaryKeyword": "medical billing blog",
       "secondaryKeywords": [
         "medical billing articles",
@@ -652,8 +637,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 52,
@@ -668,12 +652,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/faq",
       "robots": "noindex, nofollow, nocache",
-      "title": "Medical Billing FAQ for Providers &amp; Patients | TruPaid Billing | TruPaid Billing",
+      "title": "Medical Billing FAQ for Providers &amp; Patients | TruPaid Billing",
       "metaDescription": "Direct answers on medical billing and revenue cycle management: what billing companies do, why claims are denied, A/R and credentialing basics, onboarding, security and patient billing questions.",
       "h1": "Clear answers, before you ask twice.",
       "h1Count": 1,
       "h2Count": 10,
-      "renderedWords": 1580,
+      "renderedWords": 1568,
       "primaryKeyword": "medical billing faq",
       "secondaryKeywords": [
         "what is medical billing",
@@ -698,8 +682,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -719,7 +702,7 @@
       "h1": "Put your denied-charge figure in context.",
       "h1Count": 1,
       "h2Count": 4,
-      "renderedWords": 1088,
+      "renderedWords": 1120,
       "primaryKeyword": "medical billing revenue calculator",
       "secondaryKeywords": [
         "revenue cycle calculator"
@@ -736,8 +719,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -753,11 +735,11 @@
       "canonical": "https://trupaidbilling.com/patient-helpdesk",
       "robots": "noindex, nofollow, nocache",
       "title": "Patient Billing Helpdesk | TruPaid Billing",
-      "metaDescription": "Request help with a medical billing question. TruPaid can arrange a callback and direct you to the right provider billing office; online statement lookup and payments are not available.",
+      "metaDescription": "Submit a non-sensitive callback request or contact the provider billing office listed on your statement. Online patient account lookup, statement access and payments are not available here.",
       "h1": "Your bill, explained clearly.",
       "h1Count": 1,
       "h2Count": 4,
-      "renderedWords": 992,
+      "renderedWords": 1015,
       "primaryKeyword": "patient billing help",
       "secondaryKeywords": [
         "understand medical bill",
@@ -775,8 +757,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -796,7 +777,7 @@
       "h1": "Let&#x27;s take a closer look at your revenue cycle.",
       "h1Count": 1,
       "h2Count": 5,
-      "renderedWords": 1345,
+      "renderedWords": 1360,
       "primaryKeyword": "medical billing review request",
       "secondaryKeywords": [
         "free medical billing audit"
@@ -813,8 +794,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -834,7 +814,7 @@
       "h1": "Talk to a revenue specialist, not a call centre.",
       "h1Count": 1,
       "h2Count": 3,
-      "renderedWords": 964,
+      "renderedWords": 965,
       "primaryKeyword": "medical billing consultation",
       "secondaryKeywords": [
         "medical billing company consultation"
@@ -851,8 +831,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -867,7 +846,7 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/contact",
       "robots": "noindex, nofollow, nocache",
-      "title": "Contact TruPaid Billing | TruPaid Billing",
+      "title": "Contact | TruPaid Billing",
       "metaDescription": "Contact TruPaid Billing about medical billing, coding, credentialing or A/R support. Call +1 (475) 347-7370, email info@trupaidbilling.com, or send a non-identifying message through the contact form.",
       "h1": "Let&#x27;s talk about simplifying your billing.",
       "h1Count": 1,
@@ -890,8 +869,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -914,7 +892,7 @@
       "h1": "Everything on this site, in one place.",
       "h1Count": 1,
       "h2Count": 9,
-      "renderedWords": 867,
+      "renderedWords": 875,
       "primaryKeyword": "trupaid billing sitemap",
       "secondaryKeywords": [],
       "searchIntent": "navigational",
@@ -929,8 +907,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 70,
@@ -950,7 +927,7 @@
       "h1": "Privacy, handled with the same care as your claims.",
       "h1Count": 1,
       "h2Count": 13,
-      "renderedWords": 1386,
+      "renderedWords": 1394,
       "primaryKeyword": "trupaid privacy policy",
       "secondaryKeywords": [],
       "searchIntent": "navigational",
@@ -965,8 +942,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -986,7 +962,7 @@
       "h1": "Clear terms, for a clear working relationship.",
       "h1Count": 1,
       "h2Count": 14,
-      "renderedWords": 1358,
+      "renderedWords": 1366,
       "primaryKeyword": "trupaid terms of service",
       "secondaryKeywords": [],
       "searchIntent": "navigational",
@@ -1001,8 +977,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -1022,7 +997,7 @@
       "h1": "How we handle protected health information.",
       "h1Count": 1,
       "h2Count": 11,
-      "renderedWords": 1186,
+      "renderedWords": 1194,
       "primaryKeyword": "hipaa privacy information",
       "secondaryKeywords": [
         "business associate agreement",
@@ -1040,8 +1015,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -1061,7 +1035,7 @@
       "h1": "Accessible by design, and honest about the gaps.",
       "h1Count": 1,
       "h2Count": 7,
-      "renderedWords": 960,
+      "renderedWords": 968,
       "primaryKeyword": "accessibility statement",
       "secondaryKeywords": [],
       "searchIntent": "navigational",
@@ -1076,8 +1050,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -1097,7 +1070,7 @@
       "h1": "Thank you — your message is with our team.",
       "h1Count": 1,
       "h2Count": 1,
-      "renderedWords": 546,
+      "renderedWords": 540,
       "primaryKeyword": "thank you confirmation",
       "secondaryKeywords": [],
       "searchIntent": "navigational",
@@ -1112,8 +1085,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -1128,12 +1100,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/services/medical-billing-rcm",
       "robots": "noindex, nofollow, nocache",
-      "title": "Medical Billing &amp; Revenue Cycle Management | TruPaid Billing | TruPaid Billing",
+      "title": "Medical Billing &amp; Revenue Cycle Management | TruPaid Billing",
       "metaDescription": "End-to-end billing and RCM support for US healthcare providers — eligibility through final payment.",
       "h1": "Medical Billing &amp; Revenue Cycle Management",
       "h1Count": 1,
       "h2Count": 6,
-      "renderedWords": 1140,
+      "renderedWords": 1176,
       "primaryKeyword": "medical billing and revenue cycle management",
       "secondaryKeywords": [
         "independent practices",
@@ -1161,8 +1133,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 50,
@@ -1177,12 +1148,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/services/credentialing-enrollment",
       "robots": "noindex, nofollow, nocache",
-      "title": "Credentialing &amp; Provider Enrollment | TruPaid Billing | TruPaid Billing",
+      "title": "Credentialing &amp; Provider Enrollment | TruPaid Billing",
       "metaDescription": "Payer enrollment, CAQH maintenance and recredentialing that protects your ability to bill.",
       "h1": "Credentialing &amp; Provider Enrollment",
       "h1Count": 1,
       "h2Count": 6,
-      "renderedWords": 1145,
+      "renderedWords": 1174,
       "primaryKeyword": "provider credentialing services",
       "secondaryKeywords": [
         "new providers",
@@ -1210,8 +1181,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 50,
@@ -1226,12 +1196,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/services/medical-coding",
       "robots": "noindex, nofollow, nocache",
-      "title": "Medical Coding | TruPaid Billing | TruPaid Billing",
+      "title": "Medical Coding | TruPaid Billing",
       "metaDescription": "Accurate ICD-10, CPT and HCPCS coding, audits and documentation education for your specialty.",
       "h1": "Medical Coding",
       "h1Count": 1,
       "h2Count": 6,
-      "renderedWords": 1106,
+      "renderedWords": 1135,
       "primaryKeyword": "medical coding services",
       "secondaryKeywords": [
         "surgical groups",
@@ -1259,8 +1229,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 50,
@@ -1275,12 +1244,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/services/charge-payment-posting",
       "robots": "noindex, nofollow, nocache",
-      "title": "Charge &amp; Payment Posting | TruPaid Billing | TruPaid Billing",
+      "title": "Charge &amp; Payment Posting | TruPaid Billing",
       "metaDescription": "Daily charge entry, ERA/EOB posting, adjustments and secondary billing with reconciliation controls.",
       "h1": "Charge &amp; Payment Posting",
       "h1Count": 1,
       "h2Count": 6,
-      "renderedWords": 1091,
+      "renderedWords": 1120,
       "primaryKeyword": "medical payment posting services",
       "secondaryKeywords": [
         "high-volume practices",
@@ -1308,8 +1277,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 50,
@@ -1324,12 +1292,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/services/ar-follow-up",
       "robots": "noindex, nofollow, nocache",
-      "title": "A/R Follow-Up &amp; Denial Management | TruPaid Billing | TruPaid Billing",
+      "title": "A/R Follow-Up &amp; Denial Management | TruPaid Billing",
       "metaDescription": "Proactive insurance follow-up, denial appeals and old A/R recovery with documented payer contact.",
       "h1": "A/R Follow-Up &amp; Denial Management",
       "h1Count": 1,
       "h2Count": 6,
-      "renderedWords": 1148,
+      "renderedWords": 1177,
       "primaryKeyword": "medical accounts receivable follow up",
       "secondaryKeywords": [
         "practices with high days in a/r",
@@ -1357,8 +1325,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 50,
@@ -1373,12 +1340,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/services/financial-reporting",
       "robots": "noindex, nofollow, nocache",
-      "title": "Financial Reporting &amp; Analytics | TruPaid Billing | TruPaid Billing",
+      "title": "Financial Reporting &amp; Analytics | TruPaid Billing",
       "metaDescription": "Monthly financial summaries, A/R aging, denial trends and provider productivity in one view.",
       "h1": "Financial Reporting &amp; Analytics",
       "h1Count": 1,
       "h2Count": 6,
-      "renderedWords": 1077,
+      "renderedWords": 1106,
       "primaryKeyword": "medical billing financial reporting",
       "secondaryKeywords": [
         "physician-owned groups",
@@ -1406,8 +1373,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 50,
@@ -1422,12 +1388,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/services/patient-helpdesk",
       "robots": "noindex, nofollow, nocache",
-      "title": "Patient Helpdesk &amp; Billing Support | TruPaid Billing | TruPaid Billing",
-      "metaDescription": "Limited callback intake and routing for patient billing questions. This website does not provide a patient portal, statement lookup or payment processing.",
+      "title": "Patient Helpdesk &amp; Billing Support | TruPaid Billing",
+      "metaDescription": "A non-sensitive callback-request form for billing questions. This website does not provide a patient portal, statement lookup or payment processing.",
       "h1": "Patient Helpdesk &amp; Billing Support",
       "h1Count": 1,
       "h2Count": 6,
-      "renderedWords": 1109,
+      "renderedWords": 1158,
       "primaryKeyword": "patient billing support services",
       "secondaryKeywords": [
         "practices with high call volume",
@@ -1455,8 +1421,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 50,
@@ -1471,12 +1436,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/services/denial-management-appeals",
       "robots": "noindex, nofollow, nocache",
-      "title": "Denial Management &amp; Appeals | TruPaid Billing | TruPaid Billing",
+      "title": "Denial Management &amp; Appeals | TruPaid Billing",
       "metaDescription": "Denial triage, root-cause analysis and appeals — so preventable denials stop recurring and appealable ones get filed in time.",
       "h1": "Denial Management &amp; Appeals",
       "h1Count": 1,
       "h2Count": 6,
-      "renderedWords": 1195,
+      "renderedWords": 1227,
       "primaryKeyword": "medical billing denial management",
       "secondaryKeywords": [
         "high-denial specialties",
@@ -1504,8 +1469,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 50,
@@ -1520,12 +1484,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/services/ar-management",
       "robots": "noindex, nofollow, nocache",
-      "title": "Accounts Receivable Management | TruPaid Billing | TruPaid Billing",
+      "title": "Accounts Receivable Management | TruPaid Billing",
       "metaDescription": "Structured A/R follow-up and aged-balance recovery with documented outreach, escalation and reporting.",
       "h1": "Accounts Receivable Management",
       "h1Count": 1,
       "h2Count": 6,
-      "renderedWords": 1185,
+      "renderedWords": 1214,
       "primaryKeyword": "accounts receivable management medical billing",
       "secondaryKeywords": [
         "high days in a/r",
@@ -1553,8 +1517,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 50,
@@ -1569,12 +1532,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/services/eligibility-verification",
       "robots": "noindex, nofollow, nocache",
-      "title": "Insurance Eligibility &amp; Benefits Verification | TruPaid Billing | TruPaid Billing",
+      "title": "Insurance Eligibility &amp; Benefits Verification | TruPaid Billing",
       "metaDescription": "Real-time eligibility and benefits checks that surface coverage, copays, deductibles and authorisation needs before the appointment.",
       "h1": "Insurance Eligibility &amp; Benefits Verification",
       "h1Count": 1,
       "h2Count": 6,
-      "renderedWords": 1123,
+      "renderedWords": 1152,
       "primaryKeyword": "insurance eligibility verification services",
       "secondaryKeywords": [
         "high-deductible patient mix",
@@ -1602,8 +1565,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 50,
@@ -1618,12 +1580,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/services/prior-authorization",
       "robots": "noindex, nofollow, nocache",
-      "title": "Prior Authorization Support | TruPaid Billing | TruPaid Billing",
+      "title": "Prior Authorization Support | TruPaid Billing",
       "metaDescription": "Prior authorisation initiation, tracking and expiry management for services, drugs and procedures that require payer approval.",
       "h1": "Prior Authorization Support",
       "h1Count": 1,
       "h2Count": 6,
-      "renderedWords": 1127,
+      "renderedWords": 1156,
       "primaryKeyword": "prior authorization services",
       "secondaryKeywords": [
         "cardiology and imaging",
@@ -1651,8 +1613,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 50,
@@ -1667,12 +1628,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/specialties/primary-care",
       "robots": "noindex, nofollow, nocache",
-      "title": "Primary Care &amp; Family Medicine Medical Billing | TruPaid Billing | TruPaid Billing",
+      "title": "Primary Care &amp; Family Medicine Medical Billing | TruPaid Billing",
       "metaDescription": "Primary Care &amp; Family Medicine medical billing and coding: High-volume, low-dollar claims need flawless throughput.",
       "h1": "Primary Care &amp; Family Medicine revenue cycle support.",
       "h1Count": 1,
       "h2Count": 5,
-      "renderedWords": 998,
+      "renderedWords": 1028,
       "primaryKeyword": "primary care & family medicine medical billing",
       "secondaryKeywords": [
         "preventive versus problem-oriented e/m split billing errors",
@@ -1699,8 +1660,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 47,
@@ -1715,12 +1675,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/specialties/behavioral-health",
       "robots": "noindex, nofollow, nocache",
-      "title": "Behavioral Health Medical Billing | TruPaid Billing | TruPaid Billing",
+      "title": "Behavioral Health Medical Billing | TruPaid Billing",
       "metaDescription": "Behavioral Health medical billing and coding: Authorization-driven revenue, handled with care.",
       "h1": "Behavioral Health revenue cycle support.",
       "h1Count": 1,
       "h2Count": 5,
-      "renderedWords": 951,
+      "renderedWords": 981,
       "primaryKeyword": "behavioral health medical billing",
       "secondaryKeywords": [
         "authorization tracking and session-limit expirations",
@@ -1747,8 +1707,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -1763,12 +1722,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/specialties/cardiology",
       "robots": "noindex, nofollow, nocache",
-      "title": "Cardiology Medical Billing | TruPaid Billing | TruPaid Billing",
+      "title": "Cardiology Medical Billing | TruPaid Billing",
       "metaDescription": "Cardiology medical billing and coding: Complex codes, high-value claims, zero room for rework.",
       "h1": "Cardiology revenue cycle support.",
       "h1Count": 1,
       "h2Count": 5,
-      "renderedWords": 935,
+      "renderedWords": 965,
       "primaryKeyword": "cardiology medical billing",
       "secondaryKeywords": [
         "complex procedure coding and bundling edits",
@@ -1795,8 +1754,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -1811,12 +1769,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/specialties/orthopedics",
       "robots": "noindex, nofollow, nocache",
-      "title": "Orthopedics &amp; Sports Medicine Medical Billing | TruPaid Billing | TruPaid Billing",
+      "title": "Orthopedics &amp; Sports Medicine Medical Billing | TruPaid Billing",
       "metaDescription": "Orthopedics &amp; Sports Medicine medical billing and coding: Surgical packages and injectables add up fast.",
       "h1": "Orthopedics &amp; Sports Medicine revenue cycle support.",
       "h1Count": 1,
       "h2Count": 5,
-      "renderedWords": 941,
+      "renderedWords": 971,
       "primaryKeyword": "orthopedics & sports medicine medical billing",
       "secondaryKeywords": [
         "global surgical period and modifier 24, 25 and 57 rules",
@@ -1843,8 +1801,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -1859,12 +1816,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/specialties/pediatrics",
       "robots": "noindex, nofollow, nocache",
-      "title": "Pediatrics Medical Billing | TruPaid Billing | TruPaid Billing",
+      "title": "Pediatrics Medical Billing | TruPaid Billing",
       "metaDescription": "Pediatrics medical billing and coding: Vaccines, well-child visits and Medicaid rules.",
       "h1": "Pediatrics revenue cycle support.",
       "h1Count": 1,
       "h2Count": 5,
-      "renderedWords": 929,
+      "renderedWords": 959,
       "primaryKeyword": "pediatrics medical billing",
       "secondaryKeywords": [
         "vaccine product and administration coding",
@@ -1891,8 +1848,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -1907,12 +1863,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/specialties/dermatology",
       "robots": "noindex, nofollow, nocache",
-      "title": "Dermatology Medical Billing | TruPaid Billing | TruPaid Billing",
+      "title": "Dermatology Medical Billing | TruPaid Billing",
       "metaDescription": "Dermatology medical billing and coding: Medical versus cosmetic — get the split right.",
       "h1": "Dermatology revenue cycle support.",
       "h1Count": 1,
       "h2Count": 5,
-      "renderedWords": 924,
+      "renderedWords": 954,
       "primaryKeyword": "dermatology medical billing",
       "secondaryKeywords": [
         "medical necessity for destruction and lesion codes",
@@ -1939,8 +1895,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -1955,12 +1910,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/specialties/pain-management",
       "robots": "noindex, nofollow, nocache",
-      "title": "Pain Management Medical Billing | TruPaid Billing | TruPaid Billing",
+      "title": "Pain Management Medical Billing | TruPaid Billing",
       "metaDescription": "Pain Management medical billing and coding: Frequency limits and bundling edits, under control.",
       "h1": "Pain Management revenue cycle support.",
       "h1Count": 1,
       "h2Count": 5,
-      "renderedWords": 922,
+      "renderedWords": 952,
       "primaryKeyword": "pain management medical billing",
       "secondaryKeywords": [
         "procedure frequency and prior authorization rules",
@@ -1987,8 +1942,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 46,
@@ -2003,12 +1957,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/specialties/physical-therapy",
       "robots": "noindex, nofollow, nocache",
-      "title": "Physical &amp; Occupational Therapy Medical Billing | TruPaid Billing | TruPaid Billing",
+      "title": "Physical &amp; Occupational Therapy Medical Billing | TruPaid Billing",
       "metaDescription": "Physical &amp; Occupational Therapy medical billing and coding: Visit limits, plans of care and KX modifiers.",
       "h1": "Physical &amp; Occupational Therapy revenue cycle support.",
       "h1Count": 1,
       "h2Count": 5,
-      "renderedWords": 936,
+      "renderedWords": 966,
       "primaryKeyword": "physical & occupational therapy medical billing",
       "secondaryKeywords": [
         "plan of care certification and recertification deadlines",
@@ -2035,8 +1989,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 47,
@@ -2051,12 +2004,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/specialties/urgent-care",
       "robots": "noindex, nofollow, nocache",
-      "title": "Urgent Care Medical Billing | TruPaid Billing | TruPaid Billing",
+      "title": "Urgent Care Medical Billing | TruPaid Billing",
       "metaDescription": "Urgent Care medical billing and coding: Walk-in volume plus occupational health, billed cleanly.",
       "h1": "Urgent Care revenue cycle support.",
       "h1Count": 1,
       "h2Count": 5,
-      "renderedWords": 985,
+      "renderedWords": 1015,
       "primaryKeyword": "urgent care medical billing",
       "secondaryKeywords": [
         "same-day eligibility and self-pay collection at the front desk",
@@ -2083,8 +2036,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 48,
@@ -2099,12 +2051,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/specialties/gastroenterology",
       "robots": "noindex, nofollow, nocache",
-      "title": "Gastroenterology Medical Billing | TruPaid Billing | TruPaid Billing",
+      "title": "Gastroenterology Medical Billing | TruPaid Billing",
       "metaDescription": "Gastroenterology medical billing and coding: Screening versus diagnostic — the difference is revenue.",
       "h1": "Gastroenterology revenue cycle support.",
       "h1Count": 1,
       "h2Count": 5,
-      "renderedWords": 921,
+      "renderedWords": 951,
       "primaryKeyword": "gastroenterology medical billing",
       "secondaryKeywords": [
         "screening versus diagnostic colonoscopy classification",
@@ -2131,8 +2083,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 49,
@@ -2147,12 +2098,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/specialties/neurology",
       "robots": "noindex, nofollow, nocache",
-      "title": "Neurology Medical Billing | TruPaid Billing | TruPaid Billing",
+      "title": "Neurology Medical Billing | TruPaid Billing",
       "metaDescription": "Neurology medical billing and coding: Testing, injections and long visits, coded precisely.",
       "h1": "Neurology revenue cycle support.",
       "h1Count": 1,
       "h2Count": 5,
-      "renderedWords": 928,
+      "renderedWords": 958,
       "primaryKeyword": "neurology medical billing",
       "secondaryKeywords": [
         "bundling of nerve conduction and emg studies",
@@ -2179,8 +2130,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 49,
@@ -2195,12 +2145,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/specialties/obstetrics-gynecology",
       "robots": "noindex, nofollow, nocache",
-      "title": "Obstetrics &amp; Gynecology Medical Billing | TruPaid Billing | TruPaid Billing",
+      "title": "Obstetrics &amp; Gynecology Medical Billing | TruPaid Billing",
       "metaDescription": "Obstetrics &amp; Gynecology medical billing and coding: Global maternity packages and surgical volume, under control.",
       "h1": "Obstetrics &amp; Gynecology revenue cycle support.",
       "h1Count": 1,
       "h2Count": 5,
-      "renderedWords": 959,
+      "renderedWords": 989,
       "primaryKeyword": "obstetrics & gynecology medical billing",
       "secondaryKeywords": [
         "global maternity package billing and delivery-only visits",
@@ -2227,8 +2177,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 49,
@@ -2243,12 +2192,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/specialties/ophthalmology",
       "robots": "noindex, nofollow, nocache",
-      "title": "Ophthalmology &amp; Optometry Medical Billing | TruPaid Billing | TruPaid Billing",
+      "title": "Ophthalmology &amp; Optometry Medical Billing | TruPaid Billing",
       "metaDescription": "Ophthalmology &amp; Optometry medical billing and coding: Refraction, tests and surgical packages handled correctly.",
       "h1": "Ophthalmology &amp; Optometry revenue cycle support.",
       "h1Count": 1,
       "h2Count": 5,
-      "renderedWords": 956,
+      "renderedWords": 986,
       "primaryKeyword": "ophthalmology & optometry medical billing",
       "secondaryKeywords": [
         "refraction and screening tests that are statutorily non-covered",
@@ -2275,8 +2224,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 49,
@@ -2291,12 +2239,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/specialties/otolaryngology-ent",
       "robots": "noindex, nofollow, nocache",
-      "title": "Otolaryngology (ENT) Medical Billing | TruPaid Billing | TruPaid Billing",
+      "title": "Otolaryngology (ENT) Medical Billing | TruPaid Billing",
       "metaDescription": "Otolaryngology (ENT) medical billing and coding: Procedures, allergy and hearing testing in one claim stream.",
       "h1": "Otolaryngology (ENT) revenue cycle support.",
       "h1Count": 1,
       "h2Count": 5,
-      "renderedWords": 946,
+      "renderedWords": 976,
       "primaryKeyword": "otolaryngology (ent) medical billing",
       "secondaryKeywords": [
         "allergy testing and immunotherapy build-up billing",
@@ -2323,8 +2271,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 49,
@@ -2339,12 +2286,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/specialties/urology",
       "robots": "noindex, nofollow, nocache",
-      "title": "Urology Medical Billing | TruPaid Billing | TruPaid Billing",
+      "title": "Urology Medical Billing | TruPaid Billing",
       "metaDescription": "Urology medical billing and coding: Clinic volume, surgery and in-office ancillaries together.",
       "h1": "Urology revenue cycle support.",
       "h1Count": 1,
       "h2Count": 5,
-      "renderedWords": 932,
+      "renderedWords": 962,
       "primaryKeyword": "urology medical billing",
       "secondaryKeywords": [
         "in-office procedures billed alongside an office visit",
@@ -2371,8 +2318,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 49,
@@ -2387,12 +2333,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/specialties/endocrinology",
       "robots": "noindex, nofollow, nocache",
-      "title": "Endocrinology Medical Billing | TruPaid Billing | TruPaid Billing",
+      "title": "Endocrinology Medical Billing | TruPaid Billing",
       "metaDescription": "Endocrinology medical billing and coding: Chronic care, testing and education, documented and paid.",
       "h1": "Endocrinology revenue cycle support.",
       "h1Count": 1,
       "h2Count": 5,
-      "renderedWords": 919,
+      "renderedWords": 949,
       "primaryKeyword": "endocrinology medical billing",
       "secondaryKeywords": [
         "chronic care management and remote monitoring enrollment",
@@ -2419,8 +2365,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 49,
@@ -2435,12 +2380,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/specialties/oncology",
       "robots": "noindex, nofollow, nocache",
-      "title": "Oncology &amp; Hematology Medical Billing | TruPaid Billing | TruPaid Billing",
+      "title": "Oncology &amp; Hematology Medical Billing | TruPaid Billing",
       "metaDescription": "Oncology &amp; Hematology medical billing and coding: Drug-heavy claims, authorization discipline, careful compliance.",
       "h1": "Oncology &amp; Hematology revenue cycle support.",
       "h1Count": 1,
       "h2Count": 5,
-      "renderedWords": 937,
+      "renderedWords": 967,
       "primaryKeyword": "oncology & hematology medical billing",
       "secondaryKeywords": [
         "prior authorization and regimen changes mid-cycle",
@@ -2467,8 +2412,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 49,
@@ -2483,12 +2427,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/specialties/pulmonology",
       "robots": "noindex, nofollow, nocache",
-      "title": "Pulmonology Medical Billing | TruPaid Billing | TruPaid Billing",
+      "title": "Pulmonology Medical Billing | TruPaid Billing",
       "metaDescription": "Pulmonology medical billing and coding: Testing, sleep and infusion — verified before submission.",
       "h1": "Pulmonology revenue cycle support.",
       "h1Count": 1,
       "h2Count": 5,
-      "renderedWords": 921,
+      "renderedWords": 951,
       "primaryKeyword": "pulmonology medical billing",
       "secondaryKeywords": [
         "pulmonary function and sleep study medical necessity",
@@ -2515,8 +2459,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 49,
@@ -2531,12 +2474,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/specialties/general-surgery",
       "robots": "noindex, nofollow, nocache",
-      "title": "General &amp; Vascular Surgery Medical Billing | TruPaid Billing | TruPaid Billing",
+      "title": "General &amp; Vascular Surgery Medical Billing | TruPaid Billing",
       "metaDescription": "General &amp; Vascular Surgery medical billing and coding: Operative notes, assistant surgeons and global periods.",
       "h1": "General &amp; Vascular Surgery revenue cycle support.",
       "h1Count": 1,
       "h2Count": 5,
-      "renderedWords": 936,
+      "renderedWords": 966,
       "primaryKeyword": "general & vascular surgery medical billing",
       "secondaryKeywords": [
         "operative note coding across multiple procedures",
@@ -2563,8 +2506,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 49,
@@ -2579,12 +2521,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/specialties/telehealth",
       "robots": "noindex, nofollow, nocache",
-      "title": "Telehealth &amp; Virtual Care Medical Billing | TruPaid Billing | TruPaid Billing",
+      "title": "Telehealth &amp; Virtual Care Medical Billing | TruPaid Billing",
       "metaDescription": "Telehealth &amp; Virtual Care medical billing and coding: Place of service, modifiers and licensure — handled.",
       "h1": "Telehealth &amp; Virtual Care revenue cycle support.",
       "h1Count": 1,
       "h2Count": 5,
-      "renderedWords": 943,
+      "renderedWords": 973,
       "primaryKeyword": "telehealth & virtual care medical billing",
       "secondaryKeywords": [
         "place of service and audio-video modifier rules",
@@ -2611,8 +2553,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 49,
@@ -2627,12 +2568,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/specialties/podiatry",
       "robots": "noindex, nofollow, nocache",
-      "title": "Podiatry Medical Billing | TruPaid Billing | TruPaid Billing",
+      "title": "Podiatry Medical Billing | TruPaid Billing",
       "metaDescription": "Podiatry medical billing and coding: Routine foot care versus covered treatment — the split that decides payment.",
       "h1": "Podiatry revenue cycle support.",
       "h1Count": 1,
       "h2Count": 5,
-      "renderedWords": 971,
+      "renderedWords": 1001,
       "primaryKeyword": "podiatry medical billing",
       "secondaryKeywords": [
         "distinguishing routine foot care from medically necessary treatment",
@@ -2659,8 +2600,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 49,
@@ -2675,12 +2615,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/specialties/internal-medicine",
       "robots": "noindex, nofollow, nocache",
-      "title": "Internal Medicine Medical Billing | TruPaid Billing | TruPaid Billing",
+      "title": "Internal Medicine Medical Billing | TruPaid Billing",
       "metaDescription": "Internal Medicine medical billing and coding: High-volume E/M plus chronic care and ancillary services.",
       "h1": "Internal Medicine revenue cycle support.",
       "h1Count": 1,
       "h2Count": 5,
-      "renderedWords": 963,
+      "renderedWords": 993,
       "primaryKeyword": "internal medicine medical billing",
       "secondaryKeywords": [
         "e/m level accuracy across a large number of providers and visits",
@@ -2707,8 +2647,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 49,
@@ -2723,12 +2662,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/specialties/occupational-therapy",
       "robots": "noindex, nofollow, nocache",
-      "title": "Occupational Therapy Medical Billing | TruPaid Billing | TruPaid Billing",
+      "title": "Occupational Therapy Medical Billing | TruPaid Billing",
       "metaDescription": "Occupational Therapy medical billing and coding: Timed units, plans of care and visit limits — tracked carefully.",
       "h1": "Occupational Therapy revenue cycle support.",
       "h1Count": 1,
       "h2Count": 5,
-      "renderedWords": 957,
+      "renderedWords": 987,
       "primaryKeyword": "occupational therapy medical billing",
       "secondaryKeywords": [
         "plan of care certification, recertification and progress reporting deadlines",
@@ -2755,8 +2694,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 49,
@@ -2771,12 +2709,12 @@
       "httpStatus": 200,
       "canonical": "https://trupaidbilling.com/specialties/mental-health",
       "robots": "noindex, nofollow, nocache",
-      "title": "Mental Health Counselling Medical Billing | TruPaid Billing | TruPaid Billing",
+      "title": "Mental Health Counselling Medical Billing | TruPaid Billing",
       "metaDescription": "Mental Health Counselling medical billing and coding: Session-based billing with authorisation and patient-pay discipline.",
       "h1": "Mental Health Counselling revenue cycle support.",
       "h1Count": 1,
       "h2Count": 5,
-      "renderedWords": 957,
+      "renderedWords": 987,
       "primaryKeyword": "mental health counselling medical billing",
       "secondaryKeywords": [
         "session authorisations expiring or running out of units",
@@ -2803,8 +2741,7 @@
         "PostalAddress",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [],
       "internalLinks": 48,
@@ -2824,7 +2761,7 @@
       "h1": "The 2026 denial prevention playbook for independent practices",
       "h1Count": 1,
       "h2Count": 11,
-      "renderedWords": 1315,
+      "renderedWords": 1323,
       "primaryKeyword": "reduce claim denials 2026 playbook",
       "secondaryKeywords": [
         "denial management"
@@ -2845,8 +2782,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [
         "Organization missing logo",
@@ -2870,7 +2806,7 @@
       "h1": "Days in A/R: what good looks like by specialty (and how to get there)",
       "h1Count": 1,
       "h2Count": 8,
-      "renderedWords": 1056,
+      "renderedWords": 1064,
       "primaryKeyword": "days in ar benchmarks",
       "secondaryKeywords": [
         "financial performance"
@@ -2891,8 +2827,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [
         "Organization missing logo",
@@ -2916,7 +2851,7 @@
       "h1": "Credentialing timelines: how to avoid the revenue gap on a new hire",
       "h1Count": 1,
       "h2Count": 8,
-      "renderedWords": 1122,
+      "renderedWords": 1130,
       "primaryKeyword": "credentialing timeline guide",
       "secondaryKeywords": [
         "credentialing"
@@ -2937,8 +2872,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [
         "Organization missing logo",
@@ -2962,7 +2896,7 @@
       "h1": "Clear patient billing communication starts with the statement",
       "h1Count": 1,
       "h2Count": 8,
-      "renderedWords": 1100,
+      "renderedWords": 1101,
       "primaryKeyword": "patient billing experience",
       "secondaryKeywords": [
         "patient experience"
@@ -2983,8 +2917,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [
         "Organization missing logo",
@@ -3008,7 +2941,7 @@
       "h1": "Switching EHRs without losing a month of revenue: a billing checklist",
       "h1Count": 1,
       "h2Count": 8,
-      "renderedWords": 1071,
+      "renderedWords": 1079,
       "primaryKeyword": "ehr transition billing checklist",
       "secondaryKeywords": [
         "operations"
@@ -3029,8 +2962,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [
         "Organization missing logo",
@@ -3054,7 +2986,7 @@
       "h1": "Modifier 25, explained without the jargon",
       "h1Count": 1,
       "h2Count": 8,
-      "renderedWords": 1095,
+      "renderedWords": 1103,
       "primaryKeyword": "modifier 25 common errors",
       "secondaryKeywords": [
         "medical coding"
@@ -3075,8 +3007,7 @@
         "Country",
         "ContactPoint",
         "WebSite",
-        "ProfessionalService",
-        "OpeningHoursSpecification"
+        "ProfessionalService"
       ],
       "structuredDataIssues": [
         "Organization missing logo",
