@@ -52,7 +52,7 @@ jobs:
           chmod 600 ~/.ssh/id_ed25519
           printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/known_hosts
-      - name: Upload and activate release
+      - name: Back up production SQLite and activate release
         env:
           VPS_HOST: ${{ secrets.VPS_HOST }}
           VPS_USER: ${{ secrets.VPS_USER }}
@@ -65,4 +65,5 @@ jobs:
           ssh "$VPS_USER@$VPS_HOST" "umask 077 && mkdir '$REMOTE_DIR'"
           scp /tmp/trupaid-release.tgz "$VPS_USER@$VPS_HOST:$REMOTE_DIR/release.tgz"
           scp deploy/deploy-release.sh "$VPS_USER@$VPS_HOST:$REMOTE_DIR/deploy.sh"
-          ssh "$VPS_USER@$VPS_HOST" "bash '$REMOTE_DIR/deploy.sh' '$REMOTE_DIR/release.tgz' '$RELEASE_ID'; status=\$?; rm -rf -- '$REMOTE_DIR'; exit \$status"
+          scp deploy/backup-sqlite.mjs "$VPS_USER@$VPS_HOST:$REMOTE_DIR/backup-sqlite.mjs"
+          ssh "$VPS_USER@$VPS_HOST" "cd /opt/trupaid/current && NODE_ENV=production node --input-type=module < '$REMOTE_DIR/backup-sqlite.mjs' && bash '$REMOTE_DIR/deploy.sh' '$REMOTE_DIR/release.tgz' '$RELEASE_ID'; status=\$?; rm -rf -- '$REMOTE_DIR'; exit \$status"

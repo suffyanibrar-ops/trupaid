@@ -24,6 +24,7 @@
     "db:migrate": "tsx scripts/db-readiness.ts",
     "db:check": "tsx scripts/db-readiness.ts",
     "deploy:release:test": "bash scripts/deploy-release-test.sh",
+    "deploy:backup:test": "node scripts/deploy-backup-test.mjs",
     "db:readiness:test": "tsx scripts/db-readiness-test.ts",
     "db:sqlite:test": "tsx scripts/db-sqlite-integration.ts",
     "db:backup": "tsx scripts/db-backup.ts",
