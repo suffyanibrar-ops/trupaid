@@ -337,7 +337,7 @@ export function ExitIntent() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.985 }}
             transition={transition}
-            className="relative max-h-[calc(100dvh-2rem)] w-full max-w-[520px] touch-pan-y overscroll-contain overflow-x-hidden overflow-y-auto rounded-3xl border border-line bg-paper shadow-lift"
+            className="relative flex max-h-[calc(100dvh-2rem)] w-full max-w-[520px] min-h-0 flex-col overflow-hidden rounded-3xl border border-line bg-paper shadow-lift"
           >
             {offer === 1 ? <FirstOffer onDismiss={dismiss} onConvert={() => { dispatch("CONVERT"); setConversionReceipt(true); }} /> : <SecondOffer onDismiss={dismiss} />}
           </motion.div>
@@ -442,8 +442,8 @@ function FirstOffer({ onDismiss, onConvert }: { onDismiss: () => void; onConvert
   }
 
   return (
-    <div>
-      <div data-modal-header className="sticky top-0 z-20 rounded-t-3xl bg-[#08281f] px-6 pb-5 pt-6 pr-16 text-white sm:px-8 sm:pr-20">
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div data-modal-header className="relative z-20 shrink-0 rounded-t-3xl bg-[#08281f] px-6 pb-5 pt-6 pr-16 text-white sm:px-8 sm:pr-20">
         <DialogCloseButton onDismiss={onDismiss} />
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#d9f0e4]">Billing review</p>
         <h2 id="exit-intent-title" className="!mt-2 font-display text-[1.5rem] font-semibold leading-tight tracking-[-0.03em] !text-white sm:text-[1.75rem]">
@@ -454,7 +454,7 @@ function FirstOffer({ onDismiss, onConvert }: { onDismiss: () => void; onConvert
         </p>
       </div>
 
-      <div className="px-6 pb-7 pt-5 sm:px-8">
+      <div className="modal-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain touch-pan-y px-6 pb-7 pt-5 sm:px-8">
         <ul className="space-y-2">
           {FIRST_BENEFITS.map((item) => (
             <li key={item} className="flex items-start gap-2 text-[0.84rem] leading-snug text-muted">
@@ -599,8 +599,8 @@ function SecondOffer({ onDismiss }: { onDismiss: () => void }) {
   };
 
   return (
-    <div>
-      <div data-modal-header className="sticky top-0 z-20 rounded-t-3xl bg-[#08281f] px-6 pb-5 pt-6 pr-16 text-white sm:px-8 sm:pr-20">
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div data-modal-header className="relative z-20 shrink-0 rounded-t-3xl bg-[#08281f] px-6 pb-5 pt-6 pr-16 text-white sm:px-8 sm:pr-20">
         <DialogCloseButton onDismiss={onDismiss} />
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#d9f0e4]">Billing resources</p>
         <h2 id="exit-intent-title" className="!mt-2 font-display text-[1.5rem] font-semibold leading-tight tracking-[-0.03em] !text-white sm:text-[1.75rem]">
@@ -611,7 +611,7 @@ function SecondOffer({ onDismiss }: { onDismiss: () => void }) {
         </p>
       </div>
 
-      <div className="px-6 pb-7 pt-5 sm:px-8">
+      <div className="modal-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain touch-pan-y px-6 pb-7 pt-5 sm:px-8">
         <ul className="grid gap-2.5">
           {SECOND_LINKS.map((item) => (
             <li key={item.href}>

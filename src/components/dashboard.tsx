@@ -261,7 +261,9 @@ export function DonutChart({
       </div>
 
       <ul className="min-w-0 flex-1 space-y-1">
-        {items.map((item, index) => (
+        {items.map((item, index) => {
+          const percent = Math.round((item.value / total) * 100);
+          return (
           <li key={item.label}>
             <button
               type="button"
@@ -269,7 +271,6 @@ export function DonutChart({
               onMouseLeave={() => setActive(null)}
               onFocus={() => setActive(index)}
               onBlur={() => setActive(null)}
-              aria-label={`${item.label}: ${Math.round((item.value / total) * 100)} percent`}
               className={cn(
                 "flex w-full items-center justify-between gap-2 rounded-md px-1.5 py-1 text-[0.74rem] transition-colors",
                 active === index ? "bg-sage/70 text-heading" : "text-muted hover:text-heading",
@@ -279,10 +280,11 @@ export function DonutChart({
                 <span className="inline-block size-2 rounded-full" style={{ background: item.tone }} />
                 {item.label}
               </span>
-              <span className="num font-semibold text-heading">{Math.round((item.value / total) * 100)}%</span>
+              <span className="num font-semibold text-heading">{percent}%</span>
             </button>
           </li>
-        ))}
+          );
+        })}
       </ul>
     </div>
   );

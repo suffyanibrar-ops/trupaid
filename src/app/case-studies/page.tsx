@@ -99,13 +99,11 @@ export default function ResultsPage() {
             />
             <ol className="mt-6 space-y-3">
               {illustrativeEngagement.steps.map((step, index) => (
-                <Reveal key={step} delay={index * 0.04}>
-                  <li className="flex gap-4 rounded-2xl border border-line bg-paper p-5">
+                <Reveal as="li" key={step} delay={index * 0.04} className="flex gap-4 rounded-2xl border border-line bg-paper p-5">
                     <span className="grid size-9 shrink-0 place-items-center rounded-full bg-evergreen text-[0.72rem] font-bold text-paper">
                       0{index + 1}
                     </span>
                     <p className="text-[0.88rem] leading-relaxed text-muted">{step}</p>
-                  </li>
                 </Reveal>
               ))}
             </ol>

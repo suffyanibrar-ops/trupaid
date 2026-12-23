@@ -1,0 +1,1362 @@
+[
+  {
+    "route": "/",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Medical Billing & RCM Company | TruPaid Billing",
+    "h1": "Medical billing that\nprotects every dollar\nyou earn.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Medical Billing & RCM Company | TruPaid Billing",
+    "h1": "Medical billing that\nprotects every dollar\nyou earn.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/about",
+    "kind": "desktop",
+    "status": 200,
+    "title": "About TruPaid Billing | Medical Billing & RCM Experts | TruPaid Billing",
+    "h1": "Revenue integrity is a discipline, not a promise.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/about",
+    "kind": "mobile",
+    "status": 200,
+    "title": "About TruPaid Billing | Medical Billing & RCM Experts | TruPaid Billing",
+    "h1": "Revenue integrity is a discipline, not a promise.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/services",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Medical Billing & RCM Services | TruPaid Billing",
+    "h1": "One partner for every dollar in your revenue cycle.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/services",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Medical Billing & RCM Services | TruPaid Billing",
+    "h1": "One partner for every dollar in your revenue cycle.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/specialties",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Medical Billing by Specialty | TruPaid Billing",
+    "h1": "Billing built around the way your specialty actually gets paid.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/specialties",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Medical Billing by Specialty | TruPaid Billing",
+    "h1": "Billing built around the way your specialty actually gets paid.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/how-it-works",
+    "kind": "desktop",
+    "status": 200,
+    "title": "How It Works | Onboarding & RCM Workflow | TruPaid Billing",
+    "h1": "A revenue cycle you can see, step by step.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/how-it-works",
+    "kind": "mobile",
+    "status": 200,
+    "title": "How It Works | Onboarding & RCM Workflow | TruPaid Billing",
+    "h1": "A revenue cycle you can see, step by step.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/pricing",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Medical Billing Pricing & Scope | TruPaid Billing",
+    "h1": "A clear scope before a price.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/pricing",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Medical Billing Pricing & Scope | TruPaid Billing",
+    "h1": "A clear scope before a price.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/why-trupaid",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Why TruPaid — Why Practices Choose Us | TruPaid Billing",
+    "h1": "A billing partner that behaves like part of your team.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/why-trupaid",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Why TruPaid — Why Practices Choose Us | TruPaid Billing",
+    "h1": "A billing partner that behaves like part of your team.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/switching-to-trupaid",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Switching to TruPaid — Transition Process | TruPaid Billing",
+    "h1": "Change billing partners with a controlled transition plan.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/switching-to-trupaid",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Switching to TruPaid — Transition Process | TruPaid Billing",
+    "h1": "Change billing partners with a controlled transition plan.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/case-studies",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Reporting & Measurement — How We Evaluate Performance | TruPaid Billing",
+    "h1": "We would rather show you the method than a number.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/case-studies",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Reporting & Measurement — How We Evaluate Performance | TruPaid Billing",
+    "h1": "We would rather show you the method than a number.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/integrations",
+    "kind": "desktop",
+    "status": 200,
+    "title": "EHR, PM & Clearinghouse Integrations | TruPaid Billing",
+    "h1": "We work inside your systems.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/integrations",
+    "kind": "mobile",
+    "status": 200,
+    "title": "EHR, PM & Clearinghouse Integrations | TruPaid Billing",
+    "h1": "We work inside your systems.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/security",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Security & BAA Diligence | TruPaid Billing",
+    "h1": "Confirm the safeguards before PHI access.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/security",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Security & BAA Diligence | TruPaid Billing",
+    "h1": "Confirm the safeguards before PHI access.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/locations",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Locations & Service Area | TruPaid Billing",
+    "h1": "Based in Connecticut. Working with providers everywhere.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/locations",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Locations & Service Area | TruPaid Billing",
+    "h1": "Based in Connecticut. Working with providers everywhere.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/resources",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Provider Resources — Guides, FAQs & Tools | TruPaid Billing",
+    "h1": "Useful information, before you talk to anyone.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/resources",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Provider Resources — Guides, FAQs & Tools | TruPaid Billing",
+    "h1": "Useful information, before you talk to anyone.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/guides",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Medical Billing Guides for Healthcare Providers | TruPaid Billing",
+    "h1": "Revenue cycle mechanics, explained plainly.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/guides",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Medical Billing Guides for Healthcare Providers | TruPaid Billing",
+    "h1": "Revenue cycle mechanics, explained plainly.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/provider-resources",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Provider Resources — Onboarding Checklist & RCM Glossary | TruPaid Billing",
+    "h1": "What to prepare, what it means, what to ask.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/provider-resources",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Provider Resources — Onboarding Checklist & RCM Glossary | TruPaid Billing",
+    "h1": "What to prepare, what it means, what to ask.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/blog",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Medical Billing Insights & Blog | TruPaid Billing",
+    "h1": "Revenue cycle knowledge, shared openly.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/blog",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Medical Billing Insights & Blog | TruPaid Billing",
+    "h1": "Revenue cycle knowledge, shared openly.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/faq",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Medical Billing FAQ for Providers & Patients | TruPaid Billing | TruPaid Billing",
+    "h1": "Clear answers, before you ask twice.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/faq",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Medical Billing FAQ for Providers & Patients | TruPaid Billing | TruPaid Billing",
+    "h1": "Clear answers, before you ask twice.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/contact",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Contact TruPaid Billing | TruPaid Billing",
+    "h1": "Let's talk about simplifying your billing.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/contact",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Contact TruPaid Billing | TruPaid Billing",
+    "h1": "Let's talk about simplifying your billing.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/request-billing-review",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Request a Billing Review | TruPaid Billing",
+    "h1": "Let's take a closer look at your revenue cycle.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/request-billing-review",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Request a Billing Review | TruPaid Billing",
+    "h1": "Let's take a closer look at your revenue cycle.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/request-consultation",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Request a Consultation | TruPaid Billing",
+    "h1": "Talk to a revenue specialist, not a call centre.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/request-consultation",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Request a Consultation | TruPaid Billing",
+    "h1": "Talk to a revenue specialist, not a call centre.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/roi-calculator",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Denied-Charge Scenario Tool | TruPaid Billing",
+    "h1": "Put your denied-charge figure in context.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/roi-calculator",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Denied-Charge Scenario Tool | TruPaid Billing",
+    "h1": "Put your denied-charge figure in context.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/patient-helpdesk",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Patient Billing Helpdesk | TruPaid Billing",
+    "h1": "Your bill, explained clearly.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/patient-helpdesk",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Patient Billing Helpdesk | TruPaid Billing",
+    "h1": "Your bill, explained clearly.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/sitemap",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Sitemap — Every Page on This Website | TruPaid Billing",
+    "h1": "Everything on this site, in one place.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/sitemap",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Sitemap — Every Page on This Website | TruPaid Billing",
+    "h1": "Everything on this site, in one place.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/privacy-policy",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Privacy Policy | TruPaid Billing",
+    "h1": "Privacy, handled with the same care as your claims.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/privacy-policy",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Privacy Policy | TruPaid Billing",
+    "h1": "Privacy, handled with the same care as your claims.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/terms-of-service",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Terms of Service | TruPaid Billing",
+    "h1": "Clear terms, for a clear working relationship.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/terms-of-service",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Terms of Service | TruPaid Billing",
+    "h1": "Clear terms, for a clear working relationship.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/hipaa-privacy",
+    "kind": "desktop",
+    "status": 200,
+    "title": "HIPAA Privacy Information | TruPaid Billing",
+    "h1": "How we handle protected health information.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/hipaa-privacy",
+    "kind": "mobile",
+    "status": 200,
+    "title": "HIPAA Privacy Information | TruPaid Billing",
+    "h1": "How we handle protected health information.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/accessibility-statement",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Accessibility Statement | TruPaid Billing",
+    "h1": "Accessible by design, and honest about the gaps.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/accessibility-statement",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Accessibility Statement | TruPaid Billing",
+    "h1": "Accessible by design, and honest about the gaps.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/services/medical-billing-rcm",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Medical Billing & Revenue Cycle Management | TruPaid Billing | TruPaid Billing",
+    "h1": "Medical Billing & Revenue Cycle Management",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/services/medical-billing-rcm",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Medical Billing & Revenue Cycle Management | TruPaid Billing | TruPaid Billing",
+    "h1": "Medical Billing & Revenue Cycle Management",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/services/credentialing-enrollment",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Credentialing & Provider Enrollment | TruPaid Billing | TruPaid Billing",
+    "h1": "Credentialing & Provider Enrollment",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/services/credentialing-enrollment",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Credentialing & Provider Enrollment | TruPaid Billing | TruPaid Billing",
+    "h1": "Credentialing & Provider Enrollment",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/services/medical-coding",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Medical Coding | TruPaid Billing | TruPaid Billing",
+    "h1": "Medical Coding",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/services/medical-coding",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Medical Coding | TruPaid Billing | TruPaid Billing",
+    "h1": "Medical Coding",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/services/charge-payment-posting",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Charge & Payment Posting | TruPaid Billing | TruPaid Billing",
+    "h1": "Charge & Payment Posting",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/services/charge-payment-posting",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Charge & Payment Posting | TruPaid Billing | TruPaid Billing",
+    "h1": "Charge & Payment Posting",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/services/ar-follow-up",
+    "kind": "desktop",
+    "status": 200,
+    "title": "A/R Follow-Up & Denial Management | TruPaid Billing | TruPaid Billing",
+    "h1": "A/R Follow-Up & Denial Management",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/services/ar-follow-up",
+    "kind": "mobile",
+    "status": 200,
+    "title": "A/R Follow-Up & Denial Management | TruPaid Billing | TruPaid Billing",
+    "h1": "A/R Follow-Up & Denial Management",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/services/financial-reporting",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Financial Reporting & Analytics | TruPaid Billing | TruPaid Billing",
+    "h1": "Financial Reporting & Analytics",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/services/financial-reporting",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Financial Reporting & Analytics | TruPaid Billing | TruPaid Billing",
+    "h1": "Financial Reporting & Analytics",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/services/patient-helpdesk",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Patient Helpdesk & Billing Support | TruPaid Billing | TruPaid Billing",
+    "h1": "Patient Helpdesk & Billing Support",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/services/patient-helpdesk",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Patient Helpdesk & Billing Support | TruPaid Billing | TruPaid Billing",
+    "h1": "Patient Helpdesk & Billing Support",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/services/denial-management-appeals",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Denial Management & Appeals | TruPaid Billing | TruPaid Billing",
+    "h1": "Denial Management & Appeals",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/services/denial-management-appeals",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Denial Management & Appeals | TruPaid Billing | TruPaid Billing",
+    "h1": "Denial Management & Appeals",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/services/ar-management",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Accounts Receivable Management | TruPaid Billing | TruPaid Billing",
+    "h1": "Accounts Receivable Management",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/services/ar-management",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Accounts Receivable Management | TruPaid Billing | TruPaid Billing",
+    "h1": "Accounts Receivable Management",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/services/eligibility-verification",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Insurance Eligibility & Benefits Verification | TruPaid Billing | TruPaid Billing",
+    "h1": "Insurance Eligibility & Benefits Verification",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/services/eligibility-verification",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Insurance Eligibility & Benefits Verification | TruPaid Billing | TruPaid Billing",
+    "h1": "Insurance Eligibility & Benefits Verification",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/services/prior-authorization",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Prior Authorization Support | TruPaid Billing | TruPaid Billing",
+    "h1": "Prior Authorization Support",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/services/prior-authorization",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Prior Authorization Support | TruPaid Billing | TruPaid Billing",
+    "h1": "Prior Authorization Support",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/specialties/primary-care",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Primary Care & Family Medicine Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Primary Care & Family Medicine revenue cycle support.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/specialties/primary-care",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Primary Care & Family Medicine Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Primary Care & Family Medicine revenue cycle support.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/specialties/behavioral-health",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Behavioral Health Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Behavioral Health revenue cycle support.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/specialties/behavioral-health",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Behavioral Health Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Behavioral Health revenue cycle support.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/specialties/cardiology",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Cardiology Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Cardiology revenue cycle support.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/specialties/cardiology",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Cardiology Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Cardiology revenue cycle support.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/specialties/orthopedics",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Orthopedics & Sports Medicine Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Orthopedics & Sports Medicine revenue cycle support.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/specialties/orthopedics",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Orthopedics & Sports Medicine Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Orthopedics & Sports Medicine revenue cycle support.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/specialties/pediatrics",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Pediatrics Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Pediatrics revenue cycle support.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/specialties/pediatrics",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Pediatrics Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Pediatrics revenue cycle support.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/specialties/dermatology",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Dermatology Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Dermatology revenue cycle support.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/specialties/dermatology",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Dermatology Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Dermatology revenue cycle support.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/specialties/pain-management",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Pain Management Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Pain Management revenue cycle support.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/specialties/pain-management",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Pain Management Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Pain Management revenue cycle support.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/specialties/physical-therapy",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Physical & Occupational Therapy Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Physical & Occupational Therapy revenue cycle support.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/specialties/physical-therapy",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Physical & Occupational Therapy Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Physical & Occupational Therapy revenue cycle support.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/specialties/urgent-care",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Urgent Care Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Urgent Care revenue cycle support.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/specialties/urgent-care",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Urgent Care Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Urgent Care revenue cycle support.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/specialties/gastroenterology",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Gastroenterology Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Gastroenterology revenue cycle support.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/specialties/gastroenterology",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Gastroenterology Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Gastroenterology revenue cycle support.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/specialties/neurology",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Neurology Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Neurology revenue cycle support.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/specialties/neurology",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Neurology Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Neurology revenue cycle support.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/specialties/obstetrics-gynecology",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Obstetrics & Gynecology Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Obstetrics & Gynecology revenue cycle support.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/specialties/obstetrics-gynecology",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Obstetrics & Gynecology Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Obstetrics & Gynecology revenue cycle support.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/specialties/ophthalmology",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Ophthalmology & Optometry Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Ophthalmology & Optometry revenue cycle support.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/specialties/ophthalmology",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Ophthalmology & Optometry Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Ophthalmology & Optometry revenue cycle support.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/specialties/otolaryngology-ent",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Otolaryngology (ENT) Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Otolaryngology (ENT) revenue cycle support.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/specialties/otolaryngology-ent",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Otolaryngology (ENT) Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Otolaryngology (ENT) revenue cycle support.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/specialties/urology",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Urology Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Urology revenue cycle support.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/specialties/urology",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Urology Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Urology revenue cycle support.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/specialties/endocrinology",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Endocrinology Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Endocrinology revenue cycle support.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/specialties/endocrinology",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Endocrinology Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Endocrinology revenue cycle support.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/specialties/oncology",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Oncology & Hematology Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Oncology & Hematology revenue cycle support.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/specialties/oncology",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Oncology & Hematology Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Oncology & Hematology revenue cycle support.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/specialties/pulmonology",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Pulmonology Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Pulmonology revenue cycle support.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/specialties/pulmonology",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Pulmonology Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Pulmonology revenue cycle support.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/specialties/general-surgery",
+    "kind": "desktop",
+    "status": 200,
+    "title": "General & Vascular Surgery Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "General & Vascular Surgery revenue cycle support.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/specialties/general-surgery",
+    "kind": "mobile",
+    "status": 200,
+    "title": "General & Vascular Surgery Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "General & Vascular Surgery revenue cycle support.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/specialties/telehealth",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Telehealth & Virtual Care Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Telehealth & Virtual Care revenue cycle support.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/specialties/telehealth",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Telehealth & Virtual Care Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Telehealth & Virtual Care revenue cycle support.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/specialties/podiatry",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Podiatry Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Podiatry revenue cycle support.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/specialties/podiatry",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Podiatry Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Podiatry revenue cycle support.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/specialties/internal-medicine",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Internal Medicine Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Internal Medicine revenue cycle support.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/specialties/internal-medicine",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Internal Medicine Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Internal Medicine revenue cycle support.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/specialties/occupational-therapy",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Occupational Therapy Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Occupational Therapy revenue cycle support.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/specialties/occupational-therapy",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Occupational Therapy Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Occupational Therapy revenue cycle support.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/specialties/mental-health",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Mental Health Counselling Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Mental Health Counselling revenue cycle support.",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/specialties/mental-health",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Mental Health Counselling Medical Billing | TruPaid Billing | TruPaid Billing",
+    "h1": "Mental Health Counselling revenue cycle support.",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/blog/reduce-claim-denials-2026-playbook",
+    "kind": "desktop",
+    "status": 200,
+    "title": "The 2026 denial prevention playbook for independent practices | TruPaid Billing",
+    "h1": "The 2026 denial prevention playbook for independent practices",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/blog/reduce-claim-denials-2026-playbook",
+    "kind": "mobile",
+    "status": 200,
+    "title": "The 2026 denial prevention playbook for independent practices | TruPaid Billing",
+    "h1": "The 2026 denial prevention playbook for independent practices",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/blog/days-in-ar-benchmarks",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Days in A/R: what good looks like by specialty (and how to get there) | TruPaid Billing",
+    "h1": "Days in A/R: what good looks like by specialty (and how to get there)",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/blog/days-in-ar-benchmarks",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Days in A/R: what good looks like by specialty (and how to get there) | TruPaid Billing",
+    "h1": "Days in A/R: what good looks like by specialty (and how to get there)",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/blog/credentialing-timeline-guide",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Credentialing timelines: how to avoid the revenue gap on a new hire | TruPaid Billing",
+    "h1": "Credentialing timelines: how to avoid the revenue gap on a new hire",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/blog/credentialing-timeline-guide",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Credentialing timelines: how to avoid the revenue gap on a new hire | TruPaid Billing",
+    "h1": "Credentialing timelines: how to avoid the revenue gap on a new hire",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/blog/patient-billing-experience",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Patient billing is now a revenue strategy, not a back-office chore | TruPaid Billing",
+    "h1": "Patient billing is now a revenue strategy, not a back-office chore",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/blog/patient-billing-experience",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Patient billing is now a revenue strategy, not a back-office chore | TruPaid Billing",
+    "h1": "Patient billing is now a revenue strategy, not a back-office chore",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/blog/ehr-transition-billing-checklist",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Switching EHRs without losing a month of revenue: a billing checklist | TruPaid Billing",
+    "h1": "Switching EHRs without losing a month of revenue: a billing checklist",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/blog/ehr-transition-billing-checklist",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Switching EHRs without losing a month of revenue: a billing checklist | TruPaid Billing",
+    "h1": "Switching EHRs without losing a month of revenue: a billing checklist",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  },
+  {
+    "route": "/blog/modifier-25-common-errors",
+    "kind": "desktop",
+    "status": 200,
+    "title": "Modifier 25, explained without the jargon | TruPaid Billing",
+    "h1": "Modifier 25, explained without the jargon",
+    "client": 1440,
+    "scroll": 1440,
+    "broken": []
+  },
+  {
+    "route": "/blog/modifier-25-common-errors",
+    "kind": "mobile",
+    "status": 200,
+    "title": "Modifier 25, explained without the jargon | TruPaid Billing",
+    "h1": "Modifier 25, explained without the jargon",
+    "client": 390,
+    "scroll": 390,
+    "broken": []
+  }
+]

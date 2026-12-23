@@ -208,7 +208,7 @@ export function LeadForm({
     >
       {title ? (
         <div className="mb-5">
-          <h3 className={cn("text-xl font-semibold tracking-tight", isDark ? "text-on-dark" : "text-heading")}>{title}</h3>
+          <h2 className={cn("text-xl font-semibold tracking-tight", isDark ? "text-on-dark" : "text-heading")}>{title}</h2>
           {description ? (
             <p className={cn("mt-1.5 text-sm leading-relaxed", isDark ? "text-on-dark/65" : "text-muted")}>{description}</p>
           ) : null}
@@ -555,9 +555,9 @@ export function RoiCalculator() {
               Denied-charge scenario
             </p>
           </div>
-          <h3 className="mt-4 font-display font-semibold text-[1.8rem] leading-[1.05] text-heading sm:text-[2.1rem]">
+          <h2 className="mt-4 font-display font-semibold text-[1.8rem] leading-[1.05] text-heading sm:text-[2.1rem]">
             Put your own numbers <span className="text-serif-accent text-evergreen">in context.</span>
-          </h3>
+          </h2>
           <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">
             Enter summary-level figures to annualize denied-charge volume. The result is arithmetic from your inputs—not a recovery estimate, benchmark or forecast.
           </p>

@@ -259,13 +259,14 @@ type RevealProps = {
   as?: "div" | "section" | "li" | "span";
 };
 
-export function Reveal({ children, className, delay = 0, y = 22, once = true }: RevealProps) {
+export function Reveal({ children, className, delay = 0, y = 22, once = true, as = "div" }: RevealProps) {
   const useReduced = useReducedMotion();
   const osReduced = useReduced;
   const prefReduced = useReducedMotionPref();
   const reduced = osReduced || prefReduced;
+  const MotionTag = as === "li" ? motion.li : as === "span" ? motion.span : as === "section" ? motion.section : motion.div;
   return (
-    <motion.div
+    <MotionTag
       className={className}
       initial={reduced ? undefined : { opacity: 0, y }}
       whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
@@ -273,7 +274,7 @@ export function Reveal({ children, className, delay = 0, y = 22, once = true }: 
       transition={{ duration: 0.75, delay, ease: EASE }}
     >
       {children}
-    </motion.div>
+    </MotionTag>
   );
 }
 

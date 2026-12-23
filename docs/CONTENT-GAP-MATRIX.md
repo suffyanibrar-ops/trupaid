@@ -1,6 +1,6 @@
 # Public-page editorial gap matrix
 
-Generated 2026-12-21 from source inventory. This is a triage tool, not a substitute for human copy, payer-policy, or legal review. Routes: **63**. Specialty pages in source: **24** (request says 24; repository currently defines 24). Service detail pages: **11**.
+Generated 2026-12-23 from source inventory. This is a triage tool, not a substitute for human copy, payer-policy, or legal review. Routes: **63**. Specialty pages in source: **24** (request says 24; repository currently defines 24). Service detail pages: **11**.
 
 Scoring is a coverage heuristic (workflow, FAQ count, specificity inputs, deliverables, process, and fit); it does not establish factual accuracy or conversion performance. Static pages are manual-review rows by design; their score is not editorial approval.
 

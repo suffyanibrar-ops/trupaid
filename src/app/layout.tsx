@@ -79,18 +79,22 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SmoothScroll />
         <AnalyticsTracker />
         <ScrollUtilities />
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-evergreen focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-paper"
-        >
-          Skip to content
-        </a>
-        <SiteHeader />
+        <header>
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-evergreen focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-paper"
+          >
+            Skip to content
+          </a>
+          <SiteHeader />
+        </header>
         <main id="main" className="pb-16 md:pb-0">
           <PageTransition>{children}</PageTransition>
         </main>
         <SiteFooter />
-        <MobileActionBar />
+        <aside aria-label="Quick contact actions">
+          <MobileActionBar />
+        </aside>
         <ExitIntent />
         {/* Site-wide entity graph. Page-level schema (Service, FAQPage, BlogPosting,
             BreadcrumbList) is emitted only on pages where that content is visible. */}

@@ -937,10 +937,6 @@ export const ehrSystems = [
 
 export const providerFaqs = [
   {
-    q: "How quickly can we start?",
-    a: "Onboarding can typically begin within 48–72 hours after the required documents and EHR access are received. That is a start window, not a go-live deadline; payer setup, workflow validation and the engagement scope affect timing.",
-  },
-  {
     q: "Which specialties do you support?",
     a: "We handle major medical and surgical specialties including primary care, internal medicine, cardiology, orthopedics, behavioral health, pediatrics, dermatology, pain management, physical therapy and telemedicine, plus general multi-specialty groups.",
   },

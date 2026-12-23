@@ -1,6 +1,6 @@
 # Content uniqueness report
 
-Generated 2026-12-21T17:52:42.530Z
+Generated 2026-12-23T15:07:32.717Z
 Corpus compared: **47 documents** with at least 60 words.
 
 ## Verdicts
@@ -44,18 +44,18 @@ Similarity is measured **after stripping the specialty name**, so a page that on
 | `/specialties/podiatry` | 13% | `/specialties/ophthalmology` | 1.9% | distinct |
 | `/specialties/primary-care` | 17% | `/specialties/pediatrics` | 1.5% | distinct |
 | `/specialties/pediatrics` | 15% | `/specialties/primary-care` | 1.5% | distinct |
+| `/specialties/cardiology` | 13% | `/specialties/oncology` | 1.4% | distinct |
 | `/specialties/pain-management` | 5% | `/specialties/oncology` | 1.4% | distinct |
 | `/specialties/gastroenterology` | 12% | `/specialties/mental-health` | 1.4% | distinct |
 | `/specialties/neurology` | 17% | `/specialties/pulmonology` | 1.4% | distinct |
-| `/specialties/oncology` | 20% | `/specialties/pain-management` | 1.4% | distinct |
+| `/specialties/oncology` | 21% | `/specialties/pain-management` | 1.4% | distinct |
 | `/specialties/pulmonology` | 16% | `/specialties/neurology` | 1.4% | distinct |
-| `/specialties/cardiology` | 13% | `/specialties/oncology` | 1.3% | distinct |
 | `/specialties/general-surgery` | 12% | `/specialties/primary-care` | 1.3% | distinct |
 | `/specialties/dermatology` | 11% | `/specialties/internal-medicine` | 1.2% | distinct |
-| `/specialties/telehealth` | 18% | `/specialties/mental-health` | 1.2% | distinct |
+| `/specialties/urology` | 7% | `/specialties/oncology` | 1.2% | distinct |
+| `/specialties/telehealth` | 17% | `/specialties/mental-health` | 1.2% | distinct |
 | `/specialties/urgent-care` | 16% | `/specialties/pediatrics` | 1.1% | distinct |
 | `/specialties/otolaryngology-ent` | 17% | `/specialties/behavioral-health` | 1.1% | distinct |
-| `/specialties/urology` | 7% | `/specialties/oncology` | 1.1% | distinct |
 | `/specialties/orthopedics` | 14% | `/specialties/physical-therapy` | 1.0% | distinct |
 | `/specialties/obstetrics-gynecology` | 22% | `/specialties/physical-therapy` | 0.9% | distinct |
 

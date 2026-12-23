@@ -1,6 +1,6 @@
 # Content regression report
 
-Generated 2026-12-21T17:52:42.518Z
+Generated 2026-12-23T15:07:32.703Z
 Baseline: previous snapshot present
 
 ## Findings

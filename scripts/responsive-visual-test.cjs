@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const BASE = process.argv[2] || "http://localhost:3000";
 const CHROME = process.env.PUPPETEER_EXECUTABLE_PATH || "/home/user/.cache/puppeteer/chrome/linux-131.0.6778.204/chrome-linux64/chrome";
-const widths = [360, 390, 768, 1024, 1440, 1920];
+const viewports = [[1920, 1080], [1440, 900], [1366, 768], [1024, 768], [768, 1024], [430, 932], [390, 844], [375, 667], [320, 568]];
 const failures = [];
 let activeOperation = "startup";
 const isSuccessStatus = (status) => status === 200 || status === 304;
@@ -73,11 +73,11 @@ const waitForFonts = async (page, label) => {
   page.on("console", (message) => {
     if (message.type() === "error") failures.push(`console error: ${message.text().slice(0, 240)}`);
   });
-  await page.setViewport({ width: widths[0], height: 900, deviceScaleFactor: 1 });
+  await page.setViewport({ width: viewports[0][0], height: viewports[0][1], deviceScaleFactor: 1 });
   const homepageResponse = await page.goto(`${BASE}/`, { waitUntil: "domcontentloaded", timeout: 15000 });
-  for (const width of widths) {
-    await page.setViewport({ width, height: 900, deviceScaleFactor: 1 });
-    await waitForFonts(page, `${width}px homepage`);
+  for (const [width, height] of viewports) {
+    await page.setViewport({ width, height, deviceScaleFactor: 1 });
+    await waitForFonts(page, `${width}x${height} homepage`);
     await new Promise((resolve) => setTimeout(resolve, 300));
     const metrics = await page.evaluate(() => ({
       client: document.documentElement.clientWidth,
@@ -91,6 +91,7 @@ const waitForFonts = async (page, label) => {
   }
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
   await page.goto(`${BASE}/`, { waitUntil: "domcontentloaded" });
+  await new Promise((resolve) => setTimeout(resolve, 900)); // allow the client navigation handlers to hydrate
   const triggerPoint = await page.evaluate(() => {
     const button = [...document.querySelectorAll("nav[aria-label='Main navigation'] button")].find((node) => node.textContent?.trim().startsWith("Specialties"));
     if (!button) return null;
@@ -98,6 +99,8 @@ const waitForFonts = async (page, label) => {
     return { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
   });
   if (triggerPoint) {
+    // Approach the trigger vertically so the pointer does not cross another
+    // adjacent menu item and open/close it before reaching the target.
     await page.mouse.move(triggerPoint.x, triggerPoint.y);
     await new Promise((resolve) => setTimeout(resolve, 350));
     const menu = await page.$("#menu-specialties");
@@ -116,6 +119,7 @@ const waitForFonts = async (page, label) => {
   // RCM pinned horizontal story, active chapter progression, and comparison keyboard support.
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
   await page.goto(`${BASE}/`, { waitUntil: "domcontentloaded", timeout: 60000 });
+  await new Promise((resolve) => setTimeout(resolve, 900)); // wait for IntersectionObserver and client controls to hydrate
   const story = await page.$("#rcm-story-title");
   if (!story) failures.push("Homepage RCM story heading missing");
   else {

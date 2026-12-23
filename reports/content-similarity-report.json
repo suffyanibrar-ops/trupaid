@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T17:52:42.530Z",
+  "generatedAt": "2026-12-23T15:07:32.717Z",
   "method": {
     "exact": "normalised text hash",
     "nearDuplicate": "Jaccard over 5-word shingles and TF-IDF cosine (mean of both)",
@@ -48,7 +48,7 @@
       "name": "Cardiology practices",
       "uniqueTokenRatio": 0.13,
       "nearestUrl": "/specialties/oncology",
-      "nearestAfterNameStrip": 0.013,
+      "nearestAfterNameStrip": 0.014,
       "verdict": "distinct"
     },
     {
@@ -144,7 +144,7 @@
       "name": "Urology practices",
       "uniqueTokenRatio": 0.07,
       "nearestUrl": "/specialties/oncology",
-      "nearestAfterNameStrip": 0.011,
+      "nearestAfterNameStrip": 0.012,
       "verdict": "distinct"
     },
     {
@@ -158,7 +158,7 @@
     {
       "url": "/specialties/oncology",
       "name": "Oncology & Hematology practices",
-      "uniqueTokenRatio": 0.2,
+      "uniqueTokenRatio": 0.21,
       "nearestUrl": "/specialties/pain-management",
       "nearestAfterNameStrip": 0.014,
       "verdict": "distinct"
@@ -182,7 +182,7 @@
     {
       "url": "/specialties/telehealth",
       "name": "Telehealth & Virtual Care practices",
-      "uniqueTokenRatio": 0.18,
+      "uniqueTokenRatio": 0.17,
       "nearestUrl": "/specialties/mental-health",
       "nearestAfterNameStrip": 0.012,
       "verdict": "distinct"
