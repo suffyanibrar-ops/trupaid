@@ -18,16 +18,16 @@ export const metadata: Metadata = buildMetadata({
 const commitments = [
   {
     title: "You will know who owns what",
-    detail: "Every account has a named billing lead. You are not routed through a shared queue or a ticket number.",
+    detail: "Confirm the named points of contact, escalation path and communication cadence in the written scope before work begins.",
   },
   {
     title: "We will not publish numbers we cannot prove",
     detail:
-      "You will see your own clean-claim rate, days in A/R and denial categories from your own data — not someone else's marketing statistics.",
+      "If reporting is included, agree the measures, source data, definitions and cadence in the engagement scope.",
   },
   {
     title: "We work inside your systems",
-    detail: "Your EHR, your clearinghouse, your payer contracts and your data stay yours. No software migration required.",
+    detail: "The proposed workflow, system fit, access requirements and data ownership terms should be confirmed for your specific environment before engagement.",
   },
   {
     title: "Terms are clear before you decide",
@@ -39,7 +39,7 @@ const commitments = [
 const honest = [
   { label: "We are a billing and RCM partner", ok: true },
   { label: "We sign a BAA before receiving PHI", ok: true },
-  { label: "We work in most major EHR/PM systems", ok: true },
+  { label: "We review system fit before an engagement", ok: true },
   { label: "We publish statistics only when verified", ok: true },
   { label: "We claim to be HIPAA “certified”", ok: false },
   { label: "We guarantee a revenue increase", ok: false },

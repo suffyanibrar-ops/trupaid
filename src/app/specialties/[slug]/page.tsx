@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const specialty = getSpecialty(slug);
   if (!specialty) return { title: "Specialty not found" };
   return buildMetadata({
-    title: `${specialty.name} Medical Billing | TruPaid Billing`,
+    title: `${specialty.name} Medical Billing`,
     description: `${specialty.name} medical billing and coding: ${specialty.tagline}`,
     path: `/specialties/${specialty.slug}`,
     image: specialty.image,
@@ -58,7 +58,7 @@ export default async function SpecialtyDetailPage({ params }: PageProps) {
             {specialty.name} <span className="text-evergreen">revenue cycle support.</span>
           </>
         }
-        description={specialty.tagline}
+        description={`${specialty.tagline} Services and workflows shown here are examples; confirm availability, specialty fit and service scope directly with TruPaid.`}
         breadcrumbs={[
           { label: "Specialties", href: "/specialties" },
           { label: specialty.name, href: `/specialties/${specialty.slug}` },
@@ -203,7 +203,7 @@ export default async function SpecialtyDetailPage({ params }: PageProps) {
           <SectionHeading
             eyebrow="Services for your practice"
             title={`The support behind ${specialty.name.toLowerCase()}.`}
-            description="Combine the services you need — most specialty practices choose full RCM with coding and denial management."
+            description="A practice may ask about one service or a broader combination. Availability, dependencies and the included work should be confirmed for its needs."
             action={
               <Button asChild variant="secondary">
                 <Link href="/services">

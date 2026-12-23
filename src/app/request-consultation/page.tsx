@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Check, Clock, Lock, MessageSquare, Phone } from "lucide-react";
+import { ArrowRight, Check, Lock, MessageSquare, Phone } from "lucide-react";
 import { LeadForm } from "@/components/forms";
 import { Reveal } from "@/components/motion";
 import { PageHero, SectionHeading } from "@/components/sections";
@@ -166,9 +166,6 @@ export default function RequestConsultationPage() {
               </Link>
             ))}
           </div>
-          <p className="mt-8 flex items-center justify-center gap-2 text-[0.78rem] text-faint">
-            <Clock className="size-3.5" /> {company.hours}
-          </p>
         </div>
       </section>
     </>

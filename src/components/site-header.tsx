@@ -27,7 +27,7 @@ const serviceBlurbs: Record<string, string> = {
   "charge-payment-posting": "Daily posting, reconciliation and underpayment review",
   "ar-follow-up": "Aging claims worked by age, payer and value",
   "financial-reporting": "Clean claims, A/R and denial trends explained",
-  "patient-helpdesk": "Statements, payments and patient questions",
+  "patient-helpdesk": "Callback requests and contact guidance; no account access",
   "denial-management-appeals": "Triage, reason analysis and payer-specific follow-through",
   "ar-management": "A/R recovery and follow-up ownership",
   "eligibility-verification": "Coverage and benefits checked before the visit",
@@ -189,7 +189,7 @@ export function SiteHeader() {
     <>
       {/* Floating glass navigation. Sits in flow so it never overlaps page content;
           becomes more opaque and gains a shadow once the page scrolls. */}
-      <div
+      <header
         ref={navRef}
         className={cn(
           "sticky top-0 z-[60] px-3 pt-3 transition-[padding] duration-300 sm:px-4",
@@ -285,7 +285,7 @@ export function SiteHeader() {
                                     </p>
                                     {item.label === "Services" ? (
                                       <p className="mt-0.5 text-[0.74rem] text-faint">
-                                        Complete revenue cycle support, delivered by one accountable team.
+                                        Service scope and system fit are confirmed with each practice.
                                       </p>
                                     ) : null}
                                   </div>
@@ -403,7 +403,7 @@ export function SiteHeader() {
             </div>
           </div>
         </div>
-      </div>
+      </header>
 
       {/* mobile drawer */}
       <AnimatePresence>
@@ -547,7 +547,6 @@ export function SiteHeader() {
                     <AccessibilityPanel />
                   </div>
                 </div>
-                <p className="pt-1 text-center text-[0.7rem] text-faint">{company.hours}</p>
               </div>
             </motion.div>
           </motion.div>

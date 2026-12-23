@@ -7,14 +7,13 @@ export const company = {
   legalName: businessFacts.legalName,
   tagline: "Your partner in revenue integrity.",
   description:
-    "TruPaid Billing is a US medical billing and revenue cycle management (RCM) partner for healthcare providers. We combine billing specialists and transparent reporting to help practices get claims submitted accurately, followed up consistently and reported clearly.",
+    "TruPaid Billing describes medical billing and revenue cycle management services for healthcare providers. Review any proposed work, system fit, access requirements, reporting and service commitments directly with the business.",
   phone: businessFacts.contact.primaryPhone,
   phoneHref: businessFacts.contact.primaryPhoneHref,
   altPhone: businessFacts.contact.secondaryPhone,
   email: businessFacts.contact.salesEmail,
   supportEmail: businessFacts.contact.supportEmail,
   address: businessFacts.contact.address,
-  hours: `${businessFacts.contact.hours} · ${businessFacts.contact.afterHours.toLowerCase()}`,
   // Brand social URLs are intentionally omitted until the verified profiles are supplied.
   socials: [] as { label: string; href: string; icon: string }[],
 } as const;
@@ -93,9 +92,9 @@ export function getPrimaryNav(): NavItem[] {
 
 export const stats = [
   {
-    value: "48–72 hrs",
-    label: "Typical onboarding start",
-    detail: "Onboarding can begin after the required documents and EHR access are received; go-live timing varies by scope.",
+    value: "Agreed plan",
+    label: "Onboarding timing",
+    detail: "Start date, access requirements and milestones are confirmed with each practice.",
   },
   {
     value: "Across the United States",
@@ -139,24 +138,24 @@ export const payers = [
 export const values = [
   {
     title: "Accuracy",
-    short: "Clean claims, compliant coding.",
+    short: "Review the record, rules and claim details.",
     icon: "Target",
     description:
-      "Clean claims and compliant coding. Every charge, modifier and payer rule is verified before a claim leaves our desk.",
+      "Coding and billing review, if included in scope, should follow the source documentation, applicable payer rules and the practice's approval workflow.",
   },
   {
     title: "Transparency",
     short: "Reporting you can read.",
     icon: "Eye",
     description:
-      "Clear reporting and open communication. You see the same dashboards, aging buckets and denial reasons we do.",
+      "If reporting is included, confirm its source data, definitions, frequency, format and intended recipients in the engagement scope.",
   },
   {
     title: "Efficiency",
     short: "Daily queues, not month-end scrambles.",
     icon: "Zap",
     description:
-      "Faster turnaround and healthier cash flow through daily work queues instead of month-end fire drills.",
+      "A documented daily queue can make follow-up status clearer than relying on month-end reviews alone; scope and cadence are agreed for each practice.",
   },
   {
     title: "Integrity",
@@ -167,52 +166,52 @@ export const values = [
   },
   {
     title: "Support",
-    short: "A named lead who knows your payers.",
+    short: "Contact and escalation roles agreed in writing.",
     icon: "HeartHandshake",
     description:
-      "Dedicated help for providers and patients, with a named account manager who knows your specialty and payers.",
+      "Confirm points of contact, escalation steps and communication cadence for the proposed scope before work begins.",
   },
 ];
 
 export const differentiators = [
   {
-    title: "A dedicated team, not a shared queue",
-    short: "A named lead, coder and A/R specialist on your account.",
+    title: "Work ownership defined before kickoff",
+    short: "Confirm roles, handoffs and escalation contacts.",
     description:
-      "A billing lead coordinates the workflows and reporting agreed for each engagement.",
+      "Document the roles, queue ownership, handoffs and escalation contacts included in the proposed engagement.",
     icon: "Users",
   },
   {
-    title: "Coding and billing under one roof",
-    short: "One workflow, so denials are fixed at the source.",
+    title: "Coordinate work across the revenue cycle",
+    short: "Agree which functions and handoffs are in scope.",
     description:
-      "Coding, charge entry, posting and follow-up share one workflow, so denials are fixed at the source instead of re-worked later.",
+      "If multiple service areas are included, document their dependencies, handoffs and practice-side responsibilities rather than assuming a single combined workflow.",
     icon: "GitBranch",
   },
   {
     title: "Denials tracked with clear ownership",
     short: "Root-cause analysis with payer-specific appeals.",
     description:
-      "Root-cause analysis on every denial family, with payer-specific appeal templates and prevention rules fed back to the team.",
+      "Denial analysis, appeal preparation and workflow feedback can be considered in scope; agree categories, review cadence, source data and responsibilities for each engagement.",
     icon: "ShieldCheck",
   },
   {
-    title: "You keep your EHR — we adapt",
-    short: "Athenahealth, Epic, eClinicalWorks, DrChrono and more.",
+    title: "Confirm system fit before sharing access",
+    short: "Product, version, workflow and permissions reviewed first.",
     description:
-      "Athenahealth, Epic, eClinicalWorks, AdvancedMD, DrChrono, NextGen, Kareo, TherapyNotes and more. No rip-and-replace.",
+      "Product names are examples, not a compatibility guarantee. Confirm the EHR, clearinghouse, version, workflow and access model for the proposed scope.",
     icon: "Plug",
   },
   {
-    title: "Reporting a physician can act on",
-    short: "Clean claims, A/R ageing and denial trends, explained plainly.",
+    title: "Reporting terms stated up front",
+    short: "Agree measures, source data and cadence.",
     description:
-      "Monthly financial summaries, A/R aging, denial trends, provider productivity and payer mix — explained in plain English.",
+      "Confirm any included measures, reports, source-system fields, definitions, cadence and access in the written engagement scope.",
     icon: "LineChart",
   },
   {
-    title: "Patient-first billing support",
-    short: "Statements and payment questions handled by a trained team.",
+    title: "Patient billing contact boundaries",
+    short: "This website offers callback-request intake only.",
     description:
       "Patient callback requests can be routed to the appropriate billing office; online account lookup and payments are not currently available.",
     icon: "Headset",
@@ -232,9 +231,9 @@ export const processSteps = [
   {
     step: "02",
     title: "Plan onboarding and access",
-    duration: "Typical start: 48–72 hours after required documents and EHR access",
+    duration: "Start date and milestones agreed after scope and access review",
     description:
-      "Confirm authorized users, access permissions and payer workflows in writing. TruPaid says it will sign a BAA before receiving PHI; the start window is not a go-live deadline.",
+      "Confirm authorized users, access permissions and payer workflows in writing. TruPaid says it will sign a BAA before receiving PHI; start date and milestones are confirmed after readiness review and are not a go-live deadline.",
     bullets: ["BAA before PHI", "Access users and permissions", "Workflow and payer mapping", "Cutover criteria agreed"],
     icon: "Plug",
   },
@@ -290,12 +289,12 @@ export const services: Service[] = [
       "End-to-end billing and RCM support for US healthcare providers — eligibility through final payment.",
     overview: [
       "TruPaid takes ownership of the full revenue cycle so your front office can stay focused on patients. We verify eligibility, capture charges, scrub and submit claims, post payments, chase denials and keep patient balances moving — all inside your existing EHR/PM system.",
-      "Unlike a shared call-center model, every practice works with a named billing lead, coding specialist and A/R specialist. They learn your providers' documentation style, your top payers and your fee schedules, which is where sustainable clean-claim performance actually comes from.",
+      "For a proposed engagement, document the people or roles involved, who owns each work queue, how practice staff coordinate, and which systems and payer workflows are in scope. Reporting and performance depend on agreed definitions, source data and operating conditions; no outcome is guaranteed.",
     ],
     features: [
       { title: "Eligibility & benefits verification", description: "Real-time checks on coverage, copays, deductibles and prior-auth requirements before the visit." },
       { title: "Charge capture & claim scrubbing", description: "Coding, modifier and payer-rule validation on every claim before submission." },
-      { title: "Clean claim submission", description: "Electronic submission with clearinghouse validation and rejection triage inside 24 hours." },
+      { title: "Claim submission workflow", description: "Submission and clearinghouse edits can be included in scope, with owners and service targets documented for the practice." },
       { title: "Payment & adjustment posting", description: "ERA/EOB posting, contractual adjustments, secondary billing and underpayment identification." },
       { title: "Denial management", description: "Root-cause analysis, appeals and payer escalation with prevention rules fed back to coders." },
       { title: "Patient statements & helpdesk", description: "Callback requests routed to the appropriate provider billing office." },
@@ -321,7 +320,7 @@ export const services: Service[] = [
       { title: "Optimize", description: "Monthly review and continuous prevention." },
     ],
     metrics: [
-      { label: "Typical onboarding start", value: "48–72 hrs after required documents and access" },
+      { label: "Onboarding timeline", value: "Agreed per engagement" },
       { label: "Charge entry target", value: "Agreed in writing" },
       { label: "Denial triage", value: "Target agreed in writing" },
     ],
@@ -375,12 +374,12 @@ export const services: Service[] = [
       { title: "Maintain", description: "Attest, revalidate and monitor expirables proactively." },
     ],
     metrics: [
-      { label: "Application tracking", value: "100% logged" },
+      { label: "Application tracking", value: "Status documented" },
       { label: "CAQH attestation", value: "Tracked on schedule" },
       { label: "Expirables monitoring", value: "Before lapse" },
     ],
     faqs: [
-      { q: "How early should a new provider start credentialing?", a: "Ideally 90–120 days before their start date. Commercial approvals commonly take 60–90 days, and Medicare and some state Medicaid programs can take longer." },
+      { q: "When should a new provider start credentialing?", a: "Begin planning as early as practical and check the current application requirements and processing expectations with each target payer. Timing varies by payer, state, application completeness and provider circumstances; confirm effective dates and participation directly before billing." },
       { q: "Can you help if we are already out-of-network with a payer?", a: "Yes. We prepare and pursue participation applications, review proposed fee schedules and can support negotiation conversations where the payer allows." },
       { q: "Do you manage recredentialing for existing providers?", a: "Yes. We take over the expirables calendar, CAQH re-attestation and recredentialing submissions so nothing lapses." },
     ],
@@ -611,48 +610,41 @@ export const services: Service[] = [
     icon: "Headset",
     tagline: "Patient billing answers that protect your reputation.",
     summary:
-      "Callback requests can be routed to the right provider billing office. Online lookup and payment are not currently available.",
+      "A non-sensitive callback-request form for billing questions. This website does not provide a patient portal, statement lookup or payment processing.",
     overview: [
-      "When a patient has a billing question, they should contact the provider billing office listed on their statement. This website can accept a callback request but does not retrieve patient accounts or process payments.",
-      "Online account lookup and payment are not available. Callback requests should include contact details only; never submit patient health or billing account information here.",
+      "Patients should contact the provider billing office listed on their statement for account-specific answers. This website can collect a non-sensitive callback request for review; it cannot retrieve patient accounts or process payments.",
+      "Do not enter health, statement, insurance or account details into this general website form. For payment instructions, use the provider's official contact information and approved payment channels.",
     ],
     features: [
-      { title: "Callback routing", description: "Help patients reach the billing office identified by their provider." },
-      { title: "Payment questions", description: "Patients are directed to their provider billing office for payment instructions." },
-      { title: "Contact guidance", description: "Help patients identify the appropriate billing contact for their question." },
-      { title: "Multi-channel support", description: "Phone, secure message and callback requests routed to one queue." },
-      { title: "Refund & credit handling", description: "Escalation of credit balances and refund requests per policy." },
-      { title: "Escalation management", description: "Relief for distressed patients, documented and routed appropriately." },
+      { title: "Callback request form", description: "A non-sensitive request can be submitted for review. Contact the provider's billing office for account-specific assistance." },
+      { title: "Contact guidance", description: "Help patients find the billing contact identified by their provider." },
+      { title: "Clear service boundary", description: "No patient account lookup, statement retrieval or payment processing on this website." },
     ],
     benefits: [
-      "Front desk and clinical staff freed up",
-      "Higher patient collections",
-      "Fewer complaints and escalations",
-      "Consistent patient communication",
-      "Business associate agreement before any PHI access",
+      "A clear next step for patients with statement questions",
+      "A callback request can be submitted without statement or health information",
+      "No unnecessary health or billing data collected in this form",
     ],
     deliverables: [
-      "Dedicated helpdesk number & email",
-      "Documented call dispositions",
-      "Payment plan reporting",
-      "Patient feedback themes",
-      "Monthly support summary",
+      "Non-sensitive callback request intake",
+      "Account-specific questions directed to the provider contact printed on the patient's statement",
+      "No statement retrieval, portal access or payment processing on this website",
     ],
     process: [
-      { title: "Listen", description: "Understand the patient's concern and verify identity securely." },
-      { title: "Explain", description: "Walk through charges, insurance and balances clearly." },
-      { title: "Resolve", description: "Take payment, set a plan or route the issue internally." },
-      { title: "Document", description: "Log the interaction and follow-up commitments." },
+      { title: "Use provider contact details", description: "For account-specific help, patients should call the billing office on their statement." },
+      { title: "Request a callback", description: "Submit contact details only; do not add a statement number, medical or insurance information." },
+      { title: "Request review", description: "The form stores a callback request; response timing and availability are not guaranteed by this website." },
+      { title: "Use official payment channels", description: "Payment instructions and account-specific help come from the provider, not this website." },
     ],
+
     metrics: [
-      { label: "Statements", value: "Plain-language" },
-      { label: "Support", value: "Callback request" },
-      { label: "Team training", value: "billing support" },
+      { label: "Statement lookup", value: "Not available" },
+      { label: "Online payment", value: "Not available" },
+      { label: "Callback form", value: "Contact details only" },
     ],
     faqs: [
-      { q: "Will patients know they are speaking with a third party?", a: "We identify ourselves according to your practice's preference and always represent your brand policies. Scripts and disclosures are agreed during onboarding." },
-      { q: "Do you handle payment collection?", a: "Yes, within your financial policy and using your approved payment methods. We do not initiate collections activity without written instruction." },
-      { q: "Can patients look up a statement online?", a: "No. The public helpdesk supports callback requests only; online patient account lookup and payment are not available." },
+      { q: "How are patient callback requests handled?", a: "The form stores a callback request for review. It does not connect to provider records or guarantee a response time. For account-specific answers, contact the provider billing office shown on the statement." },
+      { q: "Can patients pay or look up an account here?", a: "No. This website does not provide patient account lookup, statement retrieval or payment processing. Patients should use the provider's official contact information and approved payment channels." },
     ],
     idealFor: ["Practices with high call volume", "Small front-office teams", "Multi-site groups", "Patient-pay heavy specialties"],
     primaryKeyword: "patient billing support services",
@@ -668,7 +660,7 @@ export const services: Service[] = [
       "Denial triage, root-cause analysis and appeals — so preventable denials stop recurring and appealable ones get filed in time.",
     overview: [
       "A denial can reflect a front-end issue as well as a payer or documentation issue. Categorize the reason, assign an owner and decide whether to correct, resubmit or appeal before the applicable deadline.",
-      "The more valuable output is prevention. Because every denial is categorised by CARC/RARC reason family, we can show you which registration, coding, authorisation or documentation change removes the largest share of denied dollars — and then help you make that change.",
+      "Where included in scope, denial analysis can group reasons using available remittance data and help the practice review possible registration, coding, authorization or documentation workflow changes. The data and any proposed change require review with the practice; no denial outcome or reduction is guaranteed.",
     ],
     features: [
       { title: "Documented denial triage", description: "Denials can be categorized and assigned to an owner according to the agreed scope and turnaround targets." },
@@ -946,7 +938,7 @@ export const providerFaqs = [
   },
   {
     q: "What software and EHR do you support?",
-    a: "We work with all major EHR/PM systems and adapt to your existing workflow — Athenahealth, Epic, eClinicalWorks, AdvancedMD, DrChrono, NextGen, Kareo, TherapyNotes and others.",
+    a: "System fit depends on the exact EHR or practice-management product, version, workflow and access model. Share the product name only, then confirm compatibility and any required permissions with TruPaid before planning an engagement. A product name shown in the directory is not a compatibility guarantee.",
   },
   {
     q: "Will TruPaid sign a business associate agreement before PHI access?",

@@ -1,7 +1,7 @@
 # Structured data validation
 
 Generated 2026-12-23
-Live crawl not run — this report lists the schema builders in the source only.
+70 of 70 crawled pages carry JSON-LD.
 
 ## Policy
 
@@ -20,7 +20,76 @@ Live crawl not run — this report lists the schema builders in the source only.
 
 | Page | Types emitted | Issues |
 | --- | --- | --- |
-| — | — | — |
+| `/` | Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/about` | AboutPage, BreadcrumbList, ListItem, Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/services` | CollectionPage, ItemList, ListItem, BreadcrumbList, Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/specialties` | CollectionPage, ItemList, ListItem, BreadcrumbList, Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/how-it-works` | Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/pricing` | Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/why-trupaid` | Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/switching-to-trupaid` | Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/case-studies` | Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/integrations` | Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/security` | Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/locations` | Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/resources` | Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/guides` | Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/provider-resources` | Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/blog` | Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/faq` | WebPage, BreadcrumbList, ListItem, FAQPage, Question, Answer, Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/contact` | Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/request-billing-review` | Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/request-consultation` | Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/roi-calculator` | Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/patient-helpdesk` | Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/sitemap` | Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/privacy-policy` | Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/terms-of-service` | Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/hipaa-privacy` | Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/accessibility-statement` | Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/services/medical-billing-rcm` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/services/credentialing-enrollment` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/services/medical-coding` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/services/charge-payment-posting` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/services/ar-follow-up` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/services/financial-reporting` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/services/patient-helpdesk` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/services/denial-management-appeals` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/services/ar-management` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/services/eligibility-verification` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/services/prior-authorization` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/specialties/primary-care` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/specialties/behavioral-health` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/specialties/cardiology` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/specialties/orthopedics` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/specialties/pediatrics` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/specialties/dermatology` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/specialties/pain-management` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/specialties/physical-therapy` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/specialties/urgent-care` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/specialties/gastroenterology` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/specialties/neurology` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/specialties/obstetrics-gynecology` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/specialties/ophthalmology` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/specialties/otolaryngology-ent` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/specialties/urology` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/specialties/endocrinology` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/specialties/oncology` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/specialties/pulmonology` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/specialties/general-surgery` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/specialties/telehealth` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/specialties/podiatry` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/specialties/internal-medicine` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/specialties/occupational-therapy` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/specialties/mental-health` | Service, Country, BusinessAudience, BreadcrumbList, ListItem, FAQPage, Question, Answer, WebPage, Organization, ImageObject, PostalAddress, ContactPoint, WebSite, ProfessionalService | none |
+| `/blog/reduce-claim-denials-2026-playbook` | BlogPosting, Organization, WebPage, BreadcrumbList, ListItem, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | Organization missing logo; WebPage missing url; WebPage missing name |
+| `/blog/days-in-ar-benchmarks` | BlogPosting, Organization, WebPage, BreadcrumbList, ListItem, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | Organization missing logo; WebPage missing url; WebPage missing name |
+| `/blog/credentialing-timeline-guide` | BlogPosting, Organization, WebPage, BreadcrumbList, ListItem, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | Organization missing logo; WebPage missing url; WebPage missing name |
+| `/blog/patient-billing-experience` | BlogPosting, Organization, WebPage, BreadcrumbList, ListItem, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | Organization missing logo; WebPage missing url; WebPage missing name |
+| `/blog/ehr-transition-billing-checklist` | BlogPosting, Organization, WebPage, BreadcrumbList, ListItem, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | Organization missing logo; WebPage missing url; WebPage missing name |
+| `/blog/modifier-25-common-errors` | BlogPosting, Organization, WebPage, BreadcrumbList, ListItem, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | Organization missing logo; WebPage missing url; WebPage missing name |
+| `/thank-you` | Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
+| `/admin` | Organization, ImageObject, PostalAddress, Country, ContactPoint, WebSite, ProfessionalService | none |
 
 ## Validation performed
 

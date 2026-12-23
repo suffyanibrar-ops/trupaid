@@ -45,9 +45,9 @@ export function Select({ className, ...props }: React.ComponentProps<"select">) 
   );
 }
 
-export function FieldError({ children }: { children?: React.ReactNode }) {
+export function FieldError({ children, id }: { children?: React.ReactNode; id?: string }) {
   if (!children) return null;
-  return <p className="mt-1 text-xs font-medium text-clay">{children}</p>;
+  return <p id={id} role="alert" aria-live="polite" className="mt-1 text-xs font-medium text-clay">{children}</p>;
 }
 
 export function Badge({

@@ -267,7 +267,6 @@ export function DonutChart({
           <li key={item.label}>
             <button
               type="button"
-              aria-label={`${item.label}, ${percent}%`}
               onMouseEnter={() => setActive(index)}
               onMouseLeave={() => setActive(null)}
               onFocus={() => setActive(index)}
@@ -586,7 +585,7 @@ export function RevenueDashboard({ className }: { className?: string }) {
 export function VerifiedKpiStrip() {
   const reduced = useCalmMotion();
   const facts = [
-    { value: "48–72h", label: "Typical onboarding start", detail: "After required documents and EHR access; not a go-live deadline" },
+    { value: "Agreed", label: "Onboarding timing", detail: "Scope, access needs and milestones are confirmed with each practice" },
     { value: "U.S.", label: "Service coverage", detail: "Payer, state and plan rules vary; confirm fit for your practice" },
     { value: "11", label: "Listed service lines", detail: "Confirm scope and availability for the engagement" },
     { value: "24", label: "Listed specialties", detail: "Confirm specialty fit and payer requirements before engagement" },

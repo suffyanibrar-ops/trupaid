@@ -34,7 +34,7 @@ export default function ServicesPage() {
             One partner for every dollar in your <span className="text-serif-accent text-evergreen">revenue cycle.</span>
           </>
         }
-        description="Whether you need a full RCM team or a specific gap covered — coding, credentialing, denials or patient support — our services fit around your existing EHR and staff."
+        description="Explore medical billing, coding, credentialing, denial and other listed service areas. Availability, system fit and the work included must be confirmed for your organization."
         breadcrumbs={[{ label: "Services", href: "/services" }]}
         actions={
           <>
@@ -86,7 +86,7 @@ export default function ServicesPage() {
           <SectionHeading
             eyebrow="What we do"
             title="Accurate, efficient and transparent by design."
-            description="Every service is delivered inside your existing systems, with documented turnaround targets, named ownership and reporting you can review with your team."
+            description="Each service area is a starting point for discussion. Confirm system fit, responsibilities, turnaround targets, deliverables and reporting in a written scope."
           />
           <ServiceGrid />
         </div>
@@ -97,26 +97,26 @@ export default function ServicesPage() {
           <SectionHeading
             eyebrow="Why bundle"
             title="Fewer handoffs means fewer leaks."
-            description="Coding, posting and follow-up share one workflow at TruPaid. Denials are fixed at the source rather than recycled through disconnected teams."
+            description="Explore services that may be considered individually or together. Confirm available scope, work ownership, system fit and reporting terms in writing before engagement."
             align="center"
           />
           <div className="mx-auto mt-10 grid max-w-4xl gap-4 sm:grid-cols-2">
             {[
               {
-                title: "One accountable owner",
-                text: "A named billing lead coordinates coding, posting and A/R so nothing falls between departments.",
+                title: "Clear work ownership",
+                text: "The engagement scope should identify owners, handoffs and responsibilities for the services included.",
               },
               {
-                title: "Root-cause fixes",
-                text: "Every denial reason is categorized and fed back to coders and front-office workflows monthly.",
+                title: "Root-cause review",
+                text: "If denial analysis is included, agree the categories, review cadence, source data and follow-up responsibilities in scope.",
               },
               {
-                title: "Unified reporting",
-                text: "Charges, payments, denials and aging in one view — plus a written monthly summary.",
+                title: "Reporting by agreement",
+                text: "Define the included measures, source data, format and reporting cadence before an engagement begins.",
               },
               {
-                title: "No system replacement",
-                text: "We adapt to your EHR, clearinghouse and payer setup instead of forcing a platform change.",
+                title: "System fit comes first",
+                text: "Review the specific EHR, clearinghouse, access model and payer setup before confirming whether a workflow is supported.",
               },
             ].map((item, index) => (
               <Reveal key={item.title} delay={index * 0.05}>
@@ -211,7 +211,7 @@ export default function ServicesPage() {
               eyebrow="Inside the team"
               icon="Users"
               title="One accountable team per practice — not a shared queue"
-              caption="A named billing lead, coding specialist and A/R workflows learn your EHR, payers and provider preferences."
+              caption="Discuss the proposed roles, EHR and payer workflow, access requirements and reporting before agreeing a service scope."
               chips={["Named billing lead", "Coding specialists", "Daily work queues"]}
               href="/how-it-works"
               hrefLabel="See how we work"

@@ -18,7 +18,7 @@ import { breadcrumbNode, jsonLd, webPageNode,  buildMetadata } from "@/lib/seo";
 import { Photo } from "@/components/photo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About TruPaid Billing | Medical Billing & RCM Experts",
+  title: "About Us | Medical Billing & RCM Experts",
   description:
     "Learn about TruPaid Billing, a US-based medical billing and revenue cycle management company delivering accurate RCM, coding and credentialing for healthcare providers.",
   path: "/about",
@@ -104,7 +104,7 @@ export default function AboutPage() {
               {[
                 { value: "U.S.", label: "Service coverage" },
                 { value: String(specialtyGroups.length), label: "Specialty programs" },
-                { value: "48–72h", label: "Typical onboarding start" },
+                { value: "Agreed", label: "Onboarding timing" },
                 { value: "Your EHR", label: "Systems we work in" },
               ].map((stat) => (
                 <div key={stat.label} className="rounded-xl border border-line bg-cream/60 p-3">

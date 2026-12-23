@@ -589,8 +589,14 @@
     pointer-events: none;
   }
 
-  .spotlight:hover::after {
-    opacity: 1;
+  @media (hover: hover) and (pointer: fine) {
+    .spotlight:hover::after {
+      opacity: 1;
+    }
+  }
+
+  html[data-motion="reduced"] .spotlight::after {
+    display: none;
   }
 
   .underline-grow {

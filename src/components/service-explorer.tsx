@@ -197,7 +197,7 @@ const MODELS: {
     label: "Outsourced billing",
     bestFor: "Practices that cannot absorb turnover, want coding and denials covered, or are losing revenue they cannot see.",
     rows: [
-      { label: "Who does the work", value: "A named billing team (plus coders and A/R specialists) works inside your EHR and under your NPIs and payer contracts." },
+      { label: "Who does the work", value: "Confirm the assigned roles, system access, payer workflows and practice-side responsibilities in the proposed scope." },
       { label: "Administrative load", value: "Recruiting, training and payer-rule maintenance sit with the billing company; your staff keeps patient-facing tasks." },
       { label: "Visibility", value: "Contractually defined reporting: clean-claim rate, days in A/R by bucket, denial trends and provider detail." },
       { label: "Scalability", value: "Volume can be added without hiring; a new provider or location does not need a new billing hire." },

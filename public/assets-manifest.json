@@ -125,8 +125,8 @@
     {
       "path": "/og-trupaid.jpg",
       "remote": "",
-      "source": "",
-      "description": "Social share (Open Graph) image"
+      "source": "Generated locally using the preserved official TruPaid lockup and brand palette",
+      "description": "1200 by 630 social share image for Open Graph and Twitter cards"
     },
     {
       "path": "/images/trupaid-hero-team.jpg",
@@ -151,6 +151,60 @@
       "remote": "https://res.cloudinary.com/bxagjx0k/image/upload/v1798038034/Analysis_output_1.png",
       "source": "https://res.cloudinary.com/bxagjx0k/image/upload/v1798038034/Analysis_output_1.png",
       "description": "Official full-color TruPaid logo lockup, blue and orange on transparent background"
+    },
+    {
+      "path": "/favicon.svg",
+      "remote": "",
+      "source": "Generated locally from the preserved white TruPaid brand mark",
+      "description": "SVG favicon container with the original white mark on deep navy"
+    },
+    {
+      "path": "/favicon.ico",
+      "remote": "",
+      "source": "Generated locally from the preserved white TruPaid brand mark",
+      "description": "Multi-resolution ICO favicon (16, 32 and 48 pixels)"
+    },
+    {
+      "path": "/favicon-16x16.png",
+      "remote": "",
+      "source": "Generated locally from the preserved white TruPaid brand mark",
+      "description": "16 pixel browser favicon"
+    },
+    {
+      "path": "/favicon-32x32.png",
+      "remote": "",
+      "source": "Generated locally from the preserved white TruPaid brand mark",
+      "description": "32 pixel browser favicon"
+    },
+    {
+      "path": "/favicon-48x48.png",
+      "remote": "",
+      "source": "Generated locally from the preserved white TruPaid brand mark",
+      "description": "48 pixel browser favicon"
+    },
+    {
+      "path": "/apple-touch-icon.png",
+      "remote": "",
+      "source": "Generated locally from the preserved white TruPaid brand mark",
+      "description": "180 pixel Apple touch icon"
+    },
+    {
+      "path": "/favicon-192x192.png",
+      "remote": "",
+      "source": "Generated locally from the preserved white TruPaid brand mark",
+      "description": "192 pixel installable application icon"
+    },
+    {
+      "path": "/favicon-512x512.png",
+      "remote": "",
+      "source": "Generated locally from the preserved white TruPaid brand mark",
+      "description": "512 pixel installable application icon"
+    },
+    {
+      "path": "/site.webmanifest",
+      "remote": "",
+      "source": "Generated locally from verified TruPaid branding",
+      "description": "Web app manifest referencing local brand icons"
     },
     {
       "path": "/brand/trupaid-logo-dark.png",

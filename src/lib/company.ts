@@ -79,7 +79,6 @@ export const offices = [
     postalCode: "06117",
     country: "United States",
     phone: "+1 (475) 347-7370",
-    hours: "Monday–Friday, 8:00 AM–7:00 PM ET",
     note: "Revenue leadership, credentialing and provider support.",
   },
 ];
@@ -115,28 +114,28 @@ export const integrationGroups = [
     title: "Enterprise & health-system platforms",
     icon: "Building2",
     description:
-      "Deep configuration experience with large-suite billing, reporting and facility claims.",
+      "Examples of enterprise health-system products. Listing a product does not confirm TruPaid compatibility or integration; verify the exact platform, version and workflow before engagement.",
     systems: ["Epic", "Cerner", "Allscripts", "Meditech"],
   },
   {
     title: "Ambulatory EHR & practice management",
     icon: "Stethoscope",
     description:
-      "Where most independent practices live. We work inside your system — no rip-and-replace.",
+      "Examples of ambulatory EHR and practice-management products. Confirm the exact product, version, access model and workflow fit before engagement.",
     systems: ["Athenahealth", "eClinicalWorks", "NextGen", "AdvancedMD", "DrChrono", "Kareo / Tebra"],
   },
   {
     title: "Specialty platforms",
     icon: "Sparkles",
     description:
-      "Specialty-specific systems with their own encounter and coding workflows.",
+      "Examples of specialty-focused software products. Listing a product does not represent a confirmed integration or compatibility commitment.",
     systems: ["TherapyNotes", "SimplePractice", "CollaborateMD", "Practice Fusion", "ModMed"],
   },
   {
     title: "Clearinghouses & payment tools",
     icon: "Plug",
     description:
-      "Claim scrubbing, remittance posting and patient payment paths we work with daily.",
+      "Examples of clearinghouse and payment-related products. Confirm the vendor, service, data flow and access requirements for your specific workflow.",
     systems: ["Availity", "Change Healthcare", "Waystar", "Trizetto", "Office Ally", "InstaMed"],
   },
 ];

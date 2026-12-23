@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Clock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { ArrowRight, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { OfficeMap } from "@/components/map";
 import { Reveal } from "@/components/motion";
 import { CtaBand, PageHero, SectionHeading } from "@/components/sections";
@@ -29,7 +29,7 @@ export default function LocationsPage() {
             Based in Connecticut. <span className="text-evergreen">Working with providers everywhere.</span>
           </>
         }
-        description="Our revenue desk, credentialing and coding teams work from West Hartford, Connecticut, supporting healthcare providers across the United States."
+              description="TruPaid Billing lists its office at 2668 Albany Avenue, West Hartford, Connecticut, and describes service to healthcare providers across the United States. Confirm fit and availability for your organization before sharing sensitive information."
         breadcrumbs={[{ label: "Locations", href: "/locations" }]}
         actions={
           <>
@@ -61,9 +61,6 @@ export default function LocationsPage() {
               <a href={`mailto:${company.email}`} className="flex items-center gap-2 text-heading hover:text-evergreen">
                 <Mail className="size-3.5 text-evergreen" /> {company.email}
               </a>
-              <p className="flex items-start gap-2 text-muted">
-                <Clock className="mt-0.5 size-3.5 shrink-0 text-evergreen" /> {office.hours}
-              </p>
             </div>
           </div>
         }
@@ -77,8 +74,8 @@ export default function LocationsPage() {
           <div>
             <SectionHeading
               eyebrow="Visit or call"
-              title="A real office, with real people on the phone."
-              description="No offshore call queue and no ticket number. You reach a named billing lead who knows your payers, your providers and your A/R."
+              title="Contact TruPaid Billing."
+              description="Use the published phone number or email for general enquiries. Confirm the appropriate contact, availability and any service scope directly with the business."
             />
             <div className="mt-6 space-y-3">
               {[
@@ -94,7 +91,7 @@ export default function LocationsPage() {
                 },
                 {
                   title: "Patient helpdesk",
-                  body: "Statement questions, payment options and callbacks for your patients.",
+                  body: "Statement questions and callback requests routed to the appropriate provider billing office.",
                   icon: MapPin,
                 },
               ].map((item) => (
@@ -154,8 +151,8 @@ export default function LocationsPage() {
               eyebrow="Serving providers nationwide"
               icon="MapPin"
               title="Based in Connecticut. Working with providers across the United States."
-              caption="Our revenue desk, credentialing and coding teams work remotely-first, on your clinic hours and your EHR."
-              chips={["United States", "Remote-first", "West Hartford office"]}
+              caption="Discuss your practice's systems, proposed service scope, access requirements and communication expectations before work begins."
+              chips={["Service scope confirmed", "System fit reviewed", "Contact details published"]}
               href="/contact"
               hrefLabel="Contact our team"
             />
@@ -164,9 +161,9 @@ export default function LocationsPage() {
       </section>
 
       <CtaBand
-        title="Prefer to meet by video?"
-        description="Onboarding can typically begin within 48–72 hours after required documents and EHR access are received. The work plan, participants and timing are agreed with each practice; start timing is not a go-live guarantee."
-        primaryLabel="Book a working session"
+        title="Discuss your service needs."
+        description="Contact TruPaid Billing to ask about your organization's requirements. Any participants, access prerequisites, scope and milestones should be confirmed in writing before work begins."
+        primaryLabel="Contact our team"
         primaryHref="/contact"
       />
     </>

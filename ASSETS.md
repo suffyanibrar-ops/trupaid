@@ -39,6 +39,12 @@ The machine-readable version of this list is `public/assets-manifest.json`.
 | `/brand/logo-white.png` | https://trupaidbilling.com/wp-content/uploads/2025/12/Website-white-1.png | TruPaid Billing Services logo — full lockup, white (for dark backgrounds) |
 | `/brand/mark-dark.png` | https://trupaidbilling.com/wp-content/uploads/2025/12/Website-white-1.png | TruPaid TP monogram — dark ink |
 | `/brand/mark-white.png` | https://trupaidbilling.com/wp-content/uploads/2025/12/Website-white-1.png | TruPaid TP monogram — white |
+| `/favicon.svg` | — | SVG favicon container using the preserved white mark on a deep-navy field |
+| `/favicon.ico` | — | Multi-resolution 16/32/48px favicon, generated from the preserved white mark |
+| `/favicon-16x16.png`, `/favicon-32x32.png`, `/favicon-48x48.png` | — | PNG browser favicon variants generated from the preserved white mark |
+| `/favicon-192x192.png`, `/favicon-512x512.png` | — | Installable app icon sizes referenced by `/site.webmanifest` |
+| `/site.webmanifest` | — | Web manifest with local icons and official brand colors |
+| `/apple-touch-icon.png` | — | 180px Apple touch icon generated from the preserved white mark |
 | `/og-trupaid.jpg` | — (generated locally) | Social share (Open Graph) image |
 
 **Source of the original logo:** https://trupaidbilling.com/wp-content/uploads/2025/12/Website-white-1.png

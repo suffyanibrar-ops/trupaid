@@ -104,9 +104,9 @@ export const guides = [
         ],
       },
       {
-        h: "The three fastest levers",
+        h: "Practical levers to review",
         p: [
-          "Triage denials within 48 hours with a named owner per payer; run a weekly follow-up campaign on 60–120 day claims; and issue patient statements within a week of remittance with a payment plan offered.",
+          "Set a denial review cadence that matches payer deadlines and team capacity; assign an owner to each follow-up queue; and release patient statements according to the practice's written policy after adjudication. Any payment arrangements must follow the provider's approved terms.",
         ],
       },
     ],
@@ -115,7 +115,7 @@ export const guides = [
     slug: "credentialing-basics",
     title: "Credentialing and payer enrollment: a practical primer",
     summary:
-      "What credentialing involves, how long payer enrollment really takes, and how to build a runway so a new provider can bill from their first week.",
+      "What credentialing involves, why payer timelines vary, and how to track applications, missing documents and effective dates before billing.",
     read: "5 min read",
     links: [
       { label: "Credentialing & Provider Enrollment", href: "/services/credentialing-enrollment" },

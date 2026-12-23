@@ -38,13 +38,10 @@ export const businessFacts = {
       zip: "06117",
       country: "United States",
     },
-    hours: "Monday–Friday, 8:00 AM – 7:00 PM ET",
-    /**
-     * The live site states "Round-the-Clock Support" and "24/7 Denial Management".
-     * After-hours coverage is therefore described as "urgent escalation after hours"
-     * rather than a blanket 24/7 guarantee until the business confirms the model.
-     */
-    afterHours: "Urgent escalation available after hours",
+    hours: "Unconfirmed; do not publish until business confirms current hours.",
+    /** Historical claims about support hours and after-hours escalation are not
+     * operationally confirmed for this audit. Do not publish a coverage promise. */
+    afterHours: "Unconfirmed; do not publish until business confirms the coverage model.",
     /** Address found in one legacy footer template — not used anywhere on this site. */
     conflictingLegacyAddress: "768 Market Street, San Francisco, CA 64015",
     conflictingEmailNote:
@@ -53,8 +50,8 @@ export const businessFacts = {
 
   /* ---------------------------------------------------------------- service */
   onboarding: {
-    statement: "Onboarding typically begins within 48–72 hours of receiving documents and EHR access",
-    source: "Existing website FAQ: “Once we receive your documents and EHR access, onboarding can begin within 48–72 hours.”",
+    statement: "Onboarding start date, scope, access needs and milestones are agreed with each practice",
+    source: "The previous website stated a 48–72 hour start window. No current operational confirmation was available for this audit, so the quantified promise is not published.",
   },
 
   coverage: {

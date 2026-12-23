@@ -12,7 +12,7 @@ import { breadcrumbNode, jsonLd, webPageNode,  buildMetadata } from "@/lib/seo";
 import { Photo } from "@/components/photo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Contact TruPaid Billing",
+  title: "Contact",
   description:
     "Contact TruPaid Billing about medical billing, coding, credentialing or A/R support. Call +1 (475) 347-7370, email info@trupaidbilling.com, or send a non-identifying message through the contact form.",
   path: "/contact",
@@ -24,7 +24,7 @@ const channels = [
     label: "Call us",
     value: company.phone,
     href: `tel:${company.phoneHref}`,
-    note: "Monday–Friday, 8am–7pm ET",
+    note: "Ask us to confirm current availability",
   },
   {
     icon: "Mail",
@@ -264,9 +264,6 @@ export default function ContactPage() {
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.78rem] text-muted">
             <span className="flex items-center gap-1.5">
               <MapPin className="size-3.5 text-emerald" /> Serving providers across the United States
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Clock className="size-3.5 text-emerald" /> {company.hours}
             </span>
           </div>
         </div>

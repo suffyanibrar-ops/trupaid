@@ -1,14 +1,14 @@
 # Internal linking report
 
 Generated 2026-12-23
-Live crawl not run.
+Based on a crawl of 70 pages returning 200.
 
 | Check | Result |
 | --- | --- |
 | Broken internal links | 0 |
 | Pages with zero inbound internal links (excluding home, /thank-you, /admin) | 0 |
 | Indexable pages in the registry | 68 |
-| Average internal links per page | n/a |
+| Average internal links per page | 48.5 |
 
 ## Orphans
 

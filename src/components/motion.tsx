@@ -149,9 +149,11 @@ export function SplitHeading({
               "inline-block",
               accentWords.includes(word.replace(/[.,]/g, "")) && "text-evergreen highlight-sweep",
             )}
-            initial={reduced ? undefined : { y: "105%", opacity: 0 }}
-            animate={reduced ? undefined : { y: "0%", opacity: 1 }}
-            transition={{ duration: 0.72, delay: delay + index * 0.045, ease: EASE }}
+            // Keep server-rendered words visible even if hydration or motion scripts fail.
+            // The hero copy is essential content; it must not depend on an animation completing.
+            initial={false}
+            animate={{ y: "0%", opacity: 1 }}
+            transition={reduced ? { duration: 0 } : { duration: 0.42, delay: delay + index * 0.035, ease: EASE }}
           >
             {word}
             {index < words.length - 1 ? "\u00A0" : ""}
@@ -393,17 +395,20 @@ export function SpotlightCard({
   className?: string;
 }) {
   const ref = React.useRef<HTMLDivElement>(null);
+  const osReduced = useReducedMotion();
+  const prefReduced = useReducedMotionPref();
 
-  const onMove = (event: React.MouseEvent<HTMLDivElement>) => {
+  const onMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (osReduced || prefReduced || event.pointerType !== "mouse") return;
     const element = ref.current;
-    if (!element) return;
+    if (!element || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     const rect = element.getBoundingClientRect();
     element.style.setProperty("--mx", `${event.clientX - rect.left}px`);
     element.style.setProperty("--my", `${event.clientY - rect.top}px`);
   };
 
   return (
-    <div ref={ref} onMouseMove={onMove} className={cn("spotlight", className)}>
+    <div ref={ref} onPointerMove={onMove} className={cn("spotlight", className)}>
       {children}
     </div>
   );
@@ -432,8 +437,8 @@ export function Magnetic({
   const springX = useSpring(x, { stiffness: 260, damping: 18 });
   const springY = useSpring(y, { stiffness: 260, damping: 18 });
 
-  const onMove = (event: React.MouseEvent<HTMLDivElement>) => {
-    if (reduced) return;
+  const onMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (reduced || event.pointerType !== "mouse" || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     const rect = ref.current?.getBoundingClientRect();
     if (!rect) return;
     x.set(((event.clientX - rect.left) / rect.width - 0.5) * strength);
@@ -448,8 +453,8 @@ export function Magnetic({
   return (
     <motion.div
       ref={ref}
-      onMouseMove={onMove}
-      onMouseLeave={reset}
+      onPointerMove={onMove}
+      onPointerLeave={reset}
       style={{ x: springX, y: springY }}
       className={cn("inline-flex", className)}
     >

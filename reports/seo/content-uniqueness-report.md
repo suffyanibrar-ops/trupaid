@@ -10,7 +10,7 @@ that only swaps "Cardiology" for "Podiatry" cannot pass as unique.
 | --- | --- |
 | Service/specialty pairs at ≥ 50% combined similarity | 0 |
 | Highest pair | none |
-| Highest specialty similarity after name strip | 9.2% (physical-therapy ↔ occupational-therapy) |
+| Highest specialty similarity after name strip | 9.1% (physical-therapy ↔ occupational-therapy) |
 | Specialty pages above the 80% templated threshold | none |
 
 No pair of commercial pages reached the 50% review threshold.

@@ -29,7 +29,7 @@ export const specialtyGroups: Specialty[] = [
     approach: [
       "Same-day charge entry with E/M level validation",
       "Wellness and preventive modifier plus diagnosis pairing checks",
-      "Patient statements, payment plans and helpdesk support",
+      "Patient billing questions routed according to provider policy",
     ],
     image: "/images/trupaid-clinic.jpg",
     billingWorkflow: "Reconcile the appointment schedule with completed visits, eligibility responses, signed notes and charges so missed encounters surface before claim submission. Document whether preventive and problem-oriented work were both provided and supported, then check the payer’s current edits and diagnosis linkage rather than presuming separate payment. Track referrals, authorization requirements and patient-responsibility estimates by plan. Use denial reasons to identify registration, documentation or coding workflow gaps and assign a follow-up owner.",
@@ -239,7 +239,7 @@ export const specialtyGroups: Specialty[] = [
     approach: [
       "Plan of care tracking and documentation review",
       "Timed code and unit validation",
-      "Patient balance support and payment plans",
+      "Patient billing questions routed according to provider policy",
     ],
     image: "/images/trupaid-therapy.jpg",
     billingWorkflow: "Maintain an authorization ledger by patient, plan, service date and visits or units used; verify remaining visits before scheduling when the plan requires it. Keep the referral or plan of care, evaluation, progress notes and signed treatment documentation together. Reconcile timed services and units to the actual record and payer policy, then track authorization limits, recertification dates and denial follow-up.",
@@ -719,7 +719,7 @@ export const specialtyGroups: Specialty[] = [
     approach: [
       "Authorisation log with units remaining and expiry alerts",
       "Session documentation review for time-based and add-on codes",
-      "Patient balance statements and payment plans managed with sensitivity",
+      "Patient billing questions routed according to provider policy",
     ],
     image: "/images/trupaid-behavioral-health.jpg",
     billingWorkflow: "Check the member’s behavioral-health benefit and any authorization or visit limits for the specific plan before services are rendered. Reconcile clinician credentials, service date, documented duration and signed note to the claim and the payer’s current coding policy. Track units and authorization expiry, and review denials for provider enrollment, authorization, time documentation or coverage before deciding whether to correct or appeal.",
