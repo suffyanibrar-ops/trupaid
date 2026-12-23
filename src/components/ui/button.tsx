@@ -11,11 +11,11 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-evergreen text-paper shadow-[0_10px_24px_-14px_rgba(6,25,20,0.9)] hover:bg-forest hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-16px_rgba(6,25,20,0.8)]",
+          "bg-brand-blue text-white shadow-[0_10px_24px_-14px_rgba(23,43,69,0.42)] hover:bg-brand-blue-hover hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-16px_rgba(23,43,69,0.36)]",
         dark: "bg-ink text-on-dark hover:bg-forest hover:-translate-y-0.5",
         secondary:
           "border border-line bg-paper/80 text-heading backdrop-blur hover:border-line hover:bg-white",
-        gold: "bg-gold text-heading hover:bg-gold hover:-translate-y-0.5",
+        gold: "bg-brand-orange text-deep-navy hover:bg-brand-orange-hover hover:-translate-y-0.5",
         ghost: "text-heading hover:bg-forest/[0.06]",
         outlineInvert:
           "border border-white/25 text-on-dark hover:border-white/60 hover:bg-white/10",

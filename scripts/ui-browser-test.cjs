@@ -177,9 +177,9 @@ const check = (id, name, ok, detail) => {
   await sleep(300);
   const donutCentre = await page.evaluate(() => {
     const svg = document.querySelector("section[aria-labelledby='sample-dashboard-title'] svg[aria-label*='claim status']");
-    return svg?.parentElement?.innerText?.replace(/\\s+/g, " ").slice(0, 24);
+    return svg?.parentElement?.innerText?.replace(/\s+/g, " ").slice(0, 24);
   });
-  check("D4", "Donut legend drives the centre read-out", Boolean(donut && donutCentre && /12%\\s*PENDING/i.test(donutCentre)), donutCentre || "no read-out");
+  check("D4", "Donut legend drives the centre read-out", Boolean(donut && donutCentre && /12%\s*PENDING/i.test(donutCentre)), donutCentre || "no read-out");
 
   /* ---------------- accessibility panel ---------------- */
   await page.evaluate(() => window.scrollTo(0, 0));

@@ -1,0 +1,122 @@
+[
+  {
+    "name": "offer1-desktop",
+    "open": true,
+    "title": "Find where your billing workflow may be getting stuck.",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "dialog": {
+      "x": 460,
+      "y": 160.03125,
+      "right": 980,
+      "bottom": 739.96875,
+      "width": 520,
+      "height": 579.9375
+    },
+    "content": {
+      "x": 461,
+      "y": 352.53125,
+      "right": 979,
+      "bottom": 738.96875,
+      "width": 518,
+      "height": 386.4375,
+      "scrollHeight": 386,
+      "clientHeight": 386,
+      "overflowY": "auto"
+    },
+    "closeAccessible": true,
+    "closeVisible": true
+  },
+  {
+    "name": "offer2-desktop",
+    "open": true,
+    "title": "Not ready for a billing conversation yet?",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "dialog": {
+      "x": 460,
+      "y": 96.125,
+      "right": 980,
+      "bottom": 803.859375,
+      "width": 520,
+      "height": 707.734375
+    },
+    "content": {
+      "x": 461,
+      "y": 288.625,
+      "right": 979,
+      "bottom": 802.859375,
+      "width": 518,
+      "height": 514.234375,
+      "scrollHeight": 514,
+      "clientHeight": 514,
+      "overflowY": "auto"
+    },
+    "closeAccessible": true,
+    "closeVisible": true
+  },
+  {
+    "name": "offer1-mobile-320",
+    "open": true,
+    "title": "Find where your billing workflow may be getting stuck.",
+    "viewport": {
+      "width": 320,
+      "height": 568
+    },
+    "dialog": {
+      "x": 12,
+      "y": 20,
+      "right": 308,
+      "bottom": 556,
+      "width": 296,
+      "height": 536
+    },
+    "content": {
+      "x": 13,
+      "y": 330.75,
+      "right": 307,
+      "bottom": 555,
+      "width": 294,
+      "height": 224.25,
+      "scrollHeight": 605,
+      "clientHeight": 224,
+      "overflowY": "auto"
+    },
+    "closeAccessible": true,
+    "closeVisible": true
+  },
+  {
+    "name": "offer2-mobile-320",
+    "open": true,
+    "title": "Not ready for a billing conversation yet?",
+    "viewport": {
+      "width": 320,
+      "height": 568
+    },
+    "dialog": {
+      "x": 12,
+      "y": 20,
+      "right": 308,
+      "bottom": 556,
+      "width": 296,
+      "height": 536
+    },
+    "content": {
+      "x": 13,
+      "y": 255.25,
+      "right": 307,
+      "bottom": 555,
+      "width": 294,
+      "height": 299.75,
+      "scrollHeight": 751,
+      "clientHeight": 300,
+      "overflowY": "auto"
+    },
+    "closeAccessible": true,
+    "closeVisible": true
+  }
+]

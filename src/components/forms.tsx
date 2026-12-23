@@ -711,7 +711,7 @@ export function PatientStatementLookup() {
         <p className="mt-2 text-sm leading-relaxed text-muted">TruPaid does not currently connect to provider billing systems or accept payments online. Request a callback and our team can direct you to the right billing office.</p>
         <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-950">For your privacy, do not submit a statement number, date of birth, diagnosis, Social Security number, insurance details or other medical information here.</p>
       </div>
-      <div className="rounded-2xl border border-line bg-gradient-to-br from-[#f3f8f2] to-paper p-6 shadow-soft sm:p-7">
+      <div className="rounded-2xl border border-line bg-gradient-to-br from-surface2 to-paper p-6 shadow-soft sm:p-7">
         <h3 className="font-display text-2xl font-semibold text-heading">A real person can help.</h3>
         <p className="mt-2 text-sm leading-relaxed text-muted">Use the callback form below or call the contact number listed on your statement. We cannot retrieve balances or process payment on this website.</p>
         <a href="tel:+14753477370" className="mt-5 inline-flex rounded-full bg-evergreen px-5 py-3 text-sm font-semibold text-white">Call TruPaid support</a>

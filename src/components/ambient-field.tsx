@@ -42,8 +42,8 @@ export function AmbientField({ className }: { className?: string }) {
     const readPalette = () => {
       const styles = getComputedStyle(document.documentElement);
       return {
-        node: styles.getPropertyValue("--c-emerald").trim() || "#178168",
-        link: styles.getPropertyValue("--c-gold").trim() || "#c2a468",
+        node: styles.getPropertyValue("--c-brand-blue").trim() || "#1d4f98",
+        link: styles.getPropertyValue("--c-brand-orange").trim() || "#f9ae27",
       };
     };
     let palette = readPalette();

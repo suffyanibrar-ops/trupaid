@@ -1,0 +1,1093 @@
+{
+  "results": [
+    {
+      "route": "/",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Medical Billing & RCM Company | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/about",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "About TruPaid Billing | Medical Billing & RCM Experts | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/services",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Medical Billing & RCM Services | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Medical Billing by Specialty | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/how-it-works",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "How It Works | Onboarding & RCM Workflow | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/pricing",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Medical Billing Pricing & Scope | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/why-trupaid",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Why TruPaid — Why Practices Choose Us | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/switching-to-trupaid",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Switching to TruPaid — Transition Process | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/case-studies",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Reporting & Measurement — How We Evaluate Performance | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/integrations",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "EHR, PM & Clearinghouse Integrations | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/security",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Security & BAA Diligence | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/locations",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Locations & Service Area | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/resources",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Provider Resources — Guides, FAQs & Tools | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/guides",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Medical Billing Guides for Healthcare Providers | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/provider-resources",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Provider Resources — Onboarding Checklist & RCM Glossary | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/blog",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Medical Billing Insights & Blog | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/faq",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Medical Billing FAQ for Providers & Patients | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/contact",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Contact TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/request-billing-review",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Request a Billing Review | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/request-consultation",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Request a Consultation | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/roi-calculator",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Denied-Charge Scenario Tool | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/patient-helpdesk",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Patient Billing Helpdesk | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/sitemap",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Sitemap — Every Page on This Website | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/privacy-policy",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Privacy Policy | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/terms-of-service",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Terms of Service | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/hipaa-privacy",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "HIPAA Privacy Information | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/accessibility-statement",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Accessibility Statement | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/services/medical-billing-rcm",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Medical Billing & Revenue Cycle Management | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/services/credentialing-enrollment",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Credentialing & Provider Enrollment | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/services/medical-coding",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Medical Coding | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/services/charge-payment-posting",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Charge & Payment Posting | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/services/ar-follow-up",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "A/R Follow-Up & Denial Management | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/services/financial-reporting",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Financial Reporting & Analytics | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/services/patient-helpdesk",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Patient Helpdesk & Billing Support | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/services/denial-management-appeals",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Denial Management & Appeals | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/services/ar-management",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Accounts Receivable Management | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/services/eligibility-verification",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Insurance Eligibility & Benefits Verification | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/services/prior-authorization",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Prior Authorization Support | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/primary-care",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Primary Care & Family Medicine Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/behavioral-health",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Behavioral Health Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/cardiology",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Cardiology Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/orthopedics",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Orthopedics & Sports Medicine Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/pediatrics",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Pediatrics Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/dermatology",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Dermatology Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/pain-management",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Pain Management Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/physical-therapy",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Physical & Occupational Therapy Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/urgent-care",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Urgent Care Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/gastroenterology",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Gastroenterology Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/neurology",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Neurology Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/obstetrics-gynecology",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Obstetrics & Gynecology Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/ophthalmology",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Ophthalmology & Optometry Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/otolaryngology-ent",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Otolaryngology (ENT) Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/urology",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Urology Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/endocrinology",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Endocrinology Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/oncology",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Oncology & Hematology Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/pulmonology",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Pulmonology Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/general-surgery",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "General & Vascular Surgery Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/telehealth",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Telehealth & Virtual Care Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/podiatry",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Podiatry Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/internal-medicine",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Internal Medicine Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/occupational-therapy",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Occupational Therapy Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/mental-health",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Mental Health Counselling Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/blog/reduce-claim-denials-2026-playbook",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "The 2026 denial prevention playbook for independent practices | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/blog/days-in-ar-benchmarks",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Days in A/R: what good looks like by specialty (and how to get there) | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/blog/credentialing-timeline-guide",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Credentialing timelines: how to avoid the revenue gap on a new hire | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/blog/patient-billing-experience",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Patient billing is now a revenue strategy, not a back-office chore | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/blog/ehr-transition-billing-checklist",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Switching EHRs without losing a month of revenue: a billing checklist | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/blog/modifier-25-common-errors",
+      "viewport": "desktop",
+      "status": 200,
+      "title": "Modifier 25, explained without the jargon | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Medical Billing & RCM Company | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/about",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "About TruPaid Billing | Medical Billing & RCM Experts | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/services",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Medical Billing & RCM Services | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Medical Billing by Specialty | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/how-it-works",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "How It Works | Onboarding & RCM Workflow | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/pricing",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Medical Billing Pricing & Scope | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/why-trupaid",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Why TruPaid — Why Practices Choose Us | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/switching-to-trupaid",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Switching to TruPaid — Transition Process | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/case-studies",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Reporting & Measurement — How We Evaluate Performance | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/integrations",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "EHR, PM & Clearinghouse Integrations | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/security",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Security & BAA Diligence | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/locations",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Locations & Service Area | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/resources",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Provider Resources — Guides, FAQs & Tools | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/guides",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Medical Billing Guides for Healthcare Providers | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/provider-resources",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Provider Resources — Onboarding Checklist & RCM Glossary | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/blog",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Medical Billing Insights & Blog | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/faq",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Medical Billing FAQ for Providers & Patients | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/contact",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Contact TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/request-billing-review",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Request a Billing Review | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/request-consultation",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Request a Consultation | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/roi-calculator",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Denied-Charge Scenario Tool | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/patient-helpdesk",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Patient Billing Helpdesk | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/sitemap",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Sitemap — Every Page on This Website | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/privacy-policy",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Privacy Policy | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/terms-of-service",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Terms of Service | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/hipaa-privacy",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "HIPAA Privacy Information | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/accessibility-statement",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Accessibility Statement | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/services/medical-billing-rcm",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Medical Billing & Revenue Cycle Management | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/services/credentialing-enrollment",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Credentialing & Provider Enrollment | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/services/medical-coding",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Medical Coding | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/services/charge-payment-posting",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Charge & Payment Posting | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/services/ar-follow-up",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "A/R Follow-Up & Denial Management | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/services/financial-reporting",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Financial Reporting & Analytics | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/services/patient-helpdesk",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Patient Helpdesk & Billing Support | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/services/denial-management-appeals",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Denial Management & Appeals | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/services/ar-management",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Accounts Receivable Management | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/services/eligibility-verification",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Insurance Eligibility & Benefits Verification | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/services/prior-authorization",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Prior Authorization Support | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/primary-care",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Primary Care & Family Medicine Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/behavioral-health",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Behavioral Health Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/cardiology",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Cardiology Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/orthopedics",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Orthopedics & Sports Medicine Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/pediatrics",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Pediatrics Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/dermatology",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Dermatology Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/pain-management",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Pain Management Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/physical-therapy",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Physical & Occupational Therapy Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/urgent-care",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Urgent Care Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/gastroenterology",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Gastroenterology Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/neurology",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Neurology Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/obstetrics-gynecology",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Obstetrics & Gynecology Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/ophthalmology",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Ophthalmology & Optometry Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/otolaryngology-ent",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Otolaryngology (ENT) Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/urology",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Urology Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/endocrinology",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Endocrinology Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/oncology",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Oncology & Hematology Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/pulmonology",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Pulmonology Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/general-surgery",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "General & Vascular Surgery Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/telehealth",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Telehealth & Virtual Care Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/podiatry",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Podiatry Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/internal-medicine",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Internal Medicine Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/occupational-therapy",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Occupational Therapy Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/specialties/mental-health",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Mental Health Counselling Medical Billing | TruPaid Billing | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/blog/reduce-claim-denials-2026-playbook",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "The 2026 denial prevention playbook for independent practices | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/blog/days-in-ar-benchmarks",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Days in A/R: what good looks like by specialty (and how to get there) | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/blog/credentialing-timeline-guide",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Credentialing timelines: how to avoid the revenue gap on a new hire | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/blog/patient-billing-experience",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Patient billing is now a revenue strategy, not a back-office chore | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/blog/ehr-transition-billing-checklist",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Switching EHRs without losing a month of revenue: a billing checklist | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "route": "/blog/modifier-25-common-errors",
+      "viewport": "mobile",
+      "status": 200,
+      "title": "Modifier 25, explained without the jargon | TruPaid Billing",
+      "overflow": false,
+      "broken": []
+    }
+  ],
+  "browserErrors": []
+}

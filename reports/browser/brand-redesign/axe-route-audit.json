@@ -1,0 +1,342 @@
+[
+  {
+    "route": "/",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/about",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/services",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/specialties",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/how-it-works",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/pricing",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/why-trupaid",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/switching-to-trupaid",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/case-studies",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/integrations",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/security",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/locations",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/resources",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/guides",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/provider-resources",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/blog",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/faq",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/contact",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/request-billing-review",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/request-consultation",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/roi-calculator",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/patient-helpdesk",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/sitemap",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/privacy-policy",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/terms-of-service",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/hipaa-privacy",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/accessibility-statement",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/services/medical-billing-rcm",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/services/credentialing-enrollment",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/services/medical-coding",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/services/charge-payment-posting",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/services/ar-follow-up",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/services/financial-reporting",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/services/patient-helpdesk",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/services/denial-management-appeals",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/services/ar-management",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/services/eligibility-verification",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/services/prior-authorization",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/specialties/primary-care",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/specialties/behavioral-health",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/specialties/cardiology",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/specialties/orthopedics",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/specialties/pediatrics",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/specialties/dermatology",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/specialties/pain-management",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/specialties/physical-therapy",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/specialties/urgent-care",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/specialties/gastroenterology",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/specialties/neurology",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/specialties/obstetrics-gynecology",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/specialties/ophthalmology",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/specialties/otolaryngology-ent",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/specialties/urology",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/specialties/endocrinology",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/specialties/oncology",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/specialties/pulmonology",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/specialties/general-surgery",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/specialties/telehealth",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/specialties/podiatry",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/specialties/internal-medicine",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/specialties/occupational-therapy",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/specialties/mental-health",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/blog/reduce-claim-denials-2026-playbook",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/blog/days-in-ar-benchmarks",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/blog/credentialing-timeline-guide",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/blog/patient-billing-experience",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/blog/ehr-transition-billing-checklist",
+    "status": 200,
+    "violations": []
+  },
+  {
+    "route": "/blog/modifier-25-common-errors",
+    "status": 200,
+    "violations": []
+  }
+]

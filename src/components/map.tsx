@@ -55,7 +55,7 @@ export function OfficeMap({ className, height = 380 }: { className?: string; hei
             allowFullScreen
           />
         ) : (
-          <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(120%_120%_at_20%_0%,#eaf3ec_0%,#d9f0e4_50%,#f6f3e9_100%)]">
+          <div className="absolute inset-0 grid place-items-center mesh-soft">
             <div className="max-w-xs px-6 text-center">
               <span className="mx-auto grid size-11 place-items-center rounded-full bg-paper text-evergreen shadow-soft">
                 <MapPin className="size-5" />

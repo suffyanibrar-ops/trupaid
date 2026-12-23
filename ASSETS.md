@@ -34,6 +34,7 @@ The machine-readable version of this list is `public/assets-manifest.json`.
 
 | Local path | Remote link | Notes |
 | --- | --- | --- |
+| `/brand/trupaid-logo-official.png` | https://res.cloudinary.com/bxagjx0k/image/upload/v1798038034/Analysis_output_1.png | Official full-color TruPaid logo lockup, blue and orange (for light backgrounds) |
 | `/brand/logo-dark.png` | https://trupaidbilling.com/wp-content/uploads/2025/12/Website-white-1.png | TruPaid Billing Services logo — full lockup, dark ink (for light backgrounds) |
 | `/brand/logo-white.png` | https://trupaidbilling.com/wp-content/uploads/2025/12/Website-white-1.png | TruPaid Billing Services logo — full lockup, white (for dark backgrounds) |
 | `/brand/mark-dark.png` | https://trupaidbilling.com/wp-content/uploads/2025/12/Website-white-1.png | TruPaid TP monogram — dark ink |
@@ -42,8 +43,7 @@ The machine-readable version of this list is `public/assets-manifest.json`.
 
 **Source of the original logo:** https://trupaidbilling.com/wp-content/uploads/2025/12/Website-white-1.png
 
-If a logo file is missing, the header and footer also fall back to an inline SVG
-wordmark, so branding never breaks.
+If the official full-color asset fails to load, the header uses the preserved dark monochrome TruPaid logo asset; on a dark surface the footer uses the preserved white variant. The original artwork is not redrawn or recolored.
 
 ## Fonts
 
@@ -54,7 +54,7 @@ needed at build or runtime.
 
 ## Supplied brand and new site visuals
 
-- `public/brand/trupaid-logo-dark.png` and `trupaid-logo-white.png` are transparent dark/light treatments made from the supplied TruPaid lockup. Header uses the dark version; footer uses the white version.
+- `public/brand/trupaid-logo-official.png` is the supplied full-color official lockup (navy blue and golden orange) used on light surfaces. The original transparent dark and white variants remain preserved; the footer continues to use the white lockup on its deep-navy surface.
 - `public/images/trupaid-hero-team.jpg`, `trupaid-clinic.jpg`, and `trupaid-analytics.jpg` are original generated editorial images now used across the hero, service pages, and related sections.
 - Legacy image paths remain in `public/` as optimized local aliases so existing links and content remain reliable.
 

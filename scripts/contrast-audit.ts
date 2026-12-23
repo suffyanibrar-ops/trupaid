@@ -87,6 +87,15 @@ const uiRules: Rule[] = [
   { fg: "--c-clay", bg: "--c-paper", min: 3, use: "third chart series" },
 ];
 
+/* Brand combinations required by the client-approved logo palette. */
+const brandRules: Rule[] = [
+  { fg: "--c-brand-blue", bg: "--c-paper", min: 4.5, use: "primary blue on white" },
+  { fg: "--c-brand-blue", bg: "--c-surface2", min: 4.5, use: "primary blue on soft blue-white" },
+  { fg: "--c-on-dark", bg: "--c-brand-blue", min: 4.5, use: "white label on primary button" },
+  { fg: "--c-deep-navy", bg: "--c-brand-orange", min: 4.5, use: "navy text on orange button" },
+  { fg: "--c-brand-orange", bg: "--c-deep-navy", min: 4.5, use: "orange accent on navy" },
+];
+
 let failures = 0;
 
 function run(mode: "light" | "dark", tokens: Record<string, string>, list: Rule[]) {
@@ -109,7 +118,7 @@ function run(mode: "light" | "dark", tokens: Record<string, string>, list: Rule[
 }
 
 console.log("── TruPaid contrast audit ──────────────────────────────");
-run("light", light, [...rules, ...uiRules]);
+run("light", light, [...rules, ...uiRules, ...brandRules]);
 run("dark", dark, [...rules, ...uiRules]);
 
 console.log("\n────────────────────────────────────────────────────────");
@@ -117,4 +126,4 @@ if (failures) {
   console.error(`${failures} contrast pairing(s) below their WCAG threshold.`);
   process.exit(1);
 }
-console.log(`All ${(rules.length + uiRules.length) * 2} pairings meet WCAG 2.2 AA.`);
+console.log(`All ${rules.length * 2 + uiRules.length * 2 + brandRules.length} pairings meet WCAG 2.2 AA.`);

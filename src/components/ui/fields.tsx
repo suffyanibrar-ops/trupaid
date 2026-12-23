@@ -2,7 +2,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const fieldBase =
-  "w-full rounded-xl border border-line bg-paper px-4 text-[0.94rem] text-heading placeholder:text-faint shadow-[inset_0_1px_2px_rgba(6,25,20,0.04)] transition-all duration-200 focus:border-evergreen/60 focus:outline-none focus:ring-4 focus:ring-evergreen/10 disabled:opacity-60";
+  "w-full rounded-xl border border-line bg-input px-4 text-[0.94rem] text-heading placeholder:text-faint shadow-[inset_0_1px_2px_rgba(23,43,69,0.04)] transition-all duration-200 focus:border-evergreen/60 focus:outline-none focus:ring-4 focus:ring-evergreen/10 disabled:opacity-60";
 
 export function Label({
   className,
@@ -37,7 +37,7 @@ export function Select({ className, ...props }: React.ComponentProps<"select">) 
     <select
       className={cn(
         fieldBase,
-        "h-11 appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 fill=%22none%22 stroke=%22%230c4031%22 stroke-width=%221.6%22><path d=%22M4 6l4 4 4-4%22/></svg>')] bg-[right_0.9rem_center] bg-no-repeat pr-10",
+        "h-11 appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 fill=%22none%22 stroke=%22%231d4f98%22 stroke-width=%221.6%22><path d=%22M4 6l4 4 4-4%22/></svg>')] bg-[right_0.9rem_center] bg-no-repeat pr-10",
         className,
       )}
       {...props}

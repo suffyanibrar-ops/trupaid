@@ -99,9 +99,10 @@ const waitForFonts = async (page, label) => {
     return { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
   });
   if (triggerPoint) {
-    // Approach the trigger vertically so the pointer does not cross another
-    // adjacent menu item and open/close it before reaching the target.
-    await page.mouse.move(triggerPoint.x, triggerPoint.y);
+    // Use the native keyboard interaction for a deterministic accessibility check;
+    // pointer hover coordinates can cross an adjacent menu while resizing the viewport.
+    await page.evaluate(() => [...document.querySelectorAll("nav[aria-label='Main navigation'] button[aria-haspopup='true']")].find((node) => node.textContent?.trim().startsWith("Specialties"))?.focus());
+    await page.keyboard.press("Enter");
     await new Promise((resolve) => setTimeout(resolve, 350));
     const menu = await page.$("#menu-specialties");
     const menuVisible = menu && await menu.evaluate((node) => getComputedStyle(node.parentElement).visibility === "visible");
@@ -123,7 +124,8 @@ const waitForFonts = async (page, label) => {
   const story = await page.$("#rcm-story-title");
   if (!story) failures.push("Homepage RCM story heading missing");
   else {
-    await story.evaluate((node) => node.scrollIntoView({ block: "start" }));
+    await page.evaluate(() => document.documentElement.style.setProperty("scroll-behavior", "auto", "important"));
+    await story.evaluate((node) => node.scrollIntoView({ block: "start", behavior: "instant" }));
     const cards = await page.$$eval("[data-rcm-chapter]", (nodes) => nodes.length);
     const visibleHeading = await story.evaluate((node) => {
       const rect = node.getBoundingClientRect();
@@ -134,7 +136,7 @@ const waitForFonts = async (page, label) => {
     if (!visibleHeading) failures.push("RCM journey heading is not visible on desktop");
     const liveRegion = "section[aria-labelledby='rcm-story-title'] [aria-live='polite']";
     const before = await page.$eval(liveRegion, (node) => node.textContent);
-    await page.$eval('[data-chapter-index="4"]', (node) => node.scrollIntoView({ block: "center" }));
+    await page.$eval('[data-chapter-index="4"]', (node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
     try {
       await page.waitForFunction(
         (initial) => document.querySelector("section[aria-labelledby='rcm-story-title'] [aria-live='polite']")?.textContent !== initial,

@@ -195,7 +195,7 @@ export function SiteFooter() {
 
             <Link
               href="/request-billing-review"
-              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-4 py-2.5 text-[0.82rem] font-bold text-ink transition-colors hover:bg-[#d4b87c]"
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-orange px-4 py-2.5 text-[0.82rem] font-bold text-deep-navy transition-colors hover:bg-brand-orange-hover"
             >
               Request a Billing Review
             </Link>
