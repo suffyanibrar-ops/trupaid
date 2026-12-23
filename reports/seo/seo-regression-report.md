@@ -1,10 +1,10 @@
 # SEO regression report
 
 Generated 2026-12-23
-Audit mode: source-only (regression comparison skipped)
-Baseline: 70 URLs from the last valid crawl (2026-12-21T21:33:48.468Z)
+Audit mode: complete live crawl at http://localhost:3000
+Baseline: 70 URLs from the last valid crawl (2026-12-23T18:33:24.407Z)
 
-Comparison skipped: a complete successful live crawl is required; existing baseline preserved.
+No SEO regressions detected against the stored baseline.
 
 ## What is compared
 

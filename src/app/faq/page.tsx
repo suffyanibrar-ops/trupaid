@@ -11,7 +11,7 @@ import { breadcrumbNode, buildMetadata, faqNode, jsonLd, webPageNode } from "@/l
 import { ImageBand } from "@/components/image-band";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Medical Billing FAQ for Providers & Patients | TruPaid Billing",
+  title: "Medical Billing FAQ for Providers & Patients",
   description:
     "Direct answers on medical billing and revenue cycle management: what billing companies do, why claims are denied, A/R and credentialing basics, onboarding, security and patient billing questions.",
   path: "/faq",
@@ -64,7 +64,7 @@ export default function FaqPage() {
             <div className="mt-4 rounded-xl bg-sage/60 p-3">
               <p className="text-[0.78rem] font-semibold text-heading">Patient with a bill?</p>
               <p className="mt-1 text-[0.74rem] leading-relaxed text-muted">
-                Look up your statement securely or request a callback.
+                This site cannot look up statements or take payments. Request a callback or contact the provider listed on your statement.
               </p>
               <Link href="/patient-helpdesk" className="link-underline mt-2 text-[0.76rem]">
                 Patient helpdesk <ArrowRight className="size-3" />
@@ -187,7 +187,7 @@ export default function FaqPage() {
             <SectionHeading
               eyebrow="For patients"
               title="Understanding your bill."
-              description="Billing questions are stressful. Here are plain-language answers to the ones we hear most — and a real person to call if you need more."
+              description="Billing questions are stressful. Here are plain-language answers and directions for contacting the provider billing office listed on your statement."
             />
             <Reveal delay={0.05}>
               <div className="mt-5 rounded-2xl border border-line bg-paper p-4">
@@ -195,9 +195,8 @@ export default function FaqPage() {
                 <a href={`tel:${company.phoneHref}`} className="num mt-1 block text-[1.05rem] font-semibold text-heading">
                   {company.phone}
                 </a>
-                <p className="text-[0.76rem] text-faint">{company.hours}</p>
                 <Link href="/patient-helpdesk" className="link-underline mt-2 text-[0.78rem]">
-                  Look up a statement <ArrowRight className="size-3" />
+                  Callback and contact information <ArrowRight className="size-3" />
                 </Link>
               </div>
             </Reveal>

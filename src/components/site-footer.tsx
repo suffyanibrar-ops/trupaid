@@ -205,7 +205,7 @@ export function SiteFooter() {
               The revenue brief
             </h3>
             <p className="mt-3 text-[0.8rem] leading-relaxed text-on-dark/65">
-              One email a month: payer updates and RCM playbooks.
+              Leave an email for the revenue brief. Newsletter delivery is not currently active.
             </p>
             <div className="mt-3">
               <NewsletterForm />

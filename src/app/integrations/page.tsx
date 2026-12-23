@@ -13,7 +13,7 @@ import { ImageBand } from "@/components/image-band";
 export const metadata: Metadata = buildMetadata({
   title: "EHR, PM & Clearinghouse Integrations",
   description:
-    "TruPaid Billing works inside your existing EHR, practice management and clearinghouse — Athenahealth, Epic, eClinicalWorks, AdvancedMD, DrChrono, NextGen, Kareo, TherapyNotes and more.",
+    "Examples of EHR, practice-management and clearinghouse products are listed for reference. Confirm exact system, version, workflow and access compatibility with TruPaid before engagement.",
   path: "/integrations",
 });
 
@@ -26,17 +26,17 @@ const steps = [
   {
     title: "Payer, fee schedule and rule setup",
     detail:
-      "Your payers, contracted fee schedules, place-of-service defaults and scrub rules are mapped so claims leave correctly from day one.",
+      "If system onboarding is in scope, confirm which payer, fee schedule, place-of-service and claim-edit details need to be reviewed and who will validate them.",
   },
   {
     title: "Test batch before go-live",
     detail:
-      "A small batch of claims is submitted and tracked end-to-end, including remittance posting, before the full volume switches over.",
+      "If the proposed system and access allow it, agree a test plan and validation criteria before any cutover or change to claim volume.",
   },
   {
     title: "Documented handoff",
     detail:
-      "We record the workflow, escalation contacts and turnaround targets in a shared operations document your team can review.",
+      "Agree whether workflows, contact points, escalation paths and any service targets will be documented for the proposed scope.",
   },
 ];
 
@@ -96,23 +96,22 @@ export default function IntegrationsPage() {
       <section className="section-air">
         <div className="shell">
           <SectionHeading
-            eyebrow="Platforms we work in"
-            title="Grouped by where you run your practice."
-            description="These are the systems our team works in daily. If your platform is not listed, ask — the workflow is usually transferable."
+            eyebrow="Examples for discussion"
+            title="Systems to confirm for your workflow."
+            description="The product names below are examples, not a verified compatibility list, certified integrations or a guarantee of support. Confirm the exact product, version, workflow and access model with TruPaid."
           />
           <div className="mt-10">
             <PlatformDirectory groups={integrationGroups} />
           </div>
           <div className="mt-6 rounded-2xl border border-line bg-cream/60 p-5">
             <p className="text-[0.72rem] font-bold uppercase tracking-[0.12em] text-faint">
-              Also supported across platforms
+              Additional examples
             </p>
             <p className="mt-2 text-[0.82rem] leading-relaxed text-muted">
               {ehrSystems.join(" · ")}
             </p>
             <p className="mt-3 text-[0.74rem] leading-relaxed text-faint">
-              We work inside whatever you run wherever the workflow allows it — we do not claim every system is a
-              certified integration. Product names are trademarks of their respective owners.
+              These names are supplied as reference examples only. Listing a product does not assert a current integration or compatibility commitment. Confirm the exact workflow and any required permissions directly. Product names are trademarks of their respective owners.
             </p>
           </div>
         </div>
@@ -122,8 +121,8 @@ export default function IntegrationsPage() {
         <div className="shell grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
           <SectionHeading
             eyebrow="How integration works"
-            title="Four steps, then the queues go live."
-            description="Setup is deliberately boring. We would rather spend a day mapping your payer rules than discover them through denials a month later."
+            title="Topics to settle before a system change."
+            description="The sequence, timing, validation work and operational responsibilities should be tailored to the practice and confirmed in the engagement plan."
           />
           <ol className="space-y-4">
             {steps.map((step, index) => (
@@ -176,11 +175,11 @@ export default function IntegrationsPage() {
             <ImageBand
               src="/images/doctor-docs.jpg"
               alt="Clinician completing patient documentation in a practice"
-              eyebrow="Working in your systems"
+              eyebrow="System fit review"
               icon="Plug"
-              title="We adapt to the platform you already run"
-              caption="No rip-and-replace. Your EHR, clearinghouse, payer contracts and data stay yours, with individual logins for our team."
-              chips={["Major EHR/PM systems", "Clearinghouse agnostic", "No migration"]}
+              title="Confirm the workflow before granting access"
+              caption="Review the exact EHR, clearinghouse, version, data flows, permissions and responsibilities before deciding whether the proposed work is compatible."
+              chips={["Product and version", "Access model", "Scope in writing"]}
               href="/how-it-works"
               hrefLabel="How onboarding works"
             />

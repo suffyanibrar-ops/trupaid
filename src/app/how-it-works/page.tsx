@@ -22,7 +22,7 @@ import { ImageBand } from "@/components/image-band";
 export const metadata: Metadata = buildMetadata({
   title: "How It Works | Onboarding & RCM Workflow",
   description:
-    "See the proposed onboarding sequence for medical billing, including scope definition, secure access, workflow mapping, system checks, daily work and reporting. Onboarding can typically begin within 48–72 hours after documents and EHR access are received.",
+    "See the proposed onboarding sequence for medical billing, including scope definition, secure access, workflow mapping, system checks, daily work and reporting. Start timing and milestones are agreed after the practice's needs are reviewed.",
   path: "/how-it-works",
 });
 
@@ -85,7 +85,7 @@ export default function HowItWorksPage() {
           <div className="rounded-2xl border border-line bg-paper p-5 shadow-soft">
             <div className="flex items-center justify-between">
               <p className="text-[0.64rem] font-bold uppercase tracking-[0.16em] text-faint">Onboarding timeline</p>
-              <Badge tone="mint">Typical start window: 48–72 hours*</Badge>
+              <Badge tone="mint">Timing agreed in the onboarding plan</Badge>
             </div>
             <ol className="mt-4 space-y-3">
               {[
@@ -105,7 +105,7 @@ export default function HowItWorksPage() {
               ))}
             </ol>
             <p className="mt-4 flex items-start gap-1.5 text-[0.7rem] leading-relaxed text-faint">
-              <Lock className="mt-0.5 size-3 shrink-0" /> *Onboarding can typically begin after required documents and EHR access are received; this is not a go-live deadline. BAA before PHI access; scope and timing are confirmed with the practice.
+              <Lock className="mt-0.5 size-3 shrink-0" /> Start timing, access prerequisites and milestones are agreed with the practice; this sequence is not a fixed go-live promise. A BAA is signed before PHI access.
             </p>
           </div>
         }

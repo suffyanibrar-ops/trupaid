@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T15:07:32.717Z",
+  "generatedAt": "2026-12-23T19:13:21.799Z",
   "method": {
     "exact": "normalised text hash",
     "nearDuplicate": "Jaccard over 5-word shingles and TF-IDF cosine (mean of both)",
@@ -31,14 +31,14 @@
       "url": "/specialties/primary-care",
       "name": "Primary Care & Family Medicine practices",
       "uniqueTokenRatio": 0.17,
-      "nearestUrl": "/specialties/pediatrics",
-      "nearestAfterNameStrip": 0.015,
+      "nearestUrl": "/specialties/physical-therapy",
+      "nearestAfterNameStrip": 0.022,
       "verdict": "distinct"
     },
     {
       "url": "/specialties/behavioral-health",
       "name": "Behavioral Health practices",
-      "uniqueTokenRatio": 0.08,
+      "uniqueTokenRatio": 0.09,
       "nearestUrl": "/specialties/mental-health",
       "nearestAfterNameStrip": 0.035,
       "verdict": "distinct"
@@ -55,7 +55,7 @@
       "url": "/specialties/orthopedics",
       "name": "Orthopedics & Sports Medicine practices",
       "uniqueTokenRatio": 0.14,
-      "nearestUrl": "/specialties/physical-therapy",
+      "nearestUrl": "/specialties/dermatology",
       "nearestAfterNameStrip": 0.01,
       "verdict": "distinct"
     },
@@ -119,7 +119,7 @@
       "url": "/specialties/obstetrics-gynecology",
       "name": "Obstetrics & Gynecology practices",
       "uniqueTokenRatio": 0.22,
-      "nearestUrl": "/specialties/physical-therapy",
+      "nearestUrl": "/specialties/dermatology",
       "nearestAfterNameStrip": 0.009,
       "verdict": "distinct"
     },

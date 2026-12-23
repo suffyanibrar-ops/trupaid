@@ -34,7 +34,16 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: company.name }],
   creator: company.name,
-  icons: { icon: "/brand/mark-dark.png" },
+  icons: {
+    icon: [
+      { url: "/favicon.svg?v=trupaid-brand-1", type: "image/svg+xml" },
+      { url: "/favicon-32x32.png?v=trupaid-brand-1", sizes: "32x32", type: "image/png" },
+      { url: "/favicon.ico?v=trupaid-brand-1", sizes: "any" },
+    ],
+    shortcut: [{ url: "/favicon.ico?v=trupaid-brand-1" }],
+    apple: [{ url: "/apple-touch-icon.png?v=trupaid-brand-1", sizes: "180x180", type: "image/png" }],
+  },
+  manifest: "/site.webmanifest",
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -42,14 +51,14 @@ export const metadata: Metadata = {
     siteName: company.name,
     title: "TruPaid Billing | Your partner in revenue integrity",
     description:
-      "Medical billing and revenue cycle management for US healthcare practices: claims, coding, credentialing, denial management, A/R follow-up and reporting. Onboarding can typically begin within 48–72 hours after required documents and EHR access are received; this is not a go-live deadline.",
+      "Medical billing and revenue cycle management for healthcare practices, with services scoped to the practice's systems, payer mix and agreed workflows.",
     images: [{ url: "/og-trupaid.jpg", alt: "TruPaid Billing — your partner in revenue integrity" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "TruPaid Billing | Medical Billing & RCM",
     description:
-      "Cleaner claims, faster payments, transparent reporting. Request a Billing Review from TruPaid Billing.",
+      "Medical billing and revenue cycle support scoped to your practice. Request a conversation with TruPaid Billing.",
     images: ["/og-trupaid.jpg"],
   },
   alternates: { canonical: "/" },
@@ -62,7 +71,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1d4f98",
+  themeColor: "#172b45",
   width: "device-width",
   initialScale: 1,
 };
@@ -79,15 +88,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SmoothScroll />
         <AnalyticsTracker />
         <ScrollUtilities />
-        <header>
-          <a
-            href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-evergreen focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-paper"
-          >
-            Skip to content
-          </a>
-          <SiteHeader />
-        </header>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-evergreen focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-paper"
+        >
+          Skip to content
+        </a>
+        <SiteHeader />
         <main id="main" className="pb-16 md:pb-0">
           <PageTransition>{children}</PageTransition>
         </main>

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T15:07:32.703Z",
+  "generatedAt": "2026-12-23T19:13:21.780Z",
   "totals": {
     "documents": 75,
     "indexable": 74,
@@ -83,7 +83,7 @@
       "url": "/blog/credentialing-timeline-guide",
       "type": "article",
       "title": "Credentialing timelines: how to avoid the revenue gap on a new hire | TruPaid Billing",
-      "description": "A provider who cannot bill is an expensive provider. Build a 120-day credentialing runway with payer-specific milestones and tracked expirables.",
+      "description": "Plan provider enrollment around payer-specific requirements, complete records and tracked expirables; timelines vary by payer and application.",
       "canonical": "https://trupaidbilling.com/blog/credentialing-timeline-guide",
       "h1": "Credentialing timelines: how to avoid the revenue gap on a new hire",
       "primaryKeyword": "credentialing timelines how to avoid the revenue gap on a new hire",
@@ -92,7 +92,7 @@
       ],
       "intent": "informational",
       "audience": "Practice owners, administrators, billing managers",
-      "wordCount": 405,
+      "wordCount": 390,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -102,15 +102,15 @@
       "sections": [
         {
           "heading": "block-0",
-          "words": 51
+          "words": 54
         },
         {
-          "heading": "A practical 120-day runway",
+          "heading": "Build a payer-specific enrollment plan",
           "words": 0
         },
         {
           "heading": "block-2",
-          "words": 98
+          "words": 83
         },
         {
           "heading": "Do not forget the invisible steps",
@@ -155,7 +155,7 @@
       ],
       "intent": "informational",
       "audience": "Practice owners, administrators, billing managers",
-      "wordCount": 357,
+      "wordCount": 330,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -176,36 +176,32 @@
           "words": 35
         },
         {
-          "heading": "Typical ranges we see",
+          "heading": "Why a single specialty benchmark can mislead",
           "words": 0
         },
         {
           "heading": "block-4",
-          "words": 45
-        },
-        {
-          "heading": "block-5",
-          "words": 34
+          "words": 48
         },
         {
           "heading": "Read the aging distribution, not the average",
           "words": 0
         },
         {
-          "heading": "block-7",
-          "words": 53
+          "heading": "block-6",
+          "words": 46
         },
         {
           "heading": "Three levers that move the number fastest",
           "words": 0
         },
         {
-          "heading": "block-9",
-          "words": 34
+          "heading": "block-8",
+          "words": 37
         },
         {
-          "heading": "block-10",
-          "words": 33
+          "heading": "block-9",
+          "words": 40
         }
       ]
     },
@@ -222,7 +218,7 @@
       ],
       "intent": "informational",
       "audience": "Practice owners, administrators, billing managers",
-      "wordCount": 348,
+      "wordCount": 353,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -232,7 +228,7 @@
       "sections": [
         {
           "heading": "block-0",
-          "words": 31
+          "words": 36
         },
         {
           "heading": "Before the switch",
@@ -334,17 +330,17 @@
     {
       "url": "/blog/patient-billing-experience",
       "type": "article",
-      "title": "Patient billing is now a revenue strategy, not a back-office chore | TruPaid Billing",
-      "description": "Higher deductibles mean patients are a real payer class. Clear statements, easy payment options and trained helpdesk support lift collections without harming loyalty.",
+      "title": "Clear patient billing communication starts with the statement | TruPaid Billing",
+      "description": "Plain-language statements, consistent policies and a clear route to the provider billing office can make billing questions easier to resolve.",
       "canonical": "https://trupaidbilling.com/blog/patient-billing-experience",
-      "h1": "Patient billing is now a revenue strategy, not a back-office chore",
-      "primaryKeyword": "patient billing is now a revenue strategy not a backoffice chore",
+      "h1": "Clear patient billing communication starts with the statement",
+      "primaryKeyword": "clear patient billing communication starts with the statement",
       "secondaryKeywords": [
         "patient experience"
       ],
       "intent": "informational",
       "audience": "Practice owners, administrators, billing managers",
-      "wordCount": 373,
+      "wordCount": 364,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -354,7 +350,7 @@
       "sections": [
         {
           "heading": "block-0",
-          "words": 31
+          "words": 35
         },
         {
           "heading": "What patients actually want to know",
@@ -366,7 +362,7 @@
         },
         {
           "heading": "block-3",
-          "words": 80
+          "words": 53
         },
         {
           "heading": "Offer a plan before patients ask",
@@ -374,7 +370,7 @@
         },
         {
           "heading": "block-5",
-          "words": 34
+          "words": 37
         },
         {
           "heading": "Protect the clinical relationship",
@@ -382,7 +378,7 @@
         },
         {
           "heading": "block-7",
-          "words": 36
+          "words": 53
         },
         {
           "heading": "A clearer statement review",
@@ -398,7 +394,7 @@
       "url": "/blog/reduce-claim-denials-2026-playbook",
       "type": "article",
       "title": "The 2026 denial prevention playbook for independent practices | TruPaid Billing",
-      "description": "Denials are not random. They cluster around a handful of preventable causes. Here is the seven-step process we use to push first-pass clean claim rates above 98%.",
+      "description": "Denials often point to gaps in eligibility, documentation, coding or payer workflow. This seven-step guide shows how to investigate those causes without assuming a particular recovery rate.",
       "canonical": "https://trupaidbilling.com/blog/reduce-claim-denials-2026-playbook",
       "h1": "The 2026 denial prevention playbook for independent practices",
       "primaryKeyword": "the  denial prevention playbook for independent practices",
@@ -407,7 +403,7 @@
       ],
       "intent": "informational",
       "audience": "Practice owners, administrators, billing managers",
-      "wordCount": 542,
+      "wordCount": 562,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -417,7 +413,7 @@
       "sections": [
         {
           "heading": "block-0",
-          "words": 58
+          "words": 60
         },
         {
           "heading": "1. Start with the eligibility check you actually use",
@@ -445,7 +441,7 @@
         },
         {
           "heading": "block-7",
-          "words": 31
+          "words": 36
         },
         {
           "heading": "4. Give every denial a deadline and an owner",
@@ -453,7 +449,7 @@
         },
         {
           "heading": "block-9",
-          "words": 37
+          "words": 44
         },
         {
           "heading": "5. Close the loop with coders and clinicians",
@@ -465,7 +461,7 @@
         },
         {
           "heading": "block-12",
-          "words": 34
+          "words": 36
         },
         {
           "heading": "6. Measure days in A/R by bucket, weekly",
@@ -481,7 +477,7 @@
         },
         {
           "heading": "block-16",
-          "words": 32
+          "words": 37
         },
         {
           "heading": "block-17",
@@ -561,14 +557,14 @@
       "url": "/guides#credentialing-basics",
       "type": "guide",
       "title": "Credentialing and payer enrollment: a practical primer | TruPaid Billing Guides",
-      "description": "What credentialing involves, how long payer enrollment really takes, and how to build a runway so a new provider can bill from their first week.",
+      "description": "What credentialing involves, why payer timelines vary, and how to track applications, missing documents and effective dates before billing.",
       "canonical": "https://trupaidbilling.com/guides",
       "h1": "Credentialing and payer enrollment: a practical primer",
       "primaryKeyword": "credentialing and payer enrollment a practical primer",
       "secondaryKeywords": [],
       "intent": "informational",
       "audience": "Practice owners and administrators",
-      "wordCount": 226,
+      "wordCount": 220,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -601,7 +597,7 @@
       "secondaryKeywords": [],
       "intent": "informational",
       "audience": "Practice owners and administrators",
-      "wordCount": 229,
+      "wordCount": 236,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -618,8 +614,8 @@
           "words": 106
         },
         {
-          "heading": "The three fastest levers",
-          "words": 36
+          "heading": "Practical levers to review",
+          "words": 43
         }
       ]
     },
@@ -1187,7 +1183,7 @@
       ],
       "intent": "commercial",
       "audience": "Practice owners and administrators",
-      "wordCount": 355,
+      "wordCount": 366,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -1221,7 +1217,7 @@
         },
         {
           "heading": "FAQs",
-          "words": 89
+          "words": 100
         },
         {
           "heading": "Intro",
@@ -1245,7 +1241,7 @@
       ],
       "intent": "commercial",
       "audience": "Practice owners and administrators",
-      "wordCount": 426,
+      "wordCount": 429,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -1263,7 +1259,7 @@
       "sections": [
         {
           "heading": "Overview",
-          "words": 75
+          "words": 78
         },
         {
           "heading": "Capabilities",
@@ -1419,7 +1415,7 @@
       ],
       "intent": "commercial",
       "audience": "Practice owners and administrators",
-      "wordCount": 388,
+      "wordCount": 396,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -1437,11 +1433,11 @@
       "sections": [
         {
           "heading": "Overview",
-          "words": 85
+          "words": 86
         },
         {
           "heading": "Capabilities",
-          "words": 87
+          "words": 94
         },
         {
           "heading": "Benefits",
@@ -1523,7 +1519,7 @@
       "url": "/services/patient-helpdesk",
       "type": "service",
       "title": "Patient Helpdesk & Billing Support | TruPaid Billing",
-      "description": "Callback requests can be routed to the right provider billing office. Online lookup and payment are not currently available.",
+      "description": "A non-sensitive callback-request form for billing questions. This website does not provide a patient portal, statement lookup or payment processing.",
       "canonical": "https://trupaidbilling.com/services/patient-helpdesk",
       "h1": "Patient Helpdesk & Billing Support",
       "primaryKeyword": "patient helpdesk services",
@@ -1535,7 +1531,7 @@
       ],
       "intent": "commercial",
       "audience": "Practice owners and administrators",
-      "wordCount": 329,
+      "wordCount": 348,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -1553,27 +1549,27 @@
       "sections": [
         {
           "heading": "Overview",
-          "words": 58
+          "words": 62
         },
         {
           "heading": "Capabilities",
-          "words": 72
+          "words": 49
         },
         {
           "heading": "Benefits",
-          "words": 24
+          "words": 30
         },
         {
           "heading": "Process",
-          "words": 37
+          "words": 69
         },
         {
           "heading": "FAQs",
-          "words": 81
+          "words": 75
         },
         {
           "heading": "Intro",
-          "words": 26
+          "words": 29
         }
       ]
     },
@@ -2020,7 +2016,7 @@
       ],
       "intent": "commercial",
       "audience": "Mental Health Counselling practices",
-      "wordCount": 234,
+      "wordCount": 233,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -2041,7 +2037,7 @@
         },
         {
           "heading": "Approach",
-          "words": 27
+          "words": 26
         },
         {
           "heading": "Billing workflow",
@@ -2500,7 +2496,7 @@
       ],
       "intent": "commercial",
       "audience": "Physical & Occupational Therapy practices",
-      "wordCount": 211,
+      "wordCount": 213,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -2521,7 +2517,7 @@
         },
         {
           "heading": "Approach",
-          "words": 18
+          "words": 20
         },
         {
           "heading": "Billing workflow",
@@ -2596,7 +2592,7 @@
       ],
       "intent": "commercial",
       "audience": "Primary Care & Family Medicine practices",
-      "wordCount": 283,
+      "wordCount": 284,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -2617,7 +2613,7 @@
         },
         {
           "heading": "Approach",
-          "words": 24
+          "words": 25
         },
         {
           "heading": "Billing workflow",

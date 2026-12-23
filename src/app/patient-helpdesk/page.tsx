@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Clock, CreditCard, Mail, Phone, ShieldCheck } from "lucide-react";
+import { ArrowRight, CreditCard, Mail, Phone, ShieldCheck } from "lucide-react";
 import { LeadForm, PatientStatementLookup } from "@/components/forms";
 import { Reveal } from "@/components/motion";
 import { FaqList, PageHero, SectionHeading } from "@/components/sections";
@@ -12,7 +12,7 @@ import { ImageBand } from "@/components/image-band";
 export const metadata: Metadata = buildMetadata({
   title: "Patient Billing Helpdesk",
   description:
-    "Request help with a medical billing question. TruPaid can arrange a callback and direct you to the right provider billing office; online statement lookup and payments are not available.",
+    "Submit a non-sensitive callback request or contact the provider billing office listed on your statement. Online patient account lookup, statement access and payments are not available here.",
   path: "/patient-helpdesk",
 });
 
@@ -26,7 +26,7 @@ export default function PatientHelpdeskPage() {
             Your bill, explained <span className="text-serif-accent text-evergreen">clearly.</span>
           </>
         }
-        description="Have a billing question? Request a callback and we’ll help direct you to the right billing office. Online statement lookup and payments are not currently available."
+        description="Have a billing question? Contact the provider billing office listed on your statement for account-specific help, or submit a non-sensitive callback request. This site cannot look up statements or process payments."
         breadcrumbs={[{ label: "Patient helpdesk", href: "/patient-helpdesk" }]}
         actions={
           <>
@@ -61,8 +61,6 @@ export default function PatientHelpdeskPage() {
               ))}
             </ul>
             <div className="mt-4 border-t border-line pt-4 text-[0.78rem] text-muted">
-              <p className="font-semibold text-heading">Helpdesk hours</p>
-              <p className="mt-0.5">{company.hours}</p>
               <a href={`mailto:${company.supportEmail}`} className="mt-2 flex items-center gap-1.5 text-evergreen">
                 <Mail className="size-3" /> {company.supportEmail}
               </a>
@@ -85,8 +83,8 @@ export default function PatientHelpdeskPage() {
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
             {[
               { icon: CreditCard, title: "Payment questions", text: "Use the phone number on your statement to confirm accepted payment methods with the provider." },
-              { icon: ShieldCheck, title: "Insurance questions", text: "We can check how a claim processed, whether a secondary payer is pending and what to do next." },
-              { icon: Clock, title: "Need a callback?", text: "Send a request below and we will use your contact details to follow up." },
+              { icon: ShieldCheck, title: "Account-specific questions", text: "Contact the provider billing office shown on your statement; this website cannot access claim or account records." },
+              { icon: Phone, title: "Need a callback?", text: "You can submit a non-sensitive callback request below. Do not include medical, insurance or statement details." },
             ].map((item, index) => (
               <Reveal key={item.title} delay={index * 0.05}>
                 <div className="h-full rounded-xl border border-line bg-paper p-5">
@@ -105,8 +103,8 @@ export default function PatientHelpdeskPage() {
           <div>
             <SectionHeading
               eyebrow="Patient support"
-              title="Ask a billing specialist."
-              description="Prefer a conversation? Leave your contact details and a good time to reach you. Do not submit statement or medical details."
+              title="Request a callback."
+              description="Share contact details only so the request can be routed. For account-specific assistance, contact the billing office listed on your provider statement."
             />
             <Reveal delay={0.05}>
               <div className="mt-6 rounded-2xl border border-line bg-paper p-5">
@@ -129,7 +127,7 @@ export default function PatientHelpdeskPage() {
               source="patient-helpdesk"
               variant="patient"
               title="Request a billing callback"
-              description="A TruPaid team member will contact you about your request. Please do not include patient health or billing account details."
+              description="This form records a callback request. Do not include patient health, insurance, statement or billing-account details."
               submitLabel="Request my callback"
             />
           </Reveal>
@@ -171,9 +169,9 @@ export default function PatientHelpdeskPage() {
               alt="Practitioner explaining a bill to a patient in a bright clinic room"
               eyebrow="Patient support"
               icon="Headset"
-              title="Billing questions answered by a trained human"
-              caption="We can help direct you to the billing office listed on your provider statement. Do not send account or medical information through this site."
-              chips={["Patient billing support", "Callback request", "Plain-language statements"]}
+              title="A clear next step for billing questions"
+              caption="Contact the provider billing office listed on your statement for account-specific assistance. You may request a non-sensitive callback here; do not send account or medical information through this site."
+              chips={["Callback request", "Contact guidance", "No account lookup"]}
               href="/faq"
               hrefLabel="Patient billing FAQ"
             />

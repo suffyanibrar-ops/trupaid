@@ -150,7 +150,7 @@ export default function SpecialtiesPage() {
               alt="Clinicians and nurses collaborating at a modern medical practice"
               eyebrow="Specialty context"
               icon="HeartPulse"
-              title="Your team is assigned with specialty context from day one"
+              title="Confirm specialty fit and assigned roles before kickoff"
               caption="Payer rules, code sets and documentation expectations differ by specialty — so does the denial pattern."
               chips={["24 specialty programmes", "Specialty-specific coding", "Payer rule maintenance"]}
               href="/services/medical-coding"

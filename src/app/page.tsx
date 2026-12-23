@@ -31,18 +31,11 @@ import { ImageBand } from "@/components/image-band";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Medical Billing & RCM Company | TruPaid Billing",
+  title: "Medical Billing & RCM Company",
   description:
     "TruPaid Billing supports US healthcare practices with medical billing and revenue cycle workflows, including coding support, denial management, credentialing, and A/R follow-up. Explore services and request a scoped conversation.",
   path: "/",
 });
-
-/** Process facts only — no performance statistics are published. */
-const performance = [
-  { value: "48–72h", label: "typical onboarding start" },
-  { value: "U.S.", label: "service coverage" },
-  { value: "Your EHR", label: "compatibility confirmed first" },
-];
 
 export default async function HomePage() {
   const posts = await getPublishedArticles();
@@ -101,13 +94,13 @@ export default async function HomePage() {
                 <div className="flex items-center justify-between gap-4">
                   <div>
                     <p className="text-[0.56rem] font-bold uppercase tracking-[0.16em] text-faint">
-                      Partnered practices
+                      Service area
                     </p>
-                    <p className="mt-1 text-[0.9rem] font-semibold text-heading">Revenue that behaves predictably</p>
+                    <p className="mt-1 text-[0.9rem] font-semibold text-heading">Billing support for practices</p>
                   </div>
                   <div className="text-right">
-                    <p className="num text-[1.35rem] font-semibold leading-none text-evergreen">50</p>
-                    <p className="mt-1 text-[0.58rem] uppercase tracking-[0.1em] text-faint">states served</p>
+                    <p className="text-[0.9rem] font-semibold leading-none text-evergreen">United States</p>
+                    <p className="mt-1 text-[0.58rem] uppercase tracking-[0.1em] text-faint">coverage varies by scope</p>
                   </div>
                 </div>
               </figcaption>
@@ -123,12 +116,12 @@ export default async function HomePage() {
                   <span className="text-evergreen">part of your practice.</span>
                 </>
               }
-              description="TruPaid Billing helps providers across the United States get paid accurately and on time — with a named billing lead, a named billing lead and reporting you can read."
+              description="TruPaid Billing supports healthcare practices across the United States with work scope, communication and reporting agreed for each engagement."
             />
             <Reveal delay={0.05}>
               <ul className="mt-6 space-y-3">
                 {[
-                  { title: "One named billing lead", text: "A billing lead, coder and A/R specialist own your account." },
+                  { title: "Clear work ownership", text: "Roles, responsibilities and communication points are documented for the agreed scope." },
                   { title: "We work inside your EHR", text: "No rip-and-replace. Your systems, payers and data stay yours." },
                   { title: "Findings before commitment", text: "Every engagement starts with a review of your claims and A/R." },
                 ].map((item) => (
@@ -369,7 +362,7 @@ export default async function HomePage() {
           <SectionHeading
             eyebrow="Specialties"
             title={`Deep context across ${specialtyGroups.length} specialty programs.`}
-            description="Payer rules, code sets and documentation expectations differ by specialty. Your team is assigned with that context from day one."
+            description="Payer rules, code sets and documentation expectations differ by specialty. Confirm relevant experience, assigned roles and workflow coverage before agreeing a scope."
             action={
               <Button asChild variant="secondary">
                 <Link href="/specialties">

@@ -1,6 +1,6 @@
 # Content uniqueness report
 
-Generated 2026-12-23T15:07:32.717Z
+Generated 2026-12-23T19:13:21.799Z
 Corpus compared: **47 documents** with at least 60 words.
 
 ## Verdicts
@@ -38,11 +38,11 @@ Similarity is measured **after stripping the specialty name**, so a page that on
 | `/specialties/occupational-therapy` | 3% | `/specialties/physical-therapy` | 9.7% | distinct |
 | `/specialties/endocrinology` | 13% | `/specialties/internal-medicine` | 6.1% | distinct |
 | `/specialties/internal-medicine` | 11% | `/specialties/endocrinology` | 6.1% | distinct |
-| `/specialties/behavioral-health` | 8% | `/specialties/mental-health` | 3.5% | distinct |
+| `/specialties/behavioral-health` | 9% | `/specialties/mental-health` | 3.5% | distinct |
 | `/specialties/mental-health` | 10% | `/specialties/behavioral-health` | 3.5% | distinct |
+| `/specialties/primary-care` | 17% | `/specialties/physical-therapy` | 2.2% | distinct |
 | `/specialties/ophthalmology` | 14% | `/specialties/podiatry` | 1.9% | distinct |
 | `/specialties/podiatry` | 13% | `/specialties/ophthalmology` | 1.9% | distinct |
-| `/specialties/primary-care` | 17% | `/specialties/pediatrics` | 1.5% | distinct |
 | `/specialties/pediatrics` | 15% | `/specialties/primary-care` | 1.5% | distinct |
 | `/specialties/cardiology` | 13% | `/specialties/oncology` | 1.4% | distinct |
 | `/specialties/pain-management` | 5% | `/specialties/oncology` | 1.4% | distinct |
@@ -56,8 +56,8 @@ Similarity is measured **after stripping the specialty name**, so a page that on
 | `/specialties/telehealth` | 17% | `/specialties/mental-health` | 1.2% | distinct |
 | `/specialties/urgent-care` | 16% | `/specialties/pediatrics` | 1.1% | distinct |
 | `/specialties/otolaryngology-ent` | 17% | `/specialties/behavioral-health` | 1.1% | distinct |
-| `/specialties/orthopedics` | 14% | `/specialties/physical-therapy` | 1.0% | distinct |
-| `/specialties/obstetrics-gynecology` | 22% | `/specialties/physical-therapy` | 0.9% | distinct |
+| `/specialties/orthopedics` | 14% | `/specialties/dermatology` | 1.0% | distinct |
+| `/specialties/obstetrics-gynecology` | 22% | `/specialties/dermatology` | 0.9% | distinct |
 
 ## Keyword ownership
 

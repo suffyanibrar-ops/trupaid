@@ -48,7 +48,7 @@ const phases = [
     step: "05",
     title: "Move the daily queues",
     detail:
-      "Agree the cutover date, scope and queue owners before responsibilities move. Onboarding can typically begin within 48–72 hours after documents and EHR access are received; the time to go live depends on payer setup, testing and the agreed workflow.",
+      "Agree the cutover date, scope and queue owners before responsibilities move. Start timing and milestones are set with the practice after documentation, access, payer setup and testing needs are understood; do not treat the initial start as a go-live date.",
     watchOut: "Watch for: a transition that stops charge entry for more than a day.",
   },
   {

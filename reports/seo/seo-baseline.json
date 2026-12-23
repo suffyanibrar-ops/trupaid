@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T21:33:48.468Z",
+  "generatedAt": "2026-12-23T18:33:24.407Z",
   "source": "http://localhost:3000",
   "pageCount": 70,
   "pages": {
@@ -34,7 +34,7 @@
     },
     "/how-it-works": {
       "title": "How It Works | Onboarding &amp; RCM Workflow | TruPaid Billing",
-      "description": "See the proposed onboarding sequence for medical billing, including scope definition, secure access, workflow mapping, system checks, daily work and reporting. Onboarding can typically begin within 48–72 hours after documents and EHR access are received.",
+      "description": "See the proposed onboarding sequence for medical billing, including scope definition, secure access, workflow mapping, system checks, daily work and reporting. Start timing and milestones are agreed after the practice&#x27;s needs are reviewed.",
       "canonical": "https://trupaidbilling.com/how-it-works",
       "h1": "A revenue cycle you can see, step by step.",
       "status": 200
@@ -237,7 +237,7 @@
     },
     "/services/patient-helpdesk": {
       "title": "Patient Helpdesk &amp; Billing Support | TruPaid Billing | TruPaid Billing",
-      "description": "Callback requests can be routed to the right provider billing office. Online lookup and payment are not currently available.",
+      "description": "Limited callback intake and routing for patient billing questions. This website does not provide a patient portal, statement lookup or payment processing.",
       "canonical": "https://trupaidbilling.com/services/patient-helpdesk",
       "h1": "Patient Helpdesk &amp; Billing Support",
       "status": 200
@@ -440,7 +440,7 @@
     },
     "/blog/reduce-claim-denials-2026-playbook": {
       "title": "The 2026 denial prevention playbook for independent practices | TruPaid Billing",
-      "description": "Denials are not random. They cluster around a handful of preventable causes. Here is the seven-step process we use to push first-pass clean claim rates above 98%.",
+      "description": "Denials often point to gaps in eligibility, documentation, coding or payer workflow. This seven-step guide shows how to investigate those causes without assuming a particular recovery rate.",
       "canonical": "https://trupaidbilling.com/blog/reduce-claim-denials-2026-playbook",
       "h1": "The 2026 denial prevention playbook for independent practices",
       "status": 200
@@ -454,16 +454,16 @@
     },
     "/blog/credentialing-timeline-guide": {
       "title": "Credentialing timelines: how to avoid the revenue gap on a new hire | TruPaid Billing",
-      "description": "A provider who cannot bill is an expensive provider. Build a 120-day credentialing runway with payer-specific milestones and tracked expirables.",
+      "description": "Plan provider enrollment around payer-specific requirements, complete records and tracked expirables; timelines vary by payer and application.",
       "canonical": "https://trupaidbilling.com/blog/credentialing-timeline-guide",
       "h1": "Credentialing timelines: how to avoid the revenue gap on a new hire",
       "status": 200
     },
     "/blog/patient-billing-experience": {
-      "title": "Patient billing is now a revenue strategy, not a back-office chore | TruPaid Billing",
-      "description": "Higher deductibles mean patients are a real payer class. Clear statements, easy payment options and trained helpdesk support lift collections without harming loyalty.",
+      "title": "Clear patient billing communication starts with the statement | TruPaid Billing",
+      "description": "Plain-language statements, consistent policies and a clear route to the provider billing office can make billing questions easier to resolve.",
       "canonical": "https://trupaidbilling.com/blog/patient-billing-experience",
-      "h1": "Patient billing is now a revenue strategy, not a back-office chore",
+      "h1": "Clear patient billing communication starts with the statement",
       "status": 200
     },
     "/blog/ehr-transition-billing-checklist": {

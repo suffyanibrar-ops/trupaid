@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const service = services.find((item) => item.slug === slug);
   if (!service) return { title: "Service not found" };
   return buildMetadata({
-    title: `${service.title} | TruPaid Billing`,
+    title: service.title,
     description: service.summary,
     path: `/services/${service.slug}`,
   });
@@ -46,7 +46,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             <span className="text-serif-accent text-evergreen">{service.title.split(" ").slice(-1)}</span>
           </>
         }
-        description={service.tagline}
+        description={`${service.tagline} Listed capabilities are examples of possible scope, not a guarantee of availability. Confirm system fit, roles, deliverables and targets in writing before engagement.`}
         breadcrumbs={[
           { label: "Services", href: "/services" },
           { label: service.shortTitle, href: `/services/${service.slug}` },

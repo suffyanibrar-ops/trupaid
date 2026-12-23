@@ -224,11 +224,13 @@ export function LeadForm({
             id={`${source}-name`}
             name="fullName"
             autoComplete="name"
-            placeholder="Dr. Alex Morgan"
+            placeholder={variant === "patient" ? "Your name" : "Dr. Alex Morgan"}
             value={form.fullName}
             onChange={(event) => update("fullName", event.target.value)}
+            aria-invalid={Boolean(fieldErrors.fullName)}
+            aria-describedby={fieldErrors.fullName ? `${source}-name-error` : undefined}
           />
-          <FieldError>{fieldErrors.fullName}</FieldError>
+          <FieldError id={`${source}-name-error`}>{fieldErrors.fullName}</FieldError>
         </div>
         <div>
           <Label htmlFor={`${source}-email`} className={isDark ? "text-on-dark/60" : undefined}>
@@ -242,8 +244,10 @@ export function LeadForm({
             placeholder="you@practice.com"
             value={form.email}
             onChange={(event) => update("email", event.target.value)}
+            aria-invalid={Boolean(fieldErrors.email)}
+            aria-describedby={fieldErrors.email ? `${source}-email-error` : undefined}
           />
-          <FieldError>{fieldErrors.email}</FieldError>
+          <FieldError id={`${source}-email-error`}>{fieldErrors.email}</FieldError>
         </div>
         <div>
           <Label htmlFor={`${source}-phone`} className={isDark ? "text-on-dark/60" : undefined}>
@@ -257,8 +261,10 @@ export function LeadForm({
             placeholder="(555) 123-4567"
             value={form.phone}
             onChange={(event) => update("phone", event.target.value)}
+            aria-invalid={Boolean(fieldErrors.phone)}
+            aria-describedby={fieldErrors.phone ? `${source}-phone-error` : undefined}
           />
-          <FieldError>{fieldErrors.phone}</FieldError>
+          <FieldError id={`${source}-phone-error`}>{fieldErrors.phone}</FieldError>
         </div>
 
         {variant !== "patient" ? (
@@ -419,7 +425,7 @@ export function LeadForm({
         <Button type="submit" size="lg" disabled={status === "loading"} className="w-full">
           {status === "loading" ? (
             <>
-              <Loader2 className="size-4 animate-spin" /> Sending securely…
+              <Loader2 className="size-4 animate-spin" /> {variant === "patient" ? "Submitting request…" : "Sending request…"}
             </>
           ) : (
             <>
@@ -429,8 +435,9 @@ export function LeadForm({
         </Button>
         <p className={cn("flex items-start gap-1.5 text-[0.72rem] leading-relaxed", isDark ? "text-on-dark/65" : "text-faint")}>
           <Lock className="mt-0.5 size-3 shrink-0" />
-          HIPAA-conscious intake. We never sell your information. Submitting this form is not a patient
-          relationship and does not create a BAA — we sign one before any data exchange.
+          {variant === "patient"
+            ? "Share contact details only. Do not include patient, insurance, statement, account or medical information. This callback request does not provide account access or create a provider-patient relationship."
+            : "Do not include patient names, dates of birth, claim details or other health information. This public form is not an approved channel for patient or claim records; discuss scope and secure transfer before any data exchange."}
         </p>
         <FieldError>{error}</FieldError>
       </div>
@@ -458,7 +465,7 @@ export function NewsletterForm() {
     const { ok, data } = await postJson("/api/newsletter", { email, source: "footer" });
     if (ok) {
       setStatus("success");
-      setMessage("You're on the list. Look for the next revenue brief.");
+      setMessage("Your subscription request was saved. This website does not currently send newsletter emails.");
       setEmail("");
     } else {
       setStatus("error");
@@ -632,28 +639,32 @@ export function RoiCalculator() {
             {status === "success" ? (
               <div role="status" className="mt-6 rounded-xl border border-mint/25 bg-mint/10 p-4 text-sm text-mint">
                 <p className="flex items-center gap-2 font-semibold"><CheckCircle2 className="size-4" /> Request received</p>
-                <p className="mt-1 text-[0.78rem] leading-relaxed text-on-dark/70">Your summary-level scenario and email were sent to the TruPaid team. No patient information was included.</p>
+                <p className="mt-1 text-[0.78rem] leading-relaxed text-on-dark/70">Your summary-level discussion request was saved. This form does not email a calculator report. No patient information was included.</p>
               </div>
             ) : (
-              <form onSubmit={sendEstimate} className="mt-6">
+              <form onSubmit={sendEstimate} className="mt-6" aria-busy={status === "loading"}>
                 <p className="text-[0.72rem] font-medium text-on-dark/65">
                   Want to discuss how to interpret your numbers? Share a work email—no patient information.
                 </p>
                 <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+                  <label htmlFor="scenario-email" className="sr-only">Work email for a scenario discussion</label>
                   <input
+                    id="scenario-email"
+                    name="email"
                     type="email"
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
                     placeholder="Work email"
-                    aria-label="Work email for scenario discussion"
                     autoComplete="email"
+                    aria-invalid={Boolean(error)}
+                    aria-describedby={error ? "scenario-email-error" : undefined}
                     className="h-11 w-full rounded-full border border-white/15 bg-white/[0.07] px-4 text-sm text-on-dark placeholder:text-on-dark/65 focus:border-mint/50 focus:outline-none"
                   />
                   <Button type="submit" variant="gold" disabled={status === "loading"} className="shrink-0">
-                    {status === "loading" ? <Loader2 className="size-4 animate-spin" /> : "Send my details"}
+                    {status === "loading" ? <Loader2 className="size-4 animate-spin" /> : "Request discussion"}
                   </Button>
                 </div>
-                <FieldError>{error}</FieldError>
+                <FieldError id="scenario-email-error">{error}</FieldError>
               </form>
             )}
           </div>
@@ -708,7 +719,7 @@ export function PatientStatementLookup() {
       <div className="rounded-2xl border border-line bg-paper p-6 shadow-soft sm:p-7">
         <span className="grid size-10 place-items-center rounded-full bg-mint text-pine"><ShieldCheck className="size-5" /></span>
         <h3 className="mt-4 text-xl font-semibold text-heading">Need help understanding a bill?</h3>
-        <p className="mt-2 text-sm leading-relaxed text-muted">TruPaid does not currently connect to provider billing systems or accept payments online. Request a callback and our team can direct you to the right billing office.</p>
+        <p className="mt-2 text-sm leading-relaxed text-muted">This website does not connect to provider billing systems or accept payments. The form below stores a non-sensitive callback request for review; it cannot guarantee a response time. For account-specific help, contact the billing office on your statement.</p>
         <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-950">For your privacy, do not submit a statement number, date of birth, diagnosis, Social Security number, insurance details or other medical information here.</p>
       </div>
       <div className="rounded-2xl border border-line bg-gradient-to-br from-surface2 to-paper p-6 shadow-soft sm:p-7">

@@ -23,7 +23,7 @@ export const blogPosts: BlogPost[] = [
     slug: "reduce-claim-denials-2026-playbook",
     title: "The 2026 denial prevention playbook for independent practices",
     excerpt:
-      "Denials are not random. They cluster around a handful of preventable causes. Here is the seven-step process we use to push first-pass clean claim rates above 98%.",
+      "Denials often point to gaps in eligibility, documentation, coding or payer workflow. This seven-step guide shows how to investigate those causes without assuming a particular recovery rate.",
     category: "Denial Management",
     author: "TruPaid Revenue Team",
     authorRole: "Billing & A/R leadership",
@@ -34,7 +34,7 @@ export const blogPosts: BlogPost[] = [
     content: [
       {
         type: "p",
-        text: "Most practices treat denials as an A/R problem. By the time a denial lands, the damage is done: the claim is already 30–45 days old, your team has to rework it, and the appeal window is ticking. The practices that consistently collect over 97% of what they earn treat denials as a front-end design problem.",
+        text: "Denials are often treated only as an A/R problem, even though their causes may begin earlier in eligibility, documentation, coding or authorization. Review the original claim, remittance and payer policy, then route the next action to an accountable owner. Filing and appeal deadlines vary by payer and contract, so verify each one rather than relying on a general rule.",
       },
       { type: "h2", text: "1. Start with the eligibility check you actually use" },
       {
@@ -59,12 +59,12 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Grouping denials this way tells you which team owns the fix: front desk, coder, authorization coordinator or payer escalation. A single category will usually account for 40–60% of denied dollars.",
+        text: "Grouping denials by reason can help identify the team best placed to investigate: front desk, coding, authorization or payer escalation. Compare the distribution in your own data over a consistent period before prioritising a process change.",
       },
       { type: "h2", text: "4. Give every denial a deadline and an owner" },
       {
         type: "p",
-        text: "Denials should be triaged within 48 hours and appealed within seven business days unless the payer window is shorter. Assign a named owner per work queue and document reference numbers, call outcomes and next follow-up dates.",
+        text: "Set a triage and follow-up service level that fits the practice's capacity, then verify and record the actual payer filing or appeal deadline for each claim. Assign a work-queue owner and retain reference numbers, call outcomes and the next action date.",
       },
       { type: "h2", text: "5. Close the loop with coders and clinicians" },
       {
@@ -73,7 +73,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Bring two or three real charts to a short monthly session with clinicians. Show the exact documentation gap and the resulting denial. This is the fastest, lowest-friction form of revenue improvement we see.",
+        text: "When permitted by the practice's privacy and access policies, review de-identified examples with the appropriate clinical leads. Describe the documentation issue and the relevant payer guidance, then agree any workflow changes with the practice.",
       },
       { type: "h2", text: "6. Measure days in A/R by bucket, weekly" },
       {
@@ -83,7 +83,7 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "7. Audit the recovery, not just the report" },
       {
         type: "p",
-        text: "Track recovered dollars against denied dollars by payer. That ratio tells you whether appeals are actually being worked or merely logged. A healthy program recovers 55–75% of initially denied, appealable dollars.",
+        text: "If the practice tracks appeal outcomes, compare the decisions and amounts with the eligible denied claims in the same cohort. Document definitions, date range and exclusions; a historical recovery ratio is not a forecast of future outcomes.",
       },
       {
         type: "p",
@@ -113,37 +113,28 @@ export const blogPosts: BlogPost[] = [
         type: "p",
         text: "Net days in A/R = total A/R / (total charges over the period ÷ number of days in the period), adjusted for credits. Gross days is more forgiving; net days is the number leadership should track.",
       },
-      { type: "h2", text: "Typical ranges we see" },
-      {
-        type: "list",
-        items: [
-          "Primary care and pediatrics: 22–32 days (high volume, mostly clean claims)",
-          "Behavioral health: 25–40 days (authorization and patient-balance friction)",
-          "Cardiology and orthopedics: 26–40 days (high-dollar claims and appeals)",
-          "Pain management and PT: 28–45 days (bundling, visit limits, patient pay)",
-        ],
-      },
+      { type: "h2", text: "Why a single specialty benchmark can mislead" },
       {
         type: "p",
-        text: "If you are above your specialty band by more than 10 days, the cause is almost always one of three things: follow-up capacity, unworked denials, or claims stuck in a scrubbing/eligibility loop.",
+        text: "Days in A/R varies with payer mix, contract terms, service mix, claim timing, patient balances and how the measure is calculated. Compare the same definition and date range within your own data first; use external benchmarks only when their source, cohort and methodology are documented and comparable.",
       },
       { type: "h2", text: "Read the aging distribution, not the average" },
       {
         type: "p",
-        text: "Pull the dollar distribution across 0–30, 31–60, 61–90, 91–120 and 120+. In a healthy book, 50–60% of A/R sits under 60 days and less than 15% is over 120 days. A double-digit percentage beyond 120 days usually means write-offs are being delayed rather than avoided.",
+        text: "Pull the dollar distribution across consistent ageing buckets such as current, 31–60, 61–90, 91–120 and older. There is no universal healthy mix: compare the same buckets over time, investigate balances approaching filing or appeal deadlines, and document any exclusions or write-off policy.",
       },
       { type: "h2", text: "Three levers that move the number fastest" },
       {
         type: "list",
         items: [
-          "Denial triage within 48 hours with a named owner per payer",
-          "Weekly payer-specific call campaigns on 60–120 day claims",
-          "Patient balance statements within 7 days of remittance, with a payment plan offered",
+          "Set a denial review cadence and record payer-specific filing deadlines",
+          "Assign follow-up work by age, payer, status and available contact channel",
+          "Release patient statements according to the practice's billing policy after adjudication and review",
         ],
       },
       {
         type: "p",
-        text: "We have taken practices from 48 to 21 net days in two quarters without changing their EHR or adding headcount. The mechanics are mundane: queues, ownership, deadlines and reporting that leadership actually reads.",
+        text: "A practical review can map queue ownership, payer follow-up and reporting against the practice's own agreed baseline. Results depend on the underlying data, payer mix, staffing, policies and work included; do not assume a fixed reduction or timeline.",
       },
     ],
   },
@@ -151,7 +142,7 @@ export const blogPosts: BlogPost[] = [
     slug: "credentialing-timeline-guide",
     title: "Credentialing timelines: how to avoid the revenue gap on a new hire",
     excerpt:
-      "A provider who cannot bill is an expensive provider. Build a 120-day credentialing runway with payer-specific milestones and tracked expirables.",
+      "Plan provider enrollment around payer-specific requirements, complete records and tracked expirables; timelines vary by payer and application.",
     category: "Credentialing",
     author: "TruPaid Credentialing Team",
     authorRole: "Provider enrollment",
@@ -161,18 +152,18 @@ export const blogPosts: BlogPost[] = [
     content: [
       {
         type: "p",
-        text: "Onboarding a provider is a scheduling win and a cash-flow risk. Commercial payer enrollment commonly takes 60–90 days; Medicare and several state Medicaid programs can take longer. If the paperwork starts on the first day of employment, the practice is usually funding two to three months of uncompensated care.",
+        text: "Provider enrollment can affect when a practice is able to submit claims under the intended payer arrangement. Processing times and prerequisites vary by payer, state, provider and completeness of the application. Confirm current requirements and likely timing directly with each payer, and avoid promising a start or billing date until enrollment status is verified.",
       },
-      { type: "h2", text: "A practical 120-day runway" },
+      { type: "h2", text: "Build a payer-specific enrollment plan" },
       {
         type: "list",
         items: [
-          "T-120 days: collect licence, DEA, malpractice, board certifications, CV and work history; create or update the CAQH profile",
-          "T-100 days: submit commercial applications to the priority payers identified from your patient mix",
-          "T-90 days: submit Medicare PECOS and required state Medicaid applications",
-          "T-60 days: follow up every 10 business days; confirm each application is actually in review, not queued",
-          "T-30 days: verify fee schedules and provider records load correctly; request provisional billing where available",
-          "T-0: first claims go out; monitor for 'provider not recognized' and 'not participating' rejections daily for two weeks",
+          "Confirm the provider's identifiers, licenses, malpractice documents and work history are current",
+          "Verify the correct CAQH, PECOS or payer portal profile and required attestations",
+          "Prioritise applications based on the practice's payer mix and planned service locations",
+          "Record submission confirmations, reference numbers, missing items and the payer's stated next step",
+          "Follow up using each payer's current channel and cadence; retain the response and next review date",
+          "Before billing, verify the effective date, group and location associations, participation and claim routing",
         ],
       },
       { type: "h2", text: "Do not forget the invisible steps" },
@@ -195,9 +186,9 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "patient-billing-experience",
-    title: "Patient billing is now a revenue strategy, not a back-office chore",
+    title: "Clear patient billing communication starts with the statement",
     excerpt:
-      "Higher deductibles mean patients are a real payer class. Clear statements, easy payment options and trained helpdesk support lift collections without harming loyalty.",
+      "Plain-language statements, consistent policies and a clear route to the provider billing office can make billing questions easier to resolve.",
     category: "Patient Experience",
     author: "TruPaid Helpdesk Team",
     authorRole: "Patient financial support",
@@ -207,7 +198,7 @@ export const blogPosts: BlogPost[] = [
     content: [
       {
         type: "p",
-        text: "For many practices, patient responsibility now represents 20–35% of collectible revenue. That shift means the statement design, the call experience and the payment options are revenue decisions — not administrative ones.",
+        text: "Patient responsibility and billing workflows vary across practices and payer arrangements. Clear statements, accurate adjudication and a reliable route to the provider's billing office help patients understand who to contact and what to ask.",
       },
       { type: "h2", text: "What patients actually want to know" },
       {
@@ -221,17 +212,17 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "A statement that answers those four questions reduces call volume and speeds payment. A statement that does not generates avoidance, complaints and, eventually, bad debt. A practical quality check is to review a small sample of calls and statements together: note the question raised, whether the answer was easy to find, whether insurance processing was complete, and what follow-up was promised. Use the pattern to improve wording and staff routing rather than sharing account details in an unsecured channel.",
+        text: "A statement can be reviewed for whether the amount, payer processing, remaining balance, payment instructions and contact route are easy to identify. A quality review may compare a sample of statements with the questions patients ask, using the practice's approved privacy and access procedures. Avoid sharing account details through an unsecured channel.",
       },
       { type: "h2", text: "Offer a plan before patients ask" },
       {
         type: "p",
-        text: "Practices that proactively offer a simple, no-interest installment plan inside their financial policy collect more, with fewer collections escalations. The important part is consistency: a written policy, applied evenly, documented on every account.",
+        text: "If the practice offers payment arrangements, describe the approved terms in its written financial policy and apply that policy consistently. Do not promise a plan, discount, online payment option or exception unless the provider has approved it.",
       },
       { type: "h2", text: "Protect the clinical relationship" },
       {
         type: "p",
-        text: "Patients do not separate medical care from billing friction. A trained, empathetic helpdesk is one of the cheapest retention tools available — and it frees front-desk staff to focus on the patients in front of them.",
+        text: "Patient billing questions should have a clear contact route and should be handled using the provider's approved policies and privacy procedures. If a practice engages a billing support provider, confirm the service scope, staff responsibilities, scripts and escalation process in writing. This website's callback form does not provide patient-account access.",
       },
       { type: "h2", text: 'A clearer statement review' },
       { type: "p", text: 'Test a statement with someone who did not create it. Ask them to identify the date of service, total charge, insurance adjustment or payment, remaining balance, due date and a real contact route without coaching. If they cannot, revise the layout and plain-language explanations. Make sure staff can distinguish a pending payer balance from an amount that is actually patient responsibility, and document the explanation given. Review recurring questions and complaints in aggregate; never place sensitive clinical details in general-purpose statement text.' },
@@ -251,7 +242,7 @@ export const blogPosts: BlogPost[] = [
     content: [
       {
         type: "p",
-        text: "EHR migrations are usually planned clinically and commercially, but rarely from a revenue-cycle perspective. The result: charge lag doubles, clearinghouse edits change, and 30–60 days of claims need rework.",
+        text: "EHR transitions can affect charge entry, claim edits, payer connections, remittance posting and open A/R. The impact depends on the systems and migration plan; inventory current workflows and queue ownership before selecting a cutover date.",
       },
       { type: "h2", text: "Before the switch" },
       {

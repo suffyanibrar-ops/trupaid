@@ -66,9 +66,9 @@ export default function RoiCalculatorPage() {
             </div>
             <ul className="mt-3 space-y-2.5 text-[0.82rem] text-muted">
               {[
-                "Average monthly collections",
-                "Current denial rate (rough is fine)",
-                "Current days in A/R",
+                "Monthly denied-charge amount for the arithmetic",
+                "Monthly collections for context only",
+                "Days in A/R for context only",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2">
                   <Check className="mt-0.5 size-3.5 shrink-0 text-emerald" strokeWidth={3} /> {item}
@@ -76,8 +76,8 @@ export default function RoiCalculatorPage() {
               ))}
             </ul>
             <p className="mt-4 border-t border-line pt-3 text-[0.74rem] leading-relaxed text-faint">
-              Nothing is stored until you ask for the emailed version, and the calculator works without
-              submitting anything.
+              The calculation runs in your browser. An optional discussion request submits the summary-level
+              values and your email to the website&apos;s request system; no emailed calculator report is provided.
             </p>
           </div>
         }

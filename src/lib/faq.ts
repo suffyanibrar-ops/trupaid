@@ -82,7 +82,7 @@ export const faqInventory: FaqEntry[] = [
   },
   {
     q: "What is accounts receivable in medical billing?",
-    a: "Accounts receivable is money owed to the practice for services already delivered but not yet paid: insurance A/R (claims awaiting adjudication or in follow-up) and patient A/R (balances after insurance has processed). A/R is tracked by age — 0–30, 31–60, 61–90 and 120+ days — because the older a claim is, the fewer options you have to recover it.",
+    a: "Accounts receivable is money owed to the practice for services already delivered but not yet paid: insurance A/R (claims awaiting adjudication or in follow-up) and patient A/R (balances after insurance has processed). Practices may track balances using buckets such as current, 31–60, 61–90, 91–120 and older. Review the underlying claims and applicable filing or appeal deadlines; bucket definitions and policies can differ by system and practice.",
     owner: "/faq",
     stage: "awareness",
     service: "/services/ar-management",
@@ -112,7 +112,7 @@ export const faqInventory: FaqEntry[] = [
   },
   {
     q: "Why is my practice's accounts receivable so high?",
-    a: "High days in A/R is usually a follow-up problem rather than a coding one: claims are submitted but nobody works them at day 14, denials sit in a queue, or aged balances are never segmented. Check the ageing distribution rather than the average — a healthy book has most of its dollars under 60 days and little beyond 120.",
+    a: "Days in A/R is a summary measure and may not identify the underlying issue. Review the age distribution, payer mix, unresolved denials, missing documentation, posting delays and ownership of follow-up work. There is no universal target mix; compare consistent periods and interpret the results in the context of the practice's specialty, payer contracts and accounting policies.",
     owner: "/faq",
     stage: "problem",
     service: "/services/ar-management",
@@ -202,7 +202,7 @@ export const faqInventory: FaqEntry[] = [
   },
   {
     q: "How quickly can we start?",
-    a: "Onboarding can typically begin within 48–72 hours after the required documents and EHR access are received. That is an onboarding start window, not a go-live deadline; timing depends on the scope, system access and payer setup required.",
+    a: "The onboarding start date, scope, required documents, system access and payer setup are reviewed with each practice and recorded in the agreed work plan. A planned onboarding start is not the same as a tested cutover or go-live date.",
     owner: "/faq",
     stage: "vendor",
   },

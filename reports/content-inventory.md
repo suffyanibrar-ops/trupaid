@@ -1,6 +1,6 @@
 # Content inventory
 
-Generated 2026-12-23T15:07:32.703Z · 75 documents (74 indexable)
+Generated 2026-12-23T19:13:21.780Z · 75 documents (74 indexable)
 
 | Type | Count |
 | --- | --- |
@@ -19,18 +19,18 @@ Generated 2026-12-23T15:07:32.703Z · 75 documents (74 indexable)
 | `/about` | static | About TruPaid Billing | about trupaid billing | navigational | 12 | yes |
 | `/accessibility-statement` | legal | Accessibility Statement / TruPaid Billing | accessibility statement | navigational | 13 | yes |
 | `/blog` | static | Medical Billing Insights & Blog / TruPaid Billing | medical billing blog | informational | 10 | yes |
-| `/blog/credentialing-timeline-guide` | article | Credentialing timelines: how to avoid the revenue gap on a new hire / TruPaid Billing | credentialing timelines how to avoid the revenue gap on a new hire | informational | 405 | yes |
-| `/blog/days-in-ar-benchmarks` | article | Days in A/R: what good looks like by specialty (and how to get there) / TruPaid Billing | days in ar what good looks like by specialty and how to get there | informational | 357 | yes |
-| `/blog/ehr-transition-billing-checklist` | article | Switching EHRs without losing a month of revenue: a billing checklist / TruPaid Billing | switching ehrs without losing a month of revenue a billing checklist | informational | 348 | yes |
+| `/blog/credentialing-timeline-guide` | article | Credentialing timelines: how to avoid the revenue gap on a new hire / TruPaid Billing | credentialing timelines how to avoid the revenue gap on a new hire | informational | 390 | yes |
+| `/blog/days-in-ar-benchmarks` | article | Days in A/R: what good looks like by specialty (and how to get there) / TruPaid Billing | days in ar what good looks like by specialty and how to get there | informational | 330 | yes |
+| `/blog/ehr-transition-billing-checklist` | article | Switching EHRs without losing a month of revenue: a billing checklist / TruPaid Billing | switching ehrs without losing a month of revenue a billing checklist | informational | 353 | yes |
 | `/blog/modifier-25-common-errors` | article | Modifier 25, explained without the jargon / TruPaid Billing | modifier  explained without the jargon | informational | 376 | yes |
-| `/blog/patient-billing-experience` | article | Patient billing is now a revenue strategy, not a back-office chore / TruPaid Billing | patient billing is now a revenue strategy not a backoffice chore | informational | 373 | yes |
-| `/blog/reduce-claim-denials-2026-playbook` | article | The 2026 denial prevention playbook for independent practices / TruPaid Billing | the  denial prevention playbook for independent practices | informational | 542 | yes |
+| `/blog/patient-billing-experience` | article | Clear patient billing communication starts with the statement / TruPaid Billing | clear patient billing communication starts with the statement | informational | 364 | yes |
+| `/blog/reduce-claim-denials-2026-playbook` | article | The 2026 denial prevention playbook for independent practices / TruPaid Billing | the  denial prevention playbook for independent practices | informational | 562 | yes |
 | `/case-studies` | static | Results & Case Studies / TruPaid Billing | medical billing results measurement | commercial | 13 | yes |
 | `/contact` | transactional | Contact TruPaid Billing | contact medical billing company | transactional | 9 | yes |
 | `/faq` | static | FAQ for Providers & Patients / TruPaid Billing | medical billing faq | informational | 13 | yes |
 | `/guides` | static | Medical Billing Guides / TruPaid Billing | medical billing guides | informational | 12 | yes |
-| `/guides#credentialing-basics` | guide | Credentialing and payer enrollment: a practical primer / TruPaid Billing Guides | credentialing and payer enrollment a practical primer | informational | 226 | yes |
-| `/guides#days-in-a-r-explained` | guide | Days in A/R: what the number means and how to read it / TruPaid Billing Guides | days in ar what the number means and how to read it | informational | 229 | yes |
+| `/guides#credentialing-basics` | guide | Credentialing and payer enrollment: a practical primer / TruPaid Billing Guides | credentialing and payer enrollment a practical primer | informational | 220 | yes |
+| `/guides#days-in-a-r-explained` | guide | Days in A/R: what the number means and how to read it / TruPaid Billing Guides | days in ar what the number means and how to read it | informational | 236 | yes |
 | `/guides#eligibility-and-prior-authorization` | guide | Eligibility verification and prior authorization, done properly / TruPaid Billing Guides | eligibility verification and prior authorization done properly | informational | 271 | yes |
 | `/guides#evaluating-a-billing-partner` | guide | How to evaluate a medical billing partner / TruPaid Billing Guides | how to evaluate a medical billing partner | informational | 252 | yes |
 | `/guides#how-the-revenue-cycle-works` | guide | How the medical revenue cycle actually works / TruPaid Billing Guides | how the medical revenue cycle actually works | informational | 264 | yes |
@@ -52,13 +52,13 @@ Generated 2026-12-23T15:07:32.703Z · 75 documents (74 indexable)
 | `/services/ar-follow-up` | service | A/R Follow-Up & Denial Management / TruPaid Billing | a/r follow-up services | commercial | 354 | yes |
 | `/services/ar-management` | service | Accounts Receivable Management / TruPaid Billing | a/r management services | commercial | 407 | yes |
 | `/services/charge-payment-posting` | service | Charge & Payment Posting / TruPaid Billing | charge & payment posting services | commercial | 311 | yes |
-| `/services/credentialing-enrollment` | service | Credentialing & Provider Enrollment / TruPaid Billing | credentialing & enrollment services | commercial | 355 | yes |
-| `/services/denial-management-appeals` | service | Denial Management & Appeals / TruPaid Billing | denial management services | commercial | 426 | yes |
+| `/services/credentialing-enrollment` | service | Credentialing & Provider Enrollment / TruPaid Billing | credentialing & enrollment services | commercial | 366 | yes |
+| `/services/denial-management-appeals` | service | Denial Management & Appeals / TruPaid Billing | denial management services | commercial | 429 | yes |
 | `/services/eligibility-verification` | service | Insurance Eligibility & Benefits Verification / TruPaid Billing | eligibility & benefits services | commercial | 381 | yes |
 | `/services/financial-reporting` | service | Financial Reporting & Analytics / TruPaid Billing | financial reporting services | commercial | 317 | yes |
-| `/services/medical-billing-rcm` | service | Medical Billing & Revenue Cycle Management / TruPaid Billing | medical billing & rcm services | commercial | 388 | yes |
+| `/services/medical-billing-rcm` | service | Medical Billing & Revenue Cycle Management / TruPaid Billing | medical billing & rcm services | commercial | 396 | yes |
 | `/services/medical-coding` | service | Medical Coding / TruPaid Billing | medical coding services | commercial | 320 | yes |
-| `/services/patient-helpdesk` | service | Patient Helpdesk & Billing Support / TruPaid Billing | patient helpdesk services | commercial | 329 | yes |
+| `/services/patient-helpdesk` | service | Patient Helpdesk & Billing Support / TruPaid Billing | patient helpdesk services | commercial | 348 | yes |
 | `/services/prior-authorization` | service | Prior Authorization Support / TruPaid Billing | prior authorization services | commercial | 378 | yes |
 | `/sitemap` | static | Sitemap / TruPaid Billing | trupaid sitemap | navigational | 11 | yes |
 | `/specialties` | static | Medical Billing by Specialty / TruPaid Billing | specialty medical billing | commercial | 24 | yes |
@@ -69,7 +69,7 @@ Generated 2026-12-23T15:07:32.703Z · 75 documents (74 indexable)
 | `/specialties/gastroenterology` | specialty | Gastroenterology Medical Billing / TruPaid Billing | gastroenterology medical billing | commercial | 220 | yes |
 | `/specialties/general-surgery` | specialty | General & Vascular Surgery Medical Billing / TruPaid Billing | general & vascular surgery medical billing | commercial | 222 | yes |
 | `/specialties/internal-medicine` | specialty | Internal Medicine Medical Billing / TruPaid Billing | internal medicine medical billing | commercial | 255 | yes |
-| `/specialties/mental-health` | specialty | Mental Health Counselling Medical Billing / TruPaid Billing | mental health counselling medical billing | commercial | 234 | yes |
+| `/specialties/mental-health` | specialty | Mental Health Counselling Medical Billing / TruPaid Billing | mental health counselling medical billing | commercial | 233 | yes |
 | `/specialties/neurology` | specialty | Neurology Medical Billing / TruPaid Billing | neurology medical billing | commercial | 229 | yes |
 | `/specialties/obstetrics-gynecology` | specialty | Obstetrics & Gynecology Medical Billing / TruPaid Billing | obstetrics & gynecology medical billing | commercial | 255 | yes |
 | `/specialties/occupational-therapy` | specialty | Occupational Therapy Medical Billing / TruPaid Billing | occupational therapy medical billing | commercial | 237 | yes |
@@ -79,9 +79,9 @@ Generated 2026-12-23T15:07:32.703Z · 75 documents (74 indexable)
 | `/specialties/otolaryngology-ent` | specialty | Otolaryngology (ENT) Medical Billing / TruPaid Billing | otolaryngology (ent) medical billing | commercial | 228 | yes |
 | `/specialties/pain-management` | specialty | Pain Management Medical Billing / TruPaid Billing | pain management medical billing | commercial | 213 | yes |
 | `/specialties/pediatrics` | specialty | Pediatrics Medical Billing / TruPaid Billing | pediatrics medical billing | commercial | 221 | yes |
-| `/specialties/physical-therapy` | specialty | Physical & Occupational Therapy Medical Billing / TruPaid Billing | physical & occupational therapy medical billing | commercial | 211 | yes |
+| `/specialties/physical-therapy` | specialty | Physical & Occupational Therapy Medical Billing / TruPaid Billing | physical & occupational therapy medical billing | commercial | 213 | yes |
 | `/specialties/podiatry` | specialty | Podiatry Medical Billing / TruPaid Billing | podiatry medical billing | commercial | 271 | yes |
-| `/specialties/primary-care` | specialty | Primary Care & Family Medicine Medical Billing / TruPaid Billing | primary care & family medicine medical billing | commercial | 283 | yes |
+| `/specialties/primary-care` | specialty | Primary Care & Family Medicine Medical Billing / TruPaid Billing | primary care & family medicine medical billing | commercial | 284 | yes |
 | `/specialties/pulmonology` | specialty | Pulmonology Medical Billing / TruPaid Billing | pulmonology medical billing | commercial | 213 | yes |
 | `/specialties/telehealth` | specialty | Telehealth & Virtual Care Medical Billing / TruPaid Billing | telehealth & virtual care medical billing | commercial | 226 | yes |
 | `/specialties/urgent-care` | specialty | Urgent Care Medical Billing / TruPaid Billing | urgent care medical billing | commercial | 270 | yes |

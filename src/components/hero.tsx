@@ -99,8 +99,8 @@ export function HomeHero() {
               transition={{ duration: 0.7, delay: 0.5, ease: EASE }}
               className="mt-6 max-w-[30rem] text-[1rem] leading-[1.7] text-muted sm:text-[1.06rem]"
             >
-              Coding support, proactive denial management and a named billing lead — inside your existing
-              EHR. Cleaner claims, faster cash, and reporting you can actually read.
+              Billing and coding workflows are scoped around your existing systems, with documented
+              responsibilities, follow-up steps and reporting agreed before work begins.
             </motion.p>
 
             <motion.p
@@ -143,7 +143,7 @@ export function HomeHero() {
               </span>
               <span className="hidden h-3 w-px bg-forest/15 sm:block" />
               <span className="flex items-center gap-1.5">
-                <Check className="size-3.5 text-emerald" strokeWidth={3} /> Onboarding can begin 48–72 hours after required documents and EHR access
+                <Check className="size-3.5 text-emerald" strokeWidth={3} /> Start timing and milestones are agreed after scope and access needs are reviewed
               </span>
               <span className="hidden h-3 w-px bg-forest/15 sm:block" />
               <Link href="/pricing" className="flex items-center gap-1.5 underline-offset-4 hover:underline">

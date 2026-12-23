@@ -82,8 +82,12 @@ export function buildMetadata({
     (process.env.NODE_ENV === "development" && process.env.VERCEL !== "1");
   const blockIndexing = noindex || isPreview;
 
+  const pageTitle = title.endsWith(" | TruPaid Billing") ? title : `${title} | TruPaid Billing`;
+
   return {
-    title,
+    // `absolute` prevents Next's root title template from duplicating the brand
+    // suffix on nested routes. One canonical brand suffix is applied here.
+    title: { absolute: pageTitle },
     description,
     ...(keywords?.length ? { keywords } : {}),
     alternates: { canonical },
@@ -168,9 +172,8 @@ export const websiteNode = () => ({
 
 /**
  * ProfessionalService (a LocalBusiness subtype) for the published West Hartford
- * office. Asserted facts only: the address, phone, email and office hours that
- * appear on the contact page and in business-facts.ts. No ratings, no reviews,
- * no price range.
+ * office. Asserted facts only: the address, phone and email in business-facts.ts.
+ * No unconfirmed opening hours, ratings, reviews or price range are emitted.
  */
 export const localBusinessNode = () => ({
   "@type": "ProfessionalService",
@@ -199,14 +202,6 @@ export const localBusinessNode = () => ({
     "Accounts receivable management",
     "Provider credentialing",
     "Prior authorization",
-  ],
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      opens: "08:00",
-      closes: "19:00",
-    },
   ],
 });
 

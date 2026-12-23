@@ -320,7 +320,7 @@ const challenges = [
   { id: "enrollment", label: "A provider still cannot bill", service: { label: "Credentialing & Provider Enrollment", href: "/services/credentialing-enrollment" }, why: "Enrollment gaps — CAQH attestation, payer applications, group affiliation — stop claims being paid even when the provider is licensed." },
   { id: "coverage", label: "Coverage surprises at the visit", service: { label: "Eligibility & Benefits Verification", href: "/services/eligibility-verification" }, why: "Eligibility and authorisation checks belong at scheduling, not after the denial arrives." },
   { id: "auth", label: "Prior authorisations are missed", service: { label: "Prior Authorization", href: "/services/prior-authorization" }, why: "Authorisations expire or run out of units quietly. They need to be tracked by service, units remaining and expiry date." },
-  { id: "outsource", label: "We want the whole cycle handled", service: { label: "Medical Billing & RCM", href: "/services/medical-billing-rcm" }, why: "One team owns eligibility, coding, submission, posting, follow-up and reporting — with a named billing lead for your account." },
+  { id: "outsource", label: "We want the whole cycle handled", service: { label: "Medical Billing & RCM", href: "/services/medical-billing-rcm" }, why: "The proposed scope documents ownership for eligibility, coding, submission, posting, follow-up and reporting where those services are included." },
 ];
 
 export function ServiceFinder() {

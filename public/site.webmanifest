@@ -1,0 +1,14 @@
+{
+  "name": "TruPaid Billing",
+  "short_name": "TruPaid",
+  "description": "Medical billing and revenue cycle support for healthcare practices.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#172b45",
+  "icons": [
+    { "src": "/favicon-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/favicon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

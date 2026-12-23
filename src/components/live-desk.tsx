@@ -84,7 +84,7 @@ export function LiveDesk() {
                 <ArrowRight className="size-3.5" />
               </Link>
               <p className="flex items-center justify-center gap-1.5 pt-0.5 text-[0.62rem] text-faint">
-                <ShieldCheck className="size-3" /> HIPAA-conscious · no PHI required
+                <ShieldCheck className="size-3" /> No patient information required
               </p>
             </div>
           </motion.div>

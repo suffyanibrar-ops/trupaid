@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Clock, Mail, Phone } from "lucide-react";
+import { ArrowRight, CheckCircle2, Mail, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EditorialVisual } from "@/components/editorial-visual";
 import { company } from "@/lib/content";
@@ -95,9 +95,6 @@ export default async function ThankYouPage({
               >
                 <Mail className="size-4 text-evergreen" /> {company.email}
               </a>
-              <p className="mt-3 flex items-start gap-1.5 text-[0.74rem] leading-relaxed text-faint">
-                <Clock className="mt-0.5 size-3 shrink-0" /> {company.hours}
-              </p>
             </div>
           </div>
 
