@@ -133,8 +133,7 @@ export default function SwitchingPage() {
           />
           <ol className="mt-10 space-y-3">
             {phases.map((phase, index) => (
-              <Reveal key={phase.step} delay={index * 0.04}>
-                <li className="grid gap-4 rounded-2xl border border-line bg-paper p-6 sm:grid-cols-[auto_1fr] sm:gap-6">
+              <Reveal as="li" key={phase.step} delay={index * 0.04} className="grid gap-4 rounded-2xl border border-line bg-paper p-6 sm:grid-cols-[auto_1fr] sm:gap-6">
                   <span className="grid size-11 place-items-center rounded-full bg-evergreen text-[0.76rem] font-bold text-paper">
                     {phase.step}
                   </span>
@@ -147,7 +146,6 @@ export default function SwitchingPage() {
                       {phase.watchOut}
                     </p>
                   </div>
-                </li>
               </Reveal>
             ))}
           </ol>
@@ -186,11 +184,9 @@ export default function SwitchingPage() {
               "Check whether any payer ID will change, and re-test after the switch.",
               "Ask how patient payments taken at the front desk will be reconciled.",
             ].map((item, index) => (
-              <Reveal key={item} delay={index * 0.04}>
-                <li className="flex h-full items-start gap-2.5 rounded-xl border border-line bg-paper p-4">
+              <Reveal as="li" key={item} delay={index * 0.04} className="flex h-full items-start gap-2.5 rounded-xl border border-line bg-paper p-4">
                   <Check className="mt-0.5 size-4 shrink-0 text-emerald" strokeWidth={3} />
                   <span className="text-[0.84rem] leading-snug text-muted">{item}</span>
-                </li>
               </Reveal>
             ))}
           </ul>

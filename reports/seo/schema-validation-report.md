@@ -1,6 +1,6 @@
 # Structured data validation
 
-Generated 2026-12-21
+Generated 2026-12-23
 Live crawl not run — this report lists the schema builders in the source only.
 
 ## Policy

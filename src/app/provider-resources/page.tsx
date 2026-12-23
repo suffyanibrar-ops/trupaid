@@ -239,11 +239,9 @@ export default function ProviderResourcesPage() {
           />
           <dl className="mx-auto mt-9 grid max-w-5xl gap-3 sm:grid-cols-2">
             {glossary.map((item, index) => (
-              <Reveal key={item.term} delay={(index % 2) * 0.03}>
-                <div className="h-full rounded-xl border border-line bg-paper p-4">
-                  <dt className="text-[0.88rem] font-semibold text-heading">{item.term}</dt>
-                  <dd className="mt-1 text-[0.82rem] leading-relaxed text-muted">{item.definition}</dd>
-                </div>
+              <Reveal as="div" key={item.term} delay={(index % 2) * 0.03} className="h-full rounded-xl border border-line bg-paper p-4">
+                <dt className="text-[0.88rem] font-semibold text-heading">{item.term}</dt>
+                <dd className="mt-1 text-[0.82rem] leading-relaxed text-muted">{item.definition}</dd>
               </Reveal>
             ))}
           </dl>

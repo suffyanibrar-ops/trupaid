@@ -1,6 +1,6 @@
 # Technical SEO report
 
-Generated 2026-12-21
+Generated 2026-12-23
 Source-of-truth audit only (no --live flag).
 
 ## Crawlability & indexability
@@ -19,9 +19,7 @@ Source-of-truth audit only (no --live flag).
 | Sitemap issues | 0 |
 | robots.txt policy issues | 0 |
 
-`/thank-you` carries `noindex, nofollow` and is intentionally **not** blocked in robots.txt — a
-crawler must be able to fetch the page to see the directive. `/admin` and `/api/` are disallowed
-and are also excluded from the sitemap.
+`/thank-you` carries `noindex, nofollow` and is intentionally **not** blocked in robots.txt — a crawler must be able to fetch the page to see the directive. `/admin` and `/api/` are disallowed and are also excluded from the sitemap.
 
 ## Rendering
 
@@ -46,16 +44,15 @@ Redirect checks run only with --live.
 ## Security headers (configured in next.config.ts)
 
 `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`,
-`X-Frame-Options: SAMEORIGIN`, `Permissions-Policy` (camera, microphone, geolocation disabled),
+X-Frame-Options: SAMEORIGIN is set in production. `Permissions-Policy` (camera, microphone, geolocation disabled),
 `Strict-Transport-Security: max-age=63072000; includeSubDomains`. `poweredByHeader` is disabled.
 
 ## Sitemap and robots
 
 - `/sitemap.xml` is generated from the content libraries; only canonical, indexable, 200-status URLs
   are listed. Fragment URLs (`#anchor`) were removed from the sitemap in this pass.
-- `<lastmod>` uses a content-update constant per content type, not the request timestamp.
-- `/robots.txt` allows public content and assets, disallows `/admin` and `/api/`, names the sitemap
-  and host, and explicitly allows AI/answer-engine crawlers as a deliberate visibility decision.
+- `<lastmod>` uses the static-copy revision date or each CMS article's stored `updatedAt`, never the request timestamp.
+- `/robots.txt` follows the production policy (public access, private paths excluded, sitemap + host, configured AI crawlers); preview deployments explicitly disallow crawling and send noindex headers.
 
 ## Issues found in this pass
 

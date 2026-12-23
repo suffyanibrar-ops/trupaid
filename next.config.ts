@@ -110,7 +110,7 @@ const nextConfig: NextConfig = {
       { key: "X-DNS-Prefetch-Control", value: "on" },
       {
         key: "Content-Security-Policy",
-        value: `default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors ${isDevelopment ? "*" : "'self'"}; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; upgrade-insecure-requests`,
+        value: `default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors ${isDevelopment ? "*" : "'self'"}; form-action 'self'; script-src 'self' 'unsafe-inline' ${isDevelopment ? "'unsafe-eval'" : ""}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self'${isDevelopment ? " ws: wss:" : ""}; frame-src https://www.google.com https://maps.google.com; upgrade-insecure-requests`,
       },
     ];
 

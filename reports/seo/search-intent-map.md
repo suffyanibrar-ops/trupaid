@@ -1,6 +1,6 @@
 # Search intent map
 
-Generated 2026-12-21 · 68 indexable pages
+Generated 2026-12-23 · 68 indexable pages
 
 Each page owns exactly one search intent. The map below is the reference for internal linking and
 for deciding where new content belongs.

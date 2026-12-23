@@ -1,6 +1,6 @@
 # Internal linking report
 
-Generated 2026-12-21
+Generated 2026-12-23
 Live crawl not run.
 
 | Check | Result |

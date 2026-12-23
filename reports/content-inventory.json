@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T17:52:42.518Z",
+  "generatedAt": "2026-12-23T15:07:32.703Z",
   "totals": {
     "documents": 75,
     "indexable": 74,
@@ -407,7 +407,7 @@
       ],
       "intent": "informational",
       "audience": "Practice owners, administrators, billing managers",
-      "wordCount": 541,
+      "wordCount": 542,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -485,7 +485,7 @@
         },
         {
           "heading": "block-17",
-          "words": 31
+          "words": 32
         }
       ]
     },
@@ -1013,7 +1013,7 @@
       ],
       "intent": "commercial",
       "audience": "Practice owners and administrators",
-      "wordCount": 352,
+      "wordCount": 354,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -1047,7 +1047,7 @@
         },
         {
           "heading": "FAQs",
-          "words": 89
+          "words": 91
         },
         {
           "heading": "Intro",
@@ -1245,7 +1245,7 @@
       ],
       "intent": "commercial",
       "audience": "Practice owners and administrators",
-      "wordCount": 448,
+      "wordCount": 426,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -1263,7 +1263,7 @@
       "sections": [
         {
           "heading": "Overview",
-          "words": 97
+          "words": 75
         },
         {
           "heading": "Capabilities",
@@ -1419,7 +1419,7 @@
       ],
       "intent": "commercial",
       "audience": "Practice owners and administrators",
-      "wordCount": 391,
+      "wordCount": 388,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -1453,7 +1453,7 @@
         },
         {
           "heading": "FAQs",
-          "words": 110
+          "words": 107
         },
         {
           "heading": "Intro",
@@ -2212,7 +2212,7 @@
       ],
       "intent": "commercial",
       "audience": "Oncology & Hematology practices",
-      "wordCount": 242,
+      "wordCount": 236,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -2241,7 +2241,7 @@
         },
         {
           "heading": "FAQs",
-          "words": 77
+          "words": 71
         }
       ]
     },
@@ -2740,7 +2740,7 @@
       ],
       "intent": "commercial",
       "audience": "Urgent Care practices",
-      "wordCount": 266,
+      "wordCount": 270,
       "indexable": true,
       "status": "published",
       "internalLinks": [
@@ -2769,7 +2769,7 @@
         },
         {
           "heading": "FAQs",
-          "words": 80
+          "words": 84
         }
       ]
     },
@@ -2893,7 +2893,7 @@
   "sharedPools": [
     {
       "id": "provider-faq-pool",
-      "count": 10,
+      "count": 9,
       "usedOn": [
         "/",
         "/faq",

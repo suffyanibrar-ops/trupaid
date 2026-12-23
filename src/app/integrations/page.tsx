@@ -127,8 +127,7 @@ export default function IntegrationsPage() {
           />
           <ol className="space-y-4">
             {steps.map((step, index) => (
-              <Reveal key={step.title} delay={index * 0.05}>
-                <li className="flex gap-4 rounded-2xl border border-line bg-paper p-5">
+              <Reveal as="li" key={step.title} delay={index * 0.05} className="flex gap-4 rounded-2xl border border-line bg-paper p-5">
                   <span className="grid size-9 shrink-0 place-items-center rounded-full bg-evergreen text-[0.72rem] font-bold text-paper">
                     0{index + 1}
                   </span>
@@ -136,7 +135,6 @@ export default function IntegrationsPage() {
                     <p className="text-[0.94rem] font-semibold text-heading">{step.title}</p>
                     <p className="mt-1 text-[0.84rem] leading-relaxed text-muted">{step.detail}</p>
                   </div>
-                </li>
               </Reveal>
             ))}
           </ol>

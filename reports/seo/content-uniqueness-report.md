@@ -1,6 +1,6 @@
 # Content uniqueness report (SEO layer)
 
-Generated 2026-12-21 · 35 commercial documents compared
+Generated 2026-12-23 · 35 commercial documents compared
 
 Method: Jaccard similarity over 5-word shingles and TF-IDF cosine; the combined score is the mean of
 both. Speciality pages are additionally compared **after stripping the specialty name**, so a page

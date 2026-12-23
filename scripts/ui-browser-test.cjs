@@ -168,7 +168,8 @@ const check = (id, name, ok, detail) => {
   check("D3", "6M/12M toggle updates the chart", Boolean(before && after && before !== after), `${before?.slice(0, 22)}… → ${after?.slice(0, 22)}…`);
 
   const donut = await page.evaluate(() => {
-    const btn = document.querySelector("section[aria-labelledby='sample-dashboard-title'] button[aria-label^='Paid']");
+    const buttons = [...document.querySelectorAll("section[aria-labelledby='sample-dashboard-title'] ul button")];
+    const btn = buttons.find((candidate) => (candidate.innerText || "").includes("Pending"));
     if (!btn) return null;
     btn.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
     return true;
@@ -176,9 +177,9 @@ const check = (id, name, ok, detail) => {
   await sleep(300);
   const donutCentre = await page.evaluate(() => {
     const svg = document.querySelector("section[aria-labelledby='sample-dashboard-title'] svg[aria-label*='claim status']");
-    return svg?.parentElement?.innerText?.replace(/\s+/g, " ").slice(0, 24);
+    return svg?.parentElement?.innerText?.replace(/\\s+/g, " ").slice(0, 24);
   });
-  check("D4", "Donut legend drives the centre read-out", Boolean(donut && donutCentre), donutCentre || "no read-out");
+  check("D4", "Donut legend drives the centre read-out", Boolean(donut && donutCentre && /12%\\s*PENDING/i.test(donutCentre)), donutCentre || "no read-out");
 
   /* ---------------- accessibility panel ---------------- */
   await page.evaluate(() => window.scrollTo(0, 0));
