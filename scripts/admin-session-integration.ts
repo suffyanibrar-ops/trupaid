@@ -1,5 +1,5 @@
 const base = process.argv[2] ?? "http://127.0.0.1:3000";
-const integrationOrigin = process.env.ADMIN_TEST_ORIGIN ?? base;
+const integrationOrigin = process.env.ADMIN_TEST_ORIGIN ?? base.replace(/^http:/, "https:");
 const passcode = process.env.ADMIN_TEST_PASSWORD ?? process.env.ADMIN_BOOTSTRAP_PASSWORD;
 if (!passcode) throw new Error("Set ADMIN_TEST_PASSWORD (initialized account) or ADMIN_BOOTSTRAP_PASSWORD for an empty test database.");
 const changedPassword = "Integration-Changed-Password-2026!";
@@ -13,7 +13,7 @@ async function login() {
 }
 async function main() {
   if (process.env.ADMIN_TEST_SKIP_HTTP_ONLY !== "1") {
-    const httpLogin = await fetch(`${base}/api/admin/session`, { method: "POST", headers: { "content-type": "application/json", origin }, body: JSON.stringify({ action: "login", passcode }) });
+    const httpLogin = await fetch(`${base}/api/admin/session`, { method: "POST", headers: { "content-type": "application/json", origin: base }, body: JSON.stringify({ action: "login", passcode }) });
     if (httpLogin.status !== 426 || httpLogin.headers.has("set-cookie")) throw new Error("Production admin login over plain HTTP was not safely rejected.");
   }
   const wrongPassword = await fetch(`${base}/api/admin/session`, { method: "POST", headers: { "content-type": "application/json", origin: integrationOrigin, "x-forwarded-proto": "https", "x-forwarded-for": "198.51.100.254" }, body: JSON.stringify({ action: "login", passcode: `${passcode}-wrong` }) });
