@@ -184,8 +184,8 @@ export function LeadForm({
         <p className={cn("max-w-sm text-sm leading-relaxed", isDark ? "text-on-dark/70" : "text-muted")}>
           The TruPaid team can review your request and follow up using the contact information you provided.
           Please do not email or submit patient information through this form. For urgent matters, call{" "}
-          <a className="font-semibold underline underline-offset-2" href="tel:+14753477370">
-            +1 (475) 347-7370
+          <a className="font-semibold underline underline-offset-2" href="tel:+18607819987">
+            +1 860-781-9987
           </a>
           .
         </p>
@@ -725,7 +725,7 @@ export function PatientStatementLookup() {
       <div className="rounded-2xl border border-line bg-gradient-to-br from-surface2 to-paper p-6 shadow-soft sm:p-7">
         <h3 className="font-display text-2xl font-semibold text-heading">A real person can help.</h3>
         <p className="mt-2 text-sm leading-relaxed text-muted">Use the callback form below or call the contact number listed on your statement. We cannot retrieve balances or process payment on this website.</p>
-        <a href="tel:+14753477370" className="mt-5 inline-flex rounded-full bg-evergreen px-5 py-3 text-sm font-semibold text-white">Call TruPaid support</a>
+        <a href="tel:+18607819987" className="mt-5 inline-flex rounded-full bg-evergreen px-5 py-3 text-sm font-semibold text-white">Call TruPaid support</a>
       </div>
     </div>
   );

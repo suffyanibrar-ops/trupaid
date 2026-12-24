@@ -6,6 +6,7 @@ import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { ensureSchema } from "@/db/ensure";
 import { adminAuditLogs, events, leadStatusChanges, leads } from "@/db/schema";
+import { deliverLoggedEmail } from "@/lib/resend-queue";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const allowedSources = new Set(["website", "contact", "patient-helpdesk", "request-billing-review", "request-consultation", "exit-intent-first", "roi-calculator"]);
@@ -106,6 +107,16 @@ export async function POST(request: Request) {
       console.warn("[leads] conversion event not recorded", eventError);
     }
 
+    const notificationTo = process.env.RESEND_NOTIFICATION_EMAIL?.trim();
+    if (notificationTo && created?.id) {
+      try {
+        const delivery = await deliverLoggedEmail({ to: notificationTo, subject: "New TruPaid website enquiry", html: `<p>A new website enquiry was received.</p><p>Record ID: ${created.id}</p><p>Sign in to the admin console to review it securely.</p>`, idempotencyKey: `lead-notification-${created.id}`, kind: "lead_notification" });
+        await db.insert(adminAuditLogs).values({ action: "email.lead_notification", entity: "lead", entityId: String(created.id), details: delivery.ok ? "Notification accepted by email provider." : `Notification not sent (${delivery.reason}).` });
+      } catch {
+        // Notification delivery must not undo or obscure the saved lead.
+        console.warn("[leads] notification could not be recorded");
+      }
+    }
     return NextResponse.json({ ok: true, id: created?.id ?? null }, { status: 201 });
   } catch (error) {
     console.error("[leads] create failed", error);
@@ -113,7 +124,7 @@ export async function POST(request: Request) {
       {
         ok: false,
         error:
-          "We could not save your request right now. Please call +1 (475) 347-7370 or email info@trupaidbilling.com.",
+          "We could not save your request right now. Please call +1 860-781-9987 or email info@trupaidbilling.com.",
       },
       { status: 500 },
     );

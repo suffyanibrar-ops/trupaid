@@ -28,9 +28,10 @@ export const businessFacts = {
      */
     supportEmail: "info@trupaidbilling.com",
     legacySupportEmail: "info@trupaidrcm.com",
-    primaryPhone: "+1 (475) 347-7370",
-    primaryPhoneHref: "+14753477370",
-    secondaryPhone: "+1 (470) 826-5297",
+    primaryPhone: "+1 860-781-9987",
+    primaryPhoneHref: "+18607819987",
+    whatsappPhone: "+1 860-212-4581",
+    whatsappHref: "https://wa.me/18602124581",
     address: {
       line1: "2668 Albany Avenue",
       city: "West Hartford",

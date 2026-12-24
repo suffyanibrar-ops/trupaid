@@ -5,7 +5,7 @@ import { ensureSchema } from "@/db/ensure";
 import { adminAuditLogs, adminCredentials } from "@/db/schema";
 import { cookies } from "next/headers";
 import { rateLimit } from "@/lib/rate-limit";
-import { isSameOriginRequest, readJsonObject } from "@/lib/request-validation";
+import { isSameOriginRequest, isSecureRequest, readJsonObject } from "@/lib/request-validation";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -22,6 +22,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  if (process.env.NODE_ENV === "production" && !isSecureRequest(request)) {
+    return NextResponse.json({ ok: false, error: "Admin login requires HTTPS. Open the secure website address and try again." }, { status: 426, headers: { "Cache-Control": "no-store" } });
+  }
   if (!isSameOriginRequest(request)) return NextResponse.json({ ok: false, error: "Cross-origin request rejected." }, { status: 403 });
   if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
     return NextResponse.json({ ok: false, error: "Expected a JSON request." }, { status: 415 });
@@ -46,7 +49,7 @@ export async function POST(request: Request) {
         : { ok: false, authenticated: false, sessionInvalidated: false, error: "Server-side session revocation failed. This browser cookie was cleared, but copied tokens may remain valid until expiry; retry logout when the service is available." },
       { status: sessionInvalidated ? 200 : 503, headers: { "Cache-Control": "no-store" } },
     );
-    response.cookies.set(adminCookie, "", { httpOnly: true, sameSite: "strict", path: "/", maxAge: 0, secure: process.env.NODE_ENV === "production" });
+    response.cookies.set(adminCookie, "", { httpOnly: true, sameSite: "strict", path: "/", maxAge: 0, secure: isSecureRequest(request) });
     return response;
   }
   if (input.action !== "login" || typeof input.passcode !== "string" || input.passcode.length > 256) {
@@ -70,7 +73,7 @@ export async function POST(request: Request) {
     sameSite: "strict",
     path: "/",
     maxAge: adminSessionMaxAge,
-    secure: process.env.NODE_ENV === "production",
+    secure: isSecureRequest(request),
   });
   return response;
 }

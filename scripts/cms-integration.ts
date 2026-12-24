@@ -1,18 +1,19 @@
 export {};
 
 const base = process.argv[2] ?? "http://127.0.0.1:3000";
+const integrationOrigin = process.env.ADMIN_TEST_ORIGIN ?? base.replace(/^http:/, "https:");
 const passcode = process.env.ADMIN_TEST_PASSWORD ?? process.env.ADMIN_BOOTSTRAP_PASSWORD;
 if (!passcode) throw new Error("ADMIN_BOOTSTRAP_PASSWORD is required for CMS integration tests.");
 
 async function main() {
   const login = await fetch(`${base}/api/admin/session`, {
     method: "POST",
-    headers: { "content-type": "application/json", origin: base },
+    headers: { "content-type": "application/json", origin: integrationOrigin, "x-forwarded-proto": "https" },
     body: JSON.stringify({ action: "login", passcode }),
   });
   const cookie = (login.headers.get("set-cookie") ?? "").split(";")[0];
   if (!login.ok || !cookie.startsWith("tp_admin=")) throw new Error(`CMS test login failed (HTTP ${login.status}).`);
-  const headers = { "content-type": "application/json", origin: base, cookie };
+  const headers = { "content-type": "application/json", origin: integrationOrigin, "x-forwarded-proto": "https", cookie };
   const title = `Automated CMS check ${crypto.randomUUID()}`;
   let id: number | undefined;
   let slug = "";
@@ -59,7 +60,7 @@ async function main() {
     if (!republish.ok || !republished.article?.publishedAt) throw new Error("Republish did not create a new publication timestamp.");
     console.log("CMS integration passed: create draft, keep draft private, publish, reject unsafe image URL, unpublish, and republish.");
   } finally {
-    if (id) await fetch(`${base}/api/admin/articles?id=${id}`, { method: "DELETE", headers: { origin: base, cookie } });
+    if (id) await fetch(`${base}/api/admin/articles?id=${id}`, { method: "DELETE", headers: { origin: integrationOrigin, "x-forwarded-proto": "https", cookie } });
   }
 }
 

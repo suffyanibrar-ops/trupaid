@@ -13,7 +13,7 @@ import { ImageBand } from "@/components/image-band";
 export const metadata: Metadata = buildMetadata({
   title: "Locations & Service Area",
   description:
-    "TruPaid Billing is headquartered at 2668 Albany Avenue, West Hartford, CT 06117 and serves healthcare providers across the United States. Call +1 (475) 347-7370.",
+    "TruPaid Billing is headquartered at 2668 Albany Avenue, West Hartford, CT 06117 and serves healthcare providers across the United States. Call +1 860-781-9987.",
   path: "/locations",
 });
 

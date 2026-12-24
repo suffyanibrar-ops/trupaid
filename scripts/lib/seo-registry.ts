@@ -355,7 +355,7 @@ const staticPages: SeoPage[] = [
     url: "/contact",
     type: "transactional",
     title: `Contact TruPaid Billing | West Hartford, CT`,
-    description: "Call +1 (475) 347-7370, email info@trupaidbilling.com or send a message. Head office in West Hartford, Connecticut.",
+    description: "Call +1 860-781-9987, email info@trupaidbilling.com or send a message. Head office in West Hartford, Connecticut.",
     h1: "Let's talk about simplifying your billing.",
     primaryKeyword: "contact trupaid billing",
     secondary: ["trupaid billing phone number", "trupaid billing email"],
