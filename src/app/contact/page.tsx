@@ -14,7 +14,7 @@ import { Photo } from "@/components/photo";
 export const metadata: Metadata = buildMetadata({
   title: "Contact",
   description:
-    "Contact TruPaid Billing about medical billing, coding, credentialing or A/R support. Call +1 (475) 347-7370, email info@trupaidbilling.com, or send a non-identifying message through the contact form.",
+    "Contact TruPaid Billing about medical billing, coding, credentialing or A/R support. Call +1 860-781-9987, email info@trupaidbilling.com, or send a non-identifying message through the contact form.",
   path: "/contact",
 });
 

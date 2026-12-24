@@ -1,6 +1,6 @@
 # Public-page editorial gap matrix
 
-Generated 2026-12-23 from source inventory. This is a triage tool, not a substitute for human copy, payer-policy, or legal review. Routes: **63**. Specialty pages in source: **24** (request says 24; repository currently defines 24). Service detail pages: **11**.
+Generated 2026-12-24 from source inventory. This is a triage tool, not a substitute for human copy, payer-policy, or legal review. Routes: **65**. Specialty pages in source: **24** (request says 24; repository currently defines 24). Service detail pages: **11**.
 
 Scoring is a coverage heuristic (workflow, FAQ count, specificity inputs, deliverables, process, and fit); it does not establish factual accuracy or conversion performance. Static pages are manual-review rows by design; their score is not editorial approval.
 
@@ -8,6 +8,7 @@ Scoring is a coverage heuristic (workflow, FAQ count, specificity inputs, delive
 |---|---|---|---|---|---:|---|
 | /about | static | Mixed; confirm from page copy | Vendor evaluation; company and approach | medium | 50/100 | Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources |
 | /accessibility-statement | static | Mixed; confirm from page copy | Accessibility notice | medium | 50/100 | Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources |
+| /appointments | static | Mixed; confirm from page copy | Editorial review required | medium | 50/100 | Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources; Confirm intended audience and unique search intent |
 | /blog | static | Mixed; confirm from page copy | Informational research and current guidance | medium | 50/100 | Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources |
 | /blog/[slug] | article | Informational | Editorial review required | medium | 50/100 | Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources; Confirm intended audience and unique search intent |
 | /case-studies | static | Mixed; confirm from page copy | Evidence and results methodology | high | 50/100 | Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources |
@@ -22,6 +23,7 @@ Scoring is a coverage heuristic (workflow, FAQ count, specificity inputs, delive
 | /pricing | static | Mixed; confirm from page copy | Vendor evaluation; scope and cost | high | 50/100 | Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources |
 | /privacy-policy | static | Mixed; confirm from page copy | Legal / privacy notice | medium | 50/100 | Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources |
 | /provider-resources | static | Mixed; confirm from page copy | Operational education | medium | 50/100 | Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources |
+| /receptionist | static | Mixed; confirm from page copy | Editorial review required | medium | 50/100 | Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources; Confirm intended audience and unique search intent |
 | /request-billing-review | static | Mixed; confirm from page copy | Assessment conversion and form privacy | high | 50/100 | Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources |
 | /request-consultation | static | Mixed; confirm from page copy | Consultation conversion | medium | 50/100 | Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources |
 | /resources | static | Mixed; confirm from page copy | Research and evaluation | medium | 50/100 | Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources |
@@ -37,7 +39,7 @@ Scoring is a coverage heuristic (workflow, FAQ count, specificity inputs, delive
 | /services/financial-reporting | service | Commercial investigation | Practice owners, administrators, and billing leads evaluating this service | medium | 72/100 | Explain service scope and operational boundaries in greater detail; Only 3 service FAQs; add buyer/implementation questions |
 | /services/medical-billing-rcm | service | Commercial investigation | Practice owners, administrators, and billing leads evaluating this service | medium | 72/100 | Explain service scope and operational boundaries in greater detail; Only 3 service FAQs; add buyer/implementation questions |
 | /services/medical-coding | service | Commercial investigation | Practice owners, administrators, and billing leads evaluating this service | medium | 72/100 | Explain service scope and operational boundaries in greater detail; Only 3 service FAQs; add buyer/implementation questions |
-| /services/patient-helpdesk | service | Commercial investigation | Practice owners, administrators, and billing leads evaluating this service | medium | 72/100 | Explain service scope and operational boundaries in greater detail; Only 3 service FAQs; add buyer/implementation questions |
+| /services/patient-helpdesk | service | Commercial investigation | Practice owners, administrators, and billing leads evaluating this service | medium | 72/100 | Explain service scope and operational boundaries in greater detail; Only 2 service FAQs; add buyer/implementation questions |
 | /services/prior-authorization | service | Commercial investigation | Practice owners, administrators, and billing leads evaluating this service | medium | 72/100 | Explain service scope and operational boundaries in greater detail; Only 3 service FAQs; add buyer/implementation questions |
 | /sitemap | static | Mixed; confirm from page copy | Crawl/navigation support | medium | 50/100 | Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources |
 | /specialties | static | Mixed; confirm from page copy | Commercial specialty discovery | medium | 50/100 | Manual editorial review needed for claim support, usefulness, internal links, CTA fit, and current sources |

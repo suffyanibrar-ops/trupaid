@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BookOpen, Calculator, FileText, HelpCircle, Newspaper } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Calculator, FileText, HelpCircle, MessageCircle, Newspaper } from "lucide-react";
 import { Reveal } from "@/components/motion";
 import { CtaBand, PageHero, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
@@ -47,6 +47,13 @@ const tools = [
     href: "/faq",
     icon: HelpCircle,
     cta: "Read the FAQs",
+  },
+  {
+    title: "Service receptionist",
+    text: "Ask general questions about TruPaid services or view configured business appointment options. Do not share patient or health information.",
+    href: "/receptionist",
+    icon: MessageCircle,
+    cta: "Ask a service question",
   },
 ];
 

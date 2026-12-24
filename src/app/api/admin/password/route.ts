@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { adminCookie, adminSessionMaxAge, hashAdminPassword, isAdminSessionValid, issueAdminSession, tokenAuthVersion, verifyAdminPassword, verifyAdminSession } from "@/lib/admin-auth";
-import { isSameOriginRequest, readJsonObject } from "@/lib/request-validation";
+import { isSameOriginRequest, isSecureRequest, readJsonObject } from "@/lib/request-validation";
 import { db } from "@/db";
 import { ensureSchema } from "@/db/ensure";
 import { adminAuditLogs, adminCredentials } from "@/db/schema";
@@ -10,6 +10,9 @@ import { adminAuditLogs, adminCredentials } from "@/db/schema";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export async function POST(request: Request) {
+  if (process.env.NODE_ENV === "production" && !isSecureRequest(request)) {
+    return NextResponse.json({ ok: false, error: "Password changes require HTTPS. Open the secure website address and try again." }, { status: 426, headers: { "Cache-Control": "no-store" } });
+  }
   if (!isSameOriginRequest(request)) return NextResponse.json({ ok: false, error: "Cross-origin request rejected." }, { status: 403 });
   if (!(await isAdminSessionValid())) return NextResponse.json({ ok: false, error: "Unauthorized." }, { status: 401 });
   const body = await readJsonObject(request, 4096);
@@ -28,6 +31,6 @@ export async function POST(request: Request) {
     await tx.insert(adminAuditLogs).values({ action: "admin.password_changed", entity: "admin_credentials", entityId: String(credential.id), details: "Password changed; prior session generation invalidated." });
   });
   const response = NextResponse.json({ ok: true, message: "Password updated. Other admin sessions have been invalidated." }, { headers: { "Cache-Control": "no-store" } });
-  response.cookies.set(adminCookie, issueAdminSession(nextVersion), { httpOnly: true, sameSite: "strict", path: "/", maxAge: adminSessionMaxAge, secure: process.env.NODE_ENV === "production" });
+  response.cookies.set(adminCookie, issueAdminSession(nextVersion), { httpOnly: true, sameSite: "strict", path: "/", maxAge: adminSessionMaxAge, secure: isSecureRequest(request) });
   return response;
 }

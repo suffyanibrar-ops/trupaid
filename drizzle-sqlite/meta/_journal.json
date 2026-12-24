@@ -8,6 +8,34 @@
       "when": 1797947888875,
       "tag": "0000_sticky_psynapse",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1798135350877,
+      "tag": "0001_appointments_availability",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798136710672,
+      "tag": "0002_availability_exceptions",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1798136927405,
+      "tag": "0003_resend_notification_events",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798137178721,
+      "tag": "0004_appointment_duration_required",
+      "breakpoints": true
     }
   ]
 }

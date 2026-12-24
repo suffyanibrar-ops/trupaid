@@ -111,7 +111,7 @@ const glossary = [
   {
     term: "Medical necessity",
     definition:
-      "Whether a service is covered for the documented diagnosis under the payer's coverage policy. The most common clinical documentation denial reason.",
+      "Whether a service is covered for the documented diagnosis under the payer's coverage policy. Coverage criteria and documentation requirements differ by payer and service."
   },
   {
     term: "Modifier 25",
@@ -196,7 +196,7 @@ export default function ProviderResourcesPage() {
           <SectionHeading
             eyebrow="Onboarding checklist"
             title="What a billing transition needs from your side."
-            description="This is the list we work through with new practices. If you can share most of it, onboarding moves quickly; if not, we will help you pull it."
+            description="Use this list to discuss records, access, responsibilities and dependencies with a prospective billing partner. Share files only through a secure, approved channel after scope and access requirements are confirmed."
             action={
               <Button asChild variant="secondary">
                 <Link href="/switching-to-trupaid">

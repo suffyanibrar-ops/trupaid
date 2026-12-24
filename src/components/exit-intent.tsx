@@ -411,7 +411,7 @@ function FirstOffer({ onDismiss, onConvert }: { onDismiss: () => void; onConvert
       setStatus("success");
     } catch {
       setStatus("error");
-      setError("We could not save your request. Please call +1 (475) 347-7370.");
+      setError("We could not save your request. Please call +1 860-781-9987.");
     }
   };
 
@@ -433,8 +433,8 @@ function FirstOffer({ onDismiss, onConvert }: { onDismiss: () => void; onConvert
           <Link href="/" onClick={onDismiss} className="rounded-full bg-evergreen px-4 py-2 text-[0.82rem] font-semibold text-on-dark">
             Continue reading
           </Link>
-          <a href="tel:+14753477370" className="rounded-full border border-line px-4 py-2 text-[0.82rem] font-semibold text-heading">
-            Call +1 (475) 347-7370
+          <a href="tel:+18607819987" className="rounded-full border border-line px-4 py-2 text-[0.82rem] font-semibold text-heading">
+            Call +1 860-781-9987
           </a>
         </div>
       </div>

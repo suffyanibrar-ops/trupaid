@@ -26,8 +26,9 @@ compliance statements are defined — every page reads from it).
 | After-hours posture | "Round-the-Clock Support", "24/7 Denial Management & Chargeback Prevention" | Homepage |
 | Sales email | info@trupaidbilling.com | Contact page |
 | Support email | info@trupaidrcm.com | Contact page |
-| Phone | +1 (475) 347-7370 | Contact page / footer |
-| Secondary phone | +1 (470) 826-5297 | Footer |
+| Business telephone | +1 860-781-9987 | Owner-provided in the current implementation request; clickable as `tel:+18607819987` |
+| WhatsApp | +1 860-212-4581 | Owner-provided in the current implementation request; link `https://wa.me/18602124581` |
+| Secondary phone | Not published | Prior secondary number removed from the active source of truth pending confirmation |
 | Address | 2668 Albany Avenue, West Hartford, CT 06117 | Contact page |
 | Social profiles | Facebook, Instagram, YouTube | Footer (links are generic — see open questions) |
 

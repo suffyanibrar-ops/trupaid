@@ -78,7 +78,7 @@ export const offices = [
     region: "CT",
     postalCode: "06117",
     country: "United States",
-    phone: "+1 (475) 347-7370",
+    phone: "+1 860-781-9987",
     note: "Revenue leadership, credentialing and provider support.",
   },
 ];

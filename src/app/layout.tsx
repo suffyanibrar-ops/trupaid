@@ -7,6 +7,7 @@ import { PreferencesProvider, preferencesBootstrapScript } from "@/components/pr
 import { MobileActionBar } from "@/components/sections";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { company } from "@/lib/content";
 import { jsonLd, localBusinessNode, organizationNode, websiteNode } from "@/lib/seo";
 import "./globals.css";
@@ -99,6 +100,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <PageTransition>{children}</PageTransition>
         </main>
         <SiteFooter />
+        <WhatsAppFloat />
         <aside aria-label="Quick contact actions">
           <MobileActionBar />
         </aside>

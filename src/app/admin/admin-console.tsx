@@ -5,6 +5,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   BarChart3,
+  CalendarDays,
   Check,
   CheckCircle2,
   Eye,
@@ -91,6 +92,7 @@ const statuses = ["new", "contacted", "qualified", "won", "closed"];
 const tabs = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
   { id: "enquiries", label: "Enquiries", icon: Mail },
+  { id: "appointments", label: "Appointments", icon: CalendarDays },
   { id: "articles", label: "Articles", icon: Newspaper },
   { id: "settings", label: "Settings", icon: Settings },
 ] as const;
@@ -126,6 +128,11 @@ export function AdminConsole({ initiallyAuthenticated, initiallyMustChangePasswo
   const [loggingIn, setLoggingIn] = React.useState(false);
   const [tab, setTab] = React.useState<TabId>(initiallyMustChangePassword ? "settings" : "overview");
 
+  const [appointments, setAppointments] = React.useState<{ id: number; fullName: string; email: string; startsAt: string; timezone: string; status: string }[]>([]);
+  const [appointmentTypes, setAppointmentTypes] = React.useState<{ id: number; name: string; durationMinutes: number; active: boolean }[]>([]);
+  const [availabilityWindows, setAvailabilityWindows] = React.useState<{ id: number; weekday: number; startMinute: number; endMinute: number; active: boolean }[]>([]);
+  const [availabilityExceptions, setAvailabilityExceptions] = React.useState<{ id: number; localDate: string; kind: string; startMinute: number | null; endMinute: number | null; reason: string | null; active: boolean }[]>([]);
+  const [appointmentTimezone, setAppointmentTimezone] = React.useState("");
   const [leads, setLeads] = React.useState<Lead[]>([]);
   const [leadPage, setLeadPage] = React.useState(1);
   const [leadPages, setLeadPages] = React.useState(1);
@@ -137,6 +144,13 @@ export function AdminConsole({ initiallyAuthenticated, initiallyMustChangePasswo
   const [error, setError] = React.useState("");
   const [activeLead, setActiveLead] = React.useState<Lead | null>(null);
   const [query, setQuery] = React.useState("");
+  const [emailStatus, setEmailStatus] = React.useState<{ configured: boolean; senderConfigured: boolean } | null>(null);
+  const [emailNotifications, setEmailNotifications] = React.useState<{ id: number; kind: string; recipient: string; status: string; attempts: number; lastError: string | null }[]>([]);
+  const [emailTestTo, setEmailTestTo] = React.useState("");
+  const [emailNotice, setEmailNotice] = React.useState("");
+  const [emailTesting, setEmailTesting] = React.useState(false);
+  const [scheduleNotice, setScheduleNotice] = React.useState("");
+  const [assistantConfigured, setAssistantConfigured] = React.useState<boolean | null>(null);
 
   const [draft, setDraft] = React.useState({ ...emptyDraft });
   const [editingId, setEditingId] = React.useState<number | null>(null);
@@ -163,6 +177,18 @@ export function AdminConsole({ initiallyAuthenticated, initiallyMustChangePasswo
     if (response.ok && data.ok && data.summary) setTraffic(data.summary);
   }, []);
 
+  const loadEmailStatus = React.useCallback(async () => {
+    const response = await fetch("/api/admin/email", { cache: "no-store" });
+    const data = (await response.json().catch(() => ({}))) as { email?: { configured: boolean; senderConfigured: boolean }; notifications?: typeof emailNotifications };
+    if (response.ok) { setEmailStatus(data.email ?? null); setEmailNotifications(data.notifications ?? []); }
+  }, []);
+
+  const loadAppointments = React.useCallback(async () => {
+    const response = await fetch("/api/appointments?admin=1", { cache: "no-store" });
+    const data = (await response.json().catch(() => ({}))) as { ok?: boolean; appointments?: typeof appointments; types?: typeof appointmentTypes; windows?: typeof availabilityWindows; exceptions?: typeof availabilityExceptions; timezone?: string | null };
+    if (response.ok && data.ok) { setAppointments(data.appointments ?? []); setAppointmentTypes(data.types ?? []); setAvailabilityWindows(data.windows ?? []); setAvailabilityExceptions(data.exceptions ?? []); setAppointmentTimezone(data.timezone ?? ""); }
+  }, []);
+
   const loadArticles = React.useCallback(async () => {
     const response = await fetch("/api/admin/articles", { cache: "no-store" });
     const data = (await response.json().catch(() => ({}))) as { ok?: boolean; articles?: Article[] };
@@ -173,13 +199,22 @@ export function AdminConsole({ initiallyAuthenticated, initiallyMustChangePasswo
     setLoading(true);
     setError("");
     try {
-      await Promise.all([loadLeads(), loadTraffic(), loadArticles()]);
+      await Promise.all([loadLeads(), loadTraffic(), loadArticles(), loadAppointments()]);
     } catch {
       setError("Some data could not be loaded. Try refreshing.");
     } finally {
       setLoading(false);
     }
-  }, [loadLeads, loadTraffic, loadArticles]);
+  }, [loadLeads, loadTraffic, loadArticles, loadAppointments]);
+
+  React.useEffect(() => {
+    if (!authenticated || mustChangePassword) return;
+    const timer = setTimeout(() => {
+      void loadEmailStatus().catch(() => setEmailStatus(null));
+      void fetch("/api/admin/assistant", { cache: "no-store" }).then((response) => response.json()).then((data: { configured?: boolean }) => setAssistantConfigured(data.configured ?? false)).catch(() => setAssistantConfigured(null));
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [authenticated, mustChangePassword, loadEmailStatus]);
 
   React.useEffect(() => {
     if (!authenticated || mustChangePassword) return;
@@ -219,6 +254,24 @@ export function AdminConsole({ initiallyAuthenticated, initiallyMustChangePasswo
       setCurrentPassword(""); setNewPassword(""); setConfirmPassword(""); setTab("overview");
     } catch (error) { setPasswordError(error instanceof Error ? error.message : "Password change failed."); }
     finally { setChangingPassword(false); }
+  };
+
+  const saveAppointmentSetting = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault(); const form = event.currentTarget; const kind = form.dataset.kind; const values = new FormData(form);
+    const payload = kind === "type" ? { kind, name: String(values.get("name") ?? ""), durationMinutes: Number(values.get("durationMinutes")) } : kind === "window" ? { kind, weekday: Number(values.get("weekday")), startMinute: Number(values.get("startMinute")), endMinute: Number(values.get("endMinute")) } : kind === "timezone" ? { kind, timezone: String(values.get("timezone") ?? "") } : { kind, localDate: String(values.get("localDate") ?? ""), startMinute: Number(values.get("startMinute")), endMinute: Number(values.get("endMinute")), reason: String(values.get("reason") ?? "") };
+    setScheduleNotice("");
+    try { const response = await fetch("/api/admin/appointments", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }); const result = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string }; if (!response.ok) throw new Error(result.error ?? "Could not save schedule setting."); setScheduleNotice("Appointment setting saved."); form.reset(); await refresh(); }
+    catch (error) { setScheduleNotice(error instanceof Error ? error.message : "Could not save schedule setting."); }
+  };
+
+  const sendEmailTest = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault(); setEmailTesting(true); setEmailNotice("");
+    try {
+      const response = await fetch("/api/admin/email", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ to: emailTestTo }) });
+      const result = (await response.json().catch(() => ({}))) as { ok?: boolean; message?: string; error?: string };
+      setEmailNotice(response.ok ? result.message ?? "Test email accepted." : result.error ?? "Email test failed."); await loadEmailStatus();
+    } catch { setEmailNotice("Email test could not reach the server."); }
+    finally { setEmailTesting(false); }
   };
 
   const logout = async () => {
@@ -450,6 +503,13 @@ export function AdminConsole({ initiallyAuthenticated, initiallyMustChangePasswo
 
       {error ? <p className="mt-4 rounded-xl border border-clay/30 bg-clay/5 p-3 text-sm text-clay">{error}</p> : null}
 
+      {tab === "appointments" ? (
+        <section className="mt-6 rounded-2xl border border-line bg-paper p-5" aria-labelledby="appointments-title">
+          <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 id="appointments-title" className="text-xl font-semibold text-heading">Appointment calendar</h2><p className="mt-1 text-sm text-muted">All times are displayed in each appointment&apos;s configured timezone.</p></div><Button variant="secondary" size="sm" onClick={() => void refresh()}>Refresh appointments</Button></div>
+          <div className="mt-4 overflow-x-auto"><table className="w-full min-w-[680px] text-left text-sm"><thead><tr className="border-b border-line text-xs uppercase text-faint"><th className="p-3">Date & time</th><th className="p-3">Contact</th><th className="p-3">Status</th><th className="p-3">Action</th></tr></thead><tbody>{appointments.map((item) => <tr key={item.id} className="border-b border-line/70"><td className="p-3">{new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short", timeZone: item.timezone }).format(new Date(item.startsAt))}<span className="block text-xs text-faint">{item.timezone}</span></td><td className="p-3">{item.fullName}<span className="block text-xs text-muted">{item.email}</span></td><td className="p-3">{item.status}</td><td className="p-3"><select aria-label={`Update status for appointment with ${item.fullName}`} value={item.status} onChange={async (event) => { await fetch("/api/appointments", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: item.id, status: event.target.value }) }); await loadAppointments(); }} className="rounded-lg border border-line bg-white px-2 py-1.5 text-xs"><option value="booked">Booked</option><option value="confirmed">Confirmed</option><option value="canceled">Canceled</option><option value="completed">Completed</option><option value="no_show">No show</option></select></td></tr>)}</tbody></table>{appointments.length === 0 ? <p className="p-8 text-center text-sm text-muted">No appointments have been booked.</p> : null}</div>
+        </section>
+      ) : null}
+
       {tab === "settings" ? (
         <section className="mt-6 max-w-2xl rounded-2xl border border-line bg-paper p-6 shadow-soft" aria-labelledby="admin-settings-title">
           <h2 id="admin-settings-title" className="text-xl font-semibold text-heading">Admin settings</h2>
@@ -463,6 +523,47 @@ export function AdminConsole({ initiallyAuthenticated, initiallyMustChangePasswo
             <Button type="submit" disabled={changingPassword}>{changingPassword ? <Loader2 className="size-4 animate-spin" /> : "Update password"}</Button>
           </form>
           {!mustChangePassword ? <Button className="mt-4" variant="secondary" onClick={() => void logout()}>Sign out</Button> : null}
+          {!mustChangePassword ? <div className="mt-8 border-t border-line pt-6">
+            <h3 className="text-lg font-semibold text-heading">Transactional email · Resend</h3>
+            <p className="mt-2 text-sm text-muted">Status: {emailStatus === null ? "Checking configuration…" : emailStatus.configured ? "Server credentials and sender are set (provider verification/delivery not confirmed)" : "Not configured"}. Set RESEND_API_KEY and RESEND_FROM_EMAIL in the server environment; no sender address is assumed.</p>
+            {emailNotice ? <p role="status" className="mt-3 text-sm text-muted">{emailNotice}</p> : null}
+            <form className="mt-4 flex flex-col gap-3 sm:flex-row" onSubmit={sendEmailTest}>
+              <div className="min-w-0 flex-1"><Label htmlFor="email-test-to">Authorized test recipient</Label><Input id="email-test-to" type="email" autoComplete="email" required value={emailTestTo} onChange={(event) => setEmailTestTo(event.target.value)} /></div>
+              <Button type="submit" className="self-end" disabled={emailTesting || !emailStatus?.configured}>{emailTesting ? <Loader2 className="size-4 animate-spin" /> : "Send test email"}</Button>
+            </form>
+            <div className="mt-5 flex items-center justify-between gap-3"><h4 className="text-sm font-semibold text-heading">Recent delivery records</h4><Button type="button" size="sm" variant="secondary" onClick={() => void loadEmailStatus()}>Refresh</Button></div>
+            <p className="mt-1 text-xs text-muted">“Accepted” means Resend accepted the request, not that the recipient received it. A signed webhook updates delivery outcomes.</p>
+            <ul className="mt-3 space-y-2">{emailNotifications.slice(0, 8).map((item) => <li key={item.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line p-3 text-xs"><span>{item.kind} · {item.recipient} · <strong>{item.status}</strong> · {item.attempts}/5 attempts{item.lastError ? ` · ${item.lastError}` : ""}</span>{item.status === "failed" && item.attempts < 5 ? <Button type="button" size="sm" variant="secondary" onClick={async () => { const response = await fetch("/api/admin/email", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "retry", id: item.id }) }); const result = await response.json().catch(() => ({})) as { error?: string }; setEmailNotice(response.ok ? "Retry accepted by Resend." : result.error ?? "Retry failed."); await loadEmailStatus(); }}>Retry</Button> : null}</li>)}</ul>
+            <div className="mt-8 border-t border-line pt-6">
+              <h3 className="text-lg font-semibold text-heading">Appointment availability</h3>
+              <p className="mt-2 text-sm text-muted">Availability windows and blackout dates use this configured IANA business timezone; no default schedule is assumed.</p>
+              <form data-kind="timezone" onSubmit={saveAppointmentSetting} className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end"><div className="flex-1"><Label htmlFor="business-timezone">Business timezone (IANA identifier)</Label><Input id="business-timezone" name="timezone" required maxLength={80} value={appointmentTimezone} onChange={(event) => setAppointmentTimezone(event.target.value)} placeholder="Enter the actual business timezone" /></div><Button type="submit" variant="secondary">Save timezone</Button></form>
+              {scheduleNotice ? <p role="status" className="mt-3 text-sm text-muted">{scheduleNotice}</p> : null}
+              <form data-kind="type" onSubmit={saveAppointmentSetting} className="mt-4 grid gap-3 sm:grid-cols-[1fr_10rem_auto] sm:items-end">
+                <div><Label htmlFor="appointment-type-name">Appointment type</Label><Input id="appointment-type-name" name="name" required maxLength={100} placeholder="Introductory call" /></div>
+                <div><Label htmlFor="appointment-type-duration">Duration (minutes)</Label><Input id="appointment-type-duration" name="durationMinutes" type="number" min="15" max="240" step="15" required /></div>
+                <Button type="submit" variant="secondary">Add type</Button>
+              </form>
+              <form data-kind="window" onSubmit={saveAppointmentSetting} className="mt-4 grid gap-3 sm:grid-cols-4 sm:items-end">
+                <div><Label htmlFor="availability-weekday">Weekday</Label><Select id="availability-weekday" name="weekday"><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0">Sunday</option></Select></div>
+                <div><Label htmlFor="availability-start">Start minute (0–1440)</Label><Input id="availability-start" name="startMinute" type="number" min="0" max="1425" step="15" required placeholder="540" /></div>
+                <div><Label htmlFor="availability-end">End minute</Label><Input id="availability-end" name="endMinute" type="number" min="15" max="1440" step="15" required placeholder="1020" /></div>
+                <Button type="submit" variant="secondary">Add hours</Button>
+              </form>
+              <p className="mt-2 text-xs text-faint">Enter local minutes after midnight (for example 540 = 9:00 AM); add separate windows for breaks.</p>
+              <h4 className="mt-5 text-sm font-semibold text-heading">Date overrides</h4>
+              <form data-kind="blackout" onSubmit={saveAppointmentSetting} className="mt-3 grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end"><div><Label htmlFor="blackout-date">Blocked local date</Label><Input id="blackout-date" name="localDate" type="date" required /></div><div><Label htmlFor="blackout-reason">Reason (optional)</Label><Input id="blackout-reason" name="reason" maxLength={200} /></div><Button type="submit" variant="secondary">Block date</Button></form>
+              <form data-kind="date_hours" onSubmit={saveAppointmentSetting} className="mt-3 grid gap-3 sm:grid-cols-4 sm:items-end"><div><Label htmlFor="override-date">Extra-hours date</Label><Input id="override-date" name="localDate" type="date" required /></div><div><Label htmlFor="override-start">Start minute</Label><Input id="override-start" name="startMinute" type="number" min="0" max="1425" step="15" required /></div><div><Label htmlFor="override-end">End minute</Label><Input id="override-end" name="endMinute" type="number" min="15" max="1440" step="15" required /></div><Button type="submit" variant="secondary">Set date hours</Button></form>
+              <ul className="mt-3 space-y-2">{availabilityExceptions.map((item) => <li key={item.id} className="flex items-center justify-between gap-3 rounded-lg border border-line p-3 text-sm"><span>{item.localDate} · {item.kind === "blackout" ? `Blocked${item.reason ? `: ${item.reason}` : ""}` : `Hours ${item.startMinute}–${item.endMinute}`} · {item.active ? "active" : "disabled"}</span>{item.active ? <Button type="button" size="sm" variant="secondary" onClick={async () => { await fetch("/api/admin/appointments", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: "exception", id: item.id }) }); await loadAppointments(); }}>Disable</Button> : null}</li>)}</ul>
+              <h4 className="mt-5 text-sm font-semibold text-heading">Configured appointment types</h4><ul className="mt-2 space-y-2">{appointmentTypes.map((item) => <li key={item.id} className="flex items-center justify-between gap-3 rounded-lg border border-line p-3 text-sm"><span>{item.name} · {item.durationMinutes} min · {item.active ? "active" : "disabled"}</span>{item.active ? <Button type="button" size="sm" variant="secondary" onClick={async () => { await fetch("/api/admin/appointments", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: "type", id: item.id }) }); await loadAppointments(); }}>Disable</Button> : null}</li>)}</ul>
+              <h4 className="mt-5 text-sm font-semibold text-heading">Availability windows · business timezone</h4><ul className="mt-2 space-y-2">{availabilityWindows.map((item) => <li key={item.id} className="flex items-center justify-between gap-3 rounded-lg border border-line p-3 text-sm"><span>{["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][item.weekday]} · {String(Math.floor(item.startMinute/60)).padStart(2,"0")}:{String(item.startMinute%60).padStart(2,"0")}–{String(Math.floor(item.endMinute/60)).padStart(2,"0")}:{String(item.endMinute%60).padStart(2,"0")} · {item.active ? "active" : "disabled"}</span>{item.active ? <Button type="button" size="sm" variant="secondary" onClick={async () => { await fetch("/api/admin/appointments", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: "window", id: item.id }) }); await loadAppointments(); }}>Disable</Button> : null}</li>)}</ul>
+            </div>
+            <div className="mt-8 border-t border-line pt-6">
+              <h3 className="text-lg font-semibold text-heading">AI receptionist</h3>
+              <p className="mt-2 text-sm text-muted">DeepSeek server configuration: {assistantConfigured === null ? "checking…" : assistantConfigured ? "API key present (value hidden)" : "not configured"}. Configure DEEPSEEK_API_KEY on the server to enable the service assistant.</p>
+              <Link href="/receptionist" className="mt-3 inline-flex text-sm font-semibold text-evergreen underline">Open receptionist preview</Link>
+            </div>
+          </div> : null}
         </section>
       ) : null}
 

@@ -1,3 +1,11 @@
+/** Detect HTTPS as seen by the app or by the trusted TLS-terminating proxy. */
+export function isSecureRequest(request: Request) {
+  const forwardedProto = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim().toLowerCase();
+  if (forwardedProto === "https") return true;
+  if (forwardedProto === "http") return false;
+  return new URL(request.url).protocol === "https:";
+}
+
 /** Same-origin protection for cookie-authenticated state-changing endpoints. */
 export function isSameOriginRequest(request: Request) {
   const origin = request.headers.get("origin");

@@ -1,5 +1,5 @@
 import { requestRateLimitIdentity } from "../src/lib/rate-limit";
-import { isSameOriginRequest, readJsonObject, safePublicPath } from "../src/lib/request-validation";
+import { isSameOriginRequest, isSecureRequest, readJsonObject, safePublicPath } from "../src/lib/request-validation";
 
 const original = process.env.TRUSTED_PROXY_HOPS;
 const checks: [string, boolean][] = [];
@@ -17,6 +17,10 @@ async function run() {
     else process.env.TRUSTED_PROXY_HOPS = original;
   }
 
+  checks.push(["secure requests detect direct HTTPS", isSecureRequest(new Request("https://unit.test/api/admin"))]);
+  checks.push(["plain HTTP is never treated as secure", !isSecureRequest(new Request("http://unit.test/api/admin"))]);
+  checks.push(["trusted TLS proxy HTTPS is recognized", isSecureRequest(new Request("http://unit.test/api/admin", { headers: { "x-forwarded-proto": "https" } }))]);
+  checks.push(["proxy-reported HTTP remains insecure", !isSecureRequest(new Request("https://unit.test/api/admin", { headers: { "x-forwarded-proto": "http" } }))]);
   checks.push(["same-origin cookie mutation accepted", isSameOriginRequest(new Request("https://unit.test/api/admin", { method: "POST", headers: { host: "unit.test", origin: "https://unit.test" } }))]);
   checks.push(["cross-origin and missing-origin mutation rejected", !isSameOriginRequest(new Request("https://unit.test/api/admin", { method: "POST", headers: { host: "unit.test", origin: "https://evil.test" } })) && !isSameOriginRequest(new Request("https://unit.test/api/admin", { method: "POST", headers: { host: "unit.test" } }))]);
   checks.push(["public path strips query and fragment", safePublicPath("/contact?source=test#form") === "/contact"]);

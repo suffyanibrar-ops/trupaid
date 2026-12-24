@@ -63,19 +63,19 @@ export const guides = [
         h: "Group denials by cause, not by dollar value",
         p: [
           "Sorting a denial report by dollar amount tells you which claims hurt most. Sorting by reason family tells you what to fix. Useful groupings are: registration and eligibility, coding and medical necessity, authorisation and referral, timely filing, and coordination of benefits or bundling.",
-          "In most practices one or two of those families account for the majority of denied dollars — and each has a different owner.",
+          "The mix differs by practice, payer and service line. Use your own remittance data to identify recurring reason families, then assign an owner to investigate the related workflow."
         ],
       },
       {
         h: "Prevention beats appeal",
         p: [
-          "Eligibility problems are prevented at scheduling. Medical-necessity denials are prevented at documentation review. Authorisation denials are prevented at the point of booking. Appeals recover money, but they also add 30 to 60 days to the cycle.",
+          "Eligibility issues can be surfaced during scheduling, documentation questions can be routed for review, and authorization requirements can be checked before service. These steps do not guarantee payment; appeals and resubmissions remain subject to payer rules and deadlines."
         ],
       },
       {
         h: "Close the loop",
         p: [
-          "A denial report is only valuable if it changes documentation behaviour next week. Reviewing two or three real charts monthly with clinicians is the cheapest revenue improvement available to a practice. Keep a simple denial log with the original reason, responsible workflow step, correction, resubmission or appeal date, and final disposition. Group repeat errors by root cause instead of treating every claim as an isolated case. Share de-identified examples with the relevant team, then check the next month whether the same preventable reason has recurred.",
+          "A denial report is useful when it helps the practice review a workflow question. If chart review is appropriate and authorized, use the practice's approved process and share only the minimum information needed. Keep a denial log with the original reason, responsible workflow step, correction, resubmission or appeal date, and final disposition. Group repeat errors by root cause instead of treating every claim as an isolated case; review trends against the source data and applicable payer guidance."
         ],
       },
     ],
@@ -129,9 +129,9 @@ export const guides = [
         ],
       },
       {
-        h: "Build a 90–120 day runway",
+        h: "Start planning early and track each payer",
         p: [
-          "Collect documents before the start date, submit commercial applications first for your highest-volume payers, then Medicare and state Medicaid. Follow up on a schedule — an application that is not being followed up is often not in review at all.",
+          "Collect required documents as early as practical and confirm application requirements, processing expectations and sequencing with each target payer. Follow-up cadence and effective dates vary; record submissions and verify participation directly before billing. Before scheduling billable visits, confirm the payer's written effective date and group/location associations; enrollment is payer-specific and does not guarantee payment on every claim.",
         ],
       },
       {
