@@ -7,6 +7,7 @@ import { PreferencesProvider, preferencesBootstrapScript } from "@/components/pr
 import { MobileActionBar } from "@/components/sections";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { SitewideSpotlight } from "@/components/sitewide-spotlight";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { company } from "@/lib/content";
 import { jsonLd, localBusinessNode, organizationNode, websiteNode } from "@/lib/seo";
@@ -96,6 +97,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         <SiteHeader />
+        <SitewideSpotlight />
         <main id="main" className="pb-16 md:pb-0">
           <PageTransition>{children}</PageTransition>
         </main>
