@@ -1098,3 +1098,91 @@ html[data-contrast="high"] main a.group[data-spotlight-active="true"],
 html[data-contrast="high"].dark main a.group[data-spotlight-active="true"] {
   background-image: none;
 }
+
+/* Brand-colored ambient glow shared by content sections across every route.
+   It stays static by default, then subtly tracks scroll where view timelines exist. */
+section.section-air {
+  position: relative;
+  isolation: isolate;
+}
+
+section.section-air::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.62;
+  background:
+    radial-gradient(34rem 23rem at 4% 8%, rgba(29, 79, 152, 0.055), transparent 72%),
+    radial-gradient(30rem 22rem at 96% 86%, rgba(249, 174, 39, 0.045), transparent 72%);
+  background-size: 140% 140%;
+  background-position: var(--section-glow-position, 0%) 50%;
+}
+
+.dark section.section-air::before {
+  opacity: 0.72;
+  background:
+    radial-gradient(34rem 23rem at 4% 8%, rgba(139, 180, 237, 0.09), transparent 72%),
+    radial-gradient(30rem 22rem at 96% 86%, rgba(249, 174, 39, 0.055), transparent 72%);
+}
+
+/* Small directional feedback makes linked cards and calls to action feel
+   responsive without moving content or changing the layout. */
+main a svg.lucide-arrow-right,
+main button svg.lucide-arrow-right,
+.glass-header a svg.lucide-arrow-right,
+.glass-header button svg.lucide-arrow-right {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  main a:hover svg.lucide-arrow-right,
+  main button:hover svg.lucide-arrow-right,
+  .glass-header a:hover svg.lucide-arrow-right,
+  .glass-header button:hover svg.lucide-arrow-right {
+    transform: translateX(3px);
+  }
+
+  main button:not(:disabled):hover,
+  .glass-header button:not(:disabled):hover {
+    filter: brightness(1.035);
+  }
+}
+
+html[data-motion="reduced"] section.section-air::before {
+  animation: none !important;
+  background-position: 50% 50%;
+}
+
+html[data-contrast="high"] section.section-air::before,
+html[data-contrast="high"].dark section.section-air::before {
+  display: none;
+}
+
+/* Pointer-following highlight for every shared button; the content itself never moves. */
+[data-cursor-button] {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-cursor-button][data-cursor-active="true"] {
+  background-image: radial-gradient(
+    120px circle at var(--cursor-x, 50%) var(--cursor-y, 50%),
+    rgba(255, 255, 255, 0.24),
+    transparent 78%
+  );
+}
+
+.dark [data-cursor-button][data-cursor-active="true"] {
+  background-image: radial-gradient(
+    120px circle at var(--cursor-x, 50%) var(--cursor-y, 50%),
+    rgba(255, 255, 255, 0.16),
+    transparent 78%
+  );
+}
+
+html[data-contrast="high"] [data-cursor-button][data-cursor-active="true"],
+html[data-contrast="high"].dark [data-cursor-button][data-cursor-active="true"] {
+  background-image: none;
+}

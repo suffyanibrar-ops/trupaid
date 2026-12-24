@@ -186,10 +186,10 @@ export default async function RequestBillingReviewPage({ searchParams }: { searc
             <LeadForm
               source="request-billing-review"
               intent="billing-review"
-              variant="full"
-              title="Request a billing review"
-              description="Tell us where to send the findings. A revenue specialist will confirm receipt and agree the next step with you."
-              submitLabel="Request a Billing Review"
+              variant="compact"
+              title="Start your billing review request"
+              description="Share your contact details to start the conversation. We will agree review scope and secure next steps with you before any patient or claim information is shared."
+              submitLabel="Start my billing review request"
               defaultService="Medical Billing & RCM"
               defaultSpecialty={safeSpecialty}
             />

@@ -124,9 +124,9 @@ export default function ContactPage() {
             <Reveal>
               <LeadForm
                 source="contact"
-                variant="full"
-                title="Tell us about your practice"
-                description="Share a few details and we will come prepared with questions about your payers, EHR and current A/R — not a generic sales pitch."
+                variant="compact"
+                title="Tell us how to reach you"
+                description="A few contact details are enough to start. We can learn about your practice and priorities together in the conversation."
                 submitLabel="Send my message"
               />
             </Reveal>

@@ -19,6 +19,7 @@ import { ServiceExplorer } from "@/components/service-explorer";
 import { RevenueWorkflow } from "@/components/workflow";
 import { RcmStory } from "@/components/rcm-story";
 import { WorkflowComparison } from "@/components/interactive";
+import { ResultsExplorer } from "@/components/results-explorer";
 import { getPublishedArticles } from "@/lib/articles";
 import { resultsFramework } from "@/lib/company";
 import { differentiators, services as allServices } from "@/lib/content";
@@ -420,19 +421,7 @@ export default async function HomePage() {
               </Button>
             }
           />
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {resultsFramework.map((item, index) => (
-              <Reveal key={item.title} delay={index * 0.06}>
-                <div className="flex h-full flex-col rounded-2xl border border-line bg-paper p-6">
-                  <span className="grid size-10 place-items-center rounded-xl bg-mint/60 text-pine">
-                    <Icon name={item.icon} className="size-4.5" strokeWidth={1.8} />
-                  </span>
-                  <h3 className="mt-4 text-[1rem] font-semibold text-heading">{item.title}</h3>
-                  <p className="mt-2 flex-1 text-[0.85rem] leading-relaxed text-muted">{item.detail}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <ResultsExplorer items={resultsFramework} />
         </div>
       </section>
 

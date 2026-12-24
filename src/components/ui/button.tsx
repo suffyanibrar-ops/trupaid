@@ -3,6 +3,8 @@
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
+import { useReducedMotion } from "framer-motion";
+import { useReducedMotionPref } from "@/components/preferences";
 import { cn } from "@/lib/utils";
 
 export const buttonVariants = cva(
@@ -40,12 +42,34 @@ export function Button({
   variant,
   size,
   asChild = false,
+  onPointerMove,
+  onPointerLeave,
   ...props
 }: ButtonProps) {
   const Comp = asChild ? Slot : "button";
+  const osReduced = useReducedMotion();
+  const preferenceReduced = useReducedMotionPref();
+
+  const handlePointerMove: React.PointerEventHandler<HTMLButtonElement> = (event) => {
+    onPointerMove?.(event);
+    if (osReduced || preferenceReduced || event.pointerType !== "mouse") return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--cursor-x", `${event.clientX - rect.left}px`);
+    event.currentTarget.style.setProperty("--cursor-y", `${event.clientY - rect.top}px`);
+    event.currentTarget.dataset.cursorActive = "true";
+  };
+
+  const handlePointerLeave: React.PointerEventHandler<HTMLButtonElement> = (event) => {
+    onPointerLeave?.(event);
+    delete event.currentTarget.dataset.cursorActive;
+  };
+
   return (
     <Comp
+      data-cursor-button="true"
       className={cn(buttonVariants({ variant, size }), className)}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
       {...props}
     />
   );
