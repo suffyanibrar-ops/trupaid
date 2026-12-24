@@ -964,3 +964,137 @@ html[data-contrast="high"].dark .hero-aside > * {
     background-color: var(--c-paper);
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Site-wide motion & surface finish
+   These shared rules intentionally apply to every route (marketing, resources,
+   booking, receptionist and admin). Motion is atmospheric, not required content.
+   --------------------------------------------------------------------------- */
+body {
+  background-image:
+    radial-gradient(46rem 34rem at 8% 8%, rgba(29, 79, 152, 0.045), transparent 72%),
+    radial-gradient(38rem 30rem at 94% 42%, rgba(249, 174, 39, 0.035), transparent 72%);
+  background-attachment: fixed;
+}
+
+.dark body {
+  background-image:
+    radial-gradient(48rem 36rem at 8% 8%, rgba(74, 126, 196, 0.11), transparent 72%),
+    radial-gradient(38rem 30rem at 94% 42%, rgba(249, 174, 39, 0.055), transparent 72%);
+}
+
+@keyframes brand-surface-drift {
+  0%, 100% { background-position: 0% 0%; }
+  50% { background-position: 100% 35%; }
+}
+
+.mesh-hero,
+.mesh-soft {
+  background-size: 135% 135%;
+  animation: brand-surface-drift 32s ease-in-out infinite;
+}
+
+.dark .mesh-hero,
+.dark .mesh-soft {
+  animation-duration: 38s;
+}
+
+/* Quiet depth across shared cards: no content is hidden and no layout shifts. */
+main :is(
+  .card-soft,
+  .spotlight,
+  .hero-aside > *,
+  [class*="rounded-2xl"][class*="bg-paper"],
+  [class*="rounded-3xl"][class*="bg-paper"]
+) {
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.38), transparent 44%);
+  box-shadow: 0 12px 32px -24px rgba(23, 43, 69, 0.26), 0 1px 2px rgba(23, 43, 69, 0.045);
+  transition: border-color 240ms ease, box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1), transform 300ms cubic-bezier(0.22, 1, 0.36, 1), background-color 240ms ease;
+}
+
+.dark main :is(
+  .card-soft,
+  .spotlight,
+  .hero-aside > *,
+  [class*="rounded-2xl"][class*="bg-paper"],
+  [class*="rounded-3xl"][class*="bg-paper"]
+) {
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.055), transparent 48%);
+  box-shadow: 0 16px 38px -28px rgba(0, 0, 0, 0.72), 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  main a.group[class*="rounded-2xl"][class*="bg-paper"]:hover,
+  main a.group[class*="rounded-3xl"][class*="bg-paper"]:hover,
+  main [data-card-interactive="true"]:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--c-evergreen) 34%, transparent);
+    box-shadow: 0 24px 54px -32px rgba(23, 43, 69, 0.42), 0 4px 12px -8px rgba(29, 79, 152, 0.2);
+  }
+
+  .dark main a.group[class*="rounded-2xl"][class*="bg-paper"]:hover,
+  .dark main a.group[class*="rounded-3xl"][class*="bg-paper"]:hover,
+  .dark main [data-card-interactive="true"]:hover {
+    box-shadow: 0 28px 62px -34px rgba(0, 0, 0, 0.85), 0 4px 14px -9px rgba(139, 180, 237, 0.24);
+  }
+}
+
+/* Sharper, more tactile shared navigation and action feedback. */
+main a:not([aria-disabled="true"]),
+footer a,
+.glass-header a,
+.glass-header button {
+  transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+main a:focus-visible,
+footer a:focus-visible,
+.glass-header a:focus-visible,
+.glass-header button:focus-visible {
+  outline-offset: 4px;
+}
+
+/* Honor the in-app preference in addition to the OS-level reduced-motion rule. */
+html[data-motion="reduced"] .mesh-hero,
+html[data-motion="reduced"] .mesh-soft,
+html[data-motion="reduced"] main :is(.card-soft, .spotlight, .hero-aside > *, [class*="rounded-2xl"][class*="bg-paper"], [class*="rounded-3xl"][class*="bg-paper"]) {
+  animation: none !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* High-contrast mode prioritizes explicit borders and flat, predictable surfaces. */
+html[data-contrast="high"] body,
+html[data-contrast="high"].dark body {
+  background-image: none;
+}
+
+html[data-contrast="high"] .mesh-hero,
+html[data-contrast="high"] .mesh-soft,
+html[data-contrast="high"].dark .mesh-hero,
+html[data-contrast="high"].dark .mesh-soft {
+  animation: none;
+}
+
+html[data-contrast="high"] main :is(.card-soft, .spotlight, .hero-aside > *, [class*="rounded-2xl"][class*="bg-paper"], [class*="rounded-3xl"][class*="bg-paper"]) {
+  background-image: none;
+  box-shadow: none;
+}
+
+main a.group[data-spotlight-active="true"] {
+  background-image:
+    radial-gradient(18rem circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(29, 79, 152, 0.12), transparent 68%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.38), transparent 44%);
+}
+
+.dark main a.group[data-spotlight-active="true"] {
+  background-image:
+    radial-gradient(18rem circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(139, 180, 237, 0.14), transparent 68%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.055), transparent 48%);
+}
+
+html[data-contrast="high"] main a.group[data-spotlight-active="true"],
+html[data-contrast="high"].dark main a.group[data-spotlight-active="true"] {
+  background-image: none;
+}
