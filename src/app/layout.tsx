@@ -8,6 +8,7 @@ import { MobileActionBar } from "@/components/sections";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SitewideSpotlight } from "@/components/sitewide-spotlight";
+import { SitewideScrollMotion } from "@/components/sitewide-scroll-motion";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { company } from "@/lib/content";
 import { jsonLd, localBusinessNode, organizationNode, websiteNode } from "@/lib/seo";
@@ -90,6 +91,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SmoothScroll />
         <AnalyticsTracker />
         <ScrollUtilities />
+        <SitewideScrollMotion />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-evergreen focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-paper"

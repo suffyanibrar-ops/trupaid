@@ -130,7 +130,17 @@ export function HomeHero() {
                   <Phone className="size-4" /> {company.phone}
                 </a>
               </Button>
+              <Link
+                href="/services"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-evergreen underline-offset-4 transition-colors hover:bg-mint/50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-evergreen focus-visible:ring-offset-2"
+              >
+                Explore services <ArrowRight aria-hidden className="size-3.5" />
+              </Link>
             </motion.div>
+
+            <p className="mt-3 text-[0.76rem] leading-relaxed text-muted">
+              No patient or claim details needed to start. We agree scope and secure next steps together.
+            </p>
 
             <motion.div
               initial={reduced ? undefined : { opacity: 0 }}

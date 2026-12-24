@@ -1,6 +1,5 @@
 import { ArrowUpRight, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import Link from "next/link";
-import { NewsletterForm } from "@/components/forms";
 import { Icon, IconBadge } from "@/components/icon";
 import { Logo } from "@/components/sections";
 import { company, services } from "@/lib/content";
@@ -200,15 +199,18 @@ export function SiteFooter() {
               Request a Billing Review
             </Link>
 
-            <h3 className="mt-6 flex items-center gap-2 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-on-dark/65">
-              <Icon name="Send" className="size-3.5 text-mint/70" />
-              The revenue brief
-            </h3>
-            <p className="mt-3 text-[0.8rem] leading-relaxed text-on-dark/65">
-              Leave an email for the revenue brief. Newsletter delivery is not currently active.
-            </p>
-            <div className="mt-3">
-              <NewsletterForm />
+            <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+              <p className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-mint/80">Useful next step</p>
+              <p className="mt-2 text-[0.86rem] font-semibold text-on-dark">Explore practical billing guidance</p>
+              <p className="mt-1 text-[0.76rem] leading-relaxed text-on-dark/65">
+                Browse our guides and resources—no signup required.
+              </p>
+              <Link
+                href="/guides"
+                className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-[0.78rem] font-bold text-mint underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint"
+              >
+                Browse provider guides <ArrowUpRight aria-hidden className="size-3.5" />
+              </Link>
             </div>
           </div>
         </div>

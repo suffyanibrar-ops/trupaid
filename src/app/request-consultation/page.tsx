@@ -124,9 +124,9 @@ export default function RequestConsultationPage() {
               <LeadForm
                 source="request-consultation"
                 intent="consultation"
-                variant="full"
+                variant="compact"
                 title="Request a consultation"
-                description="Share a few details and we will come prepared — with questions about your payers, EHR and current billing setup."
+                description="Start with your contact details. We can learn about your practice together on the call; no patient information is needed here."
                 submitLabel="Request a Consultation"
               />
             </Reveal>

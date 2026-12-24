@@ -270,7 +270,7 @@ export function LeadForm({
         {variant !== "patient" ? (
           <div>
             <Label htmlFor={`${source}-practice`} className={isDark ? "text-on-dark/60" : undefined}>
-              Practice / organization {variant === "compact" ? "" : "*"}
+              Practice / organization {variant === "compact" ? "(optional)" : "*"}
             </Label>
             <Input
               id={`${source}-practice`}
@@ -284,7 +284,7 @@ export function LeadForm({
           </div>
         ) : null}
 
-        {variant !== "patient" ? (
+        {variant === "full" ? (
           <div>
             <Label htmlFor={`${source}-specialty`} className={isDark ? "text-on-dark/60" : undefined}>
               Specialty
@@ -306,7 +306,7 @@ export function LeadForm({
           </div>
         ) : null}
 
-        {variant !== "patient" ? (
+        {variant === "full" ? (
           <div>
             <Label htmlFor={`${source}-service`} className={isDark ? "text-on-dark/60" : undefined}>
               Service of interest
@@ -390,7 +390,7 @@ export function LeadForm({
           </div>
         ) : null}
 
-        {variant !== "patient" ? (
+        {variant === "full" ? (
           <div className="sm:col-span-2">
             <Label htmlFor={`${source}-message`} className={isDark ? "text-on-dark/60" : undefined}>
               What would you like us to review?
