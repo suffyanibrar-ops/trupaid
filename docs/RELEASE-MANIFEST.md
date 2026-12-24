@@ -56,6 +56,7 @@ All of the following paths are the proposed source, migration, test or documenta
 
 - `scripts/admin-https-guard-test.ts`
 - `scripts/admin-session-integration.ts`
+- `scripts/cms-integration.ts` — exercise same-origin authenticated CMS requests through a verified HTTPS proxy indication in the production smoke test.
 - `scripts/appointment-migration-preservation-test.ts`
 - `scripts/appointments-integration.ts`
 - `scripts/assistant-integration.ts`
