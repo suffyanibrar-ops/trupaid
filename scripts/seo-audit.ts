@@ -68,6 +68,7 @@ type LivePage = {
 };
 
 const livePages: LivePage[] = [];
+const internalLinkProbes: { from: string; to: string; status: number; location: string }[] = [];
 let crawlComplete = false;
 let crawlError = "";
 const redirectChecks: { source: string; status: number; location: string; destinationStatus: number; chain: boolean }[] = [];
@@ -223,6 +224,21 @@ async function crawl(base: string) {
       chain: Boolean(destinationResponse && destinationResponse.status >= 300 && destinationResponse.status < 400),
     });
   }
+  // Probe every distinct rendered internal link, not just sitemap/registry URLs.
+  // Feature routes may intentionally be excluded from indexing while still being valid destinations.
+  const renderedLinks = new Map<string, string>();
+  for (const page of livePages) {
+    for (const link of page.internalLinks) {
+      if (/^\/(?:_next|images|brand|api)\b/.test(link) || /\.(?:png|jpg|jpeg|svg|webp|ico|xml|txt|json)$/.test(link)) continue;
+      renderedLinks.set(link, renderedLinks.get(link) ?? page.url);
+    }
+  }
+  for (const [path, from] of renderedLinks) {
+    const response = await fetch(`${base}${path}`, { redirect: "manual", headers: { "user-agent": "trupaid-seo-audit" } });
+    const location = response.headers.get("location") ?? "";
+    internalLinkProbes.push({ from, to: path, status: response.status, location });
+  }
+
   const pageCrawlOk = livePages.length === targets.length && livePages.every((page) => page.status === 200);
   const redirectsOk = redirectChecks.length === rules.filter((rule) => !rule.source.includes(":path*")).length &&
     redirectChecks.every((check) => [301, 308].includes(check.status) && check.destinationStatus === 200 && !check.chain);
@@ -232,8 +248,14 @@ async function crawl(base: string) {
     expectedRedirects: rules.filter((rule) => !rule.source.includes(":path*")).length,
     redirects: redirectChecks,
   });
-  if (!pageCrawlOk) throw new Error(`Incomplete crawl: ${livePages.filter((p) => p.status === 200).length}/${targets.length} requested pages returned HTTP 200`);
-  if (!redirectsOk) throw new Error(`Incomplete crawl: ${redirectChecks.filter((c) => [301, 308].includes(c.status) && c.destinationStatus === 200 && !c.chain).length}/${rules.filter((r) => !r.source.includes(":path*")).length} redirects passed`);
+  if (!pageCrawlOk) {
+    const failedPages = livePages.filter((page) => page.status !== 200).map((page) => `${page.url} HTTP ${page.status}`);
+    throw new Error(`Incomplete crawl: ${livePages.filter((p) => p.status === 200).length}/${targets.length} requested pages returned HTTP 200${failedPages.length ? `; failures: ${failedPages.join("; ")}` : ""}`);
+  }
+  if (!redirectsOk) {
+    const failedRedirects = redirectChecks.filter((check) => !([301, 308].includes(check.status) && check.destinationStatus === 200 && !check.chain)).map((check) => `${check.source} HTTP ${check.status} → ${check.location || "(no Location)"}; destination HTTP ${check.destinationStatus}; chain=${check.chain}`);
+    throw new Error(`Incomplete crawl: ${redirectChecks.length - failedRedirects.length}/${rules.filter((r) => !r.source.includes(":path*")).length} redirects passed; failures: ${failedRedirects.join("; ")}`);
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -394,6 +416,7 @@ if (LIVE) {
   } catch (error) {
     crawlError = error instanceof Error ? error.message : "Unknown live-crawl failure";
     crawlComplete = false;
+    critical(`live crawl failed: ${crawlError}`);
     console.error(`[seo] live crawl failed: ${crawlError}`);
   }
 }
@@ -470,7 +493,8 @@ if (livePages.length) {
 
     for (const link of page.internalLinks) {
       if (/^\/(_next|images|brand|api)\b/.test(link) || /\.(png|jpg|jpeg|svg|webp|ico|xml|txt|json)$/.test(link)) continue;
-      if (!liveByPath.has(link)) brokenLinks.push({ from: page.url, to: link });
+      const probe = internalLinkProbes.find((item) => item.to === link);
+      if (!probe || probe.status !== 200) brokenLinks.push({ from: page.url, to: `${link} (HTTP ${probe?.status ?? "not probed"}${probe?.location ? ` → ${probe.location}` : ""})` });
     }
 
     if (registryPage && page.url !== "/" && page.url !== "/thank-you" && page.url !== "/admin") {
@@ -502,7 +526,7 @@ if (livePages.length) {
     if (check.destinationStatus !== 200) critical(`redirect ${check.source} lands on ${check.destinationStatus}`);
   }
 
-  if (brokenLinks.length) critical(`live: ${brokenLinks.length} broken internal link(s)`);
+  if (brokenLinks.length) critical(`live: ${brokenLinks.length} broken internal link(s): ${brokenLinks.map((link) => `${link.from} → ${link.to}`).join("; ")}`);
   if (canonicalIssues.length) critical(`live: ${canonicalIssues.length} canonical mismatch(es)`);
   if (metaIssues.length) critical(`live: ${metaIssues.length} metadata issue(s)`);
   if (h1Issues.length) critical(`live: ${h1Issues.length} H1 structure issue(s)`);
